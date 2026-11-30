@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "seven-bridges",
+  "title": "Seven Bridges",
+  "difficulty": 8,
+  "style": "Prog Rock",
+  "description": "A 7/8 groove grouped 2+2+3 that should feel natural rather than counted. Ghost notes smooth the odd meter, and the fill accents each group of the bar.",
+  "focus": ["Odd time (7/8)", "Feeling 2+2+3", "Ghost notes in odd meter"],
+  "tempo": { "bpm": 96, "unit": "q" },
+  "timeSignature": "7/8",
+  "grouping": [2, 2, 3],
+  "measures": [
+    {
+      "dynamic": "mf",
+      "hands": ["8 cr", "8 hh", "8 hh s>", "16 hh", "16 (s) L", "8 hh", "8 hh", "8 hh s>"],
+      "feet": ["8 k", "8 r", "8 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "16 hh", "16 (s) L", "8 hh s>", "8 hh", "8 hh", "16 hh", "16 (s) L", "8 hh s>"],
+      "feet": ["8 k", "8 k", "8 r", "16 r", "16 k", "8 r", "8 k", "8 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh s>", "16 hh", "16 (s) L", "8 hh", "8 hh", "8 hh s>"],
+      "feet": ["8 k", "8 r", "8 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "label": "Fill",
+      "hands": [
+        "16 s> R", "16 s L", "16 t1 R", "16 t1 L",
+        "16 s> R", "16 s L", "16 t2 R", "16 t2 L",
+        "16 s> R", "16 s L", "16 t3 R", "16 t3 L", "8 t3> R"
+      ],
+      "feet": ["8 k", "8 r", "8 k", "8 r", "8 k", "8 r", "8 k"],
+      "hairpins": [{ "type": "<", "from": 0, "to": 12 }]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "rolling-shuffle",
+  "title": "Rolling Shuffle",
+  "difficulty": 5,
+  "style": "Blues Shuffle",
+  "description": "A swinging triplet shuffle on the ride with ghost notes filling the middle of each triplet. The kick pushes on the last triplet of beat 2, and a triplet tom fill closes the phrase.",
+  "focus": ["Eighth-note triplets", "Shuffle feel", "Ghost-note triplet filler"],
+  "tempo": { "bpm": 100, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mf",
+      "hands": [
+        { "tuplet": "3:2", "notes": ["8 cr R", "8 (s) L", "8 rd R"] },
+        { "tuplet": "3:2", "notes": ["8 rd s> R", "8 (s) L", "8 rd R"] },
+        { "tuplet": "3:2", "notes": ["8 rd R", "8 (s) L", "8 rd R"] },
+        { "tuplet": "3:2", "notes": ["8 rd s> R", "8 (s) L", "8 rd R"] }
+      ],
+      "feet": ["4 k", { "tuplet": "3:2", "notes": ["8 hp", "8 r", "8 k"] }, "4 k", "4 hp"]
+    },
+    {
+      "hands": [
+        { "tuplet": "3:2", "notes": ["8 rd R", "8 (s) L", "8 rd R"] },
+        { "tuplet": "3:2", "notes": ["8 rd s> R", "8 (s) L", "8 rd R"] },
+        { "tuplet": "3:2", "notes": ["8 rd R", "8 (s) L", "8 rd (s) B"] },
+        { "tuplet": "3:2", "notes": ["8 rd s> R", "8 (s) L", "8 rd R"] }
+      ],
+      "feet": ["4 k", { "tuplet": "3:2", "notes": ["8 hp", "8 r", "8 k"] }, { "tuplet": "3:2", "notes": ["8 k", "8 r", "8 k"] }, "4 hp"]
+    },
+    { "copy": 0, "dynamic": null },
+    {
+      "label": "Fill",
+      "hands": [
+        { "tuplet": "3:2", "notes": ["8 rd R", "8 (s) L", "8 rd R"] },
+        { "tuplet": "3:2", "notes": ["8 rd s> R", "8 (s) L", "8 rd R"] },
+        { "tuplet": "3:2", "notes": ["8 s R", "8 s L", "8 t1 R"] },
+        { "tuplet": "3:2", "notes": ["8 t2 L", "8 t3 R", "8 t3> L"] }
+      ],
+      "feet": ["4 k", { "tuplet": "3:2", "notes": ["8 hp", "8 r", "8 k"] }, "4 k", "4 k"],
+      "hairpins": [{ "type": "<", "from": 6, "to": 11 }]
+    }
+  ]
+}

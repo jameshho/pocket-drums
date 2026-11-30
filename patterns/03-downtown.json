@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "downtown",
+  "title": "Downtown",
+  "difficulty": 2,
+  "style": "Pop",
+  "description": "A bright pop groove with a pushed kick on the 'and' of 2 and an open hi-hat that breathes at the end of every second bar.",
+  "focus": ["Kick on the off-beat", "Open hi-hat", "Syncopated snare"],
+  "tempo": { "bpm": 96, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mf",
+      "hands": ["8 cr", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 ho"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh s", "8 hh s>", "8 ho"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"]
+    }
+  ]
+}

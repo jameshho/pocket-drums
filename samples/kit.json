@@ -1,0 +1,399 @@
+{
+  "name": "Big Rusty Drums",
+  "author": "Karoryfer Samples",
+  "source": "https://github.com/sfzinstruments/karoryfer.big-rusty-drums",
+  "license": "CC0-1.0",
+  "baseUrl": "kit/",
+  "instruments": {
+    "kick": {
+      "channel": "kick",
+      "pan": 0,
+      "level": 1,
+      "layers": [
+        [
+          "kick/v1-1.flac",
+          "kick/v1-2.flac",
+          "kick/v1-3.flac"
+        ],
+        [
+          "kick/v2-1.flac",
+          "kick/v2-2.flac",
+          "kick/v2-3.flac"
+        ],
+        [
+          "kick/v3-1.flac",
+          "kick/v3-2.flac",
+          "kick/v3-3.flac"
+        ],
+        [
+          "kick/v4-1.flac",
+          "kick/v4-2.flac",
+          "kick/v4-3.flac"
+        ],
+        [
+          "kick/v5-1.flac",
+          "kick/v5-2.flac",
+          "kick/v5-3.flac"
+        ],
+        [
+          "kick/v6-1.flac",
+          "kick/v6-2.flac",
+          "kick/v6-3.flac"
+        ],
+        [
+          "kick/v7-1.flac",
+          "kick/v7-2.flac",
+          "kick/v7-3.flac"
+        ]
+      ]
+    },
+    "snare": {
+      "channel": "snare",
+      "pan": 0.04,
+      "level": 0.85,
+      "layers": [
+        [
+          "snare/v1-1.flac",
+          "snare/v1-2.flac",
+          "snare/v1-3.flac"
+        ],
+        [
+          "snare/v2-1.flac",
+          "snare/v2-2.flac",
+          "snare/v2-3.flac"
+        ],
+        [
+          "snare/v3-1.flac",
+          "snare/v3-2.flac",
+          "snare/v3-3.flac"
+        ],
+        [
+          "snare/v4-1.flac",
+          "snare/v4-2.flac",
+          "snare/v4-3.flac"
+        ],
+        [
+          "snare/v5-1.flac",
+          "snare/v5-2.flac",
+          "snare/v5-3.flac"
+        ],
+        [
+          "snare/v6-1.flac",
+          "snare/v6-2.flac",
+          "snare/v6-3.flac"
+        ],
+        [
+          "snare/v7-1.flac",
+          "snare/v7-2.flac",
+          "snare/v7-3.flac"
+        ]
+      ]
+    },
+    "rimshot": {
+      "channel": "snare",
+      "pan": 0.04,
+      "level": 0.85,
+      "layers": [
+        [
+          "rimshot/v1-1.flac",
+          "rimshot/v1-2.flac",
+          "rimshot/v1-3.flac"
+        ],
+        [
+          "rimshot/v2-1.flac",
+          "rimshot/v2-2.flac",
+          "rimshot/v2-3.flac"
+        ],
+        [
+          "rimshot/v3-1.flac",
+          "rimshot/v3-2.flac",
+          "rimshot/v3-3.flac"
+        ],
+        [
+          "rimshot/v4-1.flac",
+          "rimshot/v4-2.flac",
+          "rimshot/v4-3.flac"
+        ]
+      ]
+    },
+    "crossstick": {
+      "channel": "snare",
+      "pan": 0.04,
+      "level": 0.7,
+      "layers": [
+        [
+          "crossstick/v1-1.flac",
+          "crossstick/v1-2.flac"
+        ],
+        [
+          "crossstick/v2-1.flac",
+          "crossstick/v2-2.flac"
+        ],
+        [
+          "crossstick/v3-1.flac",
+          "crossstick/v3-2.flac"
+        ],
+        [
+          "crossstick/v4-1.flac",
+          "crossstick/v4-2.flac"
+        ]
+      ]
+    },
+    "hh-closed": {
+      "channel": "hihat",
+      "pan": 0.32,
+      "level": 0.55,
+      "layers": [
+        [
+          "hh-closed/v1-1.flac",
+          "hh-closed/v1-2.flac",
+          "hh-closed/v1-3.flac"
+        ],
+        [
+          "hh-closed/v2-1.flac",
+          "hh-closed/v2-2.flac",
+          "hh-closed/v2-3.flac"
+        ],
+        [
+          "hh-closed/v3-1.flac",
+          "hh-closed/v3-2.flac",
+          "hh-closed/v3-3.flac"
+        ],
+        [
+          "hh-closed/v4-1.flac",
+          "hh-closed/v4-2.flac",
+          "hh-closed/v4-3.flac"
+        ],
+        [
+          "hh-closed/v5-1.flac",
+          "hh-closed/v5-2.flac",
+          "hh-closed/v5-3.flac"
+        ],
+        [
+          "hh-closed/v6-1.flac",
+          "hh-closed/v6-2.flac",
+          "hh-closed/v6-3.flac"
+        ]
+      ]
+    },
+    "hh-half": {
+      "channel": "hihat",
+      "pan": 0.32,
+      "level": 0.55,
+      "layers": [
+        [
+          "hh-half/v1-1.flac",
+          "hh-half/v1-2.flac"
+        ],
+        [
+          "hh-half/v2-1.flac",
+          "hh-half/v2-2.flac"
+        ],
+        [
+          "hh-half/v3-1.flac",
+          "hh-half/v3-2.flac"
+        ],
+        [
+          "hh-half/v4-1.flac",
+          "hh-half/v4-2.flac"
+        ]
+      ]
+    },
+    "hh-open": {
+      "channel": "hihat",
+      "pan": 0.32,
+      "level": 0.55,
+      "layers": [
+        [
+          "hh-open/v1-1.flac",
+          "hh-open/v1-2.flac"
+        ],
+        [
+          "hh-open/v2-1.flac",
+          "hh-open/v2-2.flac"
+        ],
+        [
+          "hh-open/v3-1.flac",
+          "hh-open/v3-2.flac"
+        ],
+        [
+          "hh-open/v4-1.flac",
+          "hh-open/v4-2.flac"
+        ]
+      ]
+    },
+    "hh-pedal": {
+      "channel": "hihat",
+      "pan": 0.32,
+      "level": 0.5,
+      "layers": [
+        [
+          "hh-pedal/v1-1.flac",
+          "hh-pedal/v1-2.flac"
+        ],
+        [
+          "hh-pedal/v2-1.flac",
+          "hh-pedal/v2-2.flac"
+        ],
+        [
+          "hh-pedal/v3-1.flac",
+          "hh-pedal/v3-2.flac"
+        ]
+      ]
+    },
+    "ride": {
+      "channel": "ride",
+      "pan": -0.35,
+      "level": 0.5,
+      "layers": [
+        [
+          "ride/v1-1.flac",
+          "ride/v1-2.flac"
+        ],
+        [
+          "ride/v2-1.flac",
+          "ride/v2-2.flac"
+        ],
+        [
+          "ride/v3-1.flac",
+          "ride/v3-2.flac"
+        ],
+        [
+          "ride/v4-1.flac",
+          "ride/v4-2.flac"
+        ],
+        [
+          "ride/v5-1.flac",
+          "ride/v5-2.flac"
+        ],
+        [
+          "ride/v6-1.flac",
+          "ride/v6-2.flac"
+        ]
+      ]
+    },
+    "ride-bell": {
+      "channel": "ride",
+      "pan": -0.35,
+      "level": 0.5,
+      "layers": [
+        [
+          "ride-bell/v1-1.flac",
+          "ride-bell/v1-2.flac"
+        ],
+        [
+          "ride-bell/v2-1.flac",
+          "ride-bell/v2-2.flac"
+        ],
+        [
+          "ride-bell/v3-1.flac",
+          "ride-bell/v3-2.flac"
+        ],
+        [
+          "ride-bell/v4-1.flac",
+          "ride-bell/v4-2.flac"
+        ]
+      ]
+    },
+    "crash": {
+      "channel": "crash",
+      "pan": 0.4,
+      "level": 0.55,
+      "layers": [
+        [
+          "crash/v1-1.flac",
+          "crash/v1-2.flac"
+        ],
+        [
+          "crash/v2-1.flac",
+          "crash/v2-2.flac"
+        ],
+        [
+          "crash/v3-1.flac",
+          "crash/v3-2.flac"
+        ],
+        [
+          "crash/v4-1.flac",
+          "crash/v4-2.flac"
+        ]
+      ]
+    },
+    "tom-high": {
+      "channel": "toms",
+      "pan": 0.15,
+      "level": 0.8,
+      "layers": [
+        [
+          "tom-high/v1-1.flac",
+          "tom-high/v1-2.flac"
+        ],
+        [
+          "tom-high/v2-1.flac",
+          "tom-high/v2-2.flac"
+        ],
+        [
+          "tom-high/v3-1.flac",
+          "tom-high/v3-2.flac"
+        ],
+        [
+          "tom-high/v4-1.flac",
+          "tom-high/v4-2.flac"
+        ]
+      ]
+    },
+    "tom-mid": {
+      "channel": "toms",
+      "pan": -0.08,
+      "level": 0.8,
+      "layers": [
+        [
+          "tom-mid/v1-1.flac",
+          "tom-mid/v1-2.flac"
+        ],
+        [
+          "tom-mid/v2-1.flac",
+          "tom-mid/v2-2.flac"
+        ],
+        [
+          "tom-mid/v3-1.flac",
+          "tom-mid/v3-2.flac"
+        ],
+        [
+          "tom-mid/v4-1.flac",
+          "tom-mid/v4-2.flac"
+        ]
+      ]
+    },
+    "tom-floor": {
+      "channel": "toms",
+      "pan": -0.28,
+      "level": 0.85,
+      "layers": [
+        [
+          "tom-floor/v1-1.flac",
+          "tom-floor/v1-2.flac"
+        ],
+        [
+          "tom-floor/v2-1.flac",
+          "tom-floor/v2-2.flac"
+        ],
+        [
+          "tom-floor/v3-1.flac",
+          "tom-floor/v3-2.flac"
+        ],
+        [
+          "tom-floor/v4-1.flac",
+          "tom-floor/v4-2.flac"
+        ]
+      ]
+    }
+  },
+  "chokeGroups": {
+    "hihat": [
+      "hh-closed",
+      "hh-half",
+      "hh-open",
+      "hh-pedal"
+    ]
+  }
+}

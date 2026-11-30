@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "quarter-turn",
+  "title": "Quarter Turn",
+  "difficulty": 8,
+  "style": "Polyrhythmic Groove",
+  "description": "Ride-bell accents land every three sixteenths across a straight 4/4 groove, so the phrase only realigns after three bars. The hi-hat foot anchors quarter notes while the bell rotates against the backbeat.",
+  "focus": ["3-against-4 polyrhythm", "Hi-hat foot ostinato", "Accent independence"],
+  "tempo": { "bpm": 90, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mf",
+      "label": "3 over 4",
+      "hands": ["8 rb>", "16 rd", "16 rb>", "8 rd s>", "8 rb>", "16 rd", "16 rb>", "8 rd", "8 rb> s>", "16 rd", "16 rb>"],
+      "feet": ["8 k hp", "8 k", "4 hp", "8 hp", "8 k", "4 hp"]
+    },
+    {
+      "hands": ["8 rd", "8 rb>", "16 rd s>", "16 rb>", "8 rd", "8 rb>", "16 rd", "16 rb>", "8 rd s>", "8 rb>"],
+      "feet": ["8 k hp", "8 r", "4 hp", "8 hp", "8 k", "8 hp", "8 k"]
+    },
+    {
+      "hands": ["16 rd", "16 rb>", "8 rd", "8 rb> s>", "16 rd", "16 rb>", "8 rd", "8 rb>", "16 rd s>", "16 rb>", "8 rd"],
+      "feet": ["8 k hp", "8 k", "4 hp", "8 hp", "8 k", "4 hp"]
+    },
+    {
+      "label": "Resolve",
+      "hands": [
+        "16 t1> R", "16 t1 L", "16 t1 R", "16 t2> L",
+        "16 t2 R", "16 t2 L", "16 t3> R", "16 t3 L",
+        "16 t3 R", "16 s> L", "16 s R", "16 s L",
+        "16 sr> R", "16 s L", "8 t3> R"
+      ],
+      "feet": ["4 k hp", "4 hp", "4 k hp", "4 k hp"]
+    }
+  ]
+}

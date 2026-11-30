@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "velvet-shuffle",
+  "title": "Velvet Shuffle",
+  "difficulty": 9,
+  "style": "Half-Time Shuffle",
+  "description": "A half-time triplet shuffle: hi-hat on the outer triplets, whisper-quiet ghost notes in the middle, and a single heavy backbeat on 3. The fill flips into sixteenth-note sextuplets with flams.",
+  "focus": ["Half-time feel", "Consistent ghost-note triplets", "Sextuplets and flams"],
+  "tempo": { "bpm": 78, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mf",
+      "hands": [
+        { "tuplet": "3:2", "notes": ["8 cr R", "8 (s) L", "8 hh R"] },
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 hh R"] },
+        { "tuplet": "3:2", "notes": ["8 hh s> B", "8 (s) L", "8 hh R"] },
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 ho R"] }
+      ],
+      "feet": ["4 k", { "tuplet": "3:2", "notes": ["8 r", "8 r", "8 k"] }, "4 hp", { "tuplet": "3:2", "notes": ["8 r", "8 k", "8 r"] }]
+    },
+    {
+      "hands": [
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 hh (s) B"] },
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 hh R"] },
+        { "tuplet": "3:2", "notes": ["8 hh s> B", "8 (s) L", "8 hh R"] },
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 hh R"] }
+      ],
+      "feet": ["4 k", { "tuplet": "3:2", "notes": ["8 r", "8 k", "8 k"] }, "4 hp", { "tuplet": "3:2", "notes": ["8 r", "8 r", "8 k"] }]
+    },
+    {
+      "hands": [
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 hh R"] },
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 hh R"] },
+        { "tuplet": "3:2", "notes": ["8 hh s> B", "8 (s) L", "8 hh R"] },
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 ho R"] }
+      ],
+      "feet": ["4 k", { "tuplet": "3:2", "notes": ["8 r", "8 r", "8 k"] }, "4 hp", { "tuplet": "3:2", "notes": ["8 r", "8 k", "8 r"] }]
+    },
+    {
+      "label": "Fill",
+      "hands": [
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 hh R"] },
+        { "tuplet": "3:2", "notes": ["8 hh R", "8 (s) L", "8 hh R"] },
+        { "tuplet": "6:4", "notes": ["16 s>:fl R", "16 s L", "16 s R", "16 t1> L", "16 t1 R", "16 t1 L"] },
+        { "tuplet": "3:2", "notes": ["8 t2>:fl R", "8 t3 L", "8 t3> R"] }
+      ],
+      "feet": ["4 k", { "tuplet": "3:2", "notes": ["8 r", "8 r", "8 k"] }, "4 k", "4 k"],
+      "hairpins": [{ "type": "<", "from": 6, "to": 14 }]
+    }
+  ]
+}

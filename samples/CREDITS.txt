@@ -1,0 +1,8 @@
+Drum samples: "Big Rusty Drums" by Karoryfer Samples
+https://github.com/sfzinstruments/karoryfer.big-rusty-drums
+License: CC0 1.0 Universal (public domain dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The files in samples/kit are a curated subset (velocity layers x round robins),
+mixed from close and overhead microphones to mono, trimmed and encoded to FLAC by
+tools/build-samples.mjs.

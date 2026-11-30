@@ -1,0 +1,360 @@
+// App controller: routing, practice screen wiring and the playback UI loop.
+
+import { loadRepository, levelOf } from './core/repo.js';
+import { AudioEngine } from './audio/engine.js';
+import { Transport } from './audio/transport.js';
+import { NotationRenderer } from './notation/renderer.js';
+import { MixerPanel } from './ui/mixer.js';
+import { renderSidebar, renderGrid, renderChips, starsHTML } from './ui/views.js';
+import { store } from './ui/store.js';
+import { KitView } from './visual/kit-view.js';
+import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
+
+const $ = (id) => document.getElementById(id);
+const app = $('app');
+
+const engine = new AudioEngine();
+const transport = new Transport(engine);
+let repo = null;
+let current = null;
+let renderer = null;
+let mixer = null;
+let kit = null;
+let lanes = null;
+let visualsDirty = true;
+const VIEWS = ['score', 'score-kit', 'lanes-kit'];
+window.pocket = { engine, transport }; // handy for debugging in the console
+
+// ---------------- Boot ----------------
+async function boot() {
+  repo = await loadRepository();
+  renderer = new NotationRenderer($('sheet'), repo.drumMap, { onMeasureTap });
+  kit = new KitView($('kitWrap'), repo.drumMap);
+  lanes = new LanesView($('lanes'), repo.drumMap);
+  mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset') });
+  $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
+  bindUI();
+  applySettings();
+  setView(store.get('view') || 'score');
+  window.addEventListener('hashchange', route);
+  route();
+  loadKit();
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    // On local dev hosts the worker is opt-in (?sw) so edits show up immediately.
+    const dev = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]sw\b/.test(location.search);
+    if (dev) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
+    else navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+async function loadKit() {
+  const ring = $('loadRing');
+  try {
+    await engine.loadKit('samples/kit.json', (p) => ring.style.strokeDasharray = `${Math.round(p * 100)} 100`);
+    $('playBtn').disabled = false;
+    $('playBtn').classList.add('ready');
+  } catch (e) {
+    console.error(e);
+    $('playBtn').title = 'Could not load drum samples';
+  }
+}
+
+// ---------------- Routing ----------------
+function route() {
+  const m = /^#\/p\/(.+)$/.exec(location.hash);
+  closeDrawer();
+  if (m) {
+    const p = repo.patterns.find((x) => x.id === decodeURIComponent(m[1]));
+    if (p) return openPattern(p);
+  }
+  showLibrary();
+}
+
+function showLibrary() {
+  transport.stop();
+  mixer.toggle(false);
+  $('mixBtn').setAttribute('aria-pressed', 'false');
+  app.dataset.screen = 'library';
+  current = null;
+  renderSidebar($('sideList'), repo.patterns, null);
+  const filter = store.get('levelFilter');
+  renderChips($('levelChips'), filter, (id) => { store.set('levelFilter', id); showLibrary(); });
+  renderGrid($('grid'), repo.patterns, filter);
+  document.title = 'Pocket — Drum Practice';
+}
+
+function openPattern(p) {
+  const switching = current && current.id !== p.id;
+  if (switching || !current) transport.stop();
+  current = p;
+  store.set('lastPattern', p.id);
+  app.dataset.screen = 'practice';
+  renderSidebar($('sideList'), repo.patterns, p.id);
+  $('sideList').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  $('pNum').textContent = String(p.number).padStart(2, '0');
+  $('pTitle').textContent = p.title;
+  $('pStars').innerHTML = starsHTML(p.difficulty).replace(/^<span class="stars"[^>]*>|<\/span>$/g, '');
+  $('pBadge').innerHTML = `<svg><use href="#i-star"/></svg>${p.difficulty}`;
+  $('pBadge').setAttribute('aria-label', `Difficulty ${p.difficulty} of 10`);
+  $('pMeta').innerHTML = `<span class="lvl-name">${levelOf(p.difficulty).name} · </span>${escapeHTML(p.style)} · ${escapeHTML(p.timeSignature)}`;
+  $('pMeta').title = `${levelOf(p.difficulty).name} · ${p.style} · ${p.timeSignature}`;
+  $('pDesc').textContent = p.description || '';
+  document.title = `${p.title} — Pocket`;
+  const idx = repo.patterns.indexOf(p);
+  $('prevBtn').disabled = idx <= 0;
+  $('nextBtn').disabled = idx >= repo.patterns.length - 1;
+  $('sheetWrap').scrollTop = 0;
+
+  if (!p.model) {
+    $('sheet').innerHTML = `<div class="err">This pattern could not be loaded: ${p.error}</div>`;
+    return;
+  }
+  transport.setModel(p.model);
+  lanes.setModel(p.model);
+  visualsDirty = true;
+  transport.setLoop({ enabled: store.get('loop'), start: 0, end: p.model.measures.length - 1 });
+  setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
+  drawScore();
+  updateLoopUI();
+  updatePlayUI();
+}
+
+function drawScore() {
+  if (!current?.model || !$('sheetWrap').offsetParent) return;
+  renderer.render(current.model, { counting: store.get('counting'), sticking: store.get('sticking') });
+  renderer.setLoop(transport.loop);
+}
+
+function step(dir) {
+  if (!current) return;
+  const idx = repo.patterns.indexOf(current) + dir;
+  const p = repo.patterns[idx];
+  if (p) location.hash = `#/p/${p.id}`;
+}
+
+// ---------------- Controls ----------------
+function bindUI() {
+  document.querySelectorAll('[data-action="menu"]').forEach((b) => (b.onclick = () => app.classList.add('drawer')));
+  $('sideClose').onclick = closeDrawer;
+  $('scrim').onclick = closeDrawer;
+  $('prevBtn').onclick = () => step(-1);
+  $('nextBtn').onclick = () => step(1);
+
+  $('playBtn').onclick = () => transport.toggle();
+  $('restartBtn').onclick = () => { transport.restart(); renderer.highlight(null); };
+  $('loopBtn').onclick = () => {
+    const enabled = !transport.loop.enabled;
+    store.set('loop', enabled);
+    transport.setLoop({ enabled });
+    updateLoopUI();
+  };
+  $('loopLabel').parentElement.addEventListener('dblclick', () => {
+    transport.setLoop({ start: 0, end: current.model.measures.length - 1 });
+    updateLoopUI();
+  });
+
+  const tempo = $('tempo');
+  tempo.oninput = () => setTempo(Number(tempo.value));
+  $('tempoDown').onclick = () => setTempo(transport.bpm - 1);
+  $('tempoUp').onclick = () => setTempo(transport.bpm + 1);
+  holdRepeat($('tempoDown'), () => setTempo(transport.bpm - 2));
+  holdRepeat($('tempoUp'), () => setTempo(transport.bpm + 2));
+  $('tempoVal').onclick = () => current && setTempo(current.model.tempo.bpm);
+
+  $('metroBtn').onclick = () => { store.set('metronome', !store.get('metronome')); applySettings(); };
+  $('countBtn').onclick = () => { store.set('countIn', (store.get('countIn') + 1) % 3); applySettings(); };
+  $('mixBtn').onclick = () => { toggleViewMenu(false); mixer.toggle(); $('mixBtn').setAttribute('aria-pressed', String(mixer.open)); };
+  $('mixClose').onclick = () => { mixer.toggle(false); $('mixBtn').setAttribute('aria-pressed', 'false'); };
+  document.querySelectorAll('[data-toggle]').forEach((b) => (b.onclick = () => {
+    const k = b.dataset.toggle;
+    store.set(k, !store.get(k));
+    applySettings();
+    drawScore();
+  }));
+  document.querySelectorAll('[data-view]').forEach((b) => {
+    if (b.closest('.stage')) return;
+    b.onclick = () => { setView(b.dataset.view); toggleViewMenu(false); };
+  });
+  $('viewBtn').onclick = (e) => { e.stopPropagation(); mixer.toggle(false); $('mixBtn').setAttribute('aria-pressed', 'false'); toggleViewMenu(); };
+  document.addEventListener('click', (e) => { if (!e.target.closest('.view-pop')) toggleViewMenu(false); });
+
+  transport.addEventListener('state', updatePlayUI);
+  transport.addEventListener('ended', () => renderer.highlight(null));
+
+  new ResizeObserver(([e]) => {
+    document.documentElement.style.setProperty('--transport-h', `${Math.round(e.target.getBoundingClientRect().height)}px`);
+  }).observe($('transport'));
+
+  let rt;
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(drawScore, 120); }).observe($('sheetWrap'));
+  new ResizeObserver(() => { visualsDirty = true; }).observe($('stage'));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { lanes.readColors(); visualsDirty = true; });
+  transport.addEventListener('loop', () => (visualsDirty = true));
+  transport.addEventListener('tempo', () => (visualsDirty = true));
+
+  document.addEventListener('keydown', (e) => {
+    if (app.dataset.screen !== 'practice' || e.target.matches('input, textarea') && e.key !== ' ') return;
+    const k = e.key;
+    if (k === ' ') { e.preventDefault(); transport.toggle(); }
+    else if (k === 'ArrowLeft') step(-1);
+    else if (k === 'ArrowRight') step(1);
+    else if (k === 'r' || k === 'R') $('restartBtn').click();
+    else if (k === 'l' || k === 'L') $('loopBtn').click();
+    else if (k === 'm' || k === 'M') $('metroBtn').click();
+    else if (k === 'v' || k === 'V') setView(VIEWS[(VIEWS.indexOf(store.get('view')) + 1) % VIEWS.length]);
+    else if (k === '+' || k === '=') setTempo(transport.bpm + 1);
+    else if (k === '-' || k === '_') setTempo(transport.bpm - 1);
+    else if (k === 'Escape') { mixer.toggle(false); closeDrawer(); toggleViewMenu(false); }
+  });
+}
+
+function holdRepeat(btn, fn) {
+  let t1, t2;
+  const stop = () => { clearTimeout(t1); clearInterval(t2); };
+  btn.addEventListener('pointerdown', () => { stop(); t1 = setTimeout(() => (t2 = setInterval(fn, 70)), 450); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, stop));
+}
+
+function closeDrawer() { app.classList.remove('drawer'); }
+
+function applySettings() {
+  transport.metronome = store.get('metronome');
+  transport.countInBars = store.get('countIn');
+  $('metroBtn').setAttribute('aria-pressed', String(transport.metronome));
+  const ci = transport.countInBars;
+  $('countBtn').setAttribute('aria-pressed', String(ci > 0));
+  $('countLabel').innerHTML = ci === 0 ? 'Off' : `${ci}<span class="unit"> bar${ci > 1 ? 's' : ''}</span>`;
+  $('countBtn').title = 'Count-in: ' + $('countLabel').textContent;
+  $('countBtn').setAttribute('aria-label', 'Count-in: ' + $('countLabel').textContent);
+  document.querySelectorAll('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(store.get(b.dataset.toggle))));
+  lanes?.setOptions({ sticking: store.get('sticking') });
+  visualsDirty = true;
+}
+
+function setView(view) {
+  if (!VIEWS.includes(view)) view = 'score';
+  store.set('view', view);
+  $('stage').dataset.view = view;
+  document.querySelectorAll('[data-view]').forEach((b) => {
+    if (!b.closest('.stage')) b.setAttribute('aria-checked', String(b.dataset.view === view));
+  });
+  visualsDirty = true;
+  if (view !== 'lanes-kit') requestAnimationFrame(drawScore);
+}
+
+function toggleViewMenu(force) {
+  const menu = $('viewMenu');
+  const open = force === undefined ? menu.hidden : force;
+  menu.hidden = !open;
+  $('viewBtn').setAttribute('aria-expanded', String(open));
+}
+
+function setTempo(bpm, save = true) {
+  bpm = Math.max(30, Math.min(240, Math.round(bpm)));
+  transport.setTempo(bpm);
+  const r = $('tempo');
+  r.value = bpm;
+  r.style.setProperty('--pct', `${((bpm - 30) / 210) * 100}%`);
+  $('bpm').textContent = bpm;
+  if (save && current) {
+    const t = { ...store.get('tempos') };
+    if (bpm === current.model.tempo.bpm) delete t[current.id]; else t[current.id] = bpm;
+    store.set('tempos', t);
+  }
+}
+
+// Tap a bar: first tap selects it, a second tap on another bar extends the range,
+// tapping inside a multi-bar range narrows to that bar, tapping the only selected bar resets.
+function onMeasureTap(i) {
+  const n = current.model.measures.length;
+  const { start, end, enabled } = transport.loop;
+  const all = start === 0 && end === n - 1;
+  let next;
+  if (!enabled) next = { enabled: true, start: i, end: i };
+  else if (all) next = { start: i, end: i };
+  else if (start === end && i === start) next = { start: 0, end: n - 1 };
+  else if (start === end) next = { start: Math.min(start, i), end: Math.max(start, i) };
+  else next = { start: i, end: i };
+  if (next.enabled) store.set('loop', true);
+  transport.setLoop(next);
+  updateLoopUI();
+}
+
+function updateLoopUI() {
+  if (!current?.model) return;
+  const { start, end, enabled } = transport.loop;
+  const n = current.model.measures.length;
+  $('loopBtn').setAttribute('aria-pressed', String(enabled));
+  $('loopLabel').textContent = start === end ? `Bar ${start + 1}` : (start === 0 && end === n - 1 ? 'All' : `${start + 1}–${end + 1}`);
+  $('loopBtn').title = 'Loop — tap bars in the score to choose, double-tap here to reset';
+  renderer.setLoop(transport.loop);
+}
+
+function escapeHTML(t) { return String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function updatePlayUI() {
+  const playing = transport.playing;
+  $('playIcon').setAttribute('href', playing ? '#i-pause' : '#i-play');
+  $('playBtn').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  if (!playing) {
+    $('countin').classList.remove('show');
+    const pos = transport.position();
+    renderer.highlight(pos.tick);
+  }
+}
+
+// ---------------- Playback UI loop ----------------
+let lastMeasure = -1;
+function frame() {
+  requestAnimationFrame(frame);
+  if (!current?.model) return;
+  drawVisuals();
+  if (!transport.playing) return;
+  const pos = transport.position();
+  const ci = $('countin');
+  if (pos.countIn) {
+    ci.innerHTML = `<div>${pos.countIn.beat}<small>Count-in${pos.countIn.bars > 1 ? ` ${pos.countIn.bar}/${pos.countIn.bars}` : ''}</small></div>`;
+    ci.classList.add('show');
+  } else ci.classList.remove('show');
+  renderer.highlight(pos.tick);
+  if (pos.tick != null) {
+    const m = current.model.measures.find((x) => pos.tick >= x.startTick && pos.tick < x.startTick + x.ticks);
+    if (m && m.index !== lastMeasure) {
+      lastMeasure = m.index;
+      autoScroll(m.index);
+    }
+  }
+}
+
+// Kit and lanes share one look-around window of upcoming/past events.
+let wasPlaying = false;
+let settleFrames = 0;
+function drawVisuals() {
+  const view = $('stage').dataset.view;
+  if (view === 'score') return;
+  const playing = transport.playing;
+  if (playing !== wasPlaying) { wasPlaying = playing; settleFrames = 12; visualsDirty = true; }
+  if (!playing && !visualsDirty && settleFrames-- <= 0) return;
+  visualsDirty = false;
+  const win = transport.window(2.0, LANE_AHEAD);
+  kit.update(win);
+  if (view === 'lanes-kit') lanes.draw(win);
+}
+
+function autoScroll(mi) {
+  const wrap = $('sheetWrap');
+  const r = renderer.measureRect(mi);
+  const svg = $('sheet').querySelector('svg');
+  if (!r || !svg) return;
+  const top = svg.getBoundingClientRect().top - wrap.getBoundingClientRect().top + wrap.scrollTop;
+  const a = top + r.top, b = top + r.bottom;
+  if (a < wrap.scrollTop || b > wrap.scrollTop + wrap.clientHeight) {
+    wrap.scrollTo({ top: Math.max(0, a - 12), behavior: 'smooth' });
+  }
+}
+
+requestAnimationFrame(frame);
+boot().catch((e) => {
+  console.error(e);
+  document.body.insertAdjacentHTML('beforeend', `<p style="padding:24px">Failed to start: ${e.message}</p>`);
+});

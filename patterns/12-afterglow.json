@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "afterglow",
+  "title": "Afterglow",
+  "difficulty": 6,
+  "style": "Disco / Dance",
+  "description": "Four-on-the-floor dance groove: the right foot holds the pulse while the left foot closes open hi-hats on every beat. Bar three pumps the hats half-open with ghost notes, and bar four builds a snare crescendo.",
+  "focus": ["Four-limb coordination", "Open/closed hi-hat with the foot", "Half-open hi-hat"],
+  "tempo": { "bpm": 116, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mf",
+      "hands": ["8 cr", "8 ho", "8 hh s>", "8 ho", "8 hh", "8 ho", "8 hh s>", "8 ho"],
+      "feet": ["4 k hp", "4 k hp", "4 k hp", "4 k hp"]
+    },
+    {
+      "hands": ["8 hh", "16 ho", "16 (s) L", "8 hh s>", "8 ho", "8 hh", "16 ho", "16 (s) L", "8 hh s>", "8 ho"],
+      "feet": ["4 k hp", "4 k hp", "4 k hp", "4 k hp"]
+    },
+    {
+      "hands": ["8 hh", "8 hf", "8 hh s>", "8 hf", "16 hh R", "16 (s) L", "16 hf R", "16 (s) L", "8 hh s>", "8 hf"],
+      "feet": ["4 k hp", "4 k hp", "4 k hp", "4 k hp"]
+    },
+    {
+      "label": "Build",
+      "hands": ["8 hh", "8 ho", "8 hh s>", "8 ho", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 t1 R", "16 t1 L"],
+      "feet": ["4 k hp", "4 k hp", "4 k", "4 k"],
+      "hairpins": [{ "type": "<", "from": 4, "to": 11 }]
+    }
+  ]
+}

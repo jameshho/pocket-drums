@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "lantern-waltz",
+  "title": "Lantern Waltz",
+  "difficulty": 2,
+  "style": "Folk Waltz",
+  "description": "A gentle 3/4 waltz with cross-stick on beats 2 and 3, a pickup kick, and a soft tom phrase that swells into the next cycle.",
+  "focus": ["3/4 time", "Cross-stick", "Crescendo"],
+  "tempo": { "bpm": 104, "unit": "q" },
+  "timeSignature": "3/4",
+  "measures": [
+    {
+      "dynamic": "mp",
+      "hands": ["8 cr", "8 hh", "8 hh sx", "8 hh", "8 hh sx", "8 hh"],
+      "feet": ["4 k", "2 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh sx", "8 hh", "8 hh sx", "8 hh"],
+      "feet": ["4 k", "4 r", "8 r", "8 k"]
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh sx", "8 hh", "8 hh sx", "8 hh"],
+      "feet": ["4 k", "2 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 t1 R", "8 t1 L", "8 t3 R", "8 t3 L"],
+      "feet": ["4 k", "4 r", "4 k"],
+      "hairpins": [{ "type": "<", "from": 2, "to": 5 }]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "description": "Maps pattern instrument codes to a kit sound (samples/kit.json) and a notation position. Notation follows common drum-set conventions (PAS / Weinberg).",
+  "instruments": {
+    "k":  { "name": "Kick",            "sound": "kick",       "voice": "feet",  "key": "f/4", "head": "n", "pad": "kick", "zone": "head", "lane": "kick" },
+    "hp": { "name": "Hi-hat pedal",    "sound": "hh-pedal",   "voice": "feet",  "key": "d/4", "head": "x", "pad": "hihat", "zone": "pedal", "lane": "hhfoot" },
+    "s":  { "name": "Snare",           "sound": "snare",      "voice": "hands", "key": "c/5", "head": "n", "pad": "snare", "zone": "head", "lane": "snare" },
+    "sr": { "name": "Snare rimshot",   "sound": "rimshot",    "voice": "hands", "key": "c/5", "head": "sf", "pad": "snare", "zone": "rimshot", "lane": "snare", "gem": "rim" },
+    "sx": { "name": "Cross-stick",     "sound": "crossstick", "voice": "hands", "key": "c/5", "head": "x", "pad": "snare", "zone": "rim", "lane": "snare", "gem": "x" },
+    "hh": { "name": "Hi-hat closed",   "sound": "hh-closed",  "voice": "hands", "key": "g/5", "head": "x", "pad": "hihat", "zone": "closed", "lane": "hihat" },
+    "hf": { "name": "Hi-hat half-open","sound": "hh-half",    "voice": "hands", "key": "g/5", "head": "x", "mark": "half", "pad": "hihat", "zone": "half", "lane": "hihat", "gem": "ø" },
+    "ho": { "name": "Hi-hat open",     "sound": "hh-open",    "voice": "hands", "key": "g/5", "head": "x", "mark": "open", "pad": "hihat", "zone": "open", "lane": "hihat", "gem": "o" },
+    "rd": { "name": "Ride",            "sound": "ride",       "voice": "hands", "key": "f/5", "head": "x", "pad": "ride", "zone": "bow", "lane": "ride" },
+    "rb": { "name": "Ride bell",       "sound": "ride-bell",  "voice": "hands", "key": "f/5", "head": "d", "pad": "ride", "zone": "bell", "lane": "ride", "gem": "bell" },
+    "cr": { "name": "Crash",           "sound": "crash",      "voice": "hands", "key": "a/5", "head": "x", "pad": "crash", "zone": "edge", "lane": "crash" },
+    "t1": { "name": "High tom",        "sound": "tom-high",   "voice": "hands", "key": "e/5", "head": "n", "pad": "tom1", "zone": "head", "lane": "tom1" },
+    "t2": { "name": "Mid tom",         "sound": "tom-mid",    "voice": "hands", "key": "d/5", "head": "n", "pad": "tom2", "zone": "head", "lane": "tom2" },
+    "t3": { "name": "Floor tom",       "sound": "tom-floor",  "voice": "hands", "key": "a/4", "head": "n", "pad": "floor", "zone": "head", "lane": "floor" }
+  },
+  "dynamics": { "pp": 0.3, "p": 0.42, "mp": 0.55, "mf": 0.68, "f": 0.8, "ff": 0.9 },
+  "accentBoost": 0.3,
+  "ghostVelocity": 0.22,
+  "graceVelocity": 0.32
+}

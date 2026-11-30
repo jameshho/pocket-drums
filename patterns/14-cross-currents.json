@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "cross-currents",
+  "title": "Cross Currents",
+  "difficulty": 7,
+  "style": "Bossa Nova",
+  "description": "A soft bossa-inspired groove. The ride keeps eighths, the cross-stick plays a two-bar figure, the kick holds the dotted bass rhythm, and the hi-hat foot marks 2 and 4. Four independent limbs at a whisper.",
+  "focus": ["Four-limb independence", "Two-bar cross-stick figure", "Playing softly"],
+  "tempo": { "bpm": 126, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mp",
+      "hands": ["8 rd sx", "8 rd", "8 rd", "8 rd sx", "8 rd", "8 rd", "8 rd sx", "8 rd"],
+      "feet": ["4 k", "8 hp", "8 k", "4 k", "8 hp", "8 k"]
+    },
+    {
+      "hands": ["8 rd", "8 rd sx", "8 rd", "8 rd", "8 rd sx", "8 rd", "8 rd", "8 rd sx"],
+      "feet": ["4 k", "8 hp", "8 k", "4 k", "8 hp", "8 k"]
+    },
+    { "copy": 0, "dynamic": null },
+    {
+      "hands": ["8 rb", "8 rd sx", "8 rd", "8 rd", "16 t1 R", "16 t1 L", "16 t2 R", "16 t2 L", "8 t3 R", "8 rd sx"],
+      "feet": ["4 k", "8 hp", "8 k", "4 k", "8 hp", "8 k"]
+    }
+  ]
+}

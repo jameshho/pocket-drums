@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "ascension",
+  "title": "Ascension",
+  "difficulty": 9,
+  "style": "Gospel Fusion",
+  "description": "A sixteenth-note hi-hat groove with drags, open-hat barks and ghost notes. It breaks into hand-hand-foot sextuplet runs and a thirty-second-note snare build that rises from piano to forte.",
+  "focus": ["Drags", "Hand-hand-foot sextuplets", "Thirty-second notes and dynamic shaping"],
+  "tempo": { "bpm": 76, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mf",
+      "hands": [
+        "16 cr R", "16 hh R", "16 hh R", "16 hh (s) B",
+        "16 hh s>:dr B", "16 hh R", "16 hh R", "16 hh (s) B",
+        "16 hh R", "16 hh (s) B", "16 ho R", "16 (s) L",
+        "16 hh s> B", "16 hh R", "16 hh (s) B", "16 hh R"
+      ],
+      "feet": ["16 k", "16 r", "8 r", "8 r", "8 k", "8 r", "8 k", "4 hp"]
+    },
+    {
+      "label": "Runs",
+      "hands": [
+        "16 hh R", "16 hh R", "16 hh R", "16 hh (s) B",
+        "16 hh s>:dr B", "16 hh R", "16 hh R", "16 hh (s) B",
+        { "tuplet": "6:4", "notes": ["16 t1> R", "16 t1 L", "16 r", "16 t2> R", "16 t2 L", "16 r"] },
+        { "tuplet": "6:4", "notes": ["16 t3> R", "16 t3 L", "16 r", "16 s> R", "16 s L", "16 r"] }
+      ],
+      "feet": [
+        "16 k", "16 r", "8 r", "8 r", "8 k",
+        { "tuplet": "6:4", "notes": ["8 r", "16 k", "8 r", "16 k"] },
+        { "tuplet": "6:4", "notes": ["8 r", "16 k", "8 r", "16 k"] }
+      ]
+    },
+    { "copy": 0, "dynamic": null },
+    {
+      "dynamic": "p",
+      "label": "Build",
+      "hands": [
+        "32 s R", "32 s L", "32 s R", "32 s L", "32 s R", "32 s L", "32 s R", "32 s L",
+        "16 t1> R", "16 t1 L", "16 t2 R", "16 t2 L",
+        { "tuplet": "6:4", "notes": ["16 t3> R", "16 t3 L", "16 r", "16 t3> R", "16 t3 L", "16 r"] },
+        "8 sr>:fl R", "8 r"
+      ],
+      "feet": ["4 k", "4 k", { "tuplet": "6:4", "notes": ["8 r", "16 k", "8 r", "16 k"] }, "4 r"],
+      "hairpins": [{ "type": "<", "from": 0, "to": 18 }]
+    }
+  ]
+}

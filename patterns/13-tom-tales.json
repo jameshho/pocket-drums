@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "tom-tales",
+  "title": "Tom Tales",
+  "difficulty": 7,
+  "style": "Tribal / Cinematic",
+  "description": "A melodic tom groove that tells a call-and-response story across three toms. Rimshot accents and flams punctuate it, and it grows from piano to forte before a sextuplet fill.",
+  "focus": ["Melodic tom phrasing", "Long crescendo", "Sextuplets and flams"],
+  "tempo": { "bpm": 98, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "p",
+      "label": "Call",
+      "hands": ["16 t3> R", "16 t1 L", "16 t1 R", "16 t2 L", "8 t3 R", "16 t2 L", "16 t1 R", "16 t3> R", "16 t1 L", "16 t1 R", "16 t2 L", "8 sr> R", "8 t3 L"],
+      "feet": ["8 k", "8 r", "8 r", "8 k", "8 k", "8 r", "4 hp"]
+    },
+    {
+      "label": "Response",
+      "hands": ["16 t1 R", "16 t1 L", "16 t2 R", "16 t2 L", "8 t3:fl R", "8 t3 L", "16 t1> R", "16 t2 L", "16 t3 R", "16 t3 L", "8 sr> R", "16 t2 L", "16 t3 R"],
+      "feet": ["8 k", "8 r", "4 k", "8 r", "8 k", "4 hp"],
+      "hairpins": [{ "type": "<", "from": 0, "to": 12 }]
+    },
+    { "copy": 0, "dynamic": "f", "label": "Call" },
+    {
+      "label": "Fill",
+      "hands": [
+        "16 t1> R", "16 t1 L", "16 t2 R", "16 t2 L", "16 t3 R", "16 t3 L", "16 t3 R", "16 t3 L",
+        { "tuplet": "6:4", "notes": ["16 sr> R", "16 t1 L", "16 t1 R", "16 t2 L", "16 t2 R", "16 t3 L"] },
+        "4 sr>:fl R"
+      ],
+      "feet": ["4 k", "4 k", "4 r", "4 k"]
+    }
+  ]
+}

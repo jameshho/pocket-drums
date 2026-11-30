@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "first-light",
+  "title": "First Light",
+  "difficulty": 1,
+  "style": "Rock",
+  "description": "A warm, steady rock beat. Eighth-note hi-hat, kick on 1 and 3, snare on 2 and 4, with a crash to open the phrase and a double kick to close it.",
+  "focus": ["Eighth-note hi-hat", "Backbeat on 2 and 4", "Two-limb coordination"],
+  "tempo": { "bpm": 80, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mf",
+      "hands": ["8 cr R", "8 hh R", "8 hh s R", "8 hh R", "8 hh R", "8 hh R", "8 hh s R", "8 hh R"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh R", "8 hh R", "8 hh s R", "8 hh R", "8 hh R", "8 hh R", "8 hh s R", "8 hh R"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    { "copy": 1 },
+    {
+      "hands": ["8 hh R", "8 hh R", "8 hh s R", "8 hh R", "8 hh R", "8 hh R", "8 hh s R", "8 hh R"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    }
+  ]
+}

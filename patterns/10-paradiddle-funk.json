@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "paradiddle-funk",
+  "title": "Paradiddle Funk",
+  "difficulty": 5,
+  "style": "Funk",
+  "description": "The single paradiddle (RLRR LRLL) split between hi-hat and snare: the right hand plays hats, the left plays ghost notes and the backbeat. The last bar moves the paradiddle around the toms.",
+  "focus": ["Paradiddle sticking", "Ghost notes vs accents", "Rudiment applied to the kit"],
+  "tempo": { "bpm": 92, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mf",
+      "hands": [
+        "16 cr R", "16 (s) L", "16 hh R", "16 hh R",
+        "16 s> L", "16 hh R", "16 (s) L", "16 (s) L",
+        "16 hh R", "16 (s) L", "16 hh R", "16 hh R",
+        "16 s> L", "16 hh R", "16 (s) L", "16 (s) L"
+      ],
+      "feet": ["8. k", "16 k", "4 r", "8 r", "8 k", "4 r"]
+    },
+    {
+      "hands": [
+        "16 hh R", "16 (s) L", "16 hh R", "16 hh R",
+        "16 s> L", "16 hh R", "16 (s) L", "16 (s) L",
+        "16 hh R", "16 (s) L", "16 hh R", "16 hh R",
+        "16 s> L", "16 ho R", "16 (s) L", "16 (s) L"
+      ],
+      "feet": ["8 k", "8 r", "8 r", "16 r", "16 k", "8 k", "8 r", "8 r", "8 r"]
+    },
+    {
+      "hands": [
+        "16 hh R", "16 (s) L", "16 hh R", "16 hh R",
+        "16 s> L", "16 hh R", "16 (s) L", "16 (s) L",
+        "16 hh R", "16 (s) L", "16 hh R", "16 hh R",
+        "16 s> L", "16 hh R", "16 (s) L", "16 (s) L"
+      ],
+      "feet": ["8. k", "16 k", "4 r", "8 r", "8 k", "4 r"]
+    },
+    {
+      "label": "Fill",
+      "hands": [
+        "16 t1> R", "16 (s) L", "16 t1 R", "16 t1 R",
+        "16 s> L", "16 t2 R", "16 (s) L", "16 (s) L",
+        "16 t3> R", "16 s L", "16 t3 R", "16 t3 R",
+        "16 s> L", "16 t2 R", "16 s L", "16 s L"
+      ],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "hairpins": [{ "type": "<", "from": 0, "to": 15 }]
+    }
+  ]
+}

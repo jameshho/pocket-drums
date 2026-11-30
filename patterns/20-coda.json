@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "coda",
+  "title": "Coda",
+  "difficulty": 10,
+  "style": "Song Form",
+  "description": "A complete eight-bar song section: a ghost-note verse, a cross-stick pre-chorus that swells, a ride-bell chorus, a half-time tom breakdown over eighth-note hi-hat foot, a quarter-note-triplet polyrhythm, and a flam and drag finale.",
+  "focus": ["Song form and transitions", "Quarter-note triplets", "Flams, drags and a wide dynamic range"],
+  "tempo": { "bpm": 100, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mp",
+      "label": "Verse",
+      "hands": ["8 hh", "16 hh", "16 (s) L", "8 hh s>", "16 hh", "16 (s) L", "16 (s) L", "16 hh", "8 hh", "8 hh s>", "16 hh", "16 (s) L"],
+      "feet": ["8 k", "16 r", "16 k", "4 r", "16 r", "8 k", "16 r", "8 hp", "8 r"]
+    },
+    {
+      "hands": ["8 hh", "16 hh", "16 (s) L", "8 hh s>", "8 hh", "16 hh", "16 (s) L", "8 ho", "8 hh s>", "8 hh"],
+      "feet": ["8 k", "8 k", "4 r", "8 r", "8 k", "8 hp", "8 r"]
+    },
+    {
+      "label": "Pre",
+      "hands": ["8 hh sx", "8 hh", "8 hh sx", "8 hh", "8 s R", "8 s L", "16 s R", "16 s L", "16 s R", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "hairpins": [{ "type": "<", "from": 4, "to": 9 }]
+    },
+    {
+      "dynamic": "f",
+      "label": "Chorus",
+      "hands": ["8 cr", "8 rd", "8 rb sr>", "8 rd", "8 rb", "8 rd", "8 rb sr>", "8 rd"],
+      "feet": ["8 k hp", "8 k", "8 hp", "8 k", "8 k hp", "8 r", "8 hp", "8 k"]
+    },
+    {
+      "hands": ["8 rb", "8 rd", "8 rb sr>", "16 rd", "16 (s) L", "8 rb", "8 rd", "8 rb sr>", "8 cr>"],
+      "feet": ["8 k hp", "8 k", "8 hp", "8 k", "8 k hp", "8 r", "8 hp", "8 k"]
+    },
+    {
+      "dynamic": "mf",
+      "label": "Break",
+      "hands": ["8 t3> R", "16 t3 L", "16 t1 R", "8 t3 R", "16 t2 L", "16 t2 R", "4 sr> L", "8 t3 R", "16 t1 L", "16 t2 R"],
+      "feet": ["8 k hp", "8 hp", "8 hp", "8 k hp", "8 hp", "8 hp", "8 k hp", "8 hp"]
+    },
+    {
+      "dynamic": "f",
+      "label": "3 over 2",
+      "hands": [
+        { "tuplet": "3:2", "notes": ["4 cr> R", "4 cr> R", "4 cr> R"] },
+        { "tuplet": "6:4", "notes": ["16 s> R", "16 s L", "16 t1 R", "16 t1 L", "16 t2 R", "16 t2 L"] },
+        { "tuplet": "6:4", "notes": ["16 t3> R", "16 t3 L", "16 t3 R", "16 t3 L", "16 s> R", "16 s L"] }
+      ],
+      "feet": [{ "tuplet": "3:2", "notes": ["4 k", "4 k", "4 k"] }, "4 k", "4 k"]
+    },
+    {
+      "dynamic": "ff",
+      "label": "Finale",
+      "hands": [
+        "8 s>:fl R", "8 s>:fl L",
+        "16 s>:dr R", "16 s L", "16 t1 R", "16 t1 L",
+        { "tuplet": "3:2", "notes": ["8 t2>:fl R", "8 t3 L", "8 t3 R"] },
+        "4 cr> R"
+      ],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    }
+  ]
+}

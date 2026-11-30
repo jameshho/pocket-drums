@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "sixteen-streets",
+  "title": "Sixteen Streets",
+  "difficulty": 3,
+  "style": "Funk Pop",
+  "description": "Two-handed sixteenth-note hi-hats with the right hand stepping onto the snare for the backbeat. The kick dances between the hats, and a rolling sixteenth fill builds into the top.",
+  "focus": ["Alternating sixteenths", "Hand movement between voices", "Sixteenth-note kick placement"],
+  "tempo": { "bpm": 86, "unit": "q" },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "dynamic": "mf",
+      "hands": [
+        "16 cr> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 s> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 hh> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 s> R", "16 hh L", "16 hh R", "16 hh L"
+      ],
+      "feet": ["8 k", "8 r", "8 r", "16 r", "16 k", "8 r", "8 k", "4 r"]
+    },
+    {
+      "hands": [
+        "16 hh> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 s> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 hh> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 s> R", "16 hh L", "16 hh R", "16 hh L"
+      ],
+      "feet": ["8 k", "8 k", "4 r", "8 r", "16 r", "16 k", "4 r"]
+    },
+    {
+      "hands": [
+        "16 hh> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 s> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 hh> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 s> R", "16 hh L", "16 hh R", "16 hh L"
+      ],
+      "feet": ["8 k", "8 r", "8 r", "16 r", "16 k", "8 r", "8 k", "4 r"]
+    },
+    {
+      "label": "Fill",
+      "hands": [
+        "16 hh> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 s> R", "16 hh L", "16 hh R", "16 hh L",
+        "16 s R", "16 s L", "16 s R", "16 s L",
+        "16 t1 R", "16 t1 L", "16 t3 R", "16 t3 L"
+      ],
+      "feet": ["8 k", "8 r", "4 r", "4 k", "4 k"],
+      "hairpins": [{ "type": "<", "from": 8, "to": 15 }]
+    }
+  ]
+}
