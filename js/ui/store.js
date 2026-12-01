@@ -11,6 +11,11 @@ const defaults = {
   tempos: {},
   lastPattern: null,
   levelFilter: 'all',
+  legend: false,
+  notationSize: 1,
+  sideCollapsed: false,
+  showInfo: false,
+  songMap: false,
 };
 
 let state = { ...defaults };

@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "triplet-steps",
+  "title": "Triplet Steps",
+  "difficulty": 4,
+  "style": "Rock",
+  "description": "Quarter-note triplets: three even notes across two beats. They feel like they're pulling against the beat. Count \"1 trip-let 2 trip-let\" and play on 1, \"let\", and the \"trip\" of 2. Keep the kick steady underneath.",
+  "focus": ["Quarter-note triplets", "Three over two", "Triplet fill on the toms"],
+  "tempo": {
+    "bpm": 88,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["4 s R", "4 s L", "4 s R"]
+        },
+        "8 hh",
+        "8 hh@0.5",
+        "8 hh s",
+        "8 hh@0.5"
+      ],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Triplets"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["4 s R", "4 t1 L", "4 t2 R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["4 t2 R", "4 t3 L", "4 t3 R"]
+        }
+      ],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Fill"
+    }
+  ]
+}

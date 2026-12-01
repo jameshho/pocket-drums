@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "punk-skank",
+  "title": "Punk Skank",
+  "difficulty": 4,
+  "style": "Punk",
+  "description": "Fast punk: kick on every beat and snare on every 'and', with the hi-hat on every eighth. It is just two notes taking turns, but at 160 BPM, so keep your shoulders loose.",
+  "focus": ["Kick and snare taking turns", "Speed with relaxed hands", "160 BPM"],
+  "tempo": {
+    "bpm": 160,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh s", "8 hh", "8 hh s", "8 hh", "8 hh s", "8 hh", "8 hh s"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "f"
+    },
+    {
+      "hands": ["8 hh", "8 hh s", "8 hh", "8 hh s", "8 hh", "8 hh s", "8 hh", "8 hh s"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 hh", "8 hh s", "8 hh", "8 hh s", "8 s R", "8 s L", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    }
+  ]
+}

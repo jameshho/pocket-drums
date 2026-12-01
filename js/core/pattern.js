@@ -80,7 +80,7 @@ function parseVoice(list, drumMap, where) {
   return { items, tuplets };
 }
 
-function countLabel(offset, group, compound, tupletNum) {
+export function countLabel(offset, group, compound, tupletNum) {
   // offset: ticks from start of the beat group; group: {length, units, unit}
   if (group.units > 1 || compound) {
     const eighth = group.unit;

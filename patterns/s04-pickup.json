@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "pickup",
+  "title": "Pickup",
+  "difficulty": 2,
+  "style": "Rock",
+  "description": "A small fill that leads into the next phrase: snare on the 'and' of 3, then on beat 4 an eighth note and two sixteenths, landing on the crash. Count \"3 and 4 e and\" out loud.",
+  "focus": ["Snare on the \"and\" of 3", "Eighth + two sixteenths", "Short pickup fills"],
+  "tempo": {
+    "bpm": 104,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 s L", "8 s R", "16 s L", "16 s R"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Pickup"
+    }
+  ]
+}

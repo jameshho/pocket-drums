@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "ride-home",
+  "title": "Ride Home",
+  "difficulty": 2,
+  "style": "Rock",
+  "description": "Move to the ride cymbal and add the hi-hat foot on 2 and 4 with the snare. This is your first time using all four limbs.",
+  "focus": ["Ride cymbal", "Hi-hat foot on 2 and 4", "Four-limb coordination"],
+  "tempo": {
+    "bpm": 90,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["4 k", "8 hp", "8 k", "4 k", "4 hp"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["4 k", "8 hp", "8 k", "4 k", "4 hp"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 s R", "8 t3 L"],
+      "feet": ["4 k", "8 hp", "8 k", "4 k", "4 r"]
+    }
+  ]
+}

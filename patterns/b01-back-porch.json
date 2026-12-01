@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "back-porch",
+  "title": "Back Porch",
+  "difficulty": 1,
+  "style": "Rock",
+  "description": "First Light with one new note: a second kick on the 'and' of 3 that gives the beat a little bounce. The last bar ends with two eighth notes on the snare.",
+  "focus": ["Kick on the 'and' of 3", "Softer off-beat hi-hats", "Two-note snare pickup"],
+  "tempo": {
+    "bpm": 82,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    }
+  ]
+}

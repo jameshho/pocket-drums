@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "saturday-night",
+  "title": "Saturday Night",
+  "difficulty": 1,
+  "style": "Disco",
+  "description": "A classic disco groove: four on the floor, with the hi-hat opening on every 'and'. Each open note closes on the next beat, creating the familiar 'tss' between kicks.",
+  "focus": ["Open hi-hat on every off-beat", "Four on the floor", "Dance feel"],
+  "tempo": {
+    "bpm": 108,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 ho", "8 hh s", "8 ho", "8 hh", "8 ho", "8 hh s", "8 ho"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 ho", "8 hh s", "8 ho", "8 hh", "8 ho", "8 hh s", "8 ho"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 hh", "8 ho", "8 hh s", "8 ho", "8 hh", "8 ho", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    }
+  ]
+}

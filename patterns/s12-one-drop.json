@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "one-drop",
+  "title": "One Drop",
+  "difficulty": 3,
+  "style": "Reggae",
+  "description": "The reggae one drop: nothing on beat 1, then kick and cross-stick together on beat 3. It feels strange at first because the band's \"one\" is empty. Think of beat 3 as home.",
+  "focus": ["Kick and cross-stick on beat 3", "Empty beat 1", "Reggae feel"],
+  "tempo": {
+    "bpm": 76,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh sx>", "8 hh@0.5", "8 hh", "8 hh@0.5"],
+      "feet": ["4 r", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "copy": 0
+    },
+    {
+      "copy": 0
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh sx>", "8 hh@0.5", "8 s R", "8 s L"],
+      "feet": ["4 r", "4 r", "4 k", "4 r"]
+    }
+  ]
+}

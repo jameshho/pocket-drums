@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "id": "livin-on-a-prayer-triplets",
+  "title": "Livin' On A Prayer · Triplet Fill & Push",
+  "difficulty": 4,
+  "style": "Arena Rock",
+  "description": "From Livin' On A Prayer: the verse groove with its bar-four kick variation, the quarter-note triplet fill on snare and toms at the end of the pre-chorus, a flam into the chorus, and the chorus crash pushed onto the 'and' of 4.",
+  "focus": ["Quarter-note triplet fill", "Flam into the chorus", "Crash push"],
+  "tempo": {
+    "bpm": 123,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf",
+      "label": "Verse"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 ho s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["4 s t1 R", "4 s t1 L", "4 s t1 R"]
+        },
+        "4 s R",
+        "4 s>:fl R"
+      ],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Pre-chorus fill"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 cr>"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "8 r", "8 k"],
+      "label": "Chorus",
+      "dynamic": "f"
+    }
+  ],
+  "song": {
+    "title": "Livin' On A Prayer",
+    "artist": "Bon Jovi",
+    "part": "Pre-chorus triplet fill, flam and chorus push",
+    "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
+    "source": "Drummate",
+    "level": "Lv.04",
+    "map": [
+      {
+        "t": 0,
+        "section": "Intro",
+        "play": "Rest, then a snare fill"
+      },
+      {
+        "t": 15,
+        "section": "Intro groove",
+        "play": "Groove with a loose hi-hat"
+      },
+      {
+        "t": 33,
+        "section": "Verse",
+        "play": "Closed hi-hat groove (bars 1–2)"
+      },
+      {
+        "t": 64,
+        "section": "Pre-chorus",
+        "play": "Loose hi-hat; triplet fill and flam at the end (bar 3)"
+      },
+      {
+        "t": 81,
+        "section": "Chorus",
+        "mark": "C",
+        "play": "Chorus groove with the push (bar 4)"
+      },
+      {
+        "t": 98,
+        "section": "Verse 2",
+        "play": "Closed hi-hat groove"
+      },
+      {
+        "t": 132,
+        "section": "Pre-chorus",
+        "play": "Triplet fill and flam at the end"
+      },
+      {
+        "t": 147,
+        "section": "Chorus",
+        "mark": "C",
+        "play": "Chorus groove"
+      },
+      {
+        "t": 167,
+        "section": "Guitar solo",
+        "mark": "I",
+        "play": "Groove; sixteenth snare fill at the end"
+      },
+      {
+        "t": 184,
+        "section": "Pre-chorus",
+        "play": "Has one 3/4 bar, then the triplet fill"
+      },
+      {
+        "t": 192,
+        "section": "Last chorus",
+        "mark": "C",
+        "play": "Chorus groove to the end"
+      }
+    ]
+  }
+}

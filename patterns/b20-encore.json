@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "encore",
+  "title": "Encore",
+  "difficulty": 2,
+  "style": "Song Form",
+  "description": "The beginner path's finale: an eight-bar song with a hi-hat verse, a fill into a ride chorus with open hi-hat lifts, and a sixteenth-note snare fill back to the top. It uses most of what you've learned in this path.",
+  "focus": ["Song form", "Fills as transitions", "Hi-hat to ride"],
+  "tempo": {
+    "bpm": 100,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"],
+      "dynamic": "mf",
+      "label": "Verse"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 ho"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 s R", "8 s L", "8 t1 R", "8 t3 L"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 k"]
+    },
+    {
+      "hands": ["8 cr", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"],
+      "dynamic": "f",
+      "label": "Chorus"
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5 s@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "16 s> R", "16 s L", "16 s R", "16 s L", "16 s> R", "16 s L", "16 t1 R", "16 t3 L"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 k"],
+      "label": "Fill"
+    }
+  ]
+}

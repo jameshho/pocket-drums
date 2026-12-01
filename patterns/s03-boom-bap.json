@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "boom-bap",
+  "title": "Boom Bap",
+  "difficulty": 2,
+  "style": "Hip-Hop",
+  "description": "The classic hip-hop beat: a heavy kick on 1 and the 'and' of 3, a fat snare on 2 and 4, and a second kick on the 'and' of 2 in bar 2. Play it laid back, slightly behind the click.",
+  "focus": ["Hip-hop kick pattern", "Laid-back feel", "Two-bar phrase"],
+  "tempo": {
+    "bpm": 88,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 r", "8 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "8 r", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 r", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 ho"],
+      "feet": ["4 k", "8 r", "8 k", "8 r", "8 k", "4 r"]
+    }
+  ]
+}

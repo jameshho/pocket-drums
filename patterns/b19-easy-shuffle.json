@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "id": "easy-shuffle",
+  "title": "Easy Shuffle",
+  "difficulty": 2,
+  "style": "Blues Shuffle",
+  "description": "Your first shuffle. Each beat is split into three, and you play the first and last part, giving the long-short swing of blues and rock 'n' roll.",
+  "focus": ["Swing feel", "Triplet subdivision", "Shuffle hi-hat"],
+  "tempo": {
+    "bpm": 88,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 cr", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        }
+      ],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        }
+      ],
+      "feet": [
+        "4 k",
+        "4 r",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 k", "8 r", "8 k"]
+        },
+        "4 r"
+      ]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s> R", "8 s L", "8 s R"]
+        }
+      ],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "motor-city",
+  "title": "Motor City",
+  "difficulty": 1,
+  "style": "Motown Soul",
+  "description": "A bright soul beat with the snare on all four beats, louder on 2 and 4, like a tambourine on the backbeat. The kick plays a bouncy pattern underneath.",
+  "focus": ["Snare on every beat", "Accent on 2 and 4", "Bouncy kick"],
+  "tempo": {
+    "bpm": 104,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr s@0.45", "8 hh@0.5", "8 hh s>", "8 hh@0.5", "8 hh s@0.45", "8 hh@0.5", "8 hh s>", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh s@0.45", "8 hh@0.5", "8 hh s>", "8 hh@0.5", "8 hh s@0.45", "8 hh@0.5", "8 hh s>", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 hh s@0.45", "8 hh@0.5", "8 hh s>", "8 hh@0.5", "8 hh s@0.45", "8 hh@0.5", "8 s> R", "8 s L"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "8 r", "8 k"]
+    }
+  ]
+}

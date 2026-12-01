@@ -3,7 +3,7 @@
 // dynamics, measure numbers and loop markers are drawn as plain SVG so they
 // can be styled and highlighted with CSS.
 
-import { TPQ } from '../core/pattern.js';
+import { TPQ, countLabel } from '../core/pattern.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const LETTERS = 'cdefgab';
@@ -47,16 +47,90 @@ export class NotationRenderer {
 
   // ---------- Building VexFlow objects ----------
 
+  /**
+   * Display list for one voice: consecutive rests inside a beat group are
+   * merged into the fewest conventional rests, and a lower-voice rest that
+   * exactly mirrors an upper-voice rest is hidden (one rest is enough).
+   * Tuplet members are never merged so tuplet indices stay valid via `map`.
+   */
+  _displayItems(m, voiceName) {
+    const { items } = m.voices[voiceName];
+    const out = [];
+    const map = [];
+    const groupOf = (off) => m.groups.find((g) => off >= g.start && off < g.start + g.length) || m.groups[m.groups.length - 1];
+    let i = 0;
+    while (i < items.length) {
+      const it = items[i];
+      if (!it.rest || it.wholeRest || it.tuplet != null) { map[i] = out.length; out.push({ item: it, items: [it], duration: it.duration, dots: it.dots }); i++; continue; }
+      // Collect a run of plain rests inside one beat group.
+      const g = groupOf(it.offset);
+      let j = i, end = it.offset;
+      while (j < items.length && items[j].rest && !items[j].wholeRest && items[j].tuplet == null && items[j].offset < g.start + g.length) { end = items[j].offset + items[j].ticks; j++; }
+      const run = items.slice(i, j);
+      const whole = it.offset === 0 && end >= m.ticks - 1 && run.length === items.length;
+      const pieces = whole ? null : this._splitRest(it.offset - g.start, end - it.offset, g, m.compound || g.units > 1);
+      if (whole) {
+        run.forEach((_, k) => (map[i + k] = out.length));
+        out.push({ item: it, items: run, wholeRest: true });
+      } else if (pieces) {
+        let off = it.offset;
+        for (const p of pieces) {
+          const members = run.filter((r) => r.offset >= off && r.offset < off + p.ticks);
+          members.forEach((r) => (map[items.indexOf(r)] = out.length));
+          out.push({ item: members[0] || it, items: members, duration: p.duration, dots: p.dots, offset: off, ticks: p.ticks });
+          off += p.ticks;
+        }
+      } else {
+        run.forEach((r, k) => { map[i + k] = out.length; out.push({ item: r, items: [r], duration: r.duration, dots: r.dots }); });
+      }
+      i = j;
+    }
+    for (const d of out) { d.offset ??= d.item.offset; d.ticks ??= d.items.reduce((s, r) => s + r.ticks, 0); d.rest = d.item.rest; }
+    return { list: out, map };
+  }
+
+  /** Split a rest of `len` ticks starting `off` ticks into beat group `g`. */
+  _splitRest(off, len, g, compound) {
+    const Q = TPQ;
+    const opts = [
+      ['1', 0, Q * 4], ['2', 1, Q * 3], ['2', 0, Q * 2], ['4', 1, Q * 1.5], ['4', 0, Q], ['8', 1, Q * 0.75],
+      ['8', 0, Q / 2], ['16', 1, Q * 0.375], ['16', 0, Q / 4], ['32', 0, Q / 8],
+    ];
+    const out = [];
+    let guard = 0;
+    while (len > 1 && guard++ < 16) {
+      const pick = opts.find(([d, dots, t]) => {
+        if (t > len + 1 || t > g.length + 1) return false;
+        if (dots && off !== 0) return false; // dotted rests only from the start of the beat
+        const base = dots ? t / 1.5 : t;
+        const align = compound && base >= g.unit ? g.unit : base;
+        return Math.abs(off / align - Math.round(off / align)) < 1e-6;
+      });
+      if (!pick) return null;
+      out.push({ duration: pick[0], dots: pick[1], ticks: pick[2] });
+      off += pick[2]; len -= pick[2];
+    }
+    return len > 1 ? null : out;
+  }
+
   _buildMeasure(m) {
     const VF = this.VF;
-    const res = { voices: [], beams: [], tuplets: [], noteObjs: [] };
+    const res = { voices: [], beams: [], tuplets: [], noteObjs: [], itemNote: new Map() };
+    const disp = { hands: this._displayItems(m, 'hands'), feet: this._displayItems(m, 'feet') };
+    // Hide lower-voice rests that duplicate an upper-voice rest of the same span.
+    for (const d of disp.feet.list) {
+      if (d.rest && !d.wholeRest && d.item.tuplet == null && disp.hands.list.some((h) => h.rest && !h.wholeRest && h.item.tuplet == null && h.offset === d.offset && h.ticks === d.ticks)) d.hidden = true;
+    }
     for (const voiceName of ['hands', 'feet']) {
       const stem = voiceName === 'hands' ? VF.Stem.UP : VF.Stem.DOWN;
-      const { items, tuplets } = m.voices[voiceName];
+      const { items: rawItems, tuplets } = m.voices[voiceName];
+      const { list, map } = disp[voiceName];
+      const items = list.map((d) => ({ ...d.item, duration: d.duration, dots: d.dots, wholeRest: d.wholeRest || d.item.wholeRest, hidden: d.hidden }));
       const notes = items.map((it) => this._makeNote(it, voiceName, stem, m));
+      rawItems.forEach((it, k) => res.itemNote.set(it, notes[map[k]]));
       for (const t of tuplets) {
-        const tn = notes.slice(t.start, t.start + t.count);
-        const its = items.slice(t.start, t.start + t.count);
+        const tn = notes.slice(map[t.start], map[t.start] + t.count);
+        const its = items.slice(map[t.start], map[t.start] + t.count);
         const bracketed = its.some((i) => i.rest || Number(i.duration) <= 4);
         res.tuplets.push(new VF.Tuplet(tn, {
           num_notes: t.num, notes_occupied: t.occ, bracketed, ratioed: false,
@@ -67,13 +141,14 @@ export class NotationRenderer {
       voice.addTickables(notes);
       res.voices.push(voice);
       const groups = m.groups.map((g) => new VF.Fraction(g.length, TPQ * 4).simplify());
-      const beamable = notes.filter((n, i) => !items[i].wholeRest);
+      // Beam per beat group so hidden rests and merged rests never bridge groups.
+      const beamable = notes.filter((n, i) => !items[i].wholeRest && !items[i].hidden);
       try {
         res.beams.push(...VF.Beam.generateBeams(beamable, {
           groups, stem_direction: stem, beam_rests: true, beam_middle_only: true, maintain_stem_directions: true,
         }));
       } catch (e) { console.warn('beam', e); }
-      notes.forEach((n, i) => res.noteObjs.push({ note: n, item: items[i] }));
+      notes.forEach((n, i) => res.noteObjs.push({ note: n, item: list[i].item, disp: items[i], offset: list[i].offset, ticks: list[i].ticks }));
     }
     return res;
   }
@@ -81,6 +156,9 @@ export class NotationRenderer {
   _makeNote(it, voiceName, stem, m) {
     const VF = this.VF;
     const dots = 'd'.repeat(it.dots);
+    if (it.rest && it.hidden) {
+      return new VF.GhostNote({ duration: it.duration + dots });
+    }
     if (it.rest) {
       const key = it.wholeRest ? (voiceName === 'hands' ? 'b/4' : 'd/4') : (voiceName === 'hands' ? 'e/5' : 'd/4');
       const dur = it.wholeRest ? 'wr' : it.duration + dots + 'r';
@@ -130,20 +208,30 @@ export class NotationRenderer {
     const box = this.container;
     box.innerHTML = '';
     const cw = Math.max(280, box.clientWidth);
-    const scale = cw < 520 ? 0.74 : cw < 820 ? 0.86 : 1;
-    const W = Math.floor(cw / scale);
-    const marginX = 6;
-    const usable = W - marginX * 2;
-
     // Natural widths from VexFlow's minimum formatting width.
     const nat = model.measures.map((m, i) => {
       const b = this._buildMeasure(m);
       const f = new VF.Formatter().joinVoices(b.voices);
       const min = f.preCalculateMinTotalWidth(b.voices);
       const onsets = m.onsets.size;
-      return Math.max(min * 1.06 + 18, onsets * 22 + 30, 110);
+      // Grace notes and ghost brackets sit left of their note; give them room
+      // so they never crowd the previous note.
+      let pad = 0;
+      for (const v of ['hands', 'feet']) for (const it of m.voices[v].items) for (const h of it.hits || []) {
+        if (h.grace) pad += h.grace === 'dr' ? 22 : 14;
+        if (h.ghost) pad += 6;
+      }
+      return Math.max(min * 1.06 + 18, onsets * 22 + 30, 110) + pad;
     });
     const extra = (m, first) => (first ? 46 : 0) + (m.showTimeSig || first && m.index === 0 ? 30 : 0) + 12;
+
+    const base = cw < 520 ? 0.74 : cw < 820 ? 0.86 : cw < 1080 ? 1 : 1.1;
+    // Larger sizes zoom until the widest bar fills a line; never squeeze a bar below its natural width.
+    const widest = Math.max(...model.measures.map((m, i) => nat[i] + extra(m, true))) + 12;
+    const scale = Math.min(base * (this.opts.size || 1), Math.max(base, cw / widest));
+    const W = Math.floor(cw / scale);
+    const marginX = 6;
+    const usable = W - marginX * 2;
 
     // Greedy fit, then balance measures per line.
     const lines = [];
@@ -169,56 +257,57 @@ export class NotationRenderer {
     ctx.setStrokeStyle('currentColor');
     const svg = box.querySelector('svg');
     svg.classList.add('score');
-    const overlay = el('g', { class: 'overlay' });
+    const overlay = el('g', { class: 'overlay' }, svg); // attached early so text can be measured
 
     this.timeline = [];
     this.labels = [];
     this.measureEls = [];
     this.measureBoxes = [];
     this.stops = [];
-    let y = 4;
+    let y = 14;
 
     for (const sys of systems) {
       const want = sys.reduce((s, i, k) => s + nat[i] + extra(model.measures[i], k === 0), 0);
       const isLast = sys === systems[systems.length - 1];
       const stretch = isLast && want < usable * 0.6 ? Math.min(1.35, usable / want) : usable / want;
-      // Draw once, measure the real extent, and redraw lower if the top would
-      // collide with the previous system.
-      let staffTop = y + 92;
+      // Draw once, measure the real extent, then redraw so the system sits
+      // exactly below the previous one (no collisions, no wasted gap).
+      const hasStick = this.opts.sticking && sys.some((mi) => ['hands', 'feet'].some((v) => model.measures[mi].voices[v].items.some((it) => it.sticking)));
+      const stickRow = hasStick ? 17 : 0;
+      let staffTop = y + 70;
       let pass = this._drawSystem(ctx, sys, staffTop, nat, extra, stretch, marginX);
-      const rowsAbove = (bb) => {
-        const above = Math.min(staffTop - 26, bb.y - 10);
-        return above - 6 - (this.opts.sticking ? 22 : 4) - 18;
-      };
+      const rowsAbove = (bb) => Math.min(staffTop - 16, bb.y - 6) - 4 - stickRow - 14;
       const top = rowsAbove(pass.bb);
-      if (top < y) {
+      if (Math.abs(top - y) > 1) {
         pass.group.remove();
         staffTop += y - top;
         pass = this._drawSystem(ctx, sys, staffTop, nat, extra, stretch, marginX);
       }
       const { drawn, bb } = pass;
       const staffBottom = staffTop + 40;
-      const below = Math.max(staffBottom + 22, bb.y + bb.height + 14);
-      const above = Math.min(staffTop - 26, bb.y - 10);
-      const dynY = below + 14;
+      const below = Math.max(staffBottom + 14, bb.y + bb.height + 8);
+      const above = Math.min(staffTop - 16, bb.y - 6);
       const hasDyn = drawn.some((d) => d.m.dynamicMarks.length || d.m.hairpins.length);
-      const countY = (hasDyn ? dynY + 24 : below + 10);
-      const stickY = above - 6;
-      const numY = stickY - (this.opts.sticking ? 22 : 4);
+      const dynY = below + 12;
+      const countY = (hasDyn ? dynY + 26 : below + 8);
+      const stickY = above - 4;
+      const numY = stickY - stickRow - 2;
+      const firstInSys = new Set([sys[0]]);
+      this._sysFirst = firstInSys;
 
       const firstStop = this.stops.length;
       for (const d of drawn) this._decorate(d, overlay, { stickY, countY, dynY, numY, staffTop });
-      const sysBottom = this.opts.counting ? countY + 12 : (hasDyn ? dynY + 10 : below);
+      const sysBottom = this.opts.counting ? countY + 6 : (hasDyn ? dynY + 8 : below);
       // Playhead extent for this system: from the sticking row to the counting row.
-      const phTop = (this.opts.sticking ? stickY - 14 : staffTop - 22);
+      const phTop = (stickRow ? stickY - 13 : above - 2);
       for (let i = firstStop; i < this.stops.length; i++) Object.assign(this.stops[i], { top: phTop, bottom: sysBottom + 4 });
       // Hit areas for tapping measures
       for (const d of drawn) {
-        const r = el('rect', { x: d.x, y: numY - 18, width: d.width, height: sysBottom - numY + 20, class: 'hit', 'data-m': d.m.index }, overlay);
+        const r = el('rect', { x: d.x, y: numY - 12, width: d.width, height: sysBottom - numY + 14, class: 'hit', 'data-m': d.m.index }, overlay);
         r.addEventListener('click', () => this.onMeasureTap?.(d.m.index));
-        this.measureBoxes[d.m.index] = { x: d.x, y: numY - 18, width: d.width, top: numY - 18, bottom: sysBottom };
+        this.measureBoxes[d.m.index] = { x: d.x, y: numY - 12, width: d.width, top: numY - 12, bottom: sysBottom };
       }
-      y = sysBottom + 18;
+      y = sysBottom + 16;
     }
     svg.appendChild(overlay);
     // Playhead: a soft vertical band behind the notes at the current onset.
@@ -267,7 +356,11 @@ export class NotationRenderer {
         const b = this._buildMeasure(m);
         const start = stave.getNoteStartX();
         const avail = stave.getNoteEndX() - start - 14;
+        b.voices.forEach((v) => v.setStave(stave));
         new VF.Formatter().joinVoices(b.voices).format(b.voices, avail);
+        // Settle beam slopes and stem lengths before the notes draw, so accents,
+        // open-hat circles and tuplet numbers clear the beams instead of landing on them.
+        b.beams.forEach((bm) => { try { bm.postFormat(); } catch {} });
         b.voices.forEach((v) => v.draw(ctx, stave));
         b.beams.forEach((bm) => bm.setContext(ctx).draw());
         b.tuplets.forEach((t) => t.setContext(ctx).draw());
@@ -281,61 +374,168 @@ export class NotationRenderer {
     return { group: sysGroup, drawn, bb: sysGroup.getBBox() };
   }
 
-  _decorate({ m, stave, b }, overlay, { stickY, countY, dynY, numY, staffTop }) {
+  /** Horizontal centre of a note's head(s); falls back to the glyph box. */
+  _headX(note) {
+    try {
+      if (note.getNoteHeadBeginX && !note.isRest?.()) {
+        const a = note.getNoteHeadBeginX(), z = note.getNoteHeadEndX();
+        if (Number.isFinite(a) && Number.isFinite(z) && z > a) return (a + z) / 2;
+      }
+    } catch {}
+    return note.getAbsoluteX() + (note.getGlyphWidth?.() ?? 10) / 2;
+  }
+
+  _decorate({ m, stave, b }, overlay, { stickY, countY, dynY, numY }) {
     const VF = this.VF;
     const svg = this.container.querySelector('svg');
-    // Measure number and section label
-    const nx = stave.getX() + (stave.getModifiers?.().length > 2 && m.index !== 0 ? 4 : 4);
-    const num = el('text', { x: nx, y: numY, class: 'mnum', 'data-m': m.index }, overlay);
+    // Measure numbers only at the start of each system (others appear when the
+    // bar is part of a loop selection); section labels always.
+    const first = this._sysFirst?.has(m.index);
+    const nx = stave.getX() + 2;
+    const num = el('text', { x: nx, y: numY, class: first ? 'mnum' : 'mnum mid', 'data-m': m.index }, overlay);
     num.textContent = String(m.number);
+    let textEnd = nx + String(m.number).length * 7;
     if (m.label) {
-      const lab = el('text', { x: nx + 18, y: numY, class: 'mlabel' }, overlay);
+      const lab = el('text', { x: textEnd + 6, y: numY, class: 'mlabel' }, overlay);
       lab.textContent = m.label;
+      textEnd += 6 + m.label.length * 8.6;
     }
-    // Per-note timeline (for highlighting) and counting/sticking rows
-    const byOnset = new Map();
+    if (m.index === 0) this._drawTempo(overlay, Math.max(stave.getNoteStartX(), textEnd + 14), numY);
+
+    // Note timeline (highlighting) and playhead stops
     const stopAt = new Map();
-    for (const { note, item } of b.noteObjs) {
-      const sx = note.getAbsoluteX() + (note.getGlyphWidth?.() ?? 10) / 2;
-      const prevStop = stopAt.get(item.offset);
-      if (!prevStop || (item.voice === 'hands' && !item.rest)) stopAt.set(item.offset, sx);
-      const elx = svg.querySelector(`#vf-${CSS.escape(item.id)}`);
-      if (!item.rest && elx) {
-        this.timeline.push({ start: item.tick, end: item.tick + item.ticks, el: elx, id: item.id });
-      }
-      if (item.rest) continue;
-      const x = note.getAbsoluteX() + (note.getGlyphWidth?.() ?? 10) / 2;
-      const o = byOnset.get(item.offset) || { x, ticks: item.ticks, count: item.count, sticking: null };
-      o.ticks = Math.min(o.ticks, item.ticks);
-      if (item.voice === 'hands') o.x = x;
-      if (item.sticking && item.voice === 'hands') o.sticking = item.sticking;
-      byOnset.set(item.offset, o);
+    for (const o of b.noteObjs) {
+      if (o.disp.hidden) continue;
+      const x = this._headX(o.note);
+      const prev = stopAt.get(o.offset);
+      if (!prev || (o.item.voice === 'hands' && !o.disp.rest) || (prev.rest && !o.disp.rest)) stopAt.set(o.offset, { x, rest: o.disp.rest });
+      const elx = !o.disp.rest && svg.querySelector(`#vf-${CSS.escape(o.item.id)}`);
+      if (elx) this.timeline.push({ start: o.item.tick, end: o.item.tick + o.item.ticks, el: elx, id: o.item.id });
     }
-    for (const [offset, x] of stopAt) this.stops.push({ tick: m.startTick + offset, x, measure: m.index });
-    for (const [offset, o] of byOnset) {
+    for (const [offset, s] of stopAt) this.stops.push({ tick: m.startTick + offset, x: s.x, measure: m.index });
+
+    if (this.opts.counting) this._drawCounts(m, stave, stopAt, overlay, countY);
+    if (this.opts.sticking) this._drawSticking(m, b, overlay, stickY);
+    this._drawDynamics(m, stave, b, overlay, dynY);
+  }
+
+  /** Count row: every beat number plus the subdivisions the beat uses, carried through rests. */
+  _drawCounts(m, stave, stopAt, overlay, countY) {
+    const known = [...stopAt.entries()].map(([off, s]) => ({ off, x: s.x, rest: s.rest })).sort((a, b) => a.off - b.off);
+    if (!known.length) return;
+    const endX = stave.getNoteEndX() - 8;
+    const xAt = (off) => {
+      let lo = { off: 0, x: known[0].x }, hi = { off: m.ticks, x: Math.max(endX, known[known.length - 1].x + 12) };
+      for (const k of known) {
+        if (k.off === off) return k.x;
+        if (k.off < off) lo = k; else { hi = k; break; }
+      }
+      return lo.x + (hi.x - lo.x) * ((off - lo.off) / Math.max(1, hi.off - lo.off));
+    };
+    const sounding = new Set();
+    const counts = new Map();
+    for (const v of ['feet', 'hands']) {
+      for (const it of m.voices[v].items) {
+        if (!it.rest) sounding.add(it.offset);
+        if (it.count || !counts.has(it.offset)) counts.set(it.offset, it.count);
+      }
+    }
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+    const points = [];
+    m.groups.forEach((g, gi) => {
+      const inG = (o) => o >= g.start && o < g.start + g.length;
+      const offs = [...counts.keys()].filter(inG);
+      const tuplet = ['hands', 'feet'].some((v) => m.voices[v].items.some((it) => it.tuplet != null && inG(it.offset)));
+      let grid;
+      if (tuplet) grid = [...new Set([g.start, ...offs])].sort((a, b) => a - b);
+      else {
+        let step = (m.compound || g.units > 1) ? g.unit : offs.reduce((s, o) => gcd(s, o - g.start), g.length);
+        step = Math.max(step, TPQ / 4);
+        grid = [];
+        for (let o = g.start; o < g.start + g.length - 1; o += step) grid.push(o);
+      }
+      for (const o of grid) {
+        const label = o === g.start ? String(gi + 1) : (counts.get(o) ?? countLabel(o - g.start, g, m.compound, null));
+        if (label) points.push({ o, label, beat: o === g.start });
+      }
+    });
+    // Rest counts are a guide only: drop one if it would crowd a neighbour.
+    points.forEach((p) => { p.x = xAt(p.o); p.rest = !sounding.has(p.o); });
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i];
+      if (!p.rest || p.beat) continue;
+      const near = [points[i - 1], points[i + 1]].some((q) => q && !q.drop && Math.abs(q.x - p.x) < 11);
+      if (near) p.drop = true;
+    }
+    points.forEach((p, i) => {
+      if (p.drop) return;
+      const cls = ['count', p.beat ? 'beat' : '', p.rest ? 'rest' : ''].filter(Boolean).join(' ');
+      const t = el('text', { x: p.x, y: countY, class: cls }, overlay);
+      t.textContent = p.label;
+      p.el = t;
+      const end = points[i + 1] ? points[i + 1].o : m.ticks;
+      this.timeline.push({ start: m.startTick + p.o, end: m.startTick + end, el: t });
+    });
+    // A beat number that falls on a rest right beside a tuplet note: nudge the rest count clear.
+    const kept = points.filter((p) => p.el);
+    for (let i = 1; i < kept.length; i++) {
+      const a = kept[i - 1], b = kept[i];
+      const w = (q) => q.el.getComputedTextLength?.() || q.label.length * 7;
+      const gap = (w(a) + w(b)) / 2 + 3;
+      if (b.x - a.x >= gap) continue;
+      if (a.rest && !b.rest) a.x = b.x - gap; else b.x = a.x + gap;
+      a.el.setAttribute('x', a.x); b.el.setAttribute('x', b.x);
+    }
+    // Still crowded (three labels in too little room): a rest count gives way.
+    for (let i = 1; i < kept.length; i++) {
+      const a = kept[i - 1], b = kept[i];
+      if (!a.el.isConnected || !b.el.isConnected) continue;
+      const gap = (a.el.getComputedTextLength() + b.el.getComputedTextLength()) / 2 + 2;
+      if (b.x - a.x >= gap) continue;
+      const loser = b.rest ? b : a.rest ? a : null;
+      if (loser) { loser.el.remove(); this.timeline = this.timeline.filter((t) => t.el !== loser.el); }
+    }
+  }
+
+  /** Sticking above the staff, centred on the notehead; flams and drags show the grace hand(s) in small lower case. */
+  _drawSticking(m, b, overlay, stickY) {
+    const seen = new Map();
+    for (const o of b.noteObjs) {
+      const it = o.item;
+      if (o.disp.rest || !it.sticking) continue;
+      if (seen.has(o.offset) && it.voice !== 'hands') continue;
+      seen.set(o.offset, { it, x: this._headX(o.note) });
+    }
+    for (const [offset, { it, x }] of seen) {
       const start = m.startTick + offset;
-      if (this.opts.counting && o.count) {
-        const t = el('text', { x: o.x, y: countY, class: /^\d+$/.test(o.count) ? 'count beat' : 'count' }, overlay);
-        t.textContent = o.count;
-        this.timeline.push({ start, end: start + o.ticks, el: t });
-      }
-      if (this.opts.sticking && o.sticking) {
-        const t = el('text', { x: o.x, y: stickY, class: 'stick' }, overlay);
-        t.textContent = o.sticking === 'B' ? 'R L' : o.sticking;
-        if (o.sticking === 'B') t.setAttribute('class', 'stick both');
-        this.timeline.push({ start, end: start + o.ticks, el: t });
+      const t = el('text', { x, y: stickY, class: it.sticking === 'B' ? 'stick both' : 'stick' }, overlay);
+      t.textContent = it.sticking === 'B' ? 'RL' : it.sticking;
+      this.timeline.push({ start, end: start + it.ticks, el: t });
+      const grace = it.hits.find((h) => h.grace)?.grace;
+      if (grace && it.sticking !== 'B') {
+        const hand = it.sticking === 'R' ? 'l' : 'r';
+        const g = el('text', { x: x - 4.5, y: stickY, class: 'stick grace' }, overlay);
+        g.textContent = grace === 'dr' ? hand + hand : hand;
+        this.timeline.push({ start, end: start + it.ticks, el: g });
       }
     }
-    // Dynamics (Bravura glyphs) and hairpins
+  }
+
+  /** Dynamics (Bravura glyphs, centred under the note) and hairpins that start after and stop before them. */
+  _drawDynamics(m, stave, b, overlay, dynY) {
+    if (!m.dynamicMarks.length && !m.hairpins.length) return;
+    const VF = this.VF;
     const xOf = (voice, idx) => {
-      const item = m.voices[voice].items[idx];
-      const found = b.noteObjs.find((n) => n.item === item);
-      return found ? found.note.getAbsoluteX() : stave.getNoteStartX();
+      const n = b.itemNote.get(m.voices[voice].items[idx]);
+      return n ? this._headX(n) : stave.getNoteStartX();
     };
     const dg = el('g', { class: 'dyn' }, overlay);
+    const point = 30;
+    const spans = new Map();
     for (const d of m.dynamicMarks) {
-      let x = xOf(d.voice, d.index) - 4;
-      const point = 30;
+      const w = [...d.value].reduce((s, ch) => s + VF.Glyph.getWidth(DYN_GLYPHS[ch], point) + 1, -1);
+      let x = Math.max(stave.getX() + 4, xOf(d.voice, d.index) - w / 2);
+      spans.set(`${d.voice}:${d.index}`, { x0: x, x1: x + w });
       const ctxShim = this._glyphCtx(dg);
       for (const ch of d.value) {
         const code = DYN_GLYPHS[ch];
@@ -343,15 +543,45 @@ export class NotationRenderer {
         x += VF.Glyph.getWidth(code, point) + 1;
       }
     }
+    const barEnd = stave.getX() + stave.getWidth() - 6;
     for (const hp of m.hairpins) {
       const voice = hp.voice || 'hands';
-      const x1 = xOf(voice, hp.from) + 2;
-      const x2 = xOf(voice, Math.min(hp.to, m.voices[voice].items.length - 1)) + 12;
-      const h = 5;
-      const [ya, yb] = hp.type === '>' ? [h, 0] : [0, h];
-      el('path', { d: `M${x2} ${dynY - 4 - yb} L${x1} ${dynY - 4 - ya} L${x2} ${dynY - 4 + yb}`, class: 'hairpin' }, dg);
-      if (hp.type !== '>') el('path', { d: `M${x1} ${dynY - 4} L${x2} ${dynY - 4 - h} M${x1} ${dynY - 4} L${x2} ${dynY - 4 + h}`, class: 'hairpin' }, dg);
+      const n = m.voices[voice].items.length;
+      const to = Math.min(hp.to, n - 1);
+      let x1 = xOf(voice, hp.from) - 4;
+      const atStart = spans.get(`${voice}:${hp.from}`);
+      if (atStart) x1 = atStart.x1 + 5;
+      let x2 = to + 1 < n ? xOf(voice, to + 1) - 9 : barEnd;
+      const atEnd = spans.get(`${voice}:${to + 1}`);
+      if (atEnd) x2 = Math.min(x2, atEnd.x0 - 5);
+      if (x2 - x1 < 14) x2 = x1 + 14;
+      const h = 5.5, yc = dynY;
+      const d = hp.type === '>'
+        ? `M${x1} ${yc - h} L${x2} ${yc} L${x1} ${yc + h}`
+        : `M${x2} ${yc - h} L${x1} ${yc} L${x2} ${yc + h}`;
+      el('path', { d, class: 'hairpin' }, dg);
     }
+  }
+
+  /** Metronome mark (e.g. ♩ = 88, or ♩. = 54 for compound meters) drawn from Bravura glyphs. */
+  _drawTempo(overlay, x, y) {
+    const VF = this.VF;
+    const tempo = this.model.tempo;
+    if (!tempo?.bpm) return;
+    const g = el('g', { class: 'tempo' }, overlay);
+    const ctx = this._glyphCtx(g);
+    const point = 24;
+    const head = tempo.unit === 'h' ? 'noteheadHalf' : 'noteheadBlack';
+    const hy = y - 3.5;
+    VF.Glyph.renderGlyph(ctx, x, hy, point, head);
+    const hw = VF.Glyph.getWidth(head, point);
+    const sx = x + hw - 0.6;
+    el('path', { d: `M${sx} ${hy - 0.8} L${sx} ${hy - 17}`, class: 'tempo-stem' }, g);
+    if (tempo.unit === '8') VF.Glyph.renderGlyph(ctx, sx - 0.6, hy - 17, point, 'flag8thUp');
+    let tx = x + hw + (tempo.unit === '8' ? 8 : 3);
+    if (tempo.unit === 'q.') { VF.Glyph.renderGlyph(ctx, x + hw + 2.5, hy, point, 'augmentationDot'); tx += 6; }
+    const t = el('text', { x: tx + 2, y, class: 'tempo-txt' }, g);
+    t.textContent = `= ${tempo.bpm}`;
   }
 
   /** Minimal canvas-like shim so VexFlow glyphs can draw into an SVG group. */

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "heartland",
+  "title": "Heartland",
+  "difficulty": 2,
+  "style": "Heartland Rock",
+  "description": "Pairs of eighth-note kicks on 1-and and 3-and drive this open-road rock beat. Keep both kicks even, with no flam against the hi-hat.",
+  "focus": ["Two kicks in a row", "Even eighth-note kicks", "Driving rock feel"],
+  "tempo": {
+    "bpm": 86,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["8 k", "8 k", "4 r", "8 k", "8 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["8 k", "8 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["8 k", "8 k", "8 r", "8 k", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 s R", "8 t3 L"],
+      "feet": ["8 k", "8 k", "4 r", "8 k", "8 k", "4 r"]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "two-hands",
+  "title": "Two Hands",
+  "difficulty": 2,
+  "style": "Pop",
+  "description": "Two-handed sixteenths: alternate R L on the hi-hat, and move the right hand to the snare on 2 and 4. This lets you play a sixteenth feel at faster tempos.",
+  "focus": ["Alternating sixteenths", "Right hand moves to snare", "Faster sixteenth feel"],
+  "tempo": {
+    "bpm": 92,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["16 cr R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 s R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 hh> R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 s R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["16 hh> R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 s R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 hh> R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 s R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["16 hh> R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 s R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 hh> R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 s R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["16 hh> R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 s R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 hh> R", "16 hh@0.5 L", "16 hh R", "16 hh@0.5 L", "16 s R", "16 s L", "16 t1 R", "16 t3 L"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "id": "thriller-chorus-hits",
+  "title": "Thriller · Chorus Hits",
+  "difficulty": 3,
+  "style": "Funk Pop",
+  "description": "From Thriller: the groove, the chorus hits (crash with kick and snare on every beat), and the fill that builds into them. Six eighth notes on snare and tom, then four sixteenths on the snare that get louder.",
+  "focus": ["Chorus hits", "Snare-and-tom eighths", "Sixteenth build"],
+  "tempo": {
+    "bpm": 118,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf",
+      "label": "Groove"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 s t1 R", "8 s t1 L", "8 s t1 R", "8 s t1 L", "8 s t1 R", "8 s t1 L", "16 s@0.6 R", "16 s@0.73 L", "16 s@0.87 R", "16 s@1.0 L"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Fill",
+      "hairpins": [
+        {
+          "type": "<",
+          "from": 6,
+          "to": 9
+        }
+      ]
+    },
+    {
+      "hands": ["4 cr>", "4 cr> s", "4 cr>", "4 s"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Hits",
+      "dynamic": "f"
+    }
+  ],
+  "song": {
+    "title": "Thriller",
+    "artist": "Michael Jackson",
+    "part": "The build fill and the chorus hits",
+    "video": "https://www.youtube.com/watch?v=SPAd-4dzFu0",
+    "source": "Drummate",
+    "level": "Lv.02",
+    "map": [
+      {
+        "t": 0,
+        "section": "Intro",
+        "mark": "I",
+        "play": "Hi-hat count-in, then the groove"
+      },
+      {
+        "t": 38,
+        "section": "Band hits",
+        "mark": "I",
+        "play": "Crash hits, then the groove again"
+      },
+      {
+        "t": 57,
+        "section": "Verse",
+        "mark": "A",
+        "play": "Groove (bars 1–2)"
+      },
+      {
+        "t": 72,
+        "section": "Pre-chorus",
+        "mark": "B",
+        "play": "Groove, ending with the build fill (bar 3)"
+      },
+      {
+        "t": 90,
+        "section": "Chorus",
+        "mark": "C",
+        "play": "Chorus hits (bar 4)"
+      },
+      {
+        "t": 111,
+        "section": "Interlude",
+        "mark": "I",
+        "play": "Groove"
+      },
+      {
+        "t": 121,
+        "section": "Verse 2",
+        "mark": "A",
+        "play": "Groove"
+      },
+      {
+        "t": 130,
+        "section": "Pre-chorus",
+        "mark": "B",
+        "play": "Build fill at the end"
+      },
+      {
+        "t": 146,
+        "section": "Chorus",
+        "mark": "C",
+        "play": "Chorus hits"
+      },
+      {
+        "t": 166,
+        "section": "Bridge",
+        "mark": "D",
+        "play": "Groove; sixteenth fill at the end"
+      },
+      {
+        "t": 186,
+        "section": "Verse 3",
+        "mark": "A",
+        "play": "Groove"
+      },
+      {
+        "t": 197,
+        "section": "Pre-chorus",
+        "mark": "B",
+        "play": "Build fill at the end"
+      },
+      {
+        "t": 215,
+        "section": "Chorus",
+        "mark": "C",
+        "play": "Chorus hits"
+      },
+      {
+        "t": 232,
+        "section": "Coda",
+        "mark": "C",
+        "play": "Fill bars, a last chorus, then a stop"
+      },
+      {
+        "t": 258,
+        "section": "Outro",
+        "mark": "O",
+        "play": "3 bars of groove + 1 bar of your own fill, repeated"
+      }
+    ]
+  }
+}

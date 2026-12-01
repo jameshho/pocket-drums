@@ -2,29 +2,28 @@
 
 import { LEVELS, levelOf } from '../core/repo.js';
 
-export function starsHTML(n, total = 10) {
+// Difficulty is 1–10, shown as 10 stars.
+export const starText = (d) => String(d);
+
+export function starsHTML(d) {
   let s = '';
-  for (let i = 1; i <= total; i++) s += `<svg class="${i <= n ? 'on' : ''}"><use href="#i-star"/></svg>`;
-  return `<span class="stars" aria-label="Difficulty ${n} of ${total}">${s}</span>`;
+  for (let i = 1; i <= 10; i++) s += `<svg class="${i <= d ? 'on' : ''}"><use href="#i-star"/></svg>`;
+  return `<span class="stars" role="img" aria-label="${d} of 10 stars">${s}</span>`;
 }
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
 
-export function renderSidebar(listEl, patterns, currentId) {
-  listEl.innerHTML = LEVELS.map((lv) => {
-    const items = patterns.filter((p) => p.difficulty >= lv.min && p.difficulty <= lv.max);
-    if (!items.length) return '';
-    return `<div class="side-group"><h3><span>${lv.name}</span><span>${lv.min}–${lv.max}</span></h3>${items.map((p) => `
-      <a class="side-item" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}>
-        <span class="n">${pad(p.number)}</span><span class="t">${esc(p.title)}</span>
-        <span class="lv"><svg><use href="#i-star"/></svg>${p.difficulty}</span>
-      </a>`).join('')}</div>`;
-  }).join('');
+export function renderSidebar(listEl, chapters, currentId) {
+  listEl.innerHTML = chapters.map((c) => `<div class="side-group"><h3><span class="ch-t">${esc(c.title)}</span><span>Ch ${c.number}</span></h3>${c.patterns.map((p) => `
+      <a class="side-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}>
+        <span class="n">${pad(p.number)}</span><span class="t">${p.song ? '<svg class="note"><use href="#i-note"/></svg>' : ''}${esc(p.title)}</span>
+        <span class="lv"><svg><use href="#i-star"/></svg>${starText(p.difficulty)}</span>
+      </a>`).join('')}</div>`).join('');
 }
 
 export function renderChips(el, active, onPick) {
-  const opts = [{ id: 'all', label: 'All' }, ...LEVELS.map((l) => ({ id: l.name, label: l.name }))];
+  const opts = [{ id: 'all', label: 'All' }, { id: 'songs', label: 'Songs' }, ...LEVELS.map((l) => ({ id: l.name, label: l.name }))];
   el.innerHTML = opts.map((o) => `<button class="chip" role="tab" data-id="${o.id}" aria-selected="${o.id === active}">${o.label}</button>`).join('');
   el.onclick = (e) => {
     const b = e.target.closest('.chip');
@@ -47,14 +46,29 @@ export function renderChips(el, active, onPick) {
   if (!el._fadeObs && 'ResizeObserver' in window) { el._fadeObs = new ResizeObserver(fade); el._fadeObs.observe(el); }
 }
 
-export function renderGrid(el, patterns, filter) {
-  const list = filter === 'all' ? patterns : patterns.filter((p) => levelOf(p.difficulty).name === filter);
-  el.innerHTML = list.map((p) => `
-    <a class="card" href="#/p/${esc(p.id)}">
-      <div class="row"><span class="num">${pad(p.number)}</span><span class="lvl">${levelOf(p.difficulty).name}</span></div>
+function cardHTML(p) {
+  const song = p.song ? `<div class="song-tag"><svg><use href="#i-note"/></svg><span>${esc(p.song.title)} · ${esc(p.song.artist)}</span></div>` : '';
+  return `
+    <a class="card${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}">
+      <div class="row"><span class="num">${pad(p.number)}</span><span class="lvl">${p.song ? 'Song' : levelOf(p.difficulty).name}</span></div>
       <h2>${esc(p.title)}</h2>
-      <div class="style">${esc(p.style)}</div>
+      ${song || `<div class="style">${esc(p.style)}</div>`}
       <p>${esc(p.description)}</p>
       <div class="foot">${starsHTML(p.difficulty)}<span>${esc(p.timeSignature)} · ${p.tempo?.bpm ?? ''} BPM</span></div>
-    </a>`).join('');
+    </a>`;
+}
+
+/** filter: 'all' (chapters), 'songs', or a level name. */
+export function renderGrid(el, chapters, filter) {
+  const all = chapters.flatMap((c) => c.patterns);
+  if (filter === 'all' || !filter) {
+    el.innerHTML = chapters.map((c) => `
+      <section class="chapter">
+        <header class="ch-head"><span class="ch-num">Chapter ${c.number}</span><h2>${esc(c.title)}</h2>${c.intro ? `<p>${esc(c.intro)}</p>` : ''}</header>
+        <div class="cards">${c.patterns.map(cardHTML).join('')}</div>
+      </section>`).join('');
+    return;
+  }
+  const list = filter === 'songs' ? all.filter((p) => p.song) : all.filter((p) => levelOf(p.difficulty).name === filter);
+  el.innerHTML = `<div class="cards">${list.map(cardHTML).join('')}</div>`;
 }

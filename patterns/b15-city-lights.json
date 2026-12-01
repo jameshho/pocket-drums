@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "city-lights",
+  "title": "City Lights",
+  "difficulty": 2,
+  "style": "Funk Pop",
+  "description": "One-hand sixteenth hi-hats over a kick on the 'and' of 2, with your first sixteenth-note fill: four quick snare strokes leading back to the crash.",
+  "focus": ["Kick between hi-hat notes", "Sixteenth-note fill", "Return to the groove"],
+  "tempo": {
+    "bpm": 72,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["16 cr", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 s> R", "16 s L", "16 s R", "16 s L"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    }
+  ]
+}

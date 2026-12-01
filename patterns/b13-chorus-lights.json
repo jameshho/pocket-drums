@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "chorus-lights",
+  "title": "Chorus Lights",
+  "difficulty": 2,
+  "style": "Rock Song",
+  "description": "An eight-bar song section. A hi-hat verse leads into a chorus where you ride on the crash, with a fill to join them. Keep the time steady when the energy changes.",
+  "focus": ["Verse to chorus", "Riding on the crash", "Fill as a transition"],
+  "tempo": {
+    "bpm": 96,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"],
+      "dynamic": "mf",
+      "label": "Verse"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 s R", "8 s L", "8 t1 R", "8 t3 L"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["4 cr", "4 cr s", "4 cr", "4 cr s"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"],
+      "dynamic": "f",
+      "label": "Chorus"
+    },
+    {
+      "hands": ["4 cr", "4 cr s", "4 cr", "4 cr s"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"]
+    },
+    {
+      "copy": 5
+    },
+    {
+      "hands": ["4 cr", "4 cr s", "8 s R", "8 s L", "8 t1 R", "8 t3 L"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 k"]
+    }
+  ]
+}

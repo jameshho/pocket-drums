@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "eye-of-the-tiger-stabs",
+  "title": "Eye of the Tiger · Stabs & Fill",
+  "difficulty": 4,
+  "style": "Rock",
+  "description": "From Eye of the Tiger: the famous intro stabs (crash and kick on 1, 3, the 'and' of 3 and the 'and' of 4, with short cymbals), the four-on-the-floor verse, and the fill that ends the chorus with a flam on beat 3 and silence on beat 4.",
+  "focus": ["Syncopated stabs", "Four-on-the-floor verse", "Flam ending"],
+  "tempo": {
+    "bpm": 109,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr>", "8 r", "4 r", "8 cr>", "16 cr>", "16 r", "8 r", "8 cr>"],
+      "feet": ["8 k", "8 r", "4 r", "8 k", "16 k", "16 r", "8 r", "8 k"],
+      "label": "Intro",
+      "dynamic": "f"
+    },
+    {
+      "hands": ["4 r", "4 r", "8 cr>", "16 cr>", "16 r", "8 r", "8 cr>"],
+      "feet": ["4 r", "4 r", "8 k", "16 k", "16 r", "8 r", "8 k"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 ho"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Verse",
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 t1 L", "8 t1 R", "4 s>:fl R", "4 r"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Fill"
+    }
+  ],
+  "song": {
+    "title": "Eye of the Tiger",
+    "artist": "Survivor",
+    "part": "Intro stabs, verse groove and the chorus-end fill",
+    "video": "https://www.youtube.com/watch?v=gpYDVEsuXio",
+    "source": "Drummate",
+    "level": "Lv.04",
+    "map": [
+      {
+        "t": 13,
+        "section": "Intro",
+        "mark": "I",
+        "play": "Stabs (bars 1–2)"
+      },
+      {
+        "t": 36,
+        "section": "Intro groove",
+        "mark": "I",
+        "play": "Four on the floor"
+      },
+      {
+        "t": 57,
+        "section": "Verse",
+        "mark": "A",
+        "play": "Verse groove (bar 3)"
+      },
+      {
+        "t": 84,
+        "section": "Pre-chorus",
+        "mark": "B",
+        "play": "Groove"
+      },
+      {
+        "t": 93,
+        "section": "Chorus",
+        "mark": "B",
+        "play": "Groove, ending with the fill and flam (bar 4)"
+      },
+      {
+        "t": 116,
+        "section": "Verse 2",
+        "mark": "A",
+        "play": "Groove"
+      },
+      {
+        "t": 125,
+        "section": "Pre-chorus",
+        "mark": "B",
+        "play": "Groove"
+      },
+      {
+        "t": 134,
+        "section": "Chorus",
+        "mark": "C",
+        "play": "Groove, fill and flam"
+      },
+      {
+        "t": 151,
+        "section": "Verse 3",
+        "mark": "A",
+        "play": "Groove"
+      },
+      {
+        "t": 170,
+        "section": "Pre-chorus",
+        "mark": "B",
+        "play": "Groove"
+      },
+      {
+        "t": 179,
+        "section": "Chorus",
+        "mark": "B",
+        "play": "Groove; fill, then a stop"
+      },
+      {
+        "t": 200,
+        "section": "Outro",
+        "mark": "O",
+        "play": "Groove until the fade"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "house-party",
+  "title": "House Party",
+  "difficulty": 3,
+  "style": "Dance",
+  "description": "Dance music's main groove: kick on every beat, snare (or clap) on 2 and 4, and the hi-hat opening on every 'and'. The open hi-hat between the kicks makes the bounce.",
+  "focus": ["Four on the floor", "Open hi-hat on the \"and\"", "Steady at 122 BPM"],
+  "tempo": {
+    "bpm": 122,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 ho", "8 hh@0.5 s", "8 ho", "8 hh@0.5", "8 ho", "8 hh@0.5 s", "8 ho"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh@0.5", "8 ho", "8 hh@0.5 s", "8 ho", "8 hh@0.5", "8 ho", "8 hh@0.5 s", "8 ho"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 hh@0.5", "8 ho", "8 hh@0.5 s", "8 ho", "8 hh@0.5", "8 ho", "16 s R", "16 s L", "16 s R", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    }
+  ]
+}

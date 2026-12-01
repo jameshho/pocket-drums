@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "back-alley",
+  "title": "Back Alley",
+  "difficulty": 2,
+  "style": "Pop Rock",
+  "description": "A second snare on the 'and' of 4 gives this groove its swagger. Play it softer than the backbeat, like an answer to it.",
+  "focus": ["Snare on the 'and' of 4", "Softer second snare", "Syncopation"],
+  "tempo": {
+    "bpm": 92,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5 s@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5 s@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"]
+    }
+  ]
+}

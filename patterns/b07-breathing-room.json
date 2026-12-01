@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "breathing-room",
+  "title": "Breathing Room",
+  "difficulty": 1,
+  "style": "Rock",
+  "description": "The hi-hat opens on the 'and' of 4 and closes again on beat 1, a classic rock sound. Keep the open note short and close it right on the 1.",
+  "focus": ["Open hi-hat on the 'and' of 4", "Closing on beat 1", "Hi-hat sound control"],
+  "tempo": {
+    "bpm": 90,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 ho"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 ho", "8 hh", "8 hh@0.5", "8 hh s", "8 ho"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "id": "dance-monkey-stops",
+  "title": "Dance Monkey · Stops & Chorus",
+  "difficulty": 3,
+  "style": "Pop",
+  "description": "From Dance Monkey: the cross-stick verse, a stop where the band hits beat 1 and drops out, and the chorus with four kicks per bar and no snare. The chorus ends with a fill from the high tom to the mid tom.",
+  "focus": ["Cross-stick verse", "Stop and re-entry", "Four-on-the-floor chorus", "Tom fill"],
+  "tempo": {
+    "bpm": 98,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh sx", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh sx", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 r", "4 r"],
+      "dynamic": "mp",
+      "label": "Verse"
+    },
+    {
+      "hands": ["4 cr>", "4 r", "4 r", "4 r"],
+      "feet": ["4 k", "4 r", "4 r", "4 r"],
+      "label": "Stop",
+      "dynamic": "f"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Chorus"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 t1 R", "8 t1 L", "8 t2 R", "8 t2 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    }
+  ],
+  "song": {
+    "title": "Dance Monkey",
+    "artist": "Tones And I",
+    "part": "Verse, stop, and the chorus with its tom fill",
+    "video": "https://www.youtube.com/watch?v=EAmgEaQ3fCk",
+    "source": "Drummate",
+    "level": "Lv.03",
+    "map": [
+      {
+        "t": 0,
+        "section": "Intro",
+        "mark": "I",
+        "play": "Rest"
+      },
+      {
+        "t": 13,
+        "section": "Verse",
+        "mark": "A",
+        "play": "Hi-hat and kick, then the stops (bar 2)"
+      },
+      {
+        "t": 33,
+        "section": "Verse",
+        "mark": "A",
+        "play": "Groove with backbeat (bar 1); silent last bar"
+      },
+      {
+        "t": 53,
+        "section": "Chorus",
+        "mark": "B",
+        "play": "Four on the floor (bar 3); tom fill at the end (bar 4)"
+      },
+      {
+        "t": 72,
+        "section": "Verse 2",
+        "mark": "A",
+        "play": "Groove with the stops"
+      },
+      {
+        "t": 92,
+        "section": "Verse 2",
+        "mark": "A",
+        "play": "Groove; silent last bar"
+      },
+      {
+        "t": 111,
+        "section": "Chorus",
+        "mark": "B",
+        "play": "Four on the floor (16 bars) with tom fills"
+      },
+      {
+        "t": 150,
+        "section": "Bridge",
+        "mark": "I",
+        "play": "Quarter-note kick and snare, no hi-hat; silent last bar"
+      },
+      {
+        "t": 169,
+        "section": "Last chorus",
+        "mark": "B",
+        "play": "Four on the floor; stop at the end"
+      }
+    ]
+  }
+}

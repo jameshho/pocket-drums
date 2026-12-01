@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "neon-floor",
+  "title": "Neon Floor",
+  "difficulty": 1,
+  "style": "Dance Rock",
+  "description": "Four on the floor: the kick lands on every beat while the snare stays on 2 and 4. On beats 2 and 4 the kick and snare must land exactly together. The hi-hat opens on the last eighth note of the phrase.",
+  "focus": ["Kick on every beat", "Kick and snare together", "First open hi-hat"],
+  "tempo": {
+    "bpm": 100,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 ho"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    }
+  ]
+}

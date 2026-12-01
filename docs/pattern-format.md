@@ -10,7 +10,7 @@ touching application code.
   "format": 1,
   "id": "ghost-town",              // unique, used in URLs
   "title": "Ghost Town",
-  "difficulty": 4,                  // 1–10
+  "difficulty": 4,                  // 1–10 (shown as stars)
   "style": "R&B",
   "description": "…",
   "focus": ["Ghost notes", "…"],
@@ -20,6 +20,41 @@ touching application code.
   "measures": [ … ]
 }
 ```
+
+### Song drills
+
+A pattern taken from a song carries an optional `song` block. The app then
+shows a "Part of …" banner with a Play along link:
+
+```json
+"song": {
+  "title": "Get Lucky",
+  "artist": "Daft Punk",
+  "part": "Groove and the pickup at the end of each phrase",   // which part of the song this is
+  "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",       // must be a YouTube watch URL
+  "source": "Drummate",
+  "level": "Lv.02",
+  "map": [                                                       // optional song map
+    { "t": 22, "section": "Verse", "mark": "A", "play": "Groove + pickup" }
+  ]
+}
+```
+
+`map` lists the song's sections in order. `t` is the time in seconds into the
+video (approximate), `mark` is the section letter shown in the video's score
+(optional), and `play` says what to play, in your own words. In the app each
+time links to that point in the video.
+
+### Index (`patterns/index.json`, format 2)
+
+```json
+{ "format": 2, "chapters": [
+  { "id": "first-songs", "title": "First Songs", "intro": "…", "patterns": ["s01-build-up.json", "…"] }
+] }
+```
+
+Patterns are numbered in the order they appear here. The older flat format
+`{ "format": 1, "patterns": [...] }` still loads, as a single chapter.
 
 ## Measures
 

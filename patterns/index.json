@@ -1,4 +1,142 @@
 {
-  "format": 1,
-  "patterns": ["01-first-light.json","02-open-road.json","03-downtown.json","04-lantern-waltz.json","05-sixteen-streets.json","06-ember-ballad.json","07-ghost-town.json","08-bell-tower.json","09-rolling-shuffle.json","10-paradiddle-funk.json","11-linear-motion.json","12-afterglow.json","13-tom-tales.json","14-cross-currents.json","15-seven-bridges.json","16-quarter-turn.json","17-velvet-shuffle.json","18-ascension.json","19-quintessence.json","20-coda.json"]
+  "format": 2,
+  "chapters": [
+    {
+      "id": "foundations",
+      "title": "First Steps",
+      "intro": "Your first grooves: kick and snare placement, the first open hi-hat and your first fill.",
+      "patterns": [
+        "01-first-light.json",
+        "b01-back-porch.json",
+        "b02-lean-forward.json",
+        "b03-big-sky.json",
+        "b04-neon-floor.json",
+        "b05-quarter-steps.json"
+      ]
+    },
+    {
+      "id": "feel",
+      "title": "Feel & Space",
+      "intro": "Half time, soul and rock feels, and fills that move around the kit.",
+      "patterns": [
+        "02-open-road.json",
+        "b06-half-moon.json",
+        "b07-breathing-room.json",
+        "b08-motor-city.json",
+        "b09-downstairs.json",
+        "b10-saturday-night.json"
+      ]
+    },
+    {
+      "id": "chorus",
+      "title": "Verse & Chorus",
+      "intro": "Grooves that change between song sections.",
+      "patterns": [
+        "b11-heartland.json",
+        "b12-back-alley.json",
+        "b13-chorus-lights.json",
+        "03-downtown.json"
+      ]
+    },
+    {
+      "id": "sixteenths-intro",
+      "title": "First Sixteenths",
+      "intro": "Sixteenth-note hi-hats, two-handed grooves and your first waltz.",
+      "patterns": [
+        "b14-sixteen-slow.json",
+        "b15-city-lights.json",
+        "b16-two-hands.json",
+        "04-lantern-waltz.json"
+      ]
+    },
+    {
+      "id": "ride-shuffle",
+      "title": "Ride & Shuffle",
+      "intro": "The ride cymbal, a full-kit round trip, your first shuffle and a song-form finale.",
+      "patterns": [
+        "b17-ride-home.json",
+        "b18-round-trip.json",
+        "b19-easy-shuffle.json",
+        "b20-encore.json"
+      ]
+    },
+    {
+      "id": "first-songs",
+      "title": "First Songs",
+      "intro": "Each song comes with a prep pattern first. Learn the hard part on its own, then play it as it appears in the song, then play along with the Drummate video.",
+      "patterns": [
+        "s01-build-up.json",
+        "s02-levitating-build-up.json",
+        "s03-boom-bap.json",
+        "s04-pickup.json",
+        "s05-get-lucky-pickup.json",
+        "s06-power-ballad.json",
+        "s07-stop-hits.json",
+        "s08-thriller-chorus-hits.json"
+      ]
+    },
+    {
+      "id": "rock-pop-songs",
+      "title": "Rock & Pop Songs",
+      "intro": "Cross-stick, stops, four on the floor, stabs and flams, with two more songs to play along with.",
+      "patterns": [
+        "s09-train-beat.json",
+        "s10-count-the-silence.json",
+        "s11-dance-monkey-stops.json",
+        "s12-one-drop.json",
+        "s13-house-party.json",
+        "s14-stabs-and-flams.json",
+        "s15-eye-of-the-tiger-stabs.json",
+        "s16-jungle-toms.json"
+      ]
+    },
+    {
+      "id": "sixteenths",
+      "title": "Sixteenths & 12/8",
+      "intro": "Busier sixteenth grooves and a slow 12/8 ballad.",
+      "patterns": [
+        "05-sixteen-streets.json",
+        "06-ember-ballad.json"
+      ]
+    },
+    {
+      "id": "pushes-triplets",
+      "title": "Pushes & Triplets",
+      "intro": "Speed, quarter-note triplets and crash pushes, then a big arena-rock song.",
+      "patterns": [
+        "s17-punk-skank.json",
+        "s18-triplet-steps.json",
+        "s19-push-and-pull.json",
+        "s20-livin-on-a-prayer-triplets.json"
+      ]
+    },
+    {
+      "id": "ghost-funk",
+      "title": "Ghost Notes & Funk",
+      "intro": "Quiet notes, ride bell, shuffles and rudiments in grooves.",
+      "patterns": [
+        "07-ghost-town.json",
+        "08-bell-tower.json",
+        "09-rolling-shuffle.json",
+        "10-paradiddle-funk.json",
+        "11-linear-motion.json",
+        "12-afterglow.json"
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced",
+      "intro": "Tom work, odd meters, polyrhythms and the final challenges.",
+      "patterns": [
+        "13-tom-tales.json",
+        "14-cross-currents.json",
+        "15-seven-bridges.json",
+        "16-quarter-turn.json",
+        "17-velvet-shuffle.json",
+        "18-ascension.json",
+        "19-quintessence.json",
+        "20-coda.json"
+      ]
+    }
+  ]
 }

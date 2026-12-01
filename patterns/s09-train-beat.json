@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "train-beat",
+  "title": "Train Beat",
+  "difficulty": 3,
+  "style": "Country",
+  "description": "A country train beat: steady sixteenth notes on the snare with accents on 2 and 4, while the kick plays 1 and 3. The quiet notes stay low; only the accents come out.",
+  "focus": ["Accents in a sixteenth stream", "Quiet vs. loud strokes", "Country feel"],
+  "tempo": {
+    "bpm": 100,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["16 s@0.4 R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "copy": 0
+    },
+    {
+      "copy": 0
+    },
+    {
+      "hands": ["16 s@0.4 R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "8 s> R", "8 s L", "8 t1 R", "8 t3 L"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    }
+  ]
+}

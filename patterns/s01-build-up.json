@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "build-up",
+  "title": "Build-Up",
+  "difficulty": 2,
+  "style": "Pop",
+  "description": "Three bars of groove, then a bar of eighth notes on the snare that starts quiet and gets louder, landing on the crash. Pop songs use this to build into a chorus. Next up: the same idea in a real song.",
+  "focus": ["Crescendo on the snare", "Alternating sticking", "Landing on the crash"],
+  "tempo": {
+    "bpm": 96,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 s@0.35 R", "8 s@0.44 L", "8 s@0.54 R", "8 s@0.63 L", "8 s@0.72 R", "8 s@0.81 L", "8 s@0.91 R", "8 s@1.0 L"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Build",
+      "hairpins": [
+        {
+          "type": "<",
+          "from": 0,
+          "to": 7
+        }
+      ]
+    }
+  ]
+}

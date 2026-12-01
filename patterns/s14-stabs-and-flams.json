@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "stabs-and-flams",
+  "title": "Stabs & Flams",
+  "difficulty": 3,
+  "style": "Rock",
+  "description": "Two new ideas. The stab: crash and kick together with a rest after, so stop the cymbal with your hand to make it short. The flam: a quiet grace note just before the main stroke, which sounds thicker than a single hit.",
+  "focus": ["Short crash stabs", "Flams", "Sixteenth-to-tom fill"],
+  "tempo": {
+    "bpm": 100,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr>", "8 r", "4 r", "8 cr>", "8 r", "4 r"],
+      "feet": ["8 k", "8 r", "4 r", "8 k", "8 r", "4 r"],
+      "label": "Stabs",
+      "dynamic": "f"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "hands": ["16 s R", "16 s L", "16 s R", "16 s L", "8 t1 R", "8 t2 L", "4 s>:fl R", "4 r"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Fill"
+    }
+  ]
+}

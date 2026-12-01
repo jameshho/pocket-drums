@@ -4,8 +4,9 @@ import { loadRepository, levelOf } from './core/repo.js';
 import { AudioEngine } from './audio/engine.js';
 import { Transport } from './audio/transport.js';
 import { NotationRenderer } from './notation/renderer.js';
+import { renderLegend } from './notation/legend.js';
 import { MixerPanel } from './ui/mixer.js';
-import { renderSidebar, renderGrid, renderChips, starsHTML } from './ui/views.js';
+import { renderSidebar, renderGrid, renderChips, starsHTML, starText } from './ui/views.js';
 import { store } from './ui/store.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
@@ -76,10 +77,10 @@ function showLibrary() {
   $('mixBtn').setAttribute('aria-pressed', 'false');
   app.dataset.screen = 'library';
   current = null;
-  renderSidebar($('sideList'), repo.patterns, null);
+  renderSidebar($('sideList'), repo.chapters, null);
   const filter = store.get('levelFilter');
   renderChips($('levelChips'), filter, (id) => { store.set('levelFilter', id); showLibrary(); });
-  renderGrid($('grid'), repo.patterns, filter);
+  renderGrid($('grid'), repo.chapters, filter);
   document.title = 'Pocket — Drum Practice';
 }
 
@@ -89,16 +90,19 @@ function openPattern(p) {
   current = p;
   store.set('lastPattern', p.id);
   app.dataset.screen = 'practice';
-  renderSidebar($('sideList'), repo.patterns, p.id);
+  renderSidebar($('sideList'), repo.chapters, p.id);
   $('sideList').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
   $('pNum').textContent = String(p.number).padStart(2, '0');
   $('pTitle').textContent = p.title;
-  $('pStars').innerHTML = starsHTML(p.difficulty).replace(/^<span class="stars"[^>]*>|<\/span>$/g, '');
-  $('pBadge').innerHTML = `<svg><use href="#i-star"/></svg>${p.difficulty}`;
-  $('pBadge').setAttribute('aria-label', `Difficulty ${p.difficulty} of 10`);
+  $('pStars').outerHTML = starsHTML(p.difficulty).replace('class="stars"', 'class="stars" id="pStars"');
+  $('pBadge').innerHTML = `<svg><use href="#i-star"/></svg>${starText(p.difficulty)}`;
+  $('pBadge').setAttribute('aria-label', `${p.difficulty} of 10 stars`);
   $('pMeta').innerHTML = `<span class="lvl-name">${levelOf(p.difficulty).name} · </span>${escapeHTML(p.style)} · ${escapeHTML(p.timeSignature)}`;
   $('pMeta').title = `${levelOf(p.difficulty).name} · ${p.style} · ${p.timeSignature}`;
   $('pDesc').textContent = p.description || '';
+  renderFacts(p);
+  legendFor = null;
+  renderSongBar(p);
   document.title = `${p.title} — Pocket`;
   const idx = repo.patterns.indexOf(p);
   $('prevBtn').disabled = idx <= 0;
@@ -119,9 +123,48 @@ function openPattern(p) {
   updatePlayUI();
 }
 
+// Song drills: show which song the pattern comes from and link the play-along video.
+function renderSongBar(p) {
+  const bar = $('songBar');
+  bar.hidden = !p.song;
+  if (!p.song) return;
+  const s = p.song;
+  $('songTitle').innerHTML = `Part of <b>${escapeHTML(s.title)}</b> · ${escapeHTML(s.artist)}`;
+  $('songPart').textContent = [s.part, s.source && s.level ? `${s.source} ${s.level}` : s.source].filter(Boolean).join(' · ');
+  $('songLink').href = s.video;
+  $('songLink').title = `Watch ${s.title} on YouTube${s.source ? ` (${s.source})` : ''}`;
+  renderSongMap(s);
+}
+
+// Song map: the song's sections in order, each linking to that point in the video.
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function renderSongMap(s) {
+  const btn = $('songMapBtn'), panel = $('songMap');
+  const rows = s.map || [];
+  btn.hidden = !rows.length;
+  if (!rows.length) { panel.hidden = true; return; }
+  panel.innerHTML = `
+    <p class="sm-head">Play through the whole song with the video. Times jump to that part of the video. Section letters match the boxes in Drummate's score.</p>
+    <ol>${rows.map((r) => `
+      <li><a class="sm-t" href="${escapeHTML(s.video)}&amp;t=${Math.max(0, Math.floor(r.t) - 2)}s" target="_blank" rel="noopener">${clock(r.t)}</a>
+        <span class="sm-s">${escapeHTML(r.section)}${r.mark ? ` <i>${escapeHTML(r.mark)}</i>` : ''}</span>
+        <span class="sm-p">${escapeHTML(r.play)}</span></li>`).join('')}</ol>`;
+  const open = !!store.get('songMap');
+  panel.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.onclick = () => {
+    const next = panel.hidden;
+    panel.hidden = !next;
+    btn.setAttribute('aria-expanded', String(next));
+    store.set('songMap', next);
+    requestAnimationFrame(drawScore);
+  };
+}
+
 function drawScore() {
   if (!current?.model || !$('sheetWrap').offsetParent) return;
-  renderer.render(current.model, { counting: store.get('counting'), sticking: store.get('sticking') });
+  renderer.render(current.model, { counting: store.get('counting'), sticking: store.get('sticking'), size: store.get('notationSize') });
+  updateLegend();
   renderer.setLoop(transport.loop);
 }
 
@@ -135,6 +178,12 @@ function step(dir) {
 // ---------------- Controls ----------------
 function bindUI() {
   document.querySelectorAll('[data-action="menu"]').forEach((b) => (b.onclick = () => app.classList.add('drawer')));
+  document.querySelectorAll('[data-action="side"]').forEach((b) => (b.onclick = () => { store.set('sideCollapsed', !store.get('sideCollapsed')); applySettings(); }));
+  $('infoBtn').onclick = () => { store.set('showInfo', !store.get('showInfo')); applySettings(); };
+  $('legendClose').onclick = () => { store.set('legend', false); applySettings(); };
+  $('sizeDown').onclick = () => setNotationSize(store.get('notationSize') - 0.1);
+  $('sizeUp').onclick = () => setNotationSize(store.get('notationSize') + 0.1);
+  $('sizeVal').onclick = () => setNotationSize(1);
   $('sideClose').onclick = closeDrawer;
   $('scrim').onclick = closeDrawer;
   $('prevBtn').onclick = () => step(-1);
@@ -217,7 +266,55 @@ function holdRepeat(btn, fn) {
 
 function closeDrawer() { app.classList.remove('drawer'); }
 
+// Notation size: 70–160 % of the automatic size, persisted.
+const SIZE_MIN = 0.7, SIZE_MAX = 1.6;
+function setNotationSize(v) {
+  v = Math.round(Math.max(SIZE_MIN, Math.min(SIZE_MAX, v)) * 10) / 10;
+  if (v === store.get('notationSize')) return;
+  store.set('notationSize', v);
+  applySettings();
+  drawScore();
+}
+
+// About panel: description plus the facts that used to crowd the title bar.
+function renderFacts(p) {
+  const m = p.model;
+  const unit = m?.tempo.unit === 'q.' ? '♩.' : m?.tempo.unit === 'h' ? '𝅗𝅥' : m?.tempo.unit === '8' ? '♪' : '♩';
+  const facts = [levelOf(p.difficulty).name, p.style, p.timeSignature, m ? `${unit} = ${m.tempo.bpm}` : '', m ? `${m.measures.length} bars` : ''].filter(Boolean);
+  const focus = (p.focus || m?.focus || []).map((f) => `<span class="tag">${escapeHTML(f)}</span>`).join('');
+  $('pFacts').innerHTML = `<span>${facts.map(escapeHTML).join(' · ')}</span>${focus}`;
+  // Compound meters count the dotted quarter: say so next to the tempo.
+  $('bpmUnit').textContent = !m || m.tempo.unit === 'q' ? 'BPM' : `${unit} BPM`;
+  $('tempoVal').title = m && m.tempo.unit === 'q.' ? 'Beats are dotted quarters (three eighths). Tap to reset to the suggested tempo' : 'Tap to reset to the suggested tempo';
+}
+
+let legendFor = null;
+function updateLegend() {
+  const show = !!store.get('legend') && !!current?.model;
+  $('legend').hidden = !show;
+  if (!show || legendFor === current.id) return;
+  legendFor = current.id;
+  renderLegend($('legendGrid'), current.model, repo.drumMap, renderer, { counting: store.get('counting') });
+}
+
 function applySettings() {
+  const collapsed = !!store.get('sideCollapsed');
+  app.classList.toggle('side-collapsed', collapsed);
+  document.querySelectorAll('[data-action="side"]').forEach((b) => {
+    b.setAttribute('aria-expanded', String(!collapsed));
+    b.setAttribute('aria-label', collapsed ? 'Show sidebar' : 'Hide sidebar');
+    b.title = collapsed ? 'Show sidebar' : 'Hide sidebar';
+  });
+  const info = !!store.get('showInfo');
+  $('pInfo').hidden = !info;
+  $('infoBtn').setAttribute('aria-expanded', String(info));
+  $('infoBtn').setAttribute('aria-pressed', String(info));
+  const size = store.get('notationSize') || 1;
+  $('sizeVal').textContent = `${Math.round(size * 100)}%`;
+  $('sizeDown').disabled = size <= SIZE_MIN + 1e-9;
+  $('sizeUp').disabled = size >= SIZE_MAX - 1e-9;
+  legendFor = null;
+  updateLegend();
   transport.metronome = store.get('metronome');
   transport.countInBars = store.get('countIn');
   $('metroBtn').setAttribute('aria-pressed', String(transport.metronome));

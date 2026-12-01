@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "sixteen-slow",
+  "title": "Sixteen Slow",
+  "difficulty": 2,
+  "style": "Pop",
+  "description": "Sixteenth notes on the hi-hat with one hand, at a relaxed tempo. Keep the quarter notes strongest and let the in-between notes stay light so the hand doesn't tire.",
+  "focus": ["One-hand sixteenths", "Hi-hat dynamics", "Relaxed wrist"],
+  "tempo": {
+    "bpm": 66,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["16 cr", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "hands": ["16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42", "16 hh s", "16 hh@0.42", "16 hh@0.6", "16 hh@0.42"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"]
+    }
+  ]
+}

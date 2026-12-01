@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "half-moon",
+  "title": "Half Moon",
+  "difficulty": 1,
+  "style": "Half-Time Rock",
+  "description": "Half-time feel: the snare moves to beat 3, so the groove feels twice as slow and heavy at the same tempo. Count the eighth notes and let beat 3 hit hard.",
+  "focus": ["Half-time feel", "Snare on beat 3", "Space between notes"],
+  "tempo": {
+    "bpm": 72,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 r", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 r", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 r", "8 r", "8 k"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 s R", "8 s L"],
+      "feet": ["4 k", "8 r", "8 k", "4 r", "4 r"]
+    }
+  ]
+}

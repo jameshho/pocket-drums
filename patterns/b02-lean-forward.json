@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "lean-forward",
+  "title": "Lean Forward",
+  "difficulty": 1,
+  "style": "Pop Rock",
+  "description": "The kick moves to the 'and' of 2, right before the snare, which makes the groove lean forward. In the last bar the kick also anticipates the next bar on the 'and' of 4.",
+  "focus": ["Kick on the 'and' of 2", "Kick right before the snare", "Anticipating beat 1"],
+  "tempo": {
+    "bpm": 84,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "8 r", "8 k"]
+    }
+  ]
+}
