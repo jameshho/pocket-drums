@@ -9,7 +9,32 @@ song is in [song-research.md](song-research.md).
 
 ## 1. Read the score and time the recording
 
-<!-- capture-and-timing -->
+First check the video allows embedding:
+`https://www.youtube.com/oembed?url=<video url>&format=json` must return 200,
+or Play with song can't play it. Then read the score video with
+`tools/score-capture.js`:
+
+1. Open the video in the browser pane (`preview_start` with the watch URL),
+   paste the whole of `tools/score-capture.js` with `javascript_tool`, then run
+   `await sc.setup()`. If it reports an ad, `find("Skip")`, click it, and run
+   setup again.
+2. Time the downbeats: `sc.timeDownbeats(); await sc.wait(40)`, repeating
+   `await sc.wait(40)` until it returns (1–4 min). Check `odd` and `dropped`,
+   then copy `downbeats` into `.captures/<slug>/downbeats.json` (git-ignored).
+3. Read the score: `resize_window` to 1600x1000, then in one `browser_batch`
+   alternate `sc.show(next)` and a screenshot until `next` is null. Red numbers
+   are video bars; check one against a number printed on the score and rerun
+   with `{bar: N}` if they differ. Reset the viewport (preset "desktop") after.
+4. Fit the sync:
+   `python3 tools/fit-sync.py .captures/<slug>/downbeats.json --first <video bar of our bar 1>`.
+   Use `--from`/`--to` to leave out count-ins or bars after the drums stop.
+   Paste the printed `sync`; if the max residual is over 0.15 s it also prints
+   `points`: paste those too.
+
+Only page images go through screenshots; never read video frames one at a time.
+For odd layouts, `sc.findScore({box})` sets the score area,
+`sc.timeDownbeats({cursor: {hue, tol}})` the cursor colour, and `sc._` holds the
+internals to replace. The header of `score-capture.js` lists every call.
 
 ## 2. Write the song's two scripts
 

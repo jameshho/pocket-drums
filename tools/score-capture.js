@@ -1,16 +1,25 @@
 // Score capture and downbeat timing for drum-score videos on a YouTube watch page.
-// Paste the whole file into the browser's JavaScript tool on the watch page; it
-// defines window.sc. Long calls run in the background: start one, then poll with
-// `await sc.wait()` (returns the result, or progress after 25 s).
+// See docs/adding-a-song.md. Paste the whole file into the browser pane's JavaScript tool
+// on the watch page; it defines window.sc. The pane can't save files or reach the local
+// server from YouTube, so pages stay in memory: sc.show() draws them for a screenshot, and
+// results come back as JSON to paste into .captures/<slug>/.
 //
-//   await sc.setup()                      skip/wait out ads, 1080p (or best), pause
-//   await sc.findScore()                  score box + staves + barlines (sc.box = {...} overrides)
-//   sc.timeDownbeats({start, end, bar})   cursor-timed downbeats [[videoBar, s], ...] + pages
-//   sc.captureAll({start, end})           distinct score pages only (cheaper, no timing)
-//   sc.show(i, n)                         draw pages i..i+n-1 over the page for a screenshot
-//   sc.hide()                             remove the overlay
-//   await sc.frame(t) / sc.crop(c, box)   1080p frame canvas / region of it
-//   sc.load(id)                           open another video in the same page (keeps sc)
+//   await sc.setup()          wait out ads (a JS click can't skip one: find("Skip") and click
+//                             it, then call again), 1080p, pause, hide captions and controls
+//   await sc.findScore()      score box, staves and barlines; or findScore({t}) / ({box})
+//   sc.timeDownbeats({start, end, bar, step, cursor})      background job, then sc.wait()
+//                             -> {downbeats: '[[videoBar, s], ...]', odd, dropped, pages}
+//                             bar: video bar the cursor is in at `start` (default 1)
+//                             cursor: {hue, tol} if the auto-detected colour is wrong
+//   sc.captureAll({start, end, step})   pages only, no cursor needed; then sc.wait()
+//   await sc.wait(sec = 25)   result of the running job, or its progress (keep sec <= 40)
+//   sc.stop()                 stop the running job
+//   sc.show(i, {n, x0, x1})   draw pages i.. over the page (as many as fit, bar numbers in
+//                             red); take one screenshot per call. x0/x1 crop (zoom) 0..1
+//   sc.hide(), sc.index()     remove the overlay; pages, times and staff/barline geometry
+//   await sc.frame(t), sc.crop(canvas, box)   a 1920x1080 frame canvas, or part of one
+//   await sc.load(id)         open another video in the same page, keeping sc
+//   sc._                      internals (classify, staves, cursorIn ...) to replace for odd layouts
 (() => {
   const W = 1920, H = 1080, CELL = 8, PAGE_DIFF = 0.4;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -402,7 +411,7 @@
   });
   I.index = function () {
     return { box: sc.box, pages: sc.pages.map(p => ({ i: p.i, t: r3(p.t), ...(p.same != null ? { same: p.same } : {}),
-      staves: p.staves.map(sv) })), note: 'pages with "same" repeat an earlier page; sc.show(i, n) to view' };
+      staves: p.staves.map(sv) })), note: 'pages with "same" repeat an earlier page; sc.show(i) to view' };
   }
 
   sc.timeDownbeats = (o = {}) => I.bg('timeDownbeats', async j => {
@@ -475,34 +484,39 @@
 
   // ---- viewing --------------------------------------------------------------------------
   sc.hide = () => document.getElementById('sc-overlay')?.remove();
-  sc.show = (i = 0, n = 1, { all = false } = {}) => {
+  // Draw score pages from page i down the viewport, as many as fit (at most n), each labelled
+  // with its index and first-seen time, and with video bar numbers in red once
+  // timeDownbeats has run. x0/x1 crop each page to that fraction of its width (to zoom in).
+  // Repeats of earlier pages are skipped unless all is set. Then take one screenshot.
+  sc.show = (i = 0, { n = 99, x0 = 0, x1 = 1, all = false } = {}) => {
     sc.hide();
-    const list = sc.pages.filter(p => all || p.same == null || p.i === i).filter(p => p.i >= i).slice(0, n);
+    const list = sc.pages.filter(p => p.i >= i && (all || p.same == null || p.i === i));
     if (!list.length) return 'no pages';
-    const vw = innerWidth, gap = 22;
+    const vw = innerWidth, gap = 22, shown = [];
     const ov = Object.assign(document.createElement('div'), { id: 'sc-overlay' });
     Object.assign(ov.style, { position: 'fixed', inset: 0, background: '#fff', zIndex: 2147483647, overflow: 'hidden' });
     let y = 0;
     for (const p of list) {
-      const k = vw / p.img.width, c = mk(vw, Math.round(p.img.height * k) + gap), g = c.getContext('2d');
+      const sx = x0 * p.img.width, sw = (x1 - x0) * p.img.width, k = vw / sw;
+      const c = mk(vw, Math.round(p.img.height * k) + gap), g = c.getContext('2d');
+      if (shown.length >= n || (shown.length && y + c.height > innerHeight)) break;
       g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-      g.drawImage(p.img, 0, gap, c.width, c.height - gap);
+      g.drawImage(p.img, sx, 0, sw, p.img.height, 0, gap, vw, c.height - gap);
       g.fillStyle = '#000'; g.font = 'bold 16px sans-serif';
       g.fillText(`page ${p.i}  t=${p.t.toFixed(2)}s${p.same != null ? `  (= page ${p.same})` : ''}`, 4, 16);
-      g.fillStyle = '#d00'; g.font = 'bold 15px sans-serif';
-      const kk = k * p.img.k;
-      for (const e of sc.events) {   // video bar numbers above each bar the cursor reached
+      g.fillStyle = '#d00'; g.font = 'bold 18px sans-serif';
+      for (const e of sc.events) {   // video bar numbers at the start of each bar the cursor reached
         const [pi, si, bi] = e.key.split('.').map(Number);
         if (pi !== p.i) continue;
-        const s = p.staves[si];
-        g.fillText(String(e.bar), s.bounds[bi] * kk + 3, gap + (s.top - 1.2 * s.gap) * kk);
+        const st = p.staves[si];
+        g.fillText(String(e.bar), (st.bounds[bi] * p.img.k - sx) * k + 3, gap + (st.top - 1.2 * st.gap) * p.img.k * k);
       }
       Object.assign(c.style, { display: 'block', position: 'absolute', left: 0, top: y + 'px' });
-      ov.appendChild(c); y += c.height;
-      if (y > innerHeight) break;
+      ov.appendChild(c); y += c.height; shown.push(p.i);
     }
     document.body.appendChild(ov);
-    return { shown: list.map(p => p.i), fits: y <= innerHeight, next: list[list.length - 1].i + 1 < sc.pages.length ? list[list.length - 1].i + 1 : null };
+    const rest = list.slice(shown.length);
+    return { shown, next: rest.length ? rest[0].i : null };
   };
   sc.index = I.index;
   sc._ = I;
