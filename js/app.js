@@ -49,7 +49,7 @@ async function boot() {
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
   bindUI();
   bindLibrary();
-  bindSections();
+  bindParts();
   bindProgress();
   applySettings();
   setView(store.get('view') || 'score');
@@ -99,7 +99,7 @@ function markPracticed(id) {
 }
 
 // ---------------- Routing ----------------
-// #/ home · #/patterns · #/songs · #/paths · #/c/<chapter id>[/<section>] · #/mine · #/p/<id>
+// #/ home · #/patterns · #/songs · #/course · #/c/<chapter id>[/<section>] · #/mine · #/p/<id>
 function route() {
   preview.stop(); // opening a pattern or re-showing the library ends any card preview
   closeDrawer();
@@ -114,10 +114,14 @@ function route() {
     const ch = repo.chapters.find((x) => x.id === decodeURIComponent(c[1]));
     if (ch) return showLibrary('chapter', ch, c[2]);
   }
-  const s = /^#\/(patterns|songs|paths|mine)(?:\/(.+))?$/.exec(h);
-  // Old #/paths/<unit> links open that chapter's overview.
-  const old = s?.[1] === 'paths' && s[2] && repo.chapters.find((x) => x.id === decodeURIComponent(s[2]));
-  if (old) return showLibrary('chapter', old);
+  // Old links: #/paths was the Course page and #/paths/<chapter id> a chapter's overview.
+  const old = /^#\/paths(?:\/(.+))?$/.exec(h);
+  if (old) {
+    const ch = old[1] && repo.chapters.find((x) => x.id === decodeURIComponent(old[1]));
+    location.replace(ch ? `#/c/${encodeURIComponent(ch.id)}` : '#/course'); // routes again on hashchange
+    return;
+  }
+  const s = /^#\/(patterns|songs|course|mine)(?:\/.*)?$/.exec(h);
   showLibrary(s ? s[1] : 'home');
 }
 
@@ -169,16 +173,16 @@ function renderResults() {
 }
 
 function renderNavs() {
-  renderNav($('nav'), current ? null : section === 'chapter' ? 'paths' : section, {
-    patterns: repo.patterns.filter((p) => !p.song).length, songs: repo.songs.length, paths: repo.chapters.length,
+  renderNav($('nav'), current ? null : section === 'chapter' ? 'course' : section, {
+    patterns: repo.patterns.filter((p) => !p.song).length, songs: repo.songs.length, course: repo.chapters.length,
     mine: repo.mine.patterns.length || null,
   });
   if (current) {
-    renderSideList($('sideList'), navList?.title || '', navItems(), current.id);
+    renderSideList($('sideList'), navList?.title || '', navItems(), current.id, { grouped: true });
     $('sideList').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
   } else if (section === 'chapter') {
     const c = repo.chapters.find((x) => x.id === chapterId);
-    renderSideList($('sideList'), c ? `${c.number} · ${c.title}` : '', c?.patterns || [], null);
+    renderSideList($('sideList'), c ? `${c.number} · ${c.title}` : '', c?.patterns || [], null, { grouped: true });
   } else {
     // In the library the sidebar keeps favorites at hand.
     const favs = [...favorites()].map(findPattern).filter(Boolean);
@@ -224,7 +228,7 @@ function openPattern(p) {
   visualsDirty = true;
   transport.setLoop({ enabled: store.get('loop'), start: 0, end: p.model.measures.length - 1 });
   setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
-  renderSections(p);
+  renderParts(p);
   showTempoRef();
   drawScore();
   updateLoopUI();
@@ -293,7 +297,7 @@ function renderContext(p) {
   };
   updateCtx();
 }
-const updateCtx = () => { $('ctx').hidden = $('sections').hidden && $('songPlayBtn').hidden; };
+const updateCtx = () => { $('ctx').hidden = $('parts').hidden && $('songPlayBtn').hidden; };
 
 // Redrawing (new size, counting on/off…) keeps the reader's place in the score.
 function drawScore() {
@@ -729,7 +733,7 @@ function updateLoopUI() {
   $('loopBtn').title = 'Loop (L) — tap or drag across bars in the score to choose, × to play all';
   $('loopClear').hidden = all;
   renderer.setLoop(transport.loop);
-  markSections();
+  markParts();
   drawProgress();
 }
 
@@ -744,11 +748,11 @@ function showLoopHint() {
 }
 function hideLoopHint() { clearTimeout(hintTimer); $('loopHint').hidden = true; }
 
-// ---------------- Song sections ----------------
-// "Full song" plays everything; each labelled section is practised on its own:
-// tap a section to loop it from its first bar, tap it again to go back to the full song.
-let sections = [];
-function sectionsOf(model) {
+// ---------------- Song parts ----------------
+// "Full song" plays everything; each labelled part (Intro, Verse, Chorus…) is practised on its own:
+// tap a part to loop it from its first bar, tap it again to go back to the full song.
+let parts = [];
+function partsOf(model) {
   const out = [];
   for (const m of model.measures) {
     if (!m.label) continue;
@@ -761,28 +765,28 @@ function sectionsOf(model) {
   return out.length >= 3 ? out : [];
 }
 
-function renderSections(p) {
-  const row = $('sections');
-  sections = p.model ? sectionsOf(p.model) : [];
-  row.hidden = !sections.length;
+function renderParts(p) {
+  const row = $('parts');
+  parts = p.model ? partsOf(p.model) : [];
+  row.hidden = !parts.length;
   updateCtx();
-  row.innerHTML = !sections.length ? '' : `<button class="chip sec-chip sec-all" data-k="all" title="Play every bar">${p.song ? 'Full song' : 'All bars'}</button>`
-    + sections.map((s, k) => `<button class="chip sec-chip" data-k="${k}" title="Practise ${escapeHTML(s.label)}: loop bars ${s.start + 1}–${s.end + 1}">${escapeHTML(s.label)}</button>`).join('');
+  row.innerHTML = !parts.length ? '' : `<button class="chip part-chip part-all" data-k="all" title="Play every bar">${p.song ? 'Full song' : 'All bars'}</button>`
+    + parts.map((s, k) => `<button class="chip part-chip" data-k="${k}" title="Practise ${escapeHTML(s.label)}: loop bars ${s.start + 1}–${s.end + 1}">${escapeHTML(s.label)}</button>`).join('');
   row.scrollLeft = 0;
-  activeSection = -2;
-  markSections();
+  activePart = -2;
+  markParts();
 }
 
-function bindSections() {
-  const row = $('sections');
+function bindParts() {
+  const row = $('parts');
   row.addEventListener('click', (e) => {
-    const b = e.target.closest('.sec-chip');
+    const b = e.target.closest('.part-chip');
     if (!b) return;
     hideLoopHint();
     if (b.dataset.k === 'all') { playWhole(); return; }
     const k = Number(b.dataset.k);
-    if (isLoopedSection(k)) playWhole();
-    else loopSection(k);
+    if (isLoopedPart(k)) playWhole();
+    else loopPart(k);
   });
   row.addEventListener('scroll', () => fadeRow(row));
   new ResizeObserver(() => fadeRow(row)).observe(row);
@@ -793,13 +797,13 @@ function fadeRow(row) {
   row.classList.toggle('fade-r', row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
 }
 
-const isLoopedSection = (k) => {
+const isLoopedPart = (k) => {
   const { start, end, enabled } = transport.loop;
-  return enabled && sections[k] && start === sections[k].start && end === sections[k].end;
+  return enabled && parts[k] && start === parts[k].start && end === parts[k].end;
 };
 
-function loopSection(k) {
-  const s = sections[k];
+function loopPart(k) {
+  const s = parts[k];
   store.set('loop', true);
   transport.setLoop({ enabled: true, start: s.start, end: s.end });
   updateLoopUI();
@@ -811,20 +815,20 @@ function playWhole() {
   if (!isPlaying()) jumpTo(0);
 }
 
-// Mark the section that is playing (or where playback will start), and which one is looped.
-let activeSection = -2;
-function markSections() {
-  if (!sections.length || !current?.model) return; // also runs while switching patterns
-  const row = $('sections');
+// Mark the part that is playing (or where playback will start), and which one is looped.
+let activePart = -2;
+function markParts() {
+  if (!parts.length || !current?.model) return; // also runs while switching patterns
+  const row = $('parts');
   const pos = transport.playing ? transport.position().tick : (transport.pausedPos ?? transport.region().start);
   const bar = pos == null ? -1 : barOf(pos).index;
-  const k = sections.findIndex((s) => bar >= s.start && bar <= s.end);
+  const k = parts.findIndex((s) => bar >= s.start && bar <= s.end);
   const { start, end } = transport.loop;
-  row.querySelector('.sec-all')?.setAttribute('aria-pressed', String(start === 0 && end === barCount() - 1));
-  const chips = row.querySelectorAll('.sec-chip:not(.sec-all)');
-  chips.forEach((b, j) => b.setAttribute('aria-pressed', String(isLoopedSection(j))));
-  if (k === activeSection) return;
-  activeSection = k;
+  row.querySelector('.part-all')?.setAttribute('aria-pressed', String(start === 0 && end === barCount() - 1));
+  const chips = row.querySelectorAll('.part-chip:not(.part-all)');
+  chips.forEach((b, j) => b.setAttribute('aria-pressed', String(isLoopedPart(j))));
+  if (k === activePart) return;
+  activePart = k;
   chips.forEach((b, j) => b.classList.toggle('now', j === k));
   const b = chips[k];
   if (b && row.scrollWidth > row.clientWidth) {
@@ -860,7 +864,7 @@ function updatePlayUI() {
     renderer.highlight(pos.tick);
     drawProgress(pos.tick);
   }
-  markSections();
+  markParts();
   updateWakeLock();
 }
 
@@ -935,7 +939,7 @@ function frame() {
     if (m && m.index !== lastMeasure) {
       lastMeasure = m.index;
       autoScroll(m.index);
-      markSections();
+      markParts();
     }
   }
 }

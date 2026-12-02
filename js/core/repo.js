@@ -6,7 +6,7 @@
 // The same pattern objects are then organised three ways, never copied:
 //   patterns: lessons without a song, grouped by data/catalog.json categories
 //   songs:    one entry per song (its full score plus its lessons)
-//   chapters: the course units, in index.json order (grouped into index.json's parts)
+//   chapters: the course chapters, in index.json order (grouped into index.json's parts)
 
 import { compilePattern } from './pattern.js';
 import { readMyScores } from './my-scores.js';
@@ -101,7 +101,7 @@ export async function loadRepository() {
 
 const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^\w\u3400-\u9fff]+/g, '-').replace(/^-|-$/g, '');
 
-/** One entry per song: its full score (if any) first, then its lessons in path order. */
+/** One entry per song: its full score (if any) first, then its lessons in course order. */
 function songsOf(patterns, catalog) {
   const by = new Map();
   for (const p of patterns) {

@@ -1,5 +1,5 @@
-// Library rendering: navigation, the Home / Patterns / Songs / Paths / My Scores
-// pages (Paths is the course), and the shared pieces they are built from (cards, rows, the difficulty
+// Library rendering: navigation, the Home / Patterns / Songs / Course / My Scores
+// pages, and the shared pieces they are built from (cards, rows, the difficulty
 // indicator). Every page shows the same pattern objects; nothing is copied.
 
 import { LEVELS, levelOf } from '../core/repo.js';
@@ -37,7 +37,7 @@ export const SECTIONS = [
   { id: 'home', title: 'Home', icon: 'i-home' },
   { id: 'patterns', title: 'Patterns', icon: 'i-score' },
   { id: 'songs', title: 'Songs', icon: 'i-note' },
-  { id: 'paths', title: 'Course', icon: 'i-path' },
+  { id: 'course', title: 'Course', icon: 'i-path' },
   { id: 'mine', title: 'My Scores', icon: 'i-folder' },
 ];
 
@@ -48,14 +48,40 @@ export function renderNav(el, active, counts) {
     </a>`).join('');
 }
 
-/** The list beside the practice screen: the lessons around the open one. */
-export function renderSideList(el, title, items, currentId) {
-  el.innerHTML = !items.length ? '' : `<h3>${esc(title)}</h3>` + items.map((p) => sideItem(p, currentId)).join('');
+/**
+ * The list beside the practice screen: the lessons around the open one. With `grouped`, a
+ * chapter's patterns are shown under their sections ("2.2 Kick variations", then
+ * "2.2a", "2.2b"); a section of one pattern with the section's name is just that pattern.
+ */
+export function renderSideList(el, title, items, currentId, { grouped = false } = {}) {
+  if (!items.length) { el.innerHTML = ''; return; }
+  const chapter = items[0].chapterRef;
+  const bySection = grouped && !!chapter && items.every((p) => p.chapterRef === chapter && p.sectionRef);
+  let body = '';
+  if (!bySection) body = items.map((p) => sideItem(p, currentId)).join('');
+  else {
+    const groups = [];
+    for (const p of items) {
+      const last = groups[groups.length - 1];
+      if (last && last.sec === p.sectionRef) last.list.push(p);
+      else groups.push({ sec: p.sectionRef, list: [p] });
+    }
+    body = groups.map(({ sec, list }) => {
+      const song = songOf(sec);
+      const head = song ? song.title : sec.title;
+      if (!song && list.length === 1 && list[0].title === head) return sideItem(list[0], currentId);
+      return `<div class="side-sec${song ? ' is-song' : ''}" role="group" aria-label="${esc(`${secNum(sec)} ${head}`)}">`
+        + `<h4><span class="n">${secNum(sec)}</span><span class="t">${esc(head)}</span></h4>`
+        + list.map((p) => sideItem(p, currentId, list.length === 1)).join('') + '</div>';
+    }).join('');
+  }
+  el.innerHTML = `<h3>${esc(title)}</h3>${body}`;
 }
 
-function sideItem(p, currentId) {
-  return `<a class="side-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}>
-    <span class="n">${numText(p)}</span><span class="t">${esc(p.title)}</span>
+// `under`: the only pattern under its section's heading, which already shows the number.
+function sideItem(p, currentId, under = false) {
+  return `<a class="side-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}${under ? ` aria-label="${esc(`${numText(p)} ${p.title}`)}"` : ''}>
+    <span class="n">${under ? '' : numText(p)}</span><span class="t">${esc(p.title)}</span>
   </a>`;
 }
 
@@ -90,7 +116,7 @@ export function songCard(s, ctx) {
   </div>`;
 }
 
-/** A compact row, for paths and recent lists. */
+/** A compact row, for the course and recent lists. */
 export function rowHTML(p, ctx, { num = true } = {}) {
   const sub = p.song ? `${p.song.title} · ${p.song.artist}` : p.mine ? 'My score' : ctx.catTitle(p.category);
   return `<a class="row-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" data-open="${esc(p.id)}">
@@ -107,19 +133,22 @@ const inLevel = (d, level) => !level || level === 'all' || levelOf(d).name === l
 const byName = (a, b) => a.title.localeCompare(b.title);
 
 const PATTERN_SORTS = [
-  ['path', 'Course order'], ['level-asc', 'Easiest first'], ['level-desc', 'Hardest first'], ['tempo', 'Tempo'], ['name', 'Name'],
+  ['course', 'Course order'], ['level-asc', 'Easiest first'], ['level-desc', 'Hardest first'], ['tempo', 'Tempo'], ['name', 'Name'],
 ];
 const SONG_GROUPS = [['genre', 'Genre'], ['artist', 'Artist'], ['level', 'Difficulty'], ['tempo', 'Tempo'], ['name', 'A–Z']];
-const PATH_SORTS = [['path', 'Course order'], ['level-asc', 'Easiest first'], ['name', 'Name']];
+const COURSE_SORTS = [['course', 'Course order'], ['level-asc', 'Easiest first'], ['name', 'Name']];
 const SORTERS = {
-  path: (a, b) => a.number - b.number,
+  course: (a, b) => a.number - b.number,
   'level-asc': (a, b) => a.difficulty - b.difficulty || a.number - b.number,
   'level-desc': (a, b) => b.difficulty - a.difficulty || a.number - b.number,
   tempo: (a, b) => (a.tempo?.bpm ?? 0) - (b.tempo?.bpm ?? 0) || byName(a, b),
   name: byName,
 };
 
-const select = (k, label, opts, val) => `<label class="sel"><span>${label}</span><select data-k="${k}">${opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+const select = (k, label, opts, val) => `<label class="sel sel-${k}"><span>${label}</span><select data-k="${k}">${opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+/** Chapters that have patterns of their own (not only songs), for the Patterns page's Chapter filter. */
+const patternChapters = (repo) => repo.chapters.filter((c) => c.patterns.some((p) => !p.song));
+const chapterSelect = (val, repo) => select('chapter', 'Chapter', [['all', 'All chapters'], ...patternChapters(repo).map((c) => [esc(c.id), `${c.number} · ${esc(c.title)}`])], val || 'all');
 const levelSelect = (val) => select('level', 'Level', [['all', 'All levels'], ...LEVELS.map((l) => [l.name, `${l.name} (${l.min}–${l.max})`])], val || 'all');
 const chips = (k, opts, val) => `<div class="chips" role="group" data-k="${k}">${opts.map(([v, t]) => `<button class="chip" data-v="${esc(v)}" aria-pressed="${v === val}">${esc(t)}</button>`).join('')}</div>`;
 
@@ -129,7 +158,7 @@ export function toolsHTML(section, st, repo) {
   if (section === 'patterns') {
     return search('Search patterns, techniques, styles')
       + chips('cat', [['all', 'All'], ...repo.categories.map((c) => [c.id, c.title])], st.cat || 'all')
-      + `<div class="selects">${levelSelect(st.level)}${select('sort', 'Sort', PATTERN_SORTS, st.sort || 'path')}</div>`;
+      + `<div class="selects">${chapterSelect(st.chapter, repo)}${levelSelect(st.level)}${select('sort', 'Sort', PATTERN_SORTS, st.sort || 'course')}</div>`;
   }
   if (section === 'songs') {
     const genres = [...new Set(repo.songs.map((s) => s.genre))].sort();
@@ -137,10 +166,10 @@ export function toolsHTML(section, st, repo) {
       + chips('genre', [['all', 'All genres'], ...genres.map((g) => [g, g])], st.genre || 'all')
       + `<div class="selects">${levelSelect(st.level)}${select('group', 'Group by', SONG_GROUPS, st.group || 'genre')}</div>`;
   }
-  if (section === 'paths') {
+  if (section === 'course') {
     return search('Search the course')
       + chips('type', [['all', 'Everything'], ['pattern', 'Lessons'], ['song', 'Songs']], st.type || 'all')
-      + `<div class="selects">${levelSelect(st.level)}${select('sort', 'Sort', PATH_SORTS, st.sort || 'path')}</div>`;
+      + `<div class="selects">${levelSelect(st.level)}${select('sort', 'Sort', COURSE_SORTS, st.sort || 'course')}</div>`;
   }
   if (section === 'mine') return search('Search my scores');
   return '';
@@ -164,9 +193,18 @@ export function renderPage(el, section, st, repo, ctx) {
   } else if (section === 'patterns') {
     let list = repo.patterns.filter((p) => !p.song && inLevel(p.difficulty, st.level) && matches(hay(p, ctx), st.q));
     if (st.cat && st.cat !== 'all') list = list.filter((p) => p.category === st.cat);
-    list.sort(SORTERS[st.sort] || SORTERS.path);
-    if (!list.length) html = empty('No patterns match. Try another search or level.');
-    else if ((st.cat || 'all') === 'all' && (st.sort || 'path') === 'path') {
+    const ch = st.chapter && st.chapter !== 'all' ? repo.chapters.find((c) => c.id === st.chapter) : null;
+    if (ch) list = list.filter((p) => p.chapterRef === ch);
+    const courseOrder = (st.sort || 'course') === 'course';
+    list.sort(SORTERS[st.sort] || SORTERS.course);
+    if (!list.length) html = empty('No patterns match. Try another search, chapter or level.');
+    else if (ch && courseOrder) {
+      // One chapter in course order: its sections, in order.
+      html = `<p class="lead">${esc(ch.intro)}</p>` + ch.sections.map((sec) => {
+        const inSec = list.filter((p) => p.sectionRef === sec);
+        return inSec.length ? group(`${secNum(sec)} ${sec.title}`, '', cards(take(inSec).map((p) => patternCard(p, ctx)).join(''))) : '';
+      }).join('');
+    } else if ((st.cat || 'all') === 'all' && courseOrder) {
       html = repo.categories.map((c) => {
         const inCat = list.filter((p) => p.category === c.id);
         const inGroup = { ...ctx, inCategory: true };
@@ -204,8 +242,8 @@ export function renderPage(el, section, st, repo, ctx) {
         const body = cards(songs.map((s) => songCard(s, { ...ctx, byGenre: g === 'genre' })).join(''));
         return k ? group(k, '', body) : body;
       }).join('');
-  } else if (section === 'paths') {
-    const sort = SORTERS[st.sort] || SORTERS.path;
+  } else if (section === 'course') {
+    const sort = SORTERS[st.sort] || SORTERS.course;
     const filtered = !!st.q || (st.level && st.level !== 'all') || (st.type && st.type !== 'all');
     let lastPart = null;
     html = repo.chapters.map((c) => {
@@ -215,7 +253,7 @@ export function renderPage(el, section, st, repo, ctx) {
       const part = repo.parts.find((x) => x.id === c.part);
       const partHead = part && part !== lastPart ? `<header class="part-head"><h2>${esc(part.title)}</h2><span class="part-lv">${esc(part.level || '')}</span><p>${esc(part.intro || '')}</p></header>` : '';
       lastPart = part || lastPart;
-      return partHead + unitHTML(c, take(list), ctx, filtered || (st.sort && st.sort !== 'path'));
+      return partHead + chapterHTML(c, take(list), ctx, filtered || (st.sort && st.sort !== 'course'));
     }).join('') || empty('Nothing in the course matches.');
     if (html && !filtered) html = outlineHTML(repo) + html;
   } else if (section === 'mine') {
@@ -232,7 +270,7 @@ export function renderPage(el, section, st, repo, ctx) {
  * place in the chapter overview). While searching, filtering or sorting, the matching
  * patterns are listed instead.
  */
-function unitHTML(c, list, ctx, flat) {
+function chapterHTML(c, list, ctx, flat) {
   const skills = c.skills.length ? ` · ${c.skills.map(esc).join(' · ')}` : '';
   const rows = flat ? list.map((p) => rowHTML(p, ctx)).join('') : c.sections.map((sec) => {
     const song = songOf(sec);
@@ -244,16 +282,16 @@ function unitHTML(c, list, ctx, flat) {
       ${diffHTML(top)}
     </a>`;
   }).join('');
-  return `<section class="group path" id="path-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Chapter ${c.number}${skills}</span><h2><a class="u-link" href="#/c/${esc(c.id)}">${esc(c.title)}<svg><use href="#i-next"/></svg></a></h2><p>${esc(c.intro)}</p></header><div class="rows">${rows}</div></section>`;
+  return `<section class="group chapter-group" id="chapter-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Chapter ${c.number}${skills}</span><h2><a class="u-link" href="#/c/${esc(c.id)}">${esc(c.title)}<svg><use href="#i-next"/></svg></a></h2><p>${esc(c.intro)}</p></header><div class="rows">${rows}</div></section>`;
 }
 
 /** The course at a glance: every chapter under its part. Each opens its overview. */
 function outlineHTML(repo) {
   const parts = repo.parts.length ? repo.parts : [{ id: null, title: 'Chapters' }];
   return `<nav class="outline" aria-label="Course outline">${parts.map((part) => {
-    const units = repo.chapters.filter((c) => (part.id ? c.part === part.id : true));
-    if (!units.length) return '';
-    return `<div class="ol-part"><h3>${esc(part.title)}</h3><ol>${units.map((c) => `<li><a href="#/c/${esc(c.id)}"><span class="ol-n">${c.number}</span><span class="ol-t">${esc(c.title)}</span><span class="ol-p">${c.sections.length}</span></a></li>`).join('')}</ol></div>`;
+    const chapters = repo.chapters.filter((c) => (part.id ? c.part === part.id : true));
+    if (!chapters.length) return '';
+    return `<div class="ol-part"><h3>${esc(part.title)}</h3><ol>${chapters.map((c) => `<li><a href="#/c/${esc(c.id)}"><span class="ol-n">${c.number}</span><span class="ol-t">${esc(c.title)}</span><span class="ol-p">${c.sections.length}</span></a></li>`).join('')}</ol></div>`;
   }).join('')}</nav>`;
 }
 
@@ -329,7 +367,7 @@ function homeHTML(repo, ctx, take) {
   html += `<section class="group"><header class="g-head"><h2>Browse</h2></header><div class="tiles">
     <a class="tile" href="#/patterns"><svg><use href="#i-score"/></svg><b>Patterns</b><small>${repo.patterns.filter((p) => !p.song).length} grooves, fills, rudiments and techniques</small></a>
     <a class="tile" href="#/songs"><svg><use href="#i-note"/></svg><b>Songs</b><small>${repo.songs.length} songs with full scores and section lessons</small></a>
-    <a class="tile" href="#/paths"><svg><use href="#i-path"/></svg><b>Course</b><small>${repo.chapters.length} chapters from your first count to odd meters, each with a goal, a teacher's note and a song to play</small></a>
+    <a class="tile" href="#/course"><svg><use href="#i-path"/></svg><b>Course</b><small>${repo.chapters.length} chapters from your first count to odd meters, each with a goal, a teacher's note and a song to play</small></a>
   </div></section>`;
   return html;
 }
