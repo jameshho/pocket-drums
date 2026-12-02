@@ -131,7 +131,7 @@ writes each groove on a beat grid. The course now spreads them over its chapters
 (see below); the list is the order they were written in:
 
 1. One extra kick on the 'and' of 3.
-2. A kick right before the snare.
+2. A kick right after the snare.
 3. Quarter-note hi-hat.
 4. Four on the floor.
 5. Quarter-note fill.

@@ -4,7 +4,7 @@
   "title": "Encore",
   "difficulty": 2,
   "style": "Song Form",
-  "description": "An eight-bar song with a hi-hat verse, a fill into a ride chorus with open hi-hat lifts, and a sixteenth-note snare fill back to the top. It uses most of what you've learned so far.",
+  "description": "An eight-bar song with a hi-hat verse, an open hi-hat at the end of bar 3, a fill into a ride chorus, and a sixteenth-note snare fill back to the top. It uses most of what you've learned so far.",
   "focus": ["Song form", "Fills as transitions", "Hi-hat to ride"],
   "tempo": {
     "bpm": 100,

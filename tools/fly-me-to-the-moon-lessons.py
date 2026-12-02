@@ -36,7 +36,7 @@ LESSONS = [
          bars=[(61, 'Snare doubles'), (62, 'Double, then snare triplet'), (63, 'Crash quarter-note triplets'), (66, 'Triplet fill with kick')],
          focus=['Triplet-sixteenth doubles on the snare', 'Quarter-note triplets', 'Hands and kick inside a triplet'],
          part='The last "In other words": fills and crash triplets',
-         description="The last chorus fills in the swing. Bar 1: ride + kick on 1 with a snare double on its last third, snare on 2, ride + kick on the 'and', a snare on the 'and' of 3, then ride + snare and ride + kick. Bar 2 ends with the double on 3 and a snare triplet on 4. Bar 3 is crash + snare in quarter-note triplets: three even hits across two beats. Bar 4 is a triplet fill: snare + floor tom on the first and last third of each beat with the kick in the middle."),
+         description="The last chorus fills in the swing. Bar 1: ride + kick on 1 with a snare double on its last third, snare on 2, ride + kick on the 'and', a snare on the 'and' of 3, then ride + snare and ride + kick. Bar 2 ends with the double on 3 and a snare triplet on 4. Bar 3 is crash + snare in quarter-note triplets: three even hits across two beats. Bar 4 is a triplet fill: after ride + kick on 1, snare + floor tom on the first and last third of beats 2 to 4 with the kick in the middle."),
 ]
 
 

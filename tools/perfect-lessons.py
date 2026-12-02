@@ -29,7 +29,7 @@ LESSONS = [
          bars=[(30, 'Snare + open hi-hat fill'), (34, 'Crash, flam, toms'), (38, 'Flam on the high tom'), (42, 'Sixteenths inside the fill')],
          focus=['Flams on the snare and toms', 'Kick on the last eighth of beat 3', 'Two sixteenths inside a triplet eighth'],
          part='The fills in the second pre-chorus and chorus',
-         description="Each bar starts with two beats of the snare groove and fills beats 3 and 4. Bar 1 puts a snare between the hi-hats on 3, then opens the hi-hat with the snare on 4 before the high and mid tom. Bar 2: crash and kick on 3, a kick on its last eighth, then a flam on the snare and the high and mid tom. Bar 3 moves the flam to the high tom on 4, and bar 4 plays it on the second eighth of 3, then snare and high tom as two sixteenths on 4 before the mid and floor tom."),
+         description="Each bar starts with two beats of the snare groove and fills beats 3 and 4. Bar 1 puts a snare with the hi-hat on the second eighth of 3, then opens the hi-hat with the snare on 4 before the high and mid tom. Bar 2: crash and kick on 3, a kick on its last eighth, then a flam on the snare and the high and mid tom. Bar 3 moves the flam to the high tom on 4, and bar 4 plays it on the second eighth of 3, then snare and high tom as two sixteenths on 4 before the mid and floor tom."),
     dict(file='s33d-perfect-last-chorus.json', id='perfect-last-chorus',
          title='Perfect · Ride & Last Chorus', difficulty=4,
          bars=[(46, 'Crash, snare + high tom'), (47, 'Crash + ride groove'), (50, 'Tom sixteenths + flam'), (54, 'Two flams and kicks')],

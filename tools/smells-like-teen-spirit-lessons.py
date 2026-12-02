@@ -34,9 +34,9 @@ LESSONS = [
     dict(file='s30d-smells-like-teen-spirit-break.json', id='smells-like-teen-spirit-break',
          title='Smells Like Teen Spirit · Break', difficulty=5,
          bars=[(42, "Crash, kick on the 'a'"), (43, 'Triplet kick and floor tom'), (44, 'Sixteenth kicks'), (46, 'Snare fill')],
-         focus=['Sixteenth-note triplet', 'Kick on the e and the a', 'Snare sixteenths on 4'],
+         focus=['Sixteenth-note triplet', 'Kick on the e and the a', "Snare sixteenths from the 'and' of 3"],
          part='The break after the chorus',
-         description="Bar 1 ends the chorus on the crash, with the kick on the 'a' of 1, 2 and 3. Bar 2 is the break: crash and kick on 1, kick on its 'and', open hi-hat + snare on 2, then a sixteenth-note triplet of kick, kick, floor tom, a snare on 3, open hi-hat + kick on its 'and', and silence on 4. Bar 3 answers with kicks on the 'e' and 'a' of 3 and 4 between open hi-hats, the floor tom on 4. Bar 4 ends the break with four snare sixteenths on 4."),
+         description="Bar 1 ends the chorus on the crash, with the kick on the 'a' of 1, 2 and 3. Bar 2 is the break: crash and kick on 1, kick on its 'and', open hi-hat + snare on 2, then a sixteenth-note triplet of kick, kick, floor tom, a snare on 3, open hi-hat + kick on its 'and', and silence on 4. Bar 3 answers with kicks on the 'e' and 'a' of 3 and 4 between open hi-hats, the floor tom on 4. Bar 4 ends the break with six snare sixteenths from the 'and' of 3."),
 ]
 
 

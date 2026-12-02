@@ -50,7 +50,7 @@ pattern('build-up', 'Build-Up', 2, 'Pop', 96,
 # 2 — Levitating (the pre-chorus, section B)
 v = rise(4, 0.45, 0.85)
 pattern('levitating-build-up', 'Levitating · Build-Up', 2, 'Disco Pop', 103,
-  "From Levitating: the pre-chorus. The groove has a crash every two bars and an extra snare on the 'and' of 3 in bar 2. Bar 4 is the build into the chorus: snare and floor tom together, getting louder, ending with crash and snare on the 'and' of 3 and on 4. Play along with the video once you're comfortable.",
+  "From Levitating: the pre-chorus. The groove has a crash on bars 1 and 3 and an extra snare on the 'and' of 3 in bar 2. Bar 4 is the build into the chorus: snare and floor tom together, getting louder, ending with crash and snare on the 'and' of 3 and on 4. Play along with the video once you're comfortable.",
   ['Song groove', 'Snare + floor-tom build', 'Crash hits on the "and" of 3 and on 4'],
   [bar(hats8(crash=True), ROCK, dynamic='mf', label='Pre-chorus'),
    bar(['8 hh', '8 hh@0.5', '8 hh s', '8 hh@0.5', '8 hh', '8 hh@0.5 s', '8 hh s', '8 hh@0.5'], ROCK),
@@ -75,7 +75,7 @@ song('Levitating', 'Dua Lipa', 'The pre-chorus and the build into the chorus', '
 
 # 3 — boom bap (common groove)
 pattern('boom-bap', 'Boom Bap', 2, 'Hip-Hop', 88,
-  "The classic hip-hop beat: a heavy kick on 1 and the 'and' of 3, a fat snare on 2 and 4, and a second kick on the 'and' of 2 in bar 2. Play it laid back, slightly behind the click.",
+  "The classic hip-hop beat: a heavy kick on 1 and the 'and' of 3, a fat snare on 2 and 4, and a second kick on the 'and' of 2 in bars 2 and 4. Play it laid back, slightly behind the click.",
   ['Hip-hop kick pattern', 'Laid-back feel', 'Two-bar phrase'],
   [bar(hats8(crash=True), kick8(0, 5), dynamic='mf'), bar(hats8(), kick8(0, 3, 5)),
    bar(hats8(), kick8(0, 5)), bar(hats8(opens=(7,)), kick8(0, 3, 5))])
@@ -83,7 +83,7 @@ pattern('boom-bap', 'Boom Bap', 2, 'Hip-Hop', 88,
 # 4 — 8th + two 16ths pickup
 pick = hats8()[:5] + ['8 s L', '8 s R', '16 s L', '16 s R']
 pattern('pickup', 'Pickup', 2, 'Rock', 104,
-  "A small fill that leads into the next phrase: snare on the 'and' of 3, then on beat 4 an eighth note and two sixteenths, landing on the crash. Count \"3 and 4 e and\" out loud.",
+  "A small fill that leads into the next phrase: snare on the 'and' of 3, then on beat 4 an eighth note and two sixteenths, landing on the crash. Count \"3 and 4 and a\" out loud.",
   ['Snare on the "and" of 3', 'Eighth + two sixteenths', 'Short pickup fills'],
   [bar(hats8(crash=True), ROCK, dynamic='mf'), bar(hats8(), ROCK), {'copy': 1},
    bar(pick, ROCK, label='Pickup')])
@@ -172,7 +172,7 @@ pattern('train-beat', 'Train Beat', 3, 'Country', 100,
 sx = hats8(snare=())
 sx[2] += ' sx'; sx[6] += ' sx'
 pattern('count-the-silence', 'Count the Silence', 3, 'Pop', 96,
-  "A soft cross-stick groove (lay the stick across the snare and click the rim), then a stop: one crash on beat 1 and a whole bar of silence. Keep counting through the rests so you come back in on time.",
+  "A soft cross-stick groove (lay the stick across the snare and click the rim), then a stop: one crash on beat 1, six beats of silence, and two snare eighths on beat 4 of the last bar. Keep counting through the rests so you come back in on time.",
   ['Cross-stick', 'Counting through rests', 'Coming back in on time'],
   [bar(sx, kick8(0, 3, 4), dynamic='mp'), bar(sx, kick8(0, 3, 4)),
    bar(['4 cr', '4 r', '4 r', '4 r'], ['1 r'], label='Stop', dynamic='f'),
@@ -223,7 +223,7 @@ pattern('house-party', 'House Party', 3, 'Dance', 122,
 
 # 14 — stabs and flams
 pattern('stabs-and-flams', 'Stabs & Flams', 3, 'Rock', 100,
-  "Two new ideas. The stab: crash and kick together with a rest after, so stop the cymbal with your hand to make it short. Here they come in pairs a dotted eighth apart, on the beat and on its 'a' (count \"1 e and a\"). The flam: a quiet grace note just before the main stroke, which sounds thicker than a single hit.",
+  "A new idea and a familiar one. The stab: crash and kick together with a rest after, so stop the cymbal with your hand to make it short. Here they come in pairs a dotted eighth apart, on the beat and on its 'a' (count \"1 e and a\"). The flam: a quiet grace note just before the main stroke, which sounds thicker than a single hit.",
   ['Short crash stabs', 'Stabs a dotted eighth apart', 'Flams', 'Sixteenth-to-tom fill'],
   [bar(['8 cr>', '16 r', '16 cr>', '4 r', '8 cr>', '16 r', '16 cr>', '4 r'],
        ['8 k', '16 r', '16 k', '4 r', '8 k', '16 r', '16 k', '4 r'], label='Stabs', dynamic='f'),
@@ -234,7 +234,7 @@ pattern('stabs-and-flams', 'Stabs & Flams', 3, 'Rock', 100,
 # 15 — Eye of the Tiger (full score: intro bars 1–2, chorus bars 41–42)
 stab34 = (['8 cr>', '16 r', '16 cr>', '8 r', '8 cr>'], ['8 k', '16 r', '16 k', '8 r', '8 k'])
 pattern('eye-of-the-tiger-stabs', 'Eye of the Tiger · Stabs & Fill', 4, 'Rock', 109,
-  "From Eye of the Tiger: the famous intro stabs (crash and kick on 1, then on 3, the 'a' of 3 and the 'and' of 4, each a dotted eighth apart, with short cymbals), the four-on-the-floor groove, and the fill that ends the chorus: snare, snare, rest, snare on beats 1–2, snare, high tom and mid tom into a flam on beat 3, then silence on beat 4.",
+  "From Eye of the Tiger: the famous intro stabs (crash and kick on 1, then on 3, the 'a' of 3 and the 'and' of 4, each a dotted eighth apart, with short cymbals), the four-on-the-floor groove, and the fill that ends the chorus: snare, snare, rest, snare on beat 1, snare, high tom and mid tom on beat 2 into a flam on beat 3, then silence on beat 4.",
   ['Syncopated stabs', 'Four-on-the-floor groove', 'Flam ending'],
   [bar(['8 cr>', '8 r', '4 r'] + stab34[0], ['8 k', '8 r', '4 r'] + stab34[1], label='Intro', dynamic='f'),
    bar(['2 r'] + stab34[0], ['2 r'] + stab34[1]),

@@ -161,8 +161,8 @@ lesson(7, 'gear-shift', 'Gear Shift', 2, 'Snare Study', 70,
 
 lesson(8, 'in-between', 'In Between', 3, 'Rock', 80,
        ["Kick on the 'a'", 'Sixteenth kicks under eighth hi-hats', 'Even hi-hat over a moving kick'],
-       "The kick lands between the hi-hat notes for the first time. The 'a' is the last sixteenth of a beat, just before the next hi-hat. "
-       "Count \"1 e and a\" and place the kick on the 'a' of 2 (bar 1), the 'a' of 3 (bar 2) and the 'a' of 1 (bars 3 and 4). "
+       "The kick lands on a sixteenth between the hi-hat notes for the first time. The 'a' is the last sixteenth of a beat, just before the next hi-hat. "
+       "Count \"1 e and a\" and place the kick on the 'a' of 2 (bar 1), the 'a' of 3 (bar 2) and the 'a' of 1 (bar 3), and the 'a' of 1 and of 3 (bar 4). "
        "The hi-hat must stay even: don't let the hand follow the foot.",
        [bar(hats8(crash=True), k16(0, 7, 8), dynamic='mf'),
         bar(hats8(), k16(0, 8, 11)),
@@ -368,7 +368,7 @@ HT, HTS = T('hh', 'r', 'hh' + OFF), T('hh s>', 'r', 'hh' + OFF)
 HTG = T('hh', '(s)', 'hh' + OFF)
 HT_K = ['4 k', T('r', 'r', 'k'), '4 r', T('r', 'r', 'k')]
 lesson(26, 'slow-roller', 'Slow Roller', 7, 'Half-Time Shuffle', 80,
-       ['Half-time shuffle', 'Backbeat on 3', 'First ghost notes inside a shuffle'],
+       ['Half-time shuffle', 'Backbeat on 3', 'Ghost notes inside a half-time shuffle'],
        "The half-time shuffle, built in two steps. Bars 1 and 2 are the frame: shuffled hi-hats, one big backbeat on beat 3, and kicks on 1 and on the last triplet of 2 and 4. "
        "Bars 3 and 4 add a ghost note in the middle of the triplet on beats 2 and 4. Those ghosts are what makes this groove roll, and the next pattern puts one in every beat.",
        [bar([T('cr', 'r', 'hh' + OFF), HT, HTS, HT], HT_K, dynamic='mf', label='The frame'),

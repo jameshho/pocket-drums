@@ -18,7 +18,7 @@ LESSONS = [
          bars=[(4, 'Crash + groove'), (5, 'High tom and floor tom'), (10, 'Mid tom on 4'), (11, 'Three toms')],
          focus=['Kick on every beat', 'Hi-hat with one hand, snare and toms with the other', "Toms on the 'and's"],
          part='Pre-chorus groove',
-         description="The kick plays every beat and the hi-hat every eighth note. Keep one hand on the hi-hat the whole time; the other hand plays the snare on 2 and the toms. Bars 1 and 3 put the mid tom on 4. Bar 2 moves the toms to the 'and's: high tom on the 'and' of 3, floor tom on the 'and' of 4. Bar 4 adds the mid tom on 4 in between, so the toms walk down high, mid, floor."),
+         description="The kick plays every beat and the hi-hat every eighth note after the opening crash. Keep one hand on the hi-hat the whole time; the other hand plays the snare on 2 and the toms. Bars 1 and 3 put the mid tom on 4. Bar 2 moves the toms to the 'and's: high tom on the 'and' of 3, floor tom on the 'and' of 4. Bar 4 adds the mid tom on 4 in between, so the toms walk down high, mid, floor."),
     dict(file='s31b-dont-stop-believin-hits.json', id='dont-stop-believin-hits',
          title="Don't Stop Believin' · Stop Hits", difficulty=3,
          bars=[(17, 'Three toms'), (18, 'Crash hits'), (19, 'Crash hits'), (20, 'Crash + bell groove')],
@@ -34,7 +34,7 @@ LESSONS = [
     dict(file='s31d-dont-stop-believin-chorus.json', id='dont-stop-believin-chorus',
          title="Don't Stop Believin' · Chorus", difficulty=4,
          bars=[(56, 'Crash + groove'), (57, 'Snare on 4'), (58, 'Floor tom on 4'), (59, 'Tom turn')],
-         focus=["Ride bell on 1, its 'and' and 3", 'A different bar 4 each time', 'High tom, snare, floor tom'],
+         focus=["A ride bell that moves each bar", 'A different bar 4 each time', 'High tom, snare, floor tom'],
          part='The chorus phrase, played eight times to the end',
          description="The chorus plays these four bars eight times. Bar 2: ride bell on 1, its 'and' and 3, snare on 2 and 4, mid tom on the 'and' of 4. Bar 3: bell on the 'and' of 1 and on 3, floor tom on 4. Bar 4 turns the phrase around: after the bell on 3, the hi-hat stops and the hand plays high tom on the 'and' of 3, snare on 4 and floor tom on its 'and'."),
 ]

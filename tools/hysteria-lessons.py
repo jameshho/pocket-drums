@@ -27,15 +27,15 @@ LESSONS = [
     dict(file='s38c-hysteria-chorus.json', id='hysteria-chorus',
          title='Hysteria · Chorus', difficulty=6,
          bars=[(21, 'Chorus groove'), (24, 'Tom + crash ending'), (27, 'Two kicks at the end'), (28, 'Linear crash fill')],
-         focus=["Kick on the 'a' of 1, 2 and 3", "Snare on the 'e' of 3", 'Crash, snare and kick in turn'],
+         focus=["Kick on the 'a' of 1, 2 and 3", "Snare on the 'e' of 3", 'Crash on every eighth in the fill'],
          part='Chorus groove and the fill out of the chorus',
-         description="The chorus follows the bass riff: kick on 1, the 'a' of 1, the 'a' of 2, the 'a' of 3 and the 'e' of 4. The hands play crash on 1, ride, snare on 2 and 4, an open hi-hat on the 'a' of 2 and an extra snare on the 'e' of 3. Bar 2 ends with high + floor tom on 4 and crash + snare on the 'and'. Bar 4 is the fill: crash, snare and kick in turn, then two flams on 4."),
+         description="The chorus follows the bass riff: kick on 1, the 'a' of 1, the 'a' of 2, the 'a' of 3 and the 'e' of 4. The hands play crash on 1, ride, snare on 2 and 4, an open hi-hat on the 'a' of 2 and an extra snare on the 'e' of 3. Bar 2 ends with high + floor tom on 4 and crash + snare on the 'and'. Bar 4 is the fill: the crash on every eighth over snare and kick, with single snares and kicks in between, then flams on 4 and its 'and'."),
     dict(file='s38d-hysteria-fills.json', id='hysteria-fills',
          title='Hysteria · Builds & Ending', difficulty=6,
          bars=[(48, 'Snare build'), (52, 'Flam and tom fill'), (60, 'Flams between kicks'), (82, 'Ending figure')],
          focus=['Five snare sixteenths in a row', 'Flams on the off-beats', 'Hands against the kick in the ending'],
          part='The snare build, the solo fills and the ending',
-         description="Bar 1 is the build out of the second chorus: snare, then crash + kick on the 'e', crash + snare on 2, five snare sixteenths from the 'and' of 2 and crash + snare on 4. Bars 2 and 3 are the fills of the interlude and the solo: snare flams on and off the beat, high + floor tom, with the kick in between. Bar 4 is the ending figure: snare + floor tom in a 3-3-2 rhythm against the kick."),
+         description="Bar 1 is the build out of the second chorus: snare, then crash + kick on the 'e', crash + snare on 2, five snare sixteenths from the 'and' of 2 and crash + snare on 4. Bars 2 and 3 are the fills of the interlude and the solo: snare flams on and off the beat, high + floor tom, with the kick in between. Bar 4 is the ending figure: the kick plays a 3-3-2 rhythm (1, the 'a' of 1, the 'and' of 2, then the same from 3) and snare + floor tom fill the gaps."),
 ]
 
 

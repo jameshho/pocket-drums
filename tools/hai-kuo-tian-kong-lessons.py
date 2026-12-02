@@ -36,7 +36,7 @@ LESSONS = [
          bars=[(44, 'Break fill'), (55, 'Linear fill'), (59, 'Tom + kick fill'), (63, 'Triplet fill')],
          focus=['Snare + floor-tom eighths', 'Snare and kick sixteenths', 'Sixteenth-note triplets'],
          part='The fills in the break and the last chorus',
-         description="Four fills. Bar 1 brings the drums back after the break: snare + floor tom on the 'and' of 1, 2 and the 'and' of 2, then snare. Bar 2 mixes snare and kick sixteenths and ends with four snare sixteenths. Bar 3 plays snare, high tom and floor tom on each beat with two kicks after each, then two snare + floor-tom hits. Bar 4 ends with two beats of sixteenth-note triplets on the snare, getting louder, finishing on the high tom."),
+         description="Four fills. Bar 1 brings the drums back after the break: snare + floor tom on the 'and' of 1, 2 and the 'and' of 2, then snares on 3, 4 and the 'and' of 4. Bar 2 slips snares between the hi-hats (the 'e' of 1, the 'a' of 2, the 'and' of 3) and ends with four snare sixteenths. Bar 3 plays snare, high tom and floor tom on each beat with two kicks after each, then two snare + floor-tom hits. Bar 4 ends with two beats of sixteenth-note triplets on the snare, getting louder, finishing on the high tom."),
 ]
 
 

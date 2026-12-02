@@ -185,7 +185,7 @@ score = {
     'description': ("The whole of Hysteria, start to finish: the tom and flam intro over a hi-hat pedal, the riff "
                     "groove with the ride and an open hi-hat on every 'and', the verse's kick pattern under "
                     "open hi-hats, the syncopated chorus that follows the bass riff, crash-eighth interludes, "
-                    "flam fills and snare builds, and the three-over-two ending. Practise the Hysteria lessons "
+                    "flam fills and snare builds, and the 3-3-2 ending. Practise the Hysteria lessons "
                     "before this one."),
     'focus': ['Whole-song form', 'Syncopated kick patterns', 'Flam fills and snare builds'],
     'tempo': {'bpm': 93, 'unit': 'q'},

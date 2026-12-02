@@ -114,7 +114,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Watch out for:** Speeding up when the kick gets busier.
 - **Ready when:** You can play all three back to back without stopping.
 
-> You have the basic beat, so let's make it move. These three grooves each add or shift a single kick. The second one puts the kick right before the snare, and it will try to pull your hand along with it. Slow the tempo and listen to the hi-hat: if it stays even, you're doing it right. Aim to play all three back to back without stopping.
+> You have the basic beat, so let's make it move. These three grooves each add or shift a single kick. The second one puts the kick straight after the snare, and it will try to pull your hand along with it. Slow the tempo and listen to the hi-hat: if it stays even, you're doing it right. Aim to play all three back to back without stopping.
 
 #### 2.2a · Back Porch (`back-porch`)
 
@@ -126,7 +126,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 #### 2.2b · Lean Forward (`lean-forward`)
 
-- **New:** The kick on the "and" of 2, right before the snare.
+- **New:** The kick on the "and" of 2, right after the snare.
 - **Tip:** Say "2 and 3": snare on 2, kick on the "and", kick again on 3.
 - **Ready when:** The snare on 2 doesn't drag late and the hi-hat stays even through the two kicks.
 
@@ -278,7 +278,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count "1 2 3 4" out loud, especially through the rest on beat 4 of the last bar.
 - **Ready when:** The kicks are evenly spaced and you don't fill the rest with an extra note.
 
-> The verses of Circles begin with almost nothing: a crash, then your kick on every beat. It looks easy, and the hard part is staying even with no hi-hat to lean on. Count out loud, and leave beat 4 of the last bar empty.
+> Both verses of Circles begin like this, with the sparest drumming in the song. You know the kick on every beat from Count Four. With no hi-hat to lean on, keeping the quarters even is the hard part. Count out loud and leave the last beat 4 empty.
 
 #### 3.4b · Circles · Groove & Snare Fill (`circles-groove`)
 
@@ -286,7 +286,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Play the hi-hat and kick on beat 3 as normal, then say "and 4 and" for the three snares.
 - **Ready when:** The crash on bar 1 comes straight after the fill with no gap.
 
-> You know this groove well: kick on 1 and 3, snare on 2 and 4. What's new is bar 4, where three snares on the "and" of 3, 4 and the "and" of 4 lead back to the crash. Keep the kick on 3 before the fill starts.
+> This groove carries most of Circles, and you've played it since chapter 2. The new part is the fill that ends each phrase: three snares on "and 4 and". Play the kick on 3 as normal before it starts, and aim to land on the crash with no gap.
 
 #### 3.4c · Circles · Chorus Fills (`circles-chorus-fills`)
 
@@ -294,7 +294,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 4, drop both sticks at the same moment so snare and floor tom sound as one note.
 - **Ready when:** Both fills keep the same speed as the groove and you're back on the hi-hat on beat 1.
 
-> Same three counts as the last lesson, new drums. Bar 2 goes snare, snare, high tom. Bar 4 plays snare and floor tom together, three times, one hand on each. Reaching for the toms tends to make you rush, so keep saying "and 4 and".
+> The chorus fills sit on the same three counts as the phrase fill, moved onto new drums: snare, snare, high tom, then snare and floor tom together. Reaching for the toms is what makes people rush. Keep saying "and 4 and" and be back on the hi-hat for beat 1.
 
 #### 3.4d · Circles · Fill, Bridge & Pickup (`circles-bridge`)
 
@@ -302,7 +302,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count the empty beats out loud so the first snare lands where it should.
 - **Ready when:** You come in on beat 3 in bar 1 and on the "and" of 3 in bar 3 without hesitating.
 
-> Two fills that start from silence. In bar 1 you play the kick on 1, wait through beat 2, then start the fill on beat 3. In bar 3 you play nothing until three snares from the "and" of 3. Waiting is the tricky part, so count every beat.
+> These are the two places in Circles where you come in from silence: the fill into the second chorus and the pickup out of the bridge. Empty beats feel longer than they are, so count every one out loud. Aim to start each fill without a moment's hesitation.
 
 #### 3.4e · Circles · Full Score (`circles-full`)
 
@@ -310,7 +310,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75%, and count the eight-bar phrases so each fill doesn't surprise you.
 - **Ready when:** You play to the last crash and kick without stopping, even if a fill or two goes wrong.
 
-> Most of the song is the groove in eight-bar phrases with a fill at the end of each. The hardest moment is the bridge: four bars out, hi-hat on 2 and 4, then the snare pickup. Start at 75%. If you slip, rejoin on beat 1.
+> Now the whole song. It's mostly the groove in eight-bar phrases with a fill at the end of each, so counting phrases matters more than any single bar. The bridge, with the drums out, is where people get lost. Start at 75%, and if you slip, rejoin on beat 1.
 
 ## Chapter 4 · Hi-Hat Sounds & Feel
 
@@ -361,7 +361,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count all eight eighth notes out loud and lean into beat 3.
 - **Ready when:** Beat 3 lands heavy and on time and you don't rush the empty second half of the bar.
 
-> There's a lot of space in this one. The kick plays beat 1 and the "and" of 2, the snare answers on 3, then only hi-hat until the next bar. That gap is where people rush. Bar 4 ends with two snare notes on beat 4.
+> There's a lot of space in this one. The kick plays beat 1 and the "and" of 2, the snare answers on 3, then mostly hi-hat until the next bar. That gap is where people rush. Bar 4 ends with two snare notes on beat 4.
 
 ### 4.3 · Moving the snare
 
@@ -410,7 +410,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Ease your left foot so the cymbals sizzle against each other, and keep the same pressure for the whole bar.
 - **Ready when:** The hi-hat is one steady wash and the fill on beat 4 doesn't speed up.
 
-> Until now you opened the hi-hat for single notes. Here it stays loose for the whole intro, so relax your left foot and leave it there. The kick plays 1, 3 and the "and" of 3. Bar 4 ends with two quick snares and a high tom.
+> This is how Yellow opens. You've opened the hi-hat for single notes, but here it stays loose for the whole intro, so relax your left foot and leave it there. Aim for one steady wash of sound, and don't let the snare and tom fill in bar 4 rush.
 
 #### 4.4b · Yellow · Verse Groove (`yellow-verse`)
 
@@ -418,7 +418,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Close the hi-hat exactly as you play beat 1 of the next bar.
 - **Ready when:** The open note is a short "tss" and the double kicks sound even.
 
-> For the verse, press the hi-hat shut and let the kick play two notes in a row: 1 and its "and", then 3 and its "and". Bar 2 opens the hi-hat on the "and" of 4. Bar 4 finishes with two sixteenths on the snare.
+> The verse is where Yellow tightens up. Press the hi-hat shut and let the kick play pairs: 1 and its "and", 3 and its "and". Close the open note on the "and" of 4 exactly on the next beat 1, so it's a short "tss".
 
 #### 4.4c · Yellow · Chorus (`yellow-chorus`)
 
@@ -426,7 +426,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Say "2 and 3 and" and feel snare, kick, nothing, kick.
 - **Ready when:** After the crash in bar 4 you count "2 3 4" in silence and restart exactly on 1.
 
-> The chorus gets bigger because your right hand moves to the crash. The kick is the tricky part: after beat 1 it only plays between the beats, on the "and" of 2 and the "and" of 3. Bar 4 is one crash with the kick, then silence. Keep counting.
+> In the chorus your right hand moves to the crash and the song opens up. The kick is the tricky part, because after beat 1 it only plays between the beats. Say "2 and 3 and" until it sits. Then comes the stop: one hit, and silence you count through.
 
 #### 4.4d · Yellow · Tom Fill & Outro (`yellow-fills`)
 
@@ -434,7 +434,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Practice beats 3 and 4 of bar 2 on their own: kick, high tom, then snare, high tom, mid tom.
 - **Ready when:** The fill in bar 2 comes out even, and bar 3 starts with one kick while bar 4 starts with two.
 
-> Two spots that need extra care. Bar 2 leaves the hi-hat early: a high tom on the "and" of 3, then snare, high tom, mid tom across beat 4. In the outro, bar 3 starts with one kick and bar 4 with two. Go slowly at first.
+> Two transitions from Yellow: the tom fill that takes the verse into the chorus, and the outro, where the kick changes from one bar to the next. Practise beats 3 and 4 of bar 2 on their own first. Aim for a fill that stays even and doesn't speed up.
 
 #### 4.4e · Yellow · Full Score (`yellow-full`)
 
@@ -442,7 +442,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75% and notice each time your left foot has to loosen or tighten.
 - **Ready when:** You change hi-hat sound at every section and come back in after both chorus stops.
 
-> Here's all of Yellow. The tempo is gentle, so the challenge is the changes: loose hi-hat in the intro, closed in the verse, crash in the chorus. Both choruses end with a single hit and silence. Begin at 75% and move up when the stops feel comfortable.
+> Here's all of Yellow. The tempo is gentle, so the real work is changing sound at each section: loose hi-hat, closed hi-hat, then the crash. Both choruses stop dead on a single hit. Start at 75%, and move up once you come back in cleanly after each stop.
 
 ### 4.5 · Song: Levitating
 
@@ -459,7 +459,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start the build with low sticks and lift them a little higher on each note.
 - **Ready when:** The last two crash and snare hits, on the "and" of 3 and on 4, are clearly the loudest notes.
 
-> Bar 2 adds one snare on the "and" of 3, the kind of off-beat note you just practiced. Bar 4 is the build: four eighth notes on snare and floor tom together, each louder than the last, then two crash and snare hits. Start quieter than you think.
+> In the pre-chorus, Levitating gathers itself. The extra snare on the "and" of 3 is the off-beat snare you've just practised. The build in bar 4 is the hard part. Start it quieter than feels natural, so the last two crash hits are the loudest notes.
 
 #### 4.5b · Levitating · Rest & Pickup (`levitating-rest-and-pickup`)
 
@@ -467,7 +467,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count the silent bar out loud, and keep counting "1 2 3" before the pickup.
 - **Ready when:** The pickup lands on the "and" of 3 and on 4, and the crash follows on beat 1.
 
-> This is the end of the first chorus. After two hits on snare and floor tom, the drums stop for a full bar. Then you wait again until the "and" of 3 for the pickup. Silence makes most people rush, so count every beat out loud.
+> Here the first chorus ends and the drums stop for a whole bar before verse 2. You've counted rests since chapter 1, and this is where it pays off. Silence makes everyone rush, so count out loud and aim for the pickup on the "and" of 3, then the crash.
 
 #### 4.5c · Levitating · Ride & Walk-Down (`levitating-ride-walk-down`)
 
@@ -475,7 +475,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Let your right hand lead off the ride to the high tom on the "and" of 3, then alternate.
 - **Ready when:** You get back to the ride after the walk-down without missing beat 1.
 
-> You've kept time on the ride before, and the post-chorus uses it again. Bar 2 walks down the toms, high, mid, floor, on the last three eighth notes. Bar 4 ends with three hits on snare and floor tom, each a little louder. It's a long reach.
+> The post-chorus moves your right hand to the ride, which you met in chapter 3. The walk down the toms at the end of bar 2 is the stretch: lead with your right hand and alternate. Aim to be back on the ride for beat 1 without a gap.
 
 #### 4.5d · Levitating · Bridge Fill & Long Build (`levitating-bridge-build`)
 
@@ -483,7 +483,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Spread the crescendo over the whole bar so you still have room to get louder at the end.
 - **Ready when:** The seven notes grow evenly and stay at the same tempo as the groove.
 
-> The bridge has the longest build in the song. After one hi-hat on beat 1, you play seven eighth notes on snare and floor tom together, getting louder all the way. Louder usually means faster, so stay strict with the count. Bar 2 has a shorter fill.
+> The bridge holds the longest build in the song: seven eighth notes on snare and floor tom, rising all the way into the half-time section. Getting louder tends to pull you faster, so stay strict with the count. Spread the crescendo across the bar so there's room at the top.
 
 #### 4.5e · Levitating · Half-Time & Drums Out (`levitating-half-time`)
 
@@ -491,7 +491,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Keep the hi-hat eighths going at the same speed when the snare moves to beat 3.
 - **Ready when:** The tempo is the same in the half-time bars and in the ride groove that follows.
 
-> The last pre-chorus drops into half time: kick on 1, snare on 3, just like the half-time lessons. Then the drums go silent for the chorus. Count that bar and come back with a crash and the ride groove, where the snare returns to 2 and 4.
+> The last pre-chorus drops into half time, the feel from earlier in this chapter, then the drums sit out the chorus. Keep the hi-hat eighths at the same speed when the snare moves to beat 3. Count the silent bar and come back on the ride with the tempo unchanged.
 
 #### 4.5f · Levitating · Full Score (`levitating-full`)
 
@@ -499,7 +499,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75% and follow the section labels so you know when a rest is coming.
 - **Ready when:** You come back in on time after each rest, including the four silent bars near the end.
 
-> This is the complete Levitating. The groove is steady, so what it asks for is concentration: an extra snare every other bar, builds into each chorus, a ride section, a half-time pre-chorus and a chorus with no drums at all. Start at 75%. Getting through it finishes Part 1.
+> Here is the complete Levitating, and it finishes Part 1. The groove is steady, so what it asks for is attention: builds into each chorus, a ride section, half time and a chorus with no drums. Start at 75% and follow the section labels so every rest is expected.
 
 # Part 2 · Building Blocks
 
@@ -557,7 +557,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 #### 5.2c · Two Hands (`two-hands`)
 
 - **New:** Sixteenths shared between the hands on the hi-hat, with the right hand moving to the snare on 2 and 4.
-- **Tip:** The left hand never leaves the hi-hat. Only the right hand travels.
+- **Tip:** In the groove the left hand never leaves the hi-hat. Only the right hand travels.
 - **Ready when:** The backbeat lands on time and the hi-hat doesn't stumble before or after it.
 
 > Alternating hands lets you play sixteenths at tempos one hand can't manage. The catch is the backbeat: on 2 and 4 your right hand drops to the snare, then goes straight back up. Practice that move well under 92. Bar 4 ends with snare, snare, high tom, floor tom.
@@ -581,7 +581,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 #### 5.3b · Round Trip (`round-trip`)
 
 - **New:** Sixteenth-note fills that move to the toms: one beat long in bar 2, two beats long in bar 4.
-- **Tip:** Two notes per drum, right then left, and move both hands together.
+- **Tip:** Right then left, two notes per tom, and move both hands together.
 - **Ready when:** Both fills are even and the kick stays on the beat underneath them.
 
 > Two fills in four bars. The first is beat 4 of bar 2: two notes on the snare, two on the high tom. The second covers beats 3 and 4 of bar 4, with four on the snare, then high tom and floor tom. Keep the kick steady under both.
@@ -600,7 +600,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Watch out for:** The hi-hat hand following the foot.
 - **Ready when:** The hi-hat stays even while the kick lands in the gap.
 
-> Until now every kick has lined up with a hi-hat note. Here it lands in the gap between two, on the "a", with no hand to hold on to. Your hi-hat hand will want to follow the foot; don't let it. Count "1 e and a" out loud and go slowly. This is one of the bigger coordination steps in the course, so expect it to take a few sessions.
+> Until now every kick has landed on a beat or an "and". Here it lands on a sixteenth in the gap between two hi-hats, on the "a", with no hand to hold on to. Your hi-hat hand will want to follow the foot; don't let it. Count "1 e and a" out loud and go slowly. This is one of the bigger coordination steps in the course, so expect it to take a few sessions.
 
 #### 5.4a · In Between (`in-between`)
 
@@ -608,7 +608,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count "1 e and a" out loud and play the kick on the syllable "a", just before the next hi-hat.
 - **Ready when:** The hi-hat stays perfectly even while the kick lands on the "a" in all four bars.
 
-> Take one bar at a time. Bar 1 has the new kick on the "a" of 2, just before beat 3. Bar 2 moves it to the "a" of 3. Bars 3 and 4 put it on the "a" of 1. Loop each bar alone until the hi-hat stops flinching.
+> Take one bar at a time. Bar 1 has the new kick on the "a" of 2, just before beat 3. Bar 2 moves it to the "a" of 3. Bar 3 puts it on the "a" of 1, and bar 4 on the "a" of 1 and of 3. Loop each bar alone until the hi-hat stops flinching.
 
 #### 5.4b · Sixteen Streets (`sixteen-streets`)
 
@@ -649,7 +649,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count the bars as well as the beats: the crash comes back on bar 5 and the pickup is at the end of bar 8.
 - **Ready when:** You play the phrase twice through and the pickup lands in bar 8 both times.
 
-> Eight bars of groove can feel long, so count them. Crash on bars 1 and 5, and in bar 8 the snare plays the "and" of 3, beat 4, then two sixteenths on the "and" of 4. Those last two notes are quick at this tempo. Keep your hands relaxed.
+> Get Lucky's pre-chorus ends with the Pickup fill from earlier in this chapter, only faster. Eight bars of groove can feel long, so count bars as well as beats. Keep your hands relaxed so the two quick snares on "and a" stay clean.
 
 #### 5.6b · Get Lucky · Ride Intro (`get-lucky-ride-intro`)
 
@@ -657,7 +657,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count beat 3 as "3 and a", with the two quick snares on "and a".
 - **Ready when:** The ride stays even right up to beat 3 of bar 4.
 
-> The song opens on the ride with the groove you know. The pickup in bar 4 starts on the "and" of 3: two sixteenth notes on the snare, another snare on beat 4, and the high tom on the "and" of 4. Play the kick on 3 first, then go.
+> The song opens on the ride with a groove you already know. The pickup at the end grows out of the Pickup fill: two quick snares on the "and" and "a" of 3, the snare on 4, then the high tom. Play the kick on 3 first, then go.
 
 #### 5.6c · Get Lucky · Verse Snare Run (`get-lucky-verse-run`)
 
@@ -665,7 +665,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Alternate your hands for the four snares and keep them at one volume.
 - **Ready when:** The run sounds as even as the sixteenth fills from earlier in the chapter.
 
-> This pickup is one step longer than the last. From the "and" of 3 you play four sixteenth notes on the snare, then the high tom on the "and" of 4. The run crosses beat 4, which can feel odd. Count "and a 4 e and".
+> This run ends each verse and is one step longer than the intro pickup: four snare sixteenths from the "and" of 3, then the high tom. Crossing beat 4 in the middle of a run feels odd. Alternate your hands, say "and a 4 e", and keep all four even.
 
 #### 5.6d · Get Lucky · Tom Pickups (`get-lucky-tom-pickups`)
 
@@ -673,7 +673,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Before bar 4, look at the high tom, because it comes first this time.
 - **Ready when:** You can play both pickups from memory without mixing them up.
 
-> Bar 1 is the pickup you met in the intro. Bar 4 turns it around: the high tom comes first on the "and" of 3, then two sixteenths on the snare, then the floor tom. Mixing the two up is normal at first. Take bar 4 slowly.
+> These pickups come from the chorus and the way into verse 2. You know the first one from the intro. The second turns it round, with the high tom first and the floor tom last, and mixing them up is normal. Take bar 4 slowly until both come from memory.
 
 #### 5.6e · Get Lucky · Breakdown (`get-lucky-breakdown`)
 
@@ -681,7 +681,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count "1 2 3 4" out loud and tap only on 2 and 4.
 - **Ready when:** The fill starts exactly on beat 3 and the crash lands on the next beat 1.
 
-> Here the drums almost disappear: just a hi-hat on 2 and 4 and no kick. With so little to play, the count is all you have. In bar 3 the fill starts on beat 3: two snare eighths, two sixteenths and a high tom.
+> In the breakdown the drums almost disappear: just the hi-hat on 2 and 4, no kick. With so little to play, your count is all you have, so say every beat. Aim to start the fill exactly on beat 3 and land the crash on the next beat 1.
 
 #### 5.6f · Get Lucky · Full Score (`get-lucky-full`)
 
@@ -689,7 +689,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75% and read ahead to see which pickup is coming.
 - **Ready when:** You reach the fade-out with a steady groove and most of the pickups in place.
 
-> The full Get Lucky is a test of stamina and attention. The groove hardly changes for 118 bars, moving between the ride and the hi-hat. Stay loose so your arms last. The breakdown is where people lose the count. Start at 75% and keep counting the phrases.
+> The full Get Lucky is a test of stamina and attention. The groove barely changes for 118 bars, so stay loose and save your arms. Each phrase ends with one of the pickups you've practised. Start at 75%, count the phrases, and read ahead for the next pickup.
 
 ## Chapter 6 · Sticking & Rudiments
 
@@ -789,7 +789,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Learn the two bars separately, then join them. Close the open hi-hat on beat 2 as the snare plays.
 - **Ready when:** You can loop all four bars and the open hi-hat on the "and" of 1 is short and clean.
 
-> The verse swaps between two bars. One has the kick on 3 and the "and" of 3. The other has three snares in a row under the hi-hat, from the "and" of 3. Bars 2 and 3 also open the hi-hat on the "and" of 1.
+> The verse of 红色高跟鞋 swaps between two bars: one with a double kick on 3, one with three snares from the "and" of 3. You moved the snare like this in chapter 4. Learn each bar alone, then join them, and keep the open hi-hat short.
 
 #### 6.5b · 红色高跟鞋 · Pre-Chorus (`hong-se-gao-gen-xie-pre-chorus`)
 
@@ -797,7 +797,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Play the snare on the "a" with your left hand, low and light, right after the hi-hat on the "and".
 - **Ready when:** The note on the "a" of 2 is clearly quieter than the backbeat, and the fill ends on the mid tom in time.
 
-> One small note changes this groove: a snare on the "a" of 2, tucked in after the hi-hat. Keep it soft. Bar 4 is the fill into the chorus. Beat 3 goes hi-hat, snare, open hi-hat, then snare, high tom, mid tom. Take that bar very slowly.
+> In the pre-chorus one quiet note changes the feel: a snare on the "a" of 2, played with your left hand just after the hi-hat. Keep it well below the backbeat. The fill into the chorus has an open hi-hat inside it, so take bar 4 very slowly.
 
 #### 6.5c · 红色高跟鞋 · Last Chorus (`hong-se-gao-gen-xie-last-chorus`)
 
@@ -805,7 +805,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Keep the hi-hat notes small and even, and count "1 e and a" through the stop bar.
 - **Ready when:** The sixteenths stay smooth for all four bars and beat 4 of the last bar is silent.
 
-> For the last chorus the hi-hat doubles to sixteenth notes, which you know from the last chapter. On the "a" of 2 the hi-hat makes way for the snare. Bar 4 is the stop: it gets busy through beat 3, then nothing on 4. Leave that beat empty.
+> The last chorus lifts the song by doubling the hi-hat to sixteenths, which you know from chapter 5. On the "a" of 2 the hand leaves the hi-hat for the snare. The stop in bar 4 is the hard part: busy through beat 3, then beat 4 completely empty.
 
 #### 6.5d · 红色高跟鞋 · Flam, Drag & Tom Fills (`hong-se-gao-gen-xie-fills`)
 
@@ -813,7 +813,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 2, practice beats 3 and 4 alone first: flam on 3, then drag, snare, mid tom.
 - **Ready when:** The flam sounds like one thick note and the drag doesn't delay beat 4.
 
-> Here are your flam and drag in a real fill. Bar 2 runs snare, high, mid and floor tom in sixteenths, then a flam on 3 and a drag into beat 4. It's the hardest bar in the song, so slow it down. Bar 4 ends with two toms together.
+> Here your rudiments meet the song. The one out of the first chorus runs down the toms into a flam on 3 and a drag into beat 4, the hardest bar here. Practise beats 3 and 4 alone. Aim for a flam that sounds like one thick note.
 
 #### 6.5e · 红色高跟鞋 · Full Score (`hong-se-gao-gen-xie-full`)
 
@@ -821,7 +821,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 50%, then 75% once the fill in bar 21 is reliable.
 - **Ready when:** You keep the snare variations going and play each section's fill without stopping.
 
-> The full score asks you to remember a lot of small changes: the snare moves from bar to bar, and each section has its own fill. The flam and drag fill in bar 21 is the hardest moment. Begin at 50%, and watch for the stop in bar 63.
+> The full song asks you to remember lots of small changes, because the snare moves from bar to bar and each section has its own fill. The flam and drag fill in bar 21 is the hardest moment. Start at 50%, and save energy for the sixteenth-note last chorus.
 
 ## Chapter 7 · Dynamics & Accents
 
@@ -905,7 +905,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Lay the stick across the snare and click the rim. Lift it for the full snare in bar 4.
 - **Ready when:** The cross-stick sounds the same every time and the kick on the "and" of 2 doesn't rush.
 
-> The verse is quiet and spacious: kick on 1, a cross-stick click on 3. In the pre-chorus the kick gets busier, on 1, the "and" of 2 and 3, and the backbeat moves to 4. Bar 3 keeps the cross-stick and bar 4 switches to full snare.
+> 海闊天空 begins to grow here: a quiet half-time verse with a cross-stick on 3, then a pre-chorus where the kick gets busier and the backbeat moves to 4. Keep the click the same every time, and don't let the kick on the "and" of 2 rush.
 
 #### 7.4b · 海闊天空 · Pre-Chorus Build (`hai-kuo-tian-kong-build`)
 
@@ -913,7 +913,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count "1 and 2 and" and aim the second crash at the last "and".
 - **Ready when:** Both crashes are in time and you're back on the hi-hat straight after each one.
 
-> These four bars lift the song into the chorus. Bar 2 adds a kick on the "a" of 3. Bars 3 and 4 crash on 1 and again on the "and" of 2, which feels early at first. Bar 3 ends with two hits on snare and floor tom.
+> These four bars lift the song into the chorus. The crash on the "and" of 2 in bars 3 and 4 is the hard part, because it feels early. Count "1 and 2 and" and aim it at the last "and", then get straight back to the hi-hat.
 
 #### 7.4c · 海闊天空 · Chorus & Open Hi-Hats (`hai-kuo-tian-kong-chorus`)
 
@@ -921,7 +921,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Keep the sixteenths light so the snare on 2 and 4 stands out.
 - **Ready when:** You can move from sixteenth hi-hats to open eighths in bar 2 without the tempo changing.
 
-> The chorus needs to sound full, and sixteenth-note hi-hats do that. Keep them light and let the snare lead. Each bar is a different moment from the song, so learn each alone. Bar 4 has the trickiest kicks: 3, the "a" of 3 and the "and" of 4.
+> The chorus needs to sound full, and the sixteenth-note hi-hats from chapter 5 do that. Keep them light so the snare on 2 and 4 leads. Each bar is a different moment from the song, so learn them one at a time. Bar 4's kicks need the most care.
 
 #### 7.4d · 海闊天空 · Last-Chorus Fills (`hai-kuo-tian-kong-fills`)
 
@@ -929,7 +929,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Treat each bar as its own exercise. For bar 4, say "1 2 3, 1 2 3" on each beat.
 - **Ready when:** The triplets in bar 4 are even, get louder, and end on the high tom in time.
 
-> These are the hardest bars in the song, so take one at a time. Bar 3 answers each drum with two kicks. Bar 4 is new: sixteenth-note triplets, six notes to a beat, for two beats, growing louder and finishing on the high tom. Start them very slowly.
+> These fills from the break and last chorus are the hardest bars in the song. Treat each one as its own exercise. Bar 4 brings something new, sixteenth-note triplets, six notes to a beat. Start them very slowly, say "1 2 3, 1 2 3", and let them grow louder.
 
 #### 7.4e · 海闊天空 · Full Score (`hai-kuo-tian-kong-full`)
 
@@ -937,7 +937,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75%, and at 50% for the last chorus if the fills fall apart.
 - **Ready when:** Each section sounds bigger than the one before and you come back in after the break.
 
-> The full score is about pacing. Hold back in the cross-stick verse so the chorus has somewhere to go. After the second chorus the drums rest for three bars, then return with a fill. The last chorus, with a fill every fourth bar, is the hardest stretch. Start at 75%.
+> The full score is about pacing. Hold back in the cross-stick verse so each section can sound bigger than the last, without speeding up. The drums rest after the second chorus, then return with a fill. The last chorus is the hardest stretch. Start at 75%.
 
 ### 7.5 · Song: Zombie
 
@@ -954,15 +954,15 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Learn the kick first with the hi-hat alone: 1, "and", then the "and" of 2, 3, "and", then the "and" of 4.
 - **Ready when:** The crash on the "and" of 4 feels like part of the groove and you still find beat 1 after it.
 
-> This groove has a loose open hi-hat over a kick with six notes in the bar. Get the foot pattern going slowly before anything else. Bars 2 and 3 end with crash and snare together on the "and" of 4, just before the bar line. Keep counting through it.
+> The intro and chorus of Zombie share this groove: a loose open hi-hat over a kick with six notes in the bar. Get the foot going with the hi-hat alone first. The crash on the "and" of 4 pushes ahead of the bar line, so keep counting through it.
 
 #### 7.5b · Zombie · Verse Groove (`zombie-verse`)
 
 - **New:** The verse: sixteenth-note hi-hats, a cross-stick on 2 and 4, and the same kick as the intro.
 - **Tip:** Play the hi-hat much more softly than you think, and let the cross-stick click through.
-- **Ready when:** The hi-hat is quiet and even and the kick pattern holds for all four bars.
+- **Ready when:** The hi-hat is quiet and even and the kick stays steady through all four bars.
 
-> The verse should sound small next to the intro. The hi-hat moves to sixteenth notes and the snare becomes a cross-stick on 2 and 4, while the kick keeps its pattern. Bar 2 opens the hi-hat on the last two sixteenths. Bar 4 ends with a high tom and crash.
+> The verse should sound small next to the intro. The hi-hat moves to sixteenths and the snare becomes a cross-stick, while the kick stays close to the intro. Play the hi-hat much softer than you think. Aim for a quiet, even verse over a steady kick.
 
 #### 7.5c · Zombie · Instrumental Riff (`zombie-riff`)
 
@@ -970,7 +970,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Learn beats 2 and 3 on their own, very slowly, before adding the crashes around them.
 - **Ready when:** You can loop bars 1 to 3 without stopping, and the snare run in bar 4 is even.
 
-> This is the busiest groove in the song. The snare slips between the hi-hat notes on the "a" of 2 and the "e" of 3, and the kick plays with every cymbal. It will feel tangled at first. Go slowly. Bar 4 ends with ten sixteenth notes on the snare.
+> The instrumental riff is the busiest groove in the song. The snare slips between the hi-hats on the "a" of 2 and the "e" of 3, with the kick under every cymbal. It will feel tangled. Learn beats 2 and 3 alone, very slowly, before adding the crashes.
 
 #### 7.5d · Zombie · Last Chorus (`zombie-last-chorus`)
 
@@ -978,7 +978,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Stay low and relaxed on the kick so your leg lasts through the bar.
 - **Ready when:** The kicks stay even through all four bars and the fill finishes on the high tom in time.
 
-> For the last chorus your foot plays every eighth note without a break. That's tiring, so keep the leg loose. Bars 1 and 2 are the riff on open hi-hat. Bar 3 hits crash and snare on every beat. Bar 4 ends with snare, snare, high tom, high tom.
+> For the last chorus your foot plays every eighth note without a break, and the song is at its loudest. That's tiring, so keep the leg low and loose. Aim for kicks that stay even for all four bars and a fill that ends on the high tom in time.
 
 #### 7.5e · Zombie · Full Score (`zombie-full`)
 
@@ -986,7 +986,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 50%, then 75% once the intro groove runs without thinking.
 - **Ready when:** The verses and bridge are clearly softer than the choruses, and you reach the last hit.
 
-> The full Zombie is long, and it asks you to change volume again and again: loud intro, soft verse, loud chorus, a quiet bridge with accented hi-hats, then the biggest chorus at the end. The instrumental riff is the hardest moment. Begin at 50% and pace yourself.
+> The full Zombie is long, and it keeps changing volume: loud intro, soft verse, loud chorus, a quiet bridge, then the biggest chorus of all. The instrumental riff is the hardest moment. Start at 50%, play the verses softly, and you'll have energy left for the end.
 
 ## Chapter 8 · Stops, Hits & Pushes
 
@@ -1033,7 +1033,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 #### 8.2a · Stabs & Flams (`stabs-and-flams`)
 
-- **New:** Short crash stabs with the kick, and your first flam.
+- **New:** Short crash stabs with the kick, and a fill that ends on a flam.
 - **Tip:** Hit the crash, then grab its edge with your free hand to stop it dead.
 - **Ready when:** Each pair of stabs is tight and short, and the flam sounds like one thick note.
 
@@ -1062,15 +1062,15 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** After the crash in bar 2, count "2 3 4" out loud before the chorus starts.
 - **Ready when:** The chorus starts exactly on beat 1, and the tom fill lands back on the cross-stick verse.
 
-> Four bars, four different jobs. A soft verse with cross-stick and no kick, then a single crash and silence. Count through it and come in with the chorus: kick on every beat, no snare. Bar 4 ends with high, mid and floor tom from the "and" of 3.
+> This lesson covers the first stretch of Dance Monkey: a soft cross-stick verse, a stop, and the chorus. The stop is the point of it. After the crash, count "2 3 4" out loud and come in with the chorus, kick on every beat and no snare.
 
 #### 8.3b · Dance Monkey · Verse Grooves (`dance-monkey-verses`)
 
 - **New:** The two verse grooves: three lone hi-hats, a cross-stick pattern, and a kick on the "and" of 2.
 - **Tip:** For bar 1, count all eight eighth notes and play only on 1, the "and" of 2 and 4.
-- **Ready when:** The three hi-hats in bar 1 are in time and the kick on the "and" of 2 doesn't pull the hi-hat with it.
+- **Ready when:** The three hi-hats in bar 1 are in time and the kick on the "and" of 2 doesn't make the hi-hat rush or get louder.
 
-> Verse 1 starts with just three hi-hat notes in the bar: on 1, the "and" of 2 and 4. All that space makes it harder to place them, so count out loud. Bars 3 and 4 are verse 2, where the kick plays 1 and the "and" of 2.
+> These are the two verse grooves. Verse 1 opens with just three hi-hat notes in a bar, and all that space makes them harder to place than busy ones. Count every eighth note out loud. In verse 2, keep the hi-hat steady while the kick plays the "and" of 2.
 
 #### 8.3c · Dance Monkey · Into the Chorus (`dance-monkey-into-chorus`)
 
@@ -1078,7 +1078,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count the silent bar out loud and keep your hands still.
 - **Ready when:** The crash and kick land together on beat 1 of bar 3, and the kick then plays every beat.
 
-> You practiced a silent bar earlier in this chapter, and here it is in a song. Play one bar of groove, count four beats of nothing, and come back with crash and kick. After that the kick plays every beat and the snare drops out.
+> Every pre-chorus in Dance Monkey ends like this: one bar of groove, then a full bar of silence. You practised it in Count the Silence. Keep your hands still and count out loud. Aim for crash and kick together on beat 1, then the kick on every beat.
 
 #### 8.3d · Dance Monkey · Chorus Fills (`dance-monkey-chorus-fills`)
 
@@ -1086,7 +1086,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 4, lead with the hand nearest the high tom, then drop both hands on beat 4.
 - **Ready when:** Your foot changes from four kicks to two without a stumble, and both fills end in time.
 
-> Halfway through the second chorus, the groove changes. The kick goes from every beat to 1 and 3, and the snare returns on 2 and 4. Your foot will want to keep playing four, and that's normal. Bar 4 has a new fill with snare and mid tom together.
+> Halfway through the second chorus the groove changes underneath you: the kick drops from every beat to 1 and 3, and the snare returns on 2 and 4. Your foot will want to keep playing four, and that's normal. Aim for a clean switch and both fills in time.
 
 #### 8.3e · Dance Monkey · Last Chorus & Ending (`dance-monkey-last-chorus`)
 
@@ -1094,7 +1094,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Play the crash with the tip of the stick so eight notes a bar don't get too loud.
 - **Ready when:** You come in on beat 1 after the silence and the last two hits sound as one drum.
 
-> The last chorus is the loudest part of the song. After the silent bar, your right hand plays eighth notes on the crash with the usual kick and snare. Bar 3 ends with the tom fill. The song finishes with two hits on snare and floor tom together.
+> The last chorus is the loudest part, with your right hand on the crash. Play it with the tip of the stick so eight notes a bar don't turn into a roar. Come in cleanly after the silent bar, and make the last two hits sound as one.
 
 #### 8.3f · Dance Monkey · Full Score (`dance-monkey-full`)
 
@@ -1102,7 +1102,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75% and follow the score through every rest.
 - **Ready when:** You come back in on time after every stop without watching the cursor.
 
-> The full Dance Monkey starts quietly and ends loud on the crash. None of the grooves are hard, so the test is the gaps: two stops in each verse and a silent bar at the end of each pre-chorus and the bridge. Start at 75% and count every empty beat.
+> The full Dance Monkey starts quietly and ends loud on the crash. None of the grooves are hard, so the test is the gaps: two stops in each verse and a silent bar before each chorus. Start at 75% and count every empty beat until it feels safe.
 
 ### 8.4 · Song: Thriller
 
@@ -1119,7 +1119,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In the build, land snare and floor tom exactly together, then move to the snare alone for the four sixteenths on beat 4.
 - **Ready when:** The chorus crash lands on beat 1 and the hits on 1, 2 and 3 are evenly spaced.
 
-> The end of the pre-chorus running into the chorus. The build fill is five eighth notes with snare and floor tom together, then four sixteenths on the snare alone on beat 4. Bar 4 has the chorus hits: crashes on 1, 2 and 3. Let them ring and keep counting.
+> Here the pre-chorus runs into the chorus. The build fill moves snare and floor tom together, then finishes on the snare alone in sixteenths, so don't rush the change. The chorus hits work like this chapter's stop hits: let the crashes ring and keep counting.
 
 #### 8.4b · Thriller · Intro & Stabs (`thriller-intro`)
 
@@ -1127,7 +1127,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Say "1 e and a" for the first beat: hands on 1, kick on the "e" and the "a".
 - **Ready when:** The second stab on the "a" of 1 is tight, and you count the silence after it at full length.
 
-> The very first beat is the awkward one: snare and floor tom together on 1, then the kick on the "e" and the "a". Say "1 e and a" slowly until it sits. Bar 3 is two crash stabs followed by silence. Count that silence in full.
+> The very first beat of Thriller is the awkward one: snare and floor tom together on 1, then the kick on the "e" and the "a". Say "1 e and a" slowly until it sits. After the two crash stabs in bar 3, count the silence in full.
 
 #### 8.4c · Thriller · Groove Fills (`thriller-fills`)
 
@@ -1135,7 +1135,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Keep the kick on 3 under every fill; it holds the time while your hands leave the hi-hat.
 - **Ready when:** After each fill you are back on the hi-hat on the next beat 1 with no gap.
 
-> Thriller's fills are small. Each keeps the groove for beats 1 and 2, then swaps the hi-hat for a few snare and tom notes. The two quick snare notes come after beat 3 in the first fill and on beat 4 in the others. Your kick stays on 3 throughout.
+> These small fills close the interlude, the verse and the first chorus. Each keeps the groove for two beats, then swaps the hi-hat for a few snare and tom notes. Keep your kick on 3 every time, and aim to be back on the hi-hat for beat 1.
 
 #### 8.4d · Thriller · Bridge (`thriller-bridge`)
 
@@ -1143,7 +1143,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** On the last beat of bar 4, play the snare on 4, the "e" and the "a", and leave the "and" empty.
 - **Ready when:** The crash eighths are even, and the gap on the "and" of 4 is clear.
 
-> In the bridge your hi-hat hand moves to the crash and keeps playing eighth notes. The build in bar 4 looks like the one before the chorus but ends differently: snare on 4, the "e" and the "a", with nothing on the "and". Say that last beat out loud first.
+> In the bridge your hi-hat hand moves to the crash and keeps playing eighth notes. The build in bar 4 starts like the chorus build but ends differently, with nothing on the "and" of 4. Say "4 e and a" out loud and leave the "and" empty.
 
 #### 8.4e · Thriller · Coda (`thriller-coda`)
 
@@ -1151,7 +1151,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count beat 3 of bar 1 out loud; it is silent, and snare and floor tom answer on 4.
 - **Ready when:** You get from the coda hits to the last-chorus crash without the tempo moving.
 
-> The coda is the hardest corner of Thriller, because nothing repeats. Bar 1 has hits on 1, 2 and the "and" of 2, a silent beat 3, then snare and floor tom on 4. Bar 2 goes around the toms with no kick. Bar 3 is the build you know.
+> The coda is the hardest corner of Thriller, because nothing repeats: hits with a silent beat 3, a run round the toms with no kick, then the build you know. Learn each bar alone before joining them. Aim to reach the last chorus still counting.
 
 #### 8.4f · Thriller · Full Score (`thriller-full`)
 
@@ -1159,7 +1159,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75% and read the section labels so you know which fill comes next.
 - **Ready when:** You play to the end with the recording, including the coda and the stop in the last chorus.
 
-> All of Thriller, 161 bars. Most of it is the groove you know, with a fill ending each verse, the build and hits around every chorus, and a bridge on the crash. The coda at bar 107 is the hardest moment. Start with Play with song at 75%.
+> All of Thriller, 161 bars. Most of it is the groove you know, so the work is remembering what comes next: a fill ending each verse, the build and hits around every chorus, a bridge on the crash. The coda at bar 107 is the hardest moment. Start at 75%.
 
 ### 8.5 · Song: Don't Stop Believin'
 
@@ -1176,7 +1176,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Practice the free hand alone first: snare on 2, then the toms, counting out loud.
 - **Ready when:** The hi-hat stays even when the toms land on the "and"s in bars 2 and 4.
 
-> Your hands get separate jobs here. One stays on the hi-hat in eighth notes; the other plays the snare on 2 and then reaches for the toms. The kick is on every beat. Work most on bar 4: high, mid and floor tom walking down from the "and" of 3.
+> The pre-chorus groove gives your hands separate jobs: one stays on the hi-hat while the other plays the snare and reaches for the toms, over a kick on every beat. That split takes time to settle. Work most on bar 4, where the toms walk down.
 
 #### 8.5b · Don't Stop Believin' · Stop Hits (`dont-stop-believin-hits`)
 
@@ -1184,7 +1184,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Say "3, 4" out loud in both hit bars; those beats are silent.
 - **Ready when:** You come back in with the crash on beat 1 of bar 4, on time, every time.
 
-> The chapter's main skill inside a real song. After the tom walk-down come two bars of hits: crash and kick on 1 and the "and" of 2, then on 1, 2 and the "and" of 2. Beats 3 and 4 are silent both times. Say them out loud.
+> Here is this chapter's main skill inside a real song. After the tom walk-down come two bars of crash and kick hits with the band, each followed by silent beats. Say the rests out loud. Aim to come back in on beat 1 with the crash, exactly in time.
 
 #### 8.5c · Don't Stop Believin' · Bell Groove & Build (`dont-stop-believin-bell-groove`)
 
@@ -1192,15 +1192,15 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** The bell moves: the "and" of 3 in bars 1 and 3, beat 3 in bar 2. Name its place before you play each bar.
 - **Ready when:** The bell rings clearly without the hi-hat stumbling, and the build grows evenly.
 
-> Verse 3 gives your free hand one more place to go: the ride bell, on the "and" of 3 or on beat 3. Go slowly at first, because that hand now travels between snare, bell and toms. Bar 4 is a build on snare and floor tom, getting louder.
+> In verse 3 your free hand gets one more place to go: the ride bell. That hand now travels between snare, bell and toms while the other holds the hi-hat, so go slowly at first. The build in bar 4 should grow louder without getting faster.
 
 #### 8.5d · Don't Stop Believin' · Chorus (`dont-stop-believin-chorus`)
 
-- **New:** The four-bar chorus phrase, with the ride bell on 1, its "and" and 3, and a tom turn at the end.
+- **New:** The four-bar chorus phrase, with a ride bell that moves from bar to bar and a tom turn at the end.
 - **Tip:** Loop bar 4 alone: after the bell on 3 the hi-hat stops for high tom, snare, floor tom.
 - **Ready when:** You play the four bars several times in a row without stopping.
 
-> The chorus is these four bars played eight times, so learn them well. Each bar puts something different on beat 4: mid tom, snare, floor tom, then the turn. In bar 4 the hi-hat stops after beat 3 and you play high tom, snare, floor tom.
+> The chorus is these four bars played eight times, so learn them well. The ride bell moves a little in each bar, and each bar puts something different on beat 4. The turn in bar 4, where the hi-hat stops, is the part to loop on its own.
 
 #### 8.5e · Don't Stop Believin' · Full Score (`dont-stop-believin-full`)
 
@@ -1208,7 +1208,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75%, and count beats 3 and 4 after each set of crash hits.
 - **Ready when:** You reach the final crash with the recording and the hi-hat has stayed steady through the chorus.
 
-> The full score starts where the drums come in and runs 88 bars. The kick stays on the beat almost all the way, so your foot needs stamina too. The longest stretch is the chorus: the four-bar phrase eight times. Start with Play with song at 75%.
+> The full score starts where the drums come in and runs 88 bars. The kick stays on every beat almost all the way, so your foot needs stamina as well as your hands. The longest stretch is the chorus phrase, eight times. Start with Play with song at 75%.
 
 ## Chapter 9 · Songbook I
 
@@ -1236,7 +1236,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 4, open the hi-hat with the snare on 2 and let it ring for the whole beat before the crashes on 3.
 - **Ready when:** The four snare sixteenths on beat 4 are even and lead straight into the next bar.
 
-> At 84 BPM you have time to place the extra kick on the "and" of 3 exactly. Bar 4 is the fill into the chorus: an open hi-hat with the snare on 2, crash and kick on 3 and its "and", then four sixteenths on the snare. Don't rush it.
+> This is the verse, and at 84 BPM you have time to place the extra kick on the "and" of 3 exactly. Slow down for the fill into the chorus: an open hi-hat that rings for a beat, two crashes, then four snare sixteenths. Keep it unhurried.
 
 #### 9.1b · Boulevard of Broken Dreams · Chorus (`boulevard-of-broken-dreams-chorus`)
 
@@ -1244,7 +1244,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Say "1 and" and "3 and" along with your foot, and keep both kicks the same volume.
 - **Ready when:** The snare on the "a" of 2 in bar 3 fits between the ride notes without disturbing them.
 
-> For the chorus you move to the ride and the kick doubles up: 1 and its "and", 3 and its "and". Bar 3 slips a snare sixteenth onto the "a" of 2 and adds a kick on the "and" of 4, which pushes you into the next bar.
+> In the chorus you move to the ride and the kick doubles up, 1 and its "and", 3 and its "and". The snare sixteenth on the "a" of 2 in bar 3 needs care. Let the kick on the "and" of 4 push you into the next bar.
 
 #### 9.1c · Boulevard of Broken Dreams · Bridge Stabs (`boulevard-of-broken-dreams-bridge`)
 
@@ -1252,7 +1252,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Hit both toms and the kick as one sound, then count the rests on 2 and 4.
 - **Ready when:** The three-way stabs land together and the rests between them are full length.
 
-> The bridge hits with the band: mid tom, floor tom and kick together on 1 and its "and", then on 3 and its "and", with rests in between. Aim for one sound from three limbs. The ride bar between the stabs ends with a flam on 4.
+> The bridge hits with the band, using the stabs and flams you learned in Part 2. Mid tom, floor tom and kick land together, with rests in between. Aim for one sound from three limbs, and count the rests so each stab arrives on time.
 
 #### 9.1d · Boulevard of Broken Dreams · Chorus Endings (`boulevard-of-broken-dreams-fills`)
 
@@ -1260,7 +1260,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 4, grab the crash with your hand right after beat 3 so it stops dead.
 - **Ready when:** Both endings get louder evenly, and the silence after the choke is clean.
 
-> The first two choruses end differently. In bar 2, crash, snare and kick get louder together, then a drag on the snare on 4 leads to the high and mid tom. Bar 4 builds the same way but stops on 3. Grab the crash to choke it, then stay silent.
+> The first two choruses end differently, so learn them side by side. Both build with crash, snare and kick getting louder together. The first runs into a drag and two toms, and the second stops dead on 3. Grab the crash to choke it, then stay silent.
 
 #### 9.1e · Boulevard of Broken Dreams · Full Score (`boulevard-of-broken-dreams-full`)
 
@@ -1268,7 +1268,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75%, and count the three bars of the break where the drums are out.
 - **Ready when:** You come back in after the break on time and play through the outro's crash eighths.
 
-> The full score runs 84 bars: verse and chorus twice, a bridge of flams and stabs, a break where you sit out for three bars, a last chorus and an outro of crash eighths. Count the break carefully. Start with Play with song at 75%.
+> The full score runs 84 bars: verse and chorus twice, a bridge of stabs and flams, a break where you sit out, a last chorus and an outro of crash eighths. The slow tempo helps, but the break needs careful counting. Start with Play with song at 75%.
 
 ### 9.2 · Song: Eye of the Tiger
 
@@ -1285,7 +1285,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count sixteenths through the stabs: they fall on 3, the "a" of 3 and the "and" of 4.
 - **Ready when:** The stabs are short and together, and the fill ends on the flam on 3 with a silent beat 4.
 
-> An overview first. Bars 1 and 2 are the intro stabs: crash and kick together, kept short, on 3, the "a" of 3 and the "and" of 4. Bar 3 is the groove. Bar 4 is the chorus-end fill, finishing with a flam on 3. Leave beat 4 silent.
+> This is the whole song in four bars: the intro stabs, the groove, and the fill that ends the chorus. The stabs sit between the beats, so count sixteenths through them. The fill ends with a flam on 3, and beat 4 stays silent.
 
 #### 9.2b · Eye of the Tiger · Intro Stabs (`eye-of-the-tiger-intro-stabs`)
 
@@ -1293,7 +1293,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Grab the crash right after each stab, and keep counting "1 e and a" through the rests.
 - **Ready when:** Bar 3's stabs on the "and" of 3 and the "e" of 4 feel as sure as the others.
 
-> Now the intro in detail. Each stab is crash and kick together, with the cymbal grabbed straight away. Bar 3 shifts the stabs to the "and" of 3 and the "e" of 4, which will catch you out at first. Count sixteenths through every rest. Let the last one ring.
+> Now the intro in detail. Each stab is crash and kick together, with the cymbal grabbed straight away. Bar 3 shifts the stabs to the "and" of 3 and the "e" of 4, which will catch you out. Count sixteenths through every rest, and let the last stab ring.
 
 #### 9.2c · Eye of the Tiger · Intro Groove & Fills (`eye-of-the-tiger-intro-fills`)
 
@@ -1301,7 +1301,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Keep the kick going on every beat straight through both fills.
 - **Ready when:** The crash on beat 4 of bar 2 sounds deliberate, and you crash again on the next 1.
 
-> This is the groove for most of the song: hi-hat eighths, snare on 2 and 4, kick on every beat. Bar 2 has two quick snare notes after beat 3 and a crash on beat 4, a beat earlier than you'd expect. The kick never stops.
+> Most of the song sits on this groove, with the kick on every beat like Neon Floor. The fills are short, but the crash in bar 2 comes on beat 4, a beat earlier than you'd expect. Keep the kick going through both fills without a gap.
 
 #### 9.2d · Eye of the Tiger · Verse Fills (`eye-of-the-tiger-verse-fills`)
 
@@ -1309,7 +1309,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 2 the kick skips beat 4 and comes back on the "and" of 4 with the open hi-hat.
 - **Ready when:** Open hi-hat and kick hit together on the "and" of 4, and the hi-hat closes on the next 1.
 
-> Bar 2 closes the verse: snare on 3, high tom on its "and", two snare sixteenths on 4, then open hi-hat and kick together on the "and" of 4. For once the kick leaves beat 4 out, which feels odd at first. Bar 4 is simpler: a flam on 4.
+> These fills close the verse and the pre-chorus. The verse fill is the tricky one: for once the kick leaves beat 4 out and joins an open hi-hat on the "and" instead, which feels odd at first. The pre-chorus fill is simpler, a single flam on 4.
 
 #### 9.2e · Eye of the Tiger · Last Chorus & Outro (`eye-of-the-tiger-last-chorus`)
 
@@ -1317,7 +1317,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 1, think "1 e, a" for the snare: two notes, a gap, one note.
 - **Ready when:** The flam on 3 lands in time and beat 4 stays silent before the crash.
 
-> Bar 1 is the chorus-end fill again, now with no kick, so your hands keep time alone. It ends on a flam on 3 and a silent beat 4. Bar 4 is the outro figure: kick on the "and" of 3, flam on 4, kick on the "and" of 4.
+> These bars come from the end of the song. The last chorus closes with the chorus fill again, now without the kick, so your hands keep time alone. The outro figure is short and repeats: kick on the "and" of 3, flam on 4, kick on its "and".
 
 #### 9.2f · Eye of the Tiger · Full Score (`eye-of-the-tiger-full`)
 
@@ -1325,7 +1325,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75% and follow the section labels to know which fill is coming.
 - **Ready when:** You play the intro stabs and every section ending with the recording at full speed.
 
-> The whole song is 99 bars. After eight bars of stabs it is one groove with the kick on every beat, so the work is stamina and remembering which fill ends which section. The intro is still the hardest moment. Start with Play with song at 75%.
+> The whole song is 99 bars. After the stabs it's one groove with the kick on every beat, so the work is stamina and remembering which fill ends which section. The intro is still the hardest moment. Start with Play with song at 75%.
 
 # Part 3 · Styles & Coordination
 
@@ -1427,7 +1427,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Open the hi-hat on the "and" of 4 and close it exactly on the next 1.
 - **Ready when:** The open hi-hat is short and crisp, and both endings reach the high tom in time.
 
-> The kick is on every beat, as in the house groove. Bar 1 opens the hi-hat on the last "and"; close it on the next 1 so it stays short. Bars 2 and 4 are the verse's two endings: an open hi-hat, then two quick snares and the high tom.
+> The verse sits on the kick on every beat from the house groove, and the funk comes from the hi-hat. Close the open note on the next 1 so it stays short. The two endings swap the hi-hat for quick snares and the high tom, with the kick still going.
 
 #### 10.4b · Uptown Funk · Pre-Chorus Build (`uptown-funk-pre-chorus`)
 
@@ -1435,7 +1435,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start the eighths quieter than feels natural so you have room to get louder.
 - **Ready when:** The build grows evenly, and the flam on 4 of the last bar is in time after the silence.
 
-> The pre-chorus is one long build: the kick alone, then both hands on snare and floor tom in eighth notes, then sixteenths on the snare, getting louder all the way. Start quietly so you have somewhere to go. Bar 4 stops, then a flam on 4 leads into the chorus.
+> The pre-chorus is one long build, from the kick alone to snare and floor tom eighths to snare sixteenths, louder all the way. Start quietly so you have somewhere to go. Then the stop: one hit, a gap, and a flam on 4 that leads into the chorus.
 
 #### 10.4c · Uptown Funk · Chorus (`uptown-funk-chorus`)
 
@@ -1443,7 +1443,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 4 the kick answers each flam on the "and"; the last kick comes sooner, on the "e" of 4.
 - **Ready when:** The six sixteenths in bar 2 are even, and bar 4's flams and kicks never collide.
 
-> Loosen your hi-hat foot a little so the cymbals sizzle. Every fourth bar, your hands leave the hi-hat on the "and" of 3 for six snare sixteenths. Bar 4 is the "hey, hey, hey": snare on 1, then flams on 2, 3 and 4 with the kick in between.
+> Welcome to the "Don't believe me just watch" chorus. Loosen your hi-hat foot so the cymbals sizzle. The six snare sixteenths come round every fourth bar, but the "hey, hey, hey" bar is the hard one: flams on 2, 3 and 4 with the kick slipping in between.
 
 #### 10.4d · Uptown Funk · Outro Fills (`uptown-funk-outro`)
 
@@ -1451,7 +1451,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count "1 e and a" through the snare runs; the rests inside them are part of the rhythm.
 - **Ready when:** Crash, snare and kick land together on beat 4 of the last bar after the broken snare run.
 
-> The outro moves your hi-hat hand to the ride. The fills are sixteenth-note snare runs with holes in them, so count "1 e and a" and leave the rests empty. Bar 4 ends the song: a broken snare run, then crash, snare and kick together on 4.
+> The outro moves your hi-hat hand to the ride, and the fills are snare runs with holes in them. Count "1 e and a" and leave the rests empty, because filling them in is the easy mistake. Aim for the last crash, snare and kick to land as one.
 
 #### 10.4e · Uptown Funk · Full Score (`uptown-funk-full`)
 
@@ -1459,7 +1459,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75% and count from the first bar; the intro is only hi-hat on 2 and 4.
 - **Ready when:** You play it through with the recording, and the groove feels the same in bar 100 as in bar 10.
 
-> All 128 bars of Uptown Funk. The kick is on every beat for most of it, so settle into that. The intro is only hi-hat on 2 and 4, so count from the first bar. Start with Play with song at 75%. The flam bars are the hardest moment.
+> All 128 bars of Uptown Funk. The kick is on every beat for most of it, so settle into that and stay relaxed. The intro is only the hi-hat on 2 and 4, so count from the first bar. The flam bars are the hardest moment. Start at 75%.
 
 ### 10.5 · Song: Basket Case
 
@@ -1476,7 +1476,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** After the pushed crash, leave beat 1 empty and come back in on its "and".
 - **Ready when:** You play the push and the empty beat 1 without restarting your count.
 
-> This is faster than the punk groove earlier in the chapter, and the kick moves onto the "and"s. Start well under 175 BPM. In bar 3 the crash and kick land on the "and" of 4 and ring over the bar line. Beat 1 of bar 4 is empty.
+> The verse is faster than the punk groove earlier in the chapter, with the kick moving onto the "and"s. Start well under 175 BPM, arms loose. The push in bar 3 is the hard bit: a crash on the "and" of 4, ringing over an empty beat 1.
 
 #### 10.5b · Basket Case · Band Entrance (`basket-case-entrance`)
 
@@ -1484,7 +1484,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Learn it at half speed with alternating hands; in bar 2 the high tom starts beats 3 and 4.
 - **Ready when:** The sixteenths stay even at tempo and you land the crash push that follows.
 
-> This fill brings the band in, and it returns before the second and last chorus. It's two bars of snare sixteenths broken up by crashes and an open hi-hat. In bar 2, beats 3 and 4 each start on the high tom. Learn it at half speed and stay loose.
+> The band comes in on this fill, and it comes back before the second and last chorus. Two bars of snare sixteenths, broken up by crashes and an open hi-hat, is a lot at this speed. Learn it at half speed and stay loose.
 
 #### 10.5c · Basket Case · Open Hi-Hat & Flams (`basket-case-bridge`)
 
@@ -1492,7 +1492,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Keep the flams low and relaxed; at this speed big strokes will make you late.
 - **Ready when:** The flams in bar 3 stay even, with hi-hat and kick on every "and".
 
-> Bars 1 and 2 put an open hi-hat on every beat, with the snare on 2 and 4 and kicks on the "and" of 2 and 4. Bars 3 and 4 are from the bridge: a flam on every beat, hi-hat and kick answering on each "and", then a stop.
+> These bars come from "Am I just paranoid" and the bridge. The open hi-hat on every beat should sound wide but not messy. The bridge puts a flam on every beat, where your work from chapter 6 pays off. Keep hi-hat and kick answering on each "and".
 
 #### 10.5d · Basket Case · Snare & Tom Fills (`basket-case-fills`)
 
@@ -1500,7 +1500,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 4 the kick on the "and" of 1 starts the fill; the snare follows on beat 2.
 - **Ready when:** The tom run ends on the floor tom in time, with no rush through the last four sixteenths.
 
-> Bar 1 is only your left foot: the hi-hat pedal on 2 and 4 while your hands wait. Then a fill mixing snare and floor tom together with single notes between. Bars 3 and 4 are from the outro: a crash push, then a run down the toms.
+> Here are the fill after the first chorus and the tom run in the outro. Bar 1 is only your left foot, the hi-hat pedal on 2 and 4, while your hands wait. Then the fills come fast. Aim for an even run down the toms that doesn't rush.
 
 #### 10.5e · Basket Case · Full Score (`basket-case-full`)
 
@@ -1508,7 +1508,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 50%, then 75%, and keep your grip and shoulders loose.
 - **Ready when:** You finish the song at full speed without your arms tightening.
 
-> Basket Case is 108 bars at 175 BPM, and stamina is the real test. The first chorus is only the hi-hat pedal, a calm start before the band comes in at bar 12. From there it rarely lets up. Start with Play with song at 50%, then 75%.
+> Basket Case is 108 bars at 175 BPM, and stamina is the real test. The first chorus is only the hi-hat pedal, a calm start before the band comes in. From there it rarely lets up. Start at 50%, and move to 75% when your arms stay loose.
 
 ## Chapter 11 · Triplets & Shuffle
 
@@ -1575,7 +1575,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count "1 and a, 2 and a" out loud; the snare falls on 2 and 4.
 - **Ready when:** The hi-hat is even all the way through and the flam at the end of bar 4 lands on time.
 
-> Count all twelve; at this speed every note is exposed. The snare falls on beats 2 and 4, and the kick on 1 and 3, sometimes with a pickup just before 3. Bar 4 runs sixteenths from snare down the toms, growing into a flam on the last note.
+> Count all twelve; at this speed every note is exposed. The snare falls on beats 2 and 4, and the kick on 1 and 3, with an extra kick just before 3, or just before 4 in bar 2. Bar 4 runs sixteenths from snare down the toms, growing into a flam on the last note.
 
 ### 11.4 · Quarter-note triplets
 
@@ -1608,7 +1608,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count "1 and a, 2 and a"; the kick on the "a" of 2 sits right before the kick on 3.
 - **Ready when:** The two kicks in the middle of the bar are even, and your foot closes the hi-hat cleanly in the stop.
 
-> Count this like the twelve-eight pattern you just played: four slow beats with three eighths in each. The cross-stick is on 2 and 4. The kick plays 1, the last eighth of beat 2, then 3, so two kicks sit side by side. Bar 4 is the stop.
+> Perfect's pre-chorus groove uses the twelve-eight feel from Ember Ballad: four slow beats with three eighths in each. The two kicks side by side, on the last eighth of 2 and on 3, need the most care. Bar 4 is the stop, so let it ring.
 
 #### 11.5b · Perfect · Chorus Fills & Interlude (`perfect-interlude`)
 
@@ -1616,7 +1616,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bars 3 and 4 count all twelve eighths; with no kick, the count is all you have.
 - **Ready when:** The ride notes fall on the beats and the three-tom run on beat 4 is even.
 
-> Bars 1 and 2 are the first chorus's fills: an open hi-hat in beat 3, then a couple of toms at the end of the bar. Bars 3 and 4 are the interlude, and they are bare: no kick, only the ride on the beats. Count every eighth.
+> These are the fills that end the first chorus and the bare interlude that follows. The interlude has no kick, only the ride on the beats, and that much space is easy to rush. Count every eighth out loud and let the toms on beat 4 fall into place.
 
 #### 11.5c · Perfect · Snare & Flam Fills (`perfect-fills`)
 
@@ -1624,7 +1624,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Play each flam as one sound placed on the count, not as two separate notes.
 - **Ready when:** Bar 4's two sixteenths fit inside one eighth without slowing the bar down.
 
-> From verse 2 the cross-stick becomes a full snare, and the fills get bigger. Each bar keeps the groove for two beats, then fills beats 3 and 4. Bar 4 is the hardest: snare and high tom as two sixteenths squeezed into the first eighth of beat 4.
+> From verse 2 the cross-stick becomes a full snare, and the fills get bigger. Each bar keeps the groove for two beats, then fills beats 3 and 4. Bar 4 is the hardest, with two sixteenths squeezed into the first eighth of beat 4. Work it out slowly.
 
 #### 11.5d · Perfect · Ride & Last Chorus (`perfect-last-chorus`)
 
@@ -1632,7 +1632,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 4, go very slowly and say which limb is next; a kick falls between the two tom flams.
 - **Ready when:** The flams on high tom and mid tom sound alike, and the kick lands on the last eighth of the bar.
 
-> For the last third of the song your hi-hat hand moves to the ride. These are the biggest fills in the song. Bar 4 has flams on the high tom and then the mid tom, with kicks around them. Work it out one eighth at a time.
+> For the last third of the song your hi-hat hand moves to the ride, and these are the biggest fills in Perfect. Bar 4, with flams on two toms and kicks around them, is the one to slow right down. Work it out one eighth at a time.
 
 #### 11.5e · Perfect · Full Score (`perfect-full`)
 
@@ -1657,7 +1657,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count the fill bar "1 2 3 4" out loud; the three triplet notes spread evenly over beats 1 and 2.
 - **Ready when:** The triplet is even, the flam lands on 4, and the chorus crash arrives on beat 1.
 
-> Here are the quarter-note triplets you just practiced, in a real fill. Bar 3 has no kick to lean on: three even notes on mid and floor tom across beats 1 and 2, one more on 3, then a flam on 4. Count the beats out loud.
+> This is the song in four bars: the verse, the pre-chorus fill and the chorus. The fill uses the quarter-note triplets you just practised, three even notes on mid and floor tom across two beats, with no kick to lean on. Count the beats out loud.
 
 #### 11.6b · Livin' On A Prayer · Intro & Verse (`livin-on-a-prayer-verse`)
 
@@ -1665,7 +1665,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 3, open the hi-hat with the snare on 4 and let it ring for the whole beat.
 - **Ready when:** You play the four bars in a row and each variation sounds intended.
 
-> Bar 1 ends the intro: snare and kick trading eighth notes, then a flam on 4. The verse is the plain groove with small changes: a kick on the "and" of 3, then an open hi-hat with the snare on 4. Bar 4 is a snare pickup into the pre-chorus.
+> This lesson covers the end of the intro and the verse. The verse is the plain groove with small changes: a kick on the "and" of 3, then an open hi-hat that rings for a whole beat. The intro bar, snare and kick trading eighths, needs the most practice.
 
 #### 11.6c · Livin' On A Prayer · Chorus & Interlude (`livin-on-a-prayer-chorus`)
 
@@ -1673,7 +1673,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Think of the kicks on the "and" of 2 and on 3 as a pair: "and 3".
 - **Ready when:** The two kicks are clear and even, and the hi-hat stays steady over them.
 
-> The chorus loosens the hi-hat and adds one kick, on the "and" of 2, right before the kick on 3. Two kicks that close together need a relaxed foot. Bars 3 and 4 are the interlude: closed hi-hat again, then three snare eighths into verse 2.
+> The chorus loosens the hi-hat and adds a kick on the "and" of 2, right before the kick on 3. Two kicks that close together need a relaxed foot. Then the interlude closes the hi-hat again, and three snare eighths take you back into the verse.
 
 #### 11.6d · Livin' On A Prayer · Hits & Pushes (`livin-on-a-prayer-pushes`)
 
@@ -1681,7 +1681,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** After the pushed crash on the "and" of 2, nothing new lands on beat 3. Count it and keep going.
 - **Ready when:** You play the push and still place the snare on 4 exactly.
 
-> You learned pushes on the "and" of 4. Here crash and kick land on the "and" of 2 and ring across beat 3, in the middle of the bar. Beat 3 will feel like a hole. Count it anyway, and place the snare on 4 as usual.
+> You've played pushes on the "and" of 4. Here, after the second chorus and in the guitar solo, crash and kick land on the "and" of 2 and ring across beat 3. Beat 3 will feel like a hole. Count it anyway, and place the snare on 4 as usual.
 
 #### 11.6e · Livin' On A Prayer · Build & 3/4 Triplets (`livin-on-a-prayer-build`)
 
@@ -1689,7 +1689,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count bar 3 as "1 2 3" only; the chorus crash is the very next 1.
 - **Ready when:** You come out of the 3/4 bar and hit the last-chorus crash on beat 1 without hesitating.
 
-> This is the hardest corner of the song. Bar 2 builds on snare and floor tom to a flam on 4. Bar 3 has only three beats: quarter-note triplets on mid and floor tom, one more hit on 3, then straight into the chorus. Count "1 2 3, 1".
+> Now the hardest corner of the song: the build at the end of the solo and a bar with only three beats. The triplets are the ones from the pre-chorus fill, but then the chorus arrives a beat early. Count "1 2 3, 1" until it feels natural.
 
 #### 11.6f · Livin' On A Prayer · Full Score (`livin-on-a-prayer-full`)
 
@@ -1697,7 +1697,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Know the 3/4 bar at bar 94 before you start, then begin with Play with song at 75%.
 - **Ready when:** You play through with the recording and come out of the 3/4 bar on the last-chorus crash.
 
-> The whole song is 110 bars and uses everything from the lessons: the triplet fill ending each pre-chorus, the hits and pushes around the guitar solo, and the 3/4 bar at bar 94. Know that short bar before you start. Begin with Play with song at 75%.
+> The whole song is 110 bars and uses everything from the lessons: the triplet fill ending each pre-chorus, the hits and pushes around the guitar solo, and the 3/4 bar at bar 94. Know that short bar before you start. Begin at 75%.
 
 ## Chapter 12 · Four-Limb Independence
 
@@ -1732,7 +1732,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Tap the left foot for a few bars before you start, then add the rest on top of it.
 - **Ready when:** All four bars run in a row and the left foot never skips or doubles.
 
-> Your left foot now plays all four beats, like a metronome you carry with you. Ride and snare stay the same. The kick changes: plain 1 and 3, then an extra note on the "and" of 3, then the "and" of 2, then both. Loop each bar alone first.
+> Your left foot now plays all four beats, like a metronome you carry with you. Ride and snare stay the same. The kick changes: plain 1 and 3, then an extra note on the "and" of 3, then the "and" of 2, then pairs on 1 and 3 as in Heartland. Loop each bar alone first.
 
 ### 12.2 · A free snare
 
@@ -1748,7 +1748,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Loop one bar at a time and listen only to your feet.
 - **Ready when:** Bar 4 feels as steady underfoot as bar 1.
 
-> Kick on 1 and 3, hi-hat foot on 2 and 4, ride on every eighth: that part never changes. The snare adds the "and" of 3 in bar 2 and the "and" of 4 in bar 3. Bar 4 opens with snares on the "ands" of 1 and 2.
+> Kick on 1 and 3, hi-hat foot on 2 and 4, ride on every eighth: that part never changes. In bar 2 the snare on 4 moves to the "and" of 3, and bar 3 adds the "and" of 4. Bar 4 opens with snares on the "ands" of 1 and 2.
 
 ### 12.3 · Swing and bossa nova
 
@@ -1805,7 +1805,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Sing 'ding, ding-a-ding' and let the open notes on 1 and 3 ring.
 - **Ready when:** All four bars swing evenly and the cross-stick lands exactly with the hi-hat.
 
-> The song starts with your stick on the hi-hat and no kick at all. It's the swing rhythm you know from the ride, open on 1 and 3. Bar 2 has the intro's push on the 'and' of 1. Bars 3 and 4 add a cross-stick on 2 and 4.
+> Fly Me to the Moon begins with your stick on the hi-hat, no kick at all, playing the swing rhythm from Swing Time. Open on 1 and 3 and closed on the rest, so the hi-hat breathes. Count the push in bar 2 carefully, held over beat 2.
 
 #### 12.5b · Fly Me to the Moon · Ride & Triplet Build (`fly-me-to-the-moon-triplet-build`)
 
@@ -1813,7 +1813,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start the triplets quietly so you have room to get louder.
 - **Ready when:** The crash and kick land on the swung 'and' of 4 without rushing the triplets.
 
-> Here the ride plays plain quarter notes, with the cross-stick and your hi-hat foot together on 2 and 4. From beat 4 of bar 2, both hands play triplets on the snare and floor tom. Begin softly, grow, and finish with crash and kick on the swung 'and' of 4.
+> Here the ride takes over in quarter notes, with the cross-stick and your hi-hat foot together on 2 and 4. Then both hands build triplets on snare and floor tom. Begin softly so the build has room, and land the push on the swung "and" of 4.
 
 #### 12.5c · Fly Me to the Moon · Instrumental (`fly-me-to-the-moon-instrumental`)
 
@@ -1821,7 +1821,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Keep the hi-hat foot on 2 and 4 and fit the kicks around it.
 - **Ready when:** The left foot never stops when a kick lands on the 'and' of 2 or 4.
 
-> Under the band's instrumental the snare plays 2 and 4 while the ride keeps quarter notes. The new part is a kick on the swung 'and' of 2 or of 4, right after your hi-hat foot. That pairing feels awkward at first. Bar 4 is a stop.
+> Under the band's instrumental the ride keeps quarter notes and the snare plays 2 and 4. The new part is a kick on the swung "and", right next to your hi-hat foot, and that pairing feels awkward at first. Bar 4 ends on a hit, so count its rest.
 
 #### 12.5d · Fly Me to the Moon · Doubles & Crash Triplets (`fly-me-to-the-moon-last-chorus`)
 
@@ -1829,7 +1829,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** For bar 3, count the triplets and hit every second one.
 - **Ready when:** The six crash hits in bar 3 are evenly spaced and you come out in time.
 
-> The last 'In other words' is the busiest part of the song. Keep the quick snare doubles light. Bar 3 is the hard one: six even crash and snare hits, three to every two beats. In bar 4 the kick sits in the middle of each triplet.
+> The last "In other words" is the busiest part of the song. Keep the quick snare doubles light so the swing still floats. Bar 3 is the hard one: crash and snare in quarter-note triplets, three even hits across two beats. Say the triplet before you play it.
 
 #### 12.5e · Fly Me to the Moon · Full Score (`fly-me-to-the-moon-full`)
 
@@ -1837,7 +1837,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start at 75% and keep the verses soft; the band's instrumental is the loud part.
 - **Ready when:** You get through the triplet build and the crash triplets without losing the swing.
 
-> Seventy-two bars of swing: two verses on the hi-hat, then the ride with your left foot on 2 and 4, a triplet build, the louder instrumental and a busy last chorus. Start with Play with song at 75%. Count carefully through the crash triplets in bars 63 and 64.
+> Seventy-two bars of swing: two verses on the hi-hat, then the ride with your left foot on 2 and 4, a triplet build, the louder instrumental and a busy last chorus. Keep the verses soft. Start at 75%, and count carefully through the crash triplets near the end.
 
 ## Chapter 13 · Songbook II
 
@@ -1865,15 +1865,15 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Learn where the cross-stick falls by saying it: '3, and of 4', then 'and of 1, 3, 4'.
 - **Ready when:** You can loop the two-bar pattern without the kick drifting toward the cross-stick.
 
-> Your kick plays every beat here, so the cross-stick is free to move. It plays 3 and the 'and' of 4 in the first bar, then the 'and' of 1, 3 and 4 in the second. Think of it as one two-bar phrase. Bar 4 ends on an open hi-hat.
+> With your kick on every beat in the verse, the cross-stick is free to move. Its pattern takes two bars to come round, so think of the pair as one phrase rather than two separate bars. Keep the hi-hat even and the kick steady underneath.
 
 #### 13.1b · Viva la Vida · Build into the Chorus (`viva-la-vida-build`)
 
-- **New:** The two-bar build into the chorus: a flam on 1, then snare and floor tom together off the beat.
+- **New:** The two-bar build into the chorus: a flam on 1, then snare and floor tom together around the kick.
 - **Tip:** Let the kick on every beat be your count and place the hands against it.
 - **Ready when:** You land the chorus crash on 1 and go straight onto the toms.
 
-> These are the two bars before the chorus and the first two of the chorus. The kick stays on every beat while the snare and floor tom hit together around it, starting with a flam on 1. Two quick floor-tom notes carry you to the crash.
+> These are the two bars before the chorus and the first two of the chorus. The kick stays on every beat while snare and floor tom hit around it, which is the tricky part. Let the kick be your count, and go straight from the crash onto the toms.
 
 #### 13.1c · Viva la Vida · Chorus Toms (`viva-la-vida-chorus`)
 
@@ -1881,15 +1881,15 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Play the floor tom alone with the kick first, then add the left hand's toms.
 - **Ready when:** The floor tom stays even and the sixteenth run in bar 4 ends on time.
 
-> There's no cymbal in this chorus. Your right hand plays eighth notes on the floor tom, your left adds the mid and high toms, and the kick stays on every beat. Get the right hand and foot steady first. Bar 4 ends with six sixteenths on the floor tom.
+> There's no cymbal in this chorus. Your right hand plays floor-tom eighths, your left adds the mid and high toms, and the kick stays on every beat. Get the right hand and foot steady before adding the left. Bar 4 ends with a quick run on the floor tom.
 
 #### 13.1d · Viva la Vida · Bridge Fills (`viva-la-vida-bridge`)
 
-- **New:** The tom pickup out of the break and the bridge's off-beat crash hits and snare run.
+- **New:** The tom pickup out of the break and the bridge's syncopated crash hits and snare run.
 - **Tip:** Count bar 1 out loud; the toms start on the 'and' of 3.
 - **Ready when:** You come in on the toms after the silence without guessing.
 
-> After a break with no drums, you come back in halfway through a bar. Count '1, 2, 3' and start the toms on the 'and' of 3, high to floor. Coming in from silence is hard, and that's normal. Bars 2 and 3 are the bridge's crash hits.
+> After a break with no drums, you come back in halfway through a bar, the hardest moment in the song. Count "1, 2, 3" and start the toms on the "and" of 3. The bridge then trades crash hits and a snare run before settling on the ride.
 
 #### 13.1e · Viva la Vida · Full Score (`viva-la-vida-full`)
 
@@ -1897,7 +1897,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start at 75% and read the section labels first, so each groove change is expected.
 - **Ready when:** You play through the break and the bridge fills with the recording.
 
-> Your kick plays every beat for nearly all 117 bars. Above it come the ride, the cross-stick verses, the tom chorus and a bridge full of fills. Start with Play with song at 75%. At the break in bar 89, count the empty bars so the tom pickup lands.
+> Your kick plays every beat for nearly all 117 bars, so your foot needs stamina. Above it come the ride, the cross-stick verses, the tom chorus and a bridge full of fills. At the break in bar 89, count the empty bars so the tom pickup lands. Start at 75%.
 
 ### 13.2 · Song: Mr. Brightside
 
@@ -1914,7 +1914,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Alternate right, left; the right hand comes down to the snare on 2 and 4.
 - **Ready when:** The hands stay even for four bars and the break in bar 4 starts on beat 3.
 
-> You've played two-handed sixteenths on the hi-hat before, but not at this speed. Alternate your hands and let the right one drop to the snare on 2 and 4. Bar 1 opens the hi-hat on the 'a' of 3 and of 4. Bar 4 is the break after beat 2.
+> This is the verse: two-handed sixteenths on the hi-hat, as in Two Hands, but at 148. Alternate hands and let the right drop to the snare on 2 and 4. Speed is the challenge, so stay loose and start well below tempo. Bar 4 breaks the groove after beat 2.
 
 #### 13.2b · Mr. Brightside · Pre-Chorus into Chorus (`mr-brightside-pre-chorus`)
 
@@ -1922,7 +1922,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 3, think 'kick, crash, kick kick, crash crash, kick' in straight eighths.
 - **Ready when:** You go from tom to fill to the open hi-hat without a gap.
 
-> For the pre-chorus your right hand moves to the floor tom in eighth notes, with the snare on 2, the 'and' of 2 and 4. Bar 3 is a fill of kicks answered by crash and snare hits. Then the chorus returns to sixteenths on a loose, open hi-hat.
+> For the pre-chorus your right hand moves to the floor tom in eighth notes, then a fill of kicks answered by crash and snare hits leads into the chorus. The change back to open sixteenths on the hi-hat is quick, so practise the last two bars as a pair.
 
 #### 13.2c · Mr. Brightside · Stop & Tom Fill (`mr-brightside-stop-and-tom-fill`)
 
@@ -1930,7 +1930,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Learn the six-note shape slowly: snare, high, floor, high, floor, high.
 - **Ready when:** You keep counting '1 e and a' through the fill and land on the next 1.
 
-> Bar 1 stops after beat 1, so count three empty beats and come back on the 'and' of 1. The fill in bar 4 is the real work: a six-note shape played twice, then four notes, so it crosses the beats. Alternate your hands and count the sixteenths out loud.
+> These bars come from verse 2. After the stop, count three empty beats and come back on the "and" of 1. The fill in bar 4 is the real work: a six-note shape played twice, so it crosses the beats. Alternate your hands and count sixteenths out loud.
 
 #### 13.2d · Mr. Brightside · Bridge Build (`mr-brightside-bridge`)
 
@@ -1938,7 +1938,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start the snare low and quiet; raise the sticks a little each beat.
 - **Ready when:** The crescendo is smooth and the toms in bar 4 don't slow you down.
 
-> The bridge strips back to hi-hat eighths over a kick on every beat. Then both hands move to the snare in sixteenths and build. Begin softer than you think you need to. In bar 4 a few notes move to the high and floor toms while the kick carries on.
+> The bridge strips back to hi-hat eighths over a kick on every beat, the one place in the song to breathe. Then both hands move to the snare in sixteenths and build. Begin softer than you think you need to, so there's room left for the fill.
 
 #### 13.2e · Mr. Brightside · Full Score (`mr-brightside-full`)
 
@@ -1946,7 +1946,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start at 50% and move to 75% only when your hands stay relaxed.
 - **Ready when:** You reach the outro with loose arms and the hi-hat still even.
 
-> This is a stamina song. For most of its 128 bars your hands play sixteenths, on the closed hi-hat in the verses and the open hi-hat in the choruses. Start with Play with song at 50%. The fill at bar 72 is the hardest moment. Keep your forearms loose.
+> This is a stamina song. For most of its 128 bars your hands play sixteenths, on the closed hi-hat in the verses and the open hi-hat in the choruses. The fill at bar 72 is the hardest moment. Start at 50% and keep your forearms loose.
 
 ### 13.3 · Song: Smells Like Teen Spirit
 
@@ -1963,7 +1963,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Say the fill as 'flam, kick, hat, kick' three times, then 'flam, kick'.
 - **Ready when:** The fill runs straight into the crash on 1 of the groove with no pause.
 
-> This is one of the best-known drum fills in rock, and you already have the flam it needs. Each beat goes flam, kick, open hi-hat, kick. Then the main groove puts a kick on the 'a' of 1 and snares on the 'a' of 2 and the 'e' of 3.
+> The drums come in with one of the best-known fills in rock, and you have the flam it needs from chapter 6. Each beat goes flam, kick, open hi-hat, kick. The main groove then puts kicks and snares on sixteenths, so learn it slowly with the count.
 
 #### 13.3b · Smells Like Teen Spirit · Verse & Pre-Chorus (`smells-like-teen-spirit-verse`)
 
@@ -1971,7 +1971,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Keep the verse soft; the kick plays 1, the 'and' of 1, 3 and the 'and' of 3.
 - **Ready when:** The kick and snare stay identical while the hi-hat changes from closed to open.
 
-> The verse is where you rest. It's a quiet eighth-note groove with kicks on 1, the 'and' of 1, 3 and the 'and' of 3, and the snare on 2 and 4. In bars 3 and 4 the pre-chorus keeps the same kick and snare and opens the hi-hat.
+> The verse is where you rest: a quiet, closed hi-hat groove with the kick in pairs, as in Heartland. Keep it low. In the pre-chorus the kick and snare stay the same and the hi-hat opens, so the change is all in your left foot and the volume.
 
 #### 13.3c · Smells Like Teen Spirit · Into the Chorus (`smells-like-teen-spirit-into-chorus`)
 
@@ -1979,7 +1979,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In the fill, the kick plays eighths under the snare sixteenths for two beats.
 - **Ready when:** The flam on 4 and the kick after it lead cleanly to the chorus crash.
 
-> The pre-chorus gets heavier here: your kick plays every eighth note except 2 and 4, where the snare is. Bar 3 is the fill, with snare sixteenths over the kick, then a flam on 4 and a kick on its 'and'. Practice it alone before joining it to the chorus.
+> The pre-chorus gets heavier here, with your kick on every eighth note except 2 and 4. Then the fill, snare sixteenths over the kick ending in a flam, takes you into the chorus. Practise the fill alone before joining it, and keep your kick leg relaxed.
 
 #### 13.3d · Smells Like Teen Spirit · Break (`smells-like-teen-spirit-break`)
 
@@ -1987,7 +1987,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Play the triplet alone first; it fills the 'and' of 2 and lands on a snare on 3.
 - **Ready when:** You leave beat 4 of bar 2 empty and come back in on 1.
 
-> In bar 2, after the snare on 2, a fast triplet of two kicks and a floor tom leads to the snare on 3. Two kicks that quick will feel clumsy at first. Beat 4 is silent. Bar 4 ends the break with six snare sixteenths.
+> The break after the chorus brings something new: a fast triplet of two kicks and a floor tom between the snares on 2 and 3, and two kicks that quick will feel clumsy at first. Practise it slowly, and leave beat 4 of that bar silent.
 
 #### 13.3e · Smells Like Teen Spirit · Full Score (`smells-like-teen-spirit-full`)
 
@@ -1995,7 +1995,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start at 75% and exaggerate the difference between verse and chorus.
 - **Ready when:** Your verses are clearly softer and the breaks at bars 43 and 79 come out right.
 
-> This song is built on contrast: quiet verses on the closed hi-hat, a pre-chorus that builds, and loud choruses on the open hi-hat and crash. Use the verses to relax. Start with Play with song at 75%. The breaks at bars 43 and 79 are the hardest spots.
+> This song is built on contrast: quiet verses on the closed hi-hat, a pre-chorus that builds, and loud choruses on the open hi-hat and crash. Use the verses to relax. The breaks at bars 43 and 79 are the hardest spots. Start at 75%.
 
 # Part 4 · Intermediate & Beyond
 
@@ -2101,11 +2101,11 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 #### 14.5a · Californication · Verse Groove (`californication-verse`)
 
-- **New:** The verse: snare notes on the 'e' and 'a' of 2 and the 'a' of 4, between the hi-hats.
+- **New:** The verse: snare notes on the 'e' and 'a' of 2, the 'e' of 3 and the 'a' of 4, between the hi-hats.
 - **Tip:** Keep the in-between snare notes lighter than the ones on 2 and 4.
 - **Ready when:** The kick on the 'and' of 3 lands without disturbing the snare notes around it.
 
-> This groove puts the snare between the hi-hats, where your ghost notes have been. On beat 2 the snare plays 2, the 'e' and the 'a'. There's another on the 'e' of 3, then a kick on the 'and'. Bars 3 and 4 are the simpler eighth-note version.
+> The verse groove puts the snare between the hi-hats, right where your ghost notes have been. Play those in-between notes a little lighter than the backbeat. Beat 2 is the busy one: snare on 2, the "e" and the "a". Go slowly and the eighth-note ending will feel easy.
 
 #### 14.5b · Californication · Pre-Chorus Push & Snare Fill (`californication-pre-chorus`)
 
@@ -2113,7 +2113,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Keep counting through the push; beat 1 of the next bar is still beat 1.
 - **Ready when:** The push sounds early on purpose and the next bar starts in time.
 
-> At the end of bar 1 the crash and kick arrive a sixteenth early, on the 'a' of 4, and you crash again on 1. Don't let the early crash restart your count. Bar 4 is the fill into the chorus, ending with seven sixteenths on the snare.
+> Two things matter in the pre-chorus. The crash at the end of bar 1 arrives a sixteenth early, on the "a" of 4, and it's easy to let it restart your count. Don't. The fill ends with seven snare sixteenths, so keep them even.
 
 #### 14.5c · Californication · Chorus Pushes & Stop (`californication-chorus`)
 
@@ -2121,7 +2121,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In bar 2 say '1' in your head and play the snare on the 'e'.
 - **Ready when:** You count the silent bar and place the snare on the 'a' of 4.
 
-> The crash and kick on the 'and' of 4 in bar 1 ring over the bar line, so you play nothing on 1 of bar 2 and enter with a snare on the 'e'. The beat will seem to move. It hasn't. Bar 4 is nearly silent.
+> In the chorus, a crash on the "and" of 4 rings over the bar line, so you play nothing on beat 1 and come in with a snare on the "e". The beat will seem to move. It hasn't. Keep counting, and leave bar 4 silent until the last note.
 
 #### 14.5d · Californication · Tom Fills & Ending (`californication-fills`)
 
@@ -2129,7 +2129,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start each run quietly and let it grow toward the next bar.
 - **Ready when:** Both sticks land together on the snare and floor tom, with no flam between them.
 
-> Four moments from the second half of the song. Bar 1 ends the guitar solo with a high tom, then snare and floor tom together. Bars 2 and 3 are sixteenth runs from the 'and' of 3 that get louder. Bar 4 is the last bar of the song.
+> These are four moments from the second half of the song: the end of the solo, two building runs and the very last bar. The runs start on the "and" of 3, not on the beat, so watch for that. Aim for each run to grow louder without rushing.
 
 #### 14.5e · Californication · Full Score (`californication-full`)
 
@@ -2137,7 +2137,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start at 75% and mark the pushes and the stops at bars 37 and 77 before you play.
 - **Ready when:** You play the tied push at bars 72 and 73 without losing beat 1.
 
-> At 97 BPM this song isn't fast, but it needs a steady touch for 122 bars. Make the verse groove comfortable first. Start with Play with song at 75%. The hard moments are the tied push at bars 72 and 73 and the stops at bars 37 and 77.
+> At 97 BPM this song isn't fast, but it needs a steady touch for 122 bars. Make the verse groove comfortable before anything else. The hard moments are the tied push at bars 72 and 73 and the stops at bars 37 and 77. Start at 75%.
 
 ## Chapter 15 · Songbook III
 
@@ -2165,7 +2165,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Practice kick and snare alone first, then add the hi-hat eighths.
 - **Ready when:** The kick on the 'a' of 2 sits just before beat 3 without pulling the hi-hat.
 
-> The verse is a funk groove at rock volume. Watch two notes: the kick on the 'a' of 2, just before the kick on 3, and the snare on the 'a' of 4. Each bar ends a little differently with the open hi-hat. Close it firmly on the next note.
+> The verse is a funk groove at rock volume, built on two notes: the kick on the "a" of 2, just before the kick on 3, and the snare on the "a" of 4. Each bar ends with a different open hi-hat. Close it firmly on the next note.
 
 #### 15.1b · Dani California · Pre-Chorus Run (`dani-california-pre-chorus`)
 
@@ -2173,7 +2173,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count the kick on the 'and' of 3; it's easy to play it on 3 by habit.
 - **Ready when:** The snare run starts on the 'and' of 3 and gets louder into the chorus.
 
-> This is the four-bar pre-chorus before the last chorus. Keep the hi-hat loose and open on every eighth, and put the kick on the 'and' of 3 instead of on 3. Bar 4 ends with six snare sixteenths, growing louder into the chorus.
+> This is the long pre-chorus before the last chorus. Keep the hi-hat loose and open on every eighth, with the kick on the "and" of 3 until the last bar. The snare run at the end should grow louder into the chorus without speeding up.
 
 #### 15.1c · Dani California · Chorus (`dani-california-chorus`)
 
@@ -2181,7 +2181,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Loop beat 3 alone: crash on 3, snare on the 'e', crash and kick on the 'and'.
 - **Ready when:** You can start the same figure on beat 1 in bar 4 without stumbling.
 
-> You ride the crash in eighth notes for the chorus. Beat 3 uses the linear idea from the last chapter: crash, snare on the 'e', then crash and kick on the 'and'. The 'a' of 2 swaps between kick and snare. Bar 4 starts with that figure too.
+> In the chorus you ride the crash in eighth notes, and beat 3 uses the linear idea from Linear Motion: crash, snare on the "e", then crash and kick together. The "a" of 2 swaps between kick and snare, so watch which bar you're in.
 
 #### 15.1d · Dani California · Sextuplet Fill & Outro (`dani-california-fills`)
 
@@ -2189,7 +2189,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count '1 trip let and trip let' and keep the hands alternating down the toms.
 - **Ready when:** Twelve even notes across beats 3 and 4, landing in time on the next bar.
 
-> Bar 2 holds the biggest fill in the song: six notes per beat, on the snare for beat 3, then two each on the high, mid and floor toms. Work it up slowly with alternating hands. Bars 3 and 4 are from the outro, with crash pushes on the 'a'.
+> The fill out of the last chorus is the biggest in the song: six notes per beat, the snare for one beat, then two each round the toms. Work it up slowly with alternating hands. The outro bars that follow push the crash onto the "a".
 
 #### 15.1e · Dani California · Full Score (`dani-california-full`)
 
@@ -2197,7 +2197,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start at 75% and keep the verses lighter than the choruses.
 - **Ready when:** The sextuplet fill at bar 93 lands and you carry on into the outro.
 
-> Three verses, three choruses and a long outro, 113 bars in all. The verse groove keeps returning, so let it settle. Start with Play with song at 75%. Everything builds toward the sextuplet fill in bar 93. If the fill falls apart, come back in on the next beat 1.
+> Three verses, three choruses and a long outro, 113 bars in all. The verse groove keeps returning, so let it settle. Everything builds toward the sextuplet fill in bar 93. If it falls apart, come back in on the next beat 1. Start at 75%.
 
 ### 15.2 · Song: Everlong
 
@@ -2214,7 +2214,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Learn the kick with the snare alone first, then add the hi-hat slowly.
 - **Ready when:** The hands stay even while the kick lands on the 'and' of 4 and the 'and' of 1.
 
-> The hands are the same as in Mr. Brightside's verse, only faster. What's new is the kick. In bars 1 and 3 it plays the 'and' of 4, and bar 2 answers with the 'and' of 1 instead of 1. Start far below tempo and keep your forearms loose.
+> The hands play two-handed sixteenths as in Mr. Brightside's verse, only faster. What's new is the kick, which pushes onto the "and" of 4 and answers on the "and" of 1. Start far below 158 and keep your forearms loose. Speed comes after evenness.
 
 #### 15.2b · Everlong · Chorus Crashes (`everlong-chorus`)
 
@@ -2222,15 +2222,15 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count the eighths in threes: '1 2 3, 1 2 3' with the crash on each 1.
 - **Ready when:** The crashes fall on 1, the 'and' of 2, 4, the 'and' of 1 and 3 without thinking.
 
-> The chorus drops to eighth notes, but the accents don't follow the beat. Crash and snare hit every three eighths: 1, the 'and' of 2, 4, then the 'and' of 1 and 3. The kick plays under the open hi-hats between them. Bars 3 and 4 add snare runs.
+> In the chorus the accents don't follow the beat. Crash and snare hit every three eighths, so the pattern takes two bars to come round. Count it in threes until it clicks, and the snare runs in bars 3 and 4 will feel like a reward.
 
 #### 15.2c · Everlong · Stabs & Pushes (`everlong-stabs`)
 
 - **New:** The second half of the chorus: an empty beat 1, crash stabs, and pushes on the 'and' of 4.
-- **Tip:** Count '1' silently and start each bar with the kick on its 'and'.
+- **Tip:** Count '1' silently and in bars 1 and 2 come in with the kick on the 'and' of 1.
 - **Ready when:** You push in bar 1, hold back in bar 2, and still know where 1 is.
 
-> These bars leave beat 1 empty. The kick comes in on the 'and' of 1, with crash and snare on 2 and 4. Bar 1 pushes a crash onto the 'and' of 4 and bar 2 doesn't, so keep counting. Bar 4 is a fill over steady eighth-note kicks.
+> The second half of the chorus leaves beat 1 empty, with the kick coming in on its "and". Bar 1 pushes a crash onto the "and" of 4 and bar 2 doesn't, so keep counting. The fill in bar 4 runs over steady eighth-note kicks.
 
 #### 15.2d · Everlong · Snare Build & Outro (`everlong-build-outro`)
 
@@ -2238,7 +2238,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Accent the first sixteenth of each beat and keep the other three low.
 - **Ready when:** The accents line up with the kick and the tom run in bar 2 stays in time.
 
-> After the quiet bridge, the song builds back on snare sixteenths with an accent and a kick on every beat. That's your accent and tap control at high speed. Bar 2 runs down the toms. Bars 3 and 4 are the outro, a floor-tom groove that ends with two flams.
+> After the quiet bridge the song builds back on snare sixteenths with an accent and a kick on every beat: your accent and tap control at high speed. Then comes the outro, a floor-tom groove ending in two flams. Keep the accents clear even when you're tired.
 
 #### 15.2e · Everlong · Full Score (`everlong-full`)
 
@@ -2246,7 +2246,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start at 50% and stay there until the verse feels easy.
 - **Ready when:** You finish the last chorus without your arms tightening up.
 
-> This one is long and fast: 151 bars at 158 BPM. Start with Play with song at 50%, and don't hurry to move up. The hardest stretch is the chorus, with its crashes every three eighths, then stabs and pushes. The drums rest for seven bars from bar 115.
+> This one is long and fast: 151 bars at 158 BPM. Start with Play with song at 50%, and don't hurry to move up. The hardest stretch is the chorus, with its crashes every three eighths. The drums rest for seven bars from bar 115, so count them.
 
 ### 15.3 · Song: Hysteria
 
@@ -2263,7 +2263,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** In the groove, the right hand rides and the left moves between hi-hat and snare.
 - **Ready when:** The left hand reaches the snare on 2 and 4 without the ride slowing down.
 
-> Your left foot plays eighth notes on the hi-hat pedal through the intro, under toms, a flam and a snare run. Then the riff groove: the right hand rides while the left plays an open hi-hat on every 'and' and the snare on 2 and 4. Start slowly.
+> Through the intro your left foot plays eighth notes on the hi-hat pedal under toms, a flam and a snare run. Then the left hand takes over the hi-hat, opening it on every "and" while the right rides. Start slowly, because this split is new.
 
 #### 15.3b · Hysteria · Verse Groove (`hysteria-verse`)
 
@@ -2271,7 +2271,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Count '1 and 2 e' and place the third kick straight after the snare.
 - **Ready when:** The kick on the 'e' follows the snare cleanly every time.
 
-> The kick pattern makes this verse: 1, the 'and' of 1, then the 'e' of 2, straight after the snare, and the same again from 3. The snare is alone on 2 and 4 at first. Bar 4 is a fill of flams and toms with kicks in the gaps.
+> The verse is built on its kick pattern: 1, the "and" of 1, then the "e" of 2, straight after the snare, and the same again from 3. That kick on the "e" is the hard part. Learn feet and snare first, then add the hi-hat.
 
 #### 15.3c · Hysteria · Chorus (`hysteria-chorus`)
 
@@ -2279,15 +2279,15 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Tap the kick rhythm alone with the recording before adding the hands.
 - **Ready when:** The snare on the 'e' of 3 and the kicks on the 'a' don't collide.
 
-> In the chorus your kick follows the bass riff: 1, then the 'a' of 1, 2 and 3, and the 'e' of 4. On top, the snare adds an extra note on the 'e' of 3. Bar 4 is a linear fill where crash, snare and kick take turns.
+> In the chorus your kick follows the bass riff on the "a" of 1, 2 and 3, while the snare adds a note on the "e" of 3. This is the patting-your-head bar, so tap the kick rhythm alone with the recording first. The fill crashes on every eighth.
 
 #### 15.3d · Hysteria · Builds & Ending (`hysteria-fills`)
 
 - **New:** The snare build, two flam fills from the interlude and solo, and the 3-3-2 ending figure.
-- **Tip:** In bar 4, clap the hands' rhythm first: two groups of three sixteenths, then two.
-- **Ready when:** The snare and floor tom hold their 3-3-2 rhythm while the kick plays its own.
+- **Tip:** In bar 4, tap the kick's 3-3-2 rhythm first, then fill the gaps with the hands.
+- **Ready when:** The kick holds its 3-3-2 rhythm while snare and floor tom fill the gaps.
 
-> Bar 1 is the build out of the second chorus. Bars 2 and 3 are flam fills with kicks in the gaps, like the one in the verse lesson. Bar 4 is the ending: snare and floor tom together in a 3-3-2 rhythm against the kick. Take it slowly.
+> Here are the build out of the second chorus, the flam fills of the interlude and solo, and the ending. In the ending the kick plays 3-3-2 while snare and floor tom fill the gaps. Tap the kick rhythm first, then add the hands. Take it slowly.
 
 #### 15.3e · Hysteria · Full Score (`hysteria-full`)
 
@@ -2295,7 +2295,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start at 75% and keep your shoulders down; it's loud from bar 5 on.
 - **Ready when:** You play the verse and chorus kick patterns back to back and reach the ending figure.
 
-> At 83 bars this is the shortest of the three songs, but the densest. Every section has its own kick pattern and most phrases end in a fill. Start with Play with song at 75%. The hardest moment is the ending at bar 81, with hands against the kick.
+> At 83 bars this is the shortest of the three songs, but the densest. Every section has its own kick pattern and most phrases end in a fill. The hardest moment is the ending at bar 81, with the hands filling around the kick. Start at 75%.
 
 ## Chapter 16 · Odd Meters & Polyrhythm
 

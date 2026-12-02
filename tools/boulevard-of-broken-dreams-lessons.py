@@ -36,7 +36,7 @@ LESSONS = [
          bars=[(19, "Kick on the 'and' of 4"), (20, 'Drag fill'), (45, "Kick on the 'and' of 4"), (46, 'Choked stop')],
          focus=['Crash + snare eighths getting louder', 'Drag into snare, high tom, mid tom', 'Choking the crash'],
          part='How the first two choruses end',
-         description="The first two choruses end in different ways. Bars 1 and 3 lead in with a kick on the 'and' of 4. Bar 2 plays crash, snare and kick together in eighth notes, getting louder, then a drag on the snare and a sixteenth on the high tom into the mid tom on 4. Bar 4 builds the same way but stops on 3: grab the crash to choke it and stay silent for the rest of the bar."),
+         description="The first two choruses end in different ways. Bars 1 and 3 lead in with a kick on the 'and' of 4. Bar 2 plays crash, snare and kick together in eighth notes, getting louder, then on 4 a drag on the snare, the high tom on the 'e' and the mid tom on the 'and'. Bar 4 builds the same way but stops on 3: grab the crash to choke it and stay silent for the rest of the bar."),
 ]
 
 

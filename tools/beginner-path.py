@@ -99,14 +99,14 @@ pattern('back-porch', 'Back Porch', 1, 'Rock', 82,
 # 2 — kick on the "&" of 2
 K = kick8(0, 3, 4)
 pattern('lean-forward', 'Lean Forward', 1, 'Pop Rock', 84,
-  "The kick moves to the 'and' of 2, right before the snare, which makes the groove lean forward. In the last bar the kick also anticipates the next bar on the 'and' of 4.",
-  ["Kick on the 'and' of 2", 'Kick right before the snare', 'Anticipating beat 1'],
+  "The kick moves to the 'and' of 2, right after the snare, which makes the groove lean forward. In the last bar the kick also anticipates the next bar on the 'and' of 4.",
+  ["Kick on the 'and' of 2", 'Kick right after the snare', 'Anticipating beat 1'],
   [bar(hats8(crash=True), K, dynamic='mf'), bar(hats8(), K), {'copy': 1},
    bar(hats8(), kick8(0, 3, 4, 7))])
 
 # 3 — quarter-note hats, heavy and simple, then pickup kick
 pattern('big-sky', 'Big Sky', 1, 'Arena Rock', 76,
-  "A wide, slow arena-rock beat with quarter notes on the hi-hat, so you can focus on locking the kick and snare together. Bars 2 and 4 add kicks on the 'and' of 3 and 4.",
+  "A wide, slow arena-rock beat with quarter notes on the hi-hat, so you can focus on locking the kick and snare together. Bars 2 and 4 add a kick on the 'and' of 3, and bar 4 also on the 'and' of 4.",
   ['Quarter-note hi-hat', 'Locking kick and snare', 'Big, even backbeat'],
   [bar(['4 cr', '4 hh s', '4 hh', '4 hh s'], kick8(0, 4), dynamic='mf'),
    bar(['4 hh', '4 hh s', '4 hh', '4 hh s'], kick8(0, 4, 5)),
@@ -215,7 +215,7 @@ pattern('sixteen-slow', 'Sixteen Slow', 2, 'Pop', 66,
 K = kick16(0, 6, 8)
 pattern('city-lights', 'City Lights', 2, 'Funk Pop', 72,
   "One-hand sixteenth hi-hats over a kick on the 'and' of 2, with your first sixteenth-note fill: four quick snare strokes leading back to the crash.",
-  ['Kick between hi-hat notes', 'Sixteenth-note fill', 'Return to the groove'],
+  ['Kick on the \'and\' of 2', 'Sixteenth-note fill', 'Return to the groove'],
   [bar(hats16(over={0: '16 cr'}), K, dynamic='mf'), bar(hats16(), K), bar(hats16(), kick16(0, 6, 8, 10)),
    bar(hats16(over={12: '16 s> R', 13: '16 s L', 14: '16 s R', 15: '16 s L'}), K)])
 
@@ -231,7 +231,7 @@ pattern('two-hands', 'Two Hands', 2, 'Pop', 92,
 # 17 — ride with hi-hat foot
 K = kick8(0, 3, 4, hp=(2, 6))
 pattern('ride-home', 'Ride Home', 2, 'Rock', 90,
-  "Move to the ride cymbal and add the hi-hat foot on 2 and 4 with the snare. This is your first time using all four limbs.",
+  "Move to the ride cymbal and add the hi-hat foot on 2 and 4 with the snare. It's the first groove where your left foot keeps time on 2 and 4 while all four limbs play.",
   ['Ride cymbal', 'Hi-hat foot on 2 and 4', 'Four-limb coordination'],
   [bar(hats8(cym='rd', crash=True), K, dynamic='mf'), bar(hats8(cym='rd'), K), {'copy': 1},
    bar(hats8(cym='rd', over={6: '8 s R', 7: '8 t3 L'}), kick8(0, 3, 4, hp=(2,)))])
@@ -263,7 +263,7 @@ pattern('easy-shuffle', 'Easy Shuffle', 2, 'Blues Shuffle', 88,
 KV = kick8(0, 3, 4)
 KC = kick8(0, 3, 4, 5)
 pattern('encore', 'Encore', 2, 'Song Form', 100,
-  "An eight-bar song with a hi-hat verse, a fill into a ride chorus with open hi-hat lifts, and a sixteenth-note snare fill back to the top. It uses most of what you've learned so far.",
+  "An eight-bar song with a hi-hat verse, an open hi-hat at the end of bar 3, a fill into a ride chorus, and a sixteenth-note snare fill back to the top. It uses most of what you've learned so far.",
   ['Song form', 'Fills as transitions', 'Hi-hat to ride'],
   [bar(hats8(crash=True), KV, dynamic='mf', label='Verse'), bar(hats8(), KV), bar(hats8(opens=(7,)), KV),
    bar(hats8()[:4] + ['8 s R', '8 s L', '8 t1 R', '8 t3 L'], kick8(0, 3, 4, 6)),

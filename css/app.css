@@ -636,7 +636,8 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .mixer { left: 8px; right: 8px; width: auto; max-width: none; }
   .lib-tools { position: static; grid-template-columns: 1fr; grid-template-areas: "search" "chips" "selects"; padding: 10px 12px; gap: 8px; }
   .lib-tools .selects { overflow-x: auto; scrollbar-width: none; }
-  .sel { flex: 1; justify-content: space-between; }
+  .sel { flex: 1; min-width: 0; justify-content: space-between; }
+  .sel select { min-width: 0; text-overflow: ellipsis; }
   .search { max-width: none; }
   .grid { padding: 12px 12px calc(24px + env(safe-area-inset-bottom)); }
   .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
