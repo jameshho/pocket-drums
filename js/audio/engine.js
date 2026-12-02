@@ -111,10 +111,11 @@ export class AudioEngine {
 
   /** Must be called from a user gesture (iOS). */
   async unlock() {
-    const ctx = this.ensureContext();
+    this.ensureContext();
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
     this.sleeping = false;
-    if (ctx.state !== 'running') await this._wake();
+    if (this.ctx.state !== 'running') await this._wake();
+    const ctx = this.ctx; // _wake() may have replaced it
     const src = ctx.createBufferSource();
     src.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
     src.connect(ctx.destination);
@@ -127,20 +128,28 @@ export class AudioEngine {
    * decoded samples are kept) so the drums are never silent.
    */
   async _wake() {
+    // Already interrupted: start the new context now, while still inside the tap.
+    if (this.ctx.state === 'interrupted' || this.ctx.state === 'closed') this._rebuild();
     const ctx = this.ctx;
     const ok = await Promise.race([
       ctx.resume().then(() => ctx.state === 'running', () => false),
       new Promise((r) => setTimeout(() => r(false), 600)),
     ]);
-    if (ok || ctx.state === 'running') return;
+    if (ok || ctx.state === 'running' || ctx !== this.ctx) return;
+    this._rebuild();
+    await this.ctx.resume().catch(() => {});
+  }
+
+  _rebuild() {
     console.warn('Audio did not resume; starting a new audio context');
+    const old = this.ctx;
     this.voices.clear();
     Object.values(this.chokeVoices).forEach((v) => v.clear());
-    ctx.onstatechange = null;
-    ctx.close().catch(() => {});
+    old.onstatechange = null;
+    if (old.state !== 'closed') old.close().catch(() => {});
     this.ctx = null;
     this.ensureContext();
-    await this.ctx.resume().catch(() => {});
+    this.ctx.resume().catch(() => {}); // inside the tap when called from one
   }
 
   async loadKit(url, onProgress = () => {}) {

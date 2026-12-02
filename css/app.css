@@ -631,7 +631,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .topbar { padding: 0 4px; gap: 0; }
   .title { font-size: 18px; }
   .p-name { font-size: 15px; }
-  .p-top .p-menu, #focusBtn, .fav-btn { display: none !important; }
+  .p-top .p-menu, #focusBtn, .fav-btn, .share-btn { display: none !important; }
   .next-btn.to-chapter #nextLabel { font-size: 12px; }
   .sheet-wrap { padding: 0 4px 8px; }
   .transport {
@@ -770,3 +770,7 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .set-note { margin: 0 4px 12px; font-size: 14px; line-height: 1.5; color: var(--ink); opacity: .9; }
 .ch-head .u-goal + .u-goal { margin-top: 4px; }
 .ch-part > .u-ready { margin: 8px 8px 0; max-width: 66ch; font-size: 14px; line-height: 1.5; }
+
+/* ---------- Toast (e.g. "Link copied") ---------- */
+.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 60; transform: translate(-50%, 8px); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

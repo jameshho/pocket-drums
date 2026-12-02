@@ -271,6 +271,49 @@ function updateFavBtn() {
   $('favBtn').title = on ? 'Remove from favorites' : 'Add to favorites';
 }
 
+// ---------------- Sharing a song ----------------
+// A song's link is its page in share/ (made by tools/share-cards.mjs), not the app's
+// own #/p/... address: Messenger and the like only show a preview with the song's
+// title and picture for a page of its own. Links always point at the published app
+// (og:url in index.html), so a link shared from a local copy still works.
+const SITE = document.querySelector('meta[property="og:url"]')?.content || location.href.replace(/[#?].*$/, '');
+
+function shareURL(p) {
+  const full = p?.songRef?.full;
+  return full ? new URL(`share/${full.id.replace(/-full$/, '')}.html`, SITE).href : null;
+}
+
+async function shareSong(p) {
+  const url = shareURL(p);
+  if (!url) return;
+  const title = `Practice ${p.songRef.title} with me on Pocket`;
+  if (navigator.share) {
+    try { await navigator.share({ title, text: title, url }); return; }
+    catch (e) { if (e.name === 'AbortError') return; } // closed the share sheet; else fall back to copying
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('Link copied');
+  } catch {
+    window.prompt('Copy this link', url);
+  }
+}
+
+function toast(text) {
+  let t = $('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    document.body.append(t);
+  }
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
 // The slim strip under the header appears only when there is something to play from it:
 // a song's parts (Intro, Verse…) and Play with song. Song links live in Settings.
 function renderContext(p) {
@@ -278,6 +321,8 @@ function renderContext(p) {
   const fl = $('fullScoreLink');
   fl.hidden = !full || full === p;
   if (full) fl.href = `#/p/${encodeURIComponent(full.id)}`;
+  const share = shareURL(p);
+  $('shareBtn').hidden = $('setShare').hidden = !share;
   const link = $('songLink');
   link.hidden = !p.song;
   if (p.song) { link.href = p.song.video; link.title = `Watch ${p.song.title} on YouTube`; }
@@ -484,6 +529,8 @@ function bindUI() {
   $('setClose').onclick = closeSettings;
   $('setScrim').onclick = closeSettings;
   $('fullScoreLink').addEventListener('click', closeSettings);
+  $('shareBtn').onclick = () => shareSong(current);
+  $('setShare').onclick = () => { closeSettings(); shareSong(current); };
 
   transport.addEventListener('state', updatePlayUI);
   transport.addEventListener('seek', updatePlayUI);

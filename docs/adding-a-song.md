@@ -79,6 +79,12 @@ running add-song.py, which then adds `"cover"` to the song's entry in
 `data/catalog.json` (see `covers/README.md`). Without it the song shows a
 neutral placeholder.
 
+add-song.py also writes the song's share link (`share/<slug>.html` and a
+1200 × 630 picture, `share/<slug>.jpg`) with `node tools/share-cards.mjs <slug>`,
+which needs Google Chrome. That is the page the app's Share button sends: it gives
+Messenger and other apps a "Practice <title> with me on Pocket" preview and opens
+the song. Re-run it after adding or changing a cover.
+
 ## 4. Check it in the app
 
 `python3 tools/serve.py`, open `#/p/<slug>-full`, turn on Play with song and

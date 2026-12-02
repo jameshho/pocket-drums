@@ -189,6 +189,9 @@ def main():
     print('validator:', 'passed' if ok.returncode == 0 else 'FAILED\n  ' + '\n  '.join(fails))
     sw = subprocess.run(['node', 'tools/build-sw.mjs'], cwd=ROOT, capture_output=True, text=True)
     print(sw.stdout.strip().splitlines()[-1] if sw.stdout.strip() else sw.stderr.strip())
+    # The link-preview page and picture for sharing the song (share/<slug>.html + .jpg); needs Chrome.
+    cards = subprocess.run(['node', 'tools/share-cards.mjs', *args.slugs], cwd=ROOT, capture_output=True, text=True)
+    print('share cards:', 'written' if cards.returncode == 0 else 'not written: ' + (cards.stderr.strip().splitlines() or ['?'])[-1])
     problems = check_songs()
     print('song rules:', 'all songs pass' if not problems else 'problems:\n  ' + '\n  '.join(problems))
     for chapter_id, c in intros.items():
