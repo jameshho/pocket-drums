@@ -32,6 +32,7 @@ export class Transport extends EventTarget {
     this.metronome = false;
     this.playing = false;
     this.pausedPos = null;
+    this.stopAtEnd = false; // play the loop range once, then end (used with the song video)
     this.ticker = makeTicker(() => this._schedule());
   }
 
@@ -48,7 +49,7 @@ export class Transport extends EventTarget {
     const ms = this.model.measures;
     if (!this.loop.enabled) return { start: 0, end: this.model.totalTicks, loop: false };
     const a = ms[this.loop.start], b = ms[this.loop.end];
-    return { start: a.startTick, end: b.startTick + b.ticks, loop: true };
+    return { start: a.startTick, end: b.startTick + b.ticks, loop: !this.stopAtEnd };
   }
 
   _wrap(raw) {
@@ -57,15 +58,16 @@ export class Transport extends EventTarget {
       if (raw >= r.end) raw = r.start + ((raw - r.end) % (r.end - r.start));
       return raw;
     }
-    return raw < this.model.totalTicks ? raw : null;
+    return raw < r.end ? raw : null;
   }
 
   posOf(L) { return L < 0 ? null : this._wrap(this.basePos + (L - this.baseL)); }
   timeOfL(L) { return this.anchorTime + (L - this.anchorL) * this._spt; }
   LAt(time) { return this.anchorL + (time - this.anchorTime) / this._spt; }
 
-  setTempo(bpm) {
-    bpm = Math.max(30, Math.min(240, Math.round(bpm)));
+  /** exact: keep a fractional tempo (the song video's playback rate times its tempo). */
+  setTempo(bpm, exact = false) {
+    bpm = Math.max(15, Math.min(240, exact ? bpm : Math.round(bpm)));
     if (this.playing) {
       // Re-anchor at the scheduler cursor so already-queued audio stays valid.
       const L = Number.isFinite(this.cursorL) ? this.cursorL : this.LAt(this.engine.ctx.currentTime);
@@ -99,17 +101,23 @@ export class Transport extends EventTarget {
     this._emit('loop');
   }
 
-  async play() {
+  /**
+   * opts.from: tick to start at (default: the paused position or the range start).
+   * opts.at: audio-context time at which `from` should be heard; skips the count-in.
+   */
+  async play(opts = {}) {
     if (this.playing || !this.model || !this.engine.ready) return;
     await this.engine.unlock();
+    if (this.playing) return;
     const ctx = this.engine.ctx;
     const r = this.region();
-    const startPos = this.pausedPos ?? r.start;
+    const startPos = opts.from ?? this.pausedPos ?? r.start;
     const m = this.model.measures.find((x) => startPos >= x.startTick && startPos < x.startTick + x.ticks) || this.model.measures[0];
-    this.countIn = { ticks: m.ticks * this.countInBars, measure: m };
+    const bars = opts.at != null ? 0 : this.countInBars;
+    this.countIn = { ticks: m.ticks * bars, measure: m, bars };
     this._spt = this.secPerTick;
     this.anchorL = -this.countIn.ticks;
-    this.anchorTime = ctx.currentTime + 0.08;
+    this.anchorTime = opts.at != null ? Math.max(opts.at, ctx.currentTime + 0.01) : ctx.currentTime + 0.08;
     this.cursorL = this.anchorL;
     this.baseL = 0;
     this.basePos = startPos;
@@ -168,7 +176,7 @@ export class Transport extends EventTarget {
       const bar = Math.floor(into / m.ticks);
       let beat = 0;
       m.groups.forEach((g, i) => { if (within >= g.start) beat = i; });
-      return { playing: true, tick: null, countIn: { beat: beat + 1, bar: bar + 1, bars: this.countInBars, beats: m.groups.length } };
+      return { playing: true, tick: null, countIn: { beat: beat + 1, bar: bar + 1, bars: this.countIn.bars, beats: m.groups.length } };
     }
     return { playing: true, tick: this.posOf(L), countIn: null };
   }
@@ -198,13 +206,12 @@ export class Transport extends EventTarget {
     while (l < L1 && guard++ < 64) {
       const pos = this._wrap(basePos + (l - baseL));
       if (pos == null) break;
-      const segEnd = r.loop ? r.end : model.totalTicks;
-      const chunk = Math.min(L1 - l, segEnd - pos);
+      const chunk = Math.min(L1 - l, r.end - pos);
       const hi = pos + chunk;
       for (const e of model.events) if (e.tick >= pos && e.tick < hi) events.push({ dt: (l + e.tick - pos - Lnow) * spt, e });
       for (const b of model.beats) if (b.tick >= pos && b.tick < hi) beats.push({ dt: (l + b.tick - pos - Lnow) * spt, b });
       l += chunk;
-      if (!r.loop && hi >= model.totalTicks) break;
+      if (!r.loop && hi >= r.end) break;
     }
     return { playing, spt, events, beats };
   }
@@ -219,7 +226,7 @@ export class Transport extends EventTarget {
       if (l < 0) {
         const end = Math.min(0, horizonL);
         const m = this.countIn.measure;
-        for (let b = 0; b < this.countInBars; b++) {
+        for (let b = 0; b < this.countIn.bars; b++) {
           m.groups.forEach((g, i) => {
             const at = -this.countIn.ticks + b * m.ticks + g.start;
             if (at >= l && at < end) this.engine.click(this.timeOfL(at), i === 0);
@@ -231,8 +238,7 @@ export class Transport extends EventTarget {
       const pos = this.posOf(l);
       if (pos == null) break;
       const r = this.region();
-      const segEnd = r.loop ? r.end : model.totalTicks;
-      const chunk = Math.min(horizonL - l, segEnd - pos);
+      const chunk = Math.min(horizonL - l, r.end - pos);
       const hi = pos + chunk;
       for (const e of model.events) {
         if (e.tick < pos || e.tick >= hi) continue;
@@ -250,7 +256,7 @@ export class Transport extends EventTarget {
         }
       }
       l += chunk;
-      if (!r.loop && hi >= model.totalTicks) {
+      if (!r.loop && hi >= r.end) {
         this.endL = l + model.unitTicks * 0.25; // let the last notes ring briefly before stopping
         l = Infinity;
         break;

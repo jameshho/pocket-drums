@@ -1,0 +1,86 @@
+{
+ "format": 1,
+ "id": "levitating-rest-and-pickup",
+ "title": "Levitating · Rest & Pickup",
+ "difficulty": 2,
+ "style": "Disco Pop",
+ "description": "The end of the first chorus and the way back into verse 2. Bar 1 ends with snare + floor tom on the 'and' of 3 and on 4. Then the drums stop: count bar 2 out loud, play the pickup on the 'and' of 3 and on 4 in bar 3, and come back in with the crash on bar 4.",
+ "focus": [
+  "Counting a silent bar",
+  "Snare + floor-tom pickup",
+  "Coming back in on the crash"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s t3",
+    "4 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "End of chorus (bar 22)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Rest (bar 25)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 r",
+    "8 r",
+    "8 s t3",
+    "4 s t3"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Pickup (bar 26)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Back in (bar 27)"
+  }
+ ],
+ "song": {
+  "title": "Levitating",
+  "artist": "Dua Lipa",
+  "video": "https://www.youtube.com/watch?v=KvWTOEVOeno",
+  "part": "End of the first chorus into verse 2"
+ }
+}

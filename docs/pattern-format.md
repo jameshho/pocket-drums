@@ -43,6 +43,19 @@ video (approximate), `mark` is the section letter shown in the video's score
 (optional), and `play` says what to play, in your own words. In the app each
 time links to that point in the video.
 
+A score of the whole song can add `sync` to its `song` block to get **Play
+with song**, which plays the score locked to the embedded video:
+
+```json
+"sync": { "start": 4.43, "bpm": 103.08 }
+```
+
+`start` is the time in seconds in the video where bar 1 begins. `bpm` is
+optional: the recording's exact tempo when it differs slightly from the
+written one. To measure both, pause the video at the downbeat of an early bar
+and a late bar (the video's score cursor shows it), then fit a straight line
+through the two.
+
 ### Index (`patterns/index.json`, format 2)
 
 ```json

@@ -63,11 +63,15 @@
     {
       "id": "first-songs",
       "title": "First Songs",
-      "intro": "Each song comes with a prep pattern first. Learn the hard part on its own, then play it as it appears in the song, then play along with the video.",
+      "intro": "Each song comes with a prep lesson first. Learn the hard part on its own, then play it as it appears in the song, then play along with the video.",
       "patterns": [
         "s01-build-up.json",
         "s02-levitating-build-up.json",
-        "s02b-levitating-full.json",
+        "s02b-levitating-rest-and-pickup.json",
+        "s02c-levitating-ride-walk-down.json",
+        "s02d-levitating-bridge-build.json",
+        "s02e-levitating-half-time.json",
+        "s02f-levitating-full.json",
         "s03-boom-bap.json",
         "s04-pickup.json",
         "s05-get-lucky-pickup.json",

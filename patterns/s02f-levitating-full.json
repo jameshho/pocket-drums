@@ -2,9 +2,9 @@
  "format": 1,
  "id": "levitating-full",
  "title": "Levitating · Full Score",
- "difficulty": 2,
+ "difficulty": 3,
  "style": "Disco Pop",
- "description": "The whole of Levitating, start to finish: main groove with the extra snare on the 'and' of 3, snare + floor-tom builds into each chorus, ride in the post-chorus. Learn Levitating · Build-Up first.",
+ "description": "The whole of Levitating, start to finish: main groove with the extra snare on the 'and' of 3, snare + floor-tom builds into each chorus, ride in the post-chorus, a half-time pre-chorus and a drums-out chorus. Practise the Levitating lessons before this one.",
  "focus": [
   "Whole-song form",
   "Build fills",
@@ -98,7 +98,11 @@
     "mark": "C",
     "play": "Ride groove, then the ending hits"
    }
-  ]
+  ],
+  "sync": {
+   "start": 4.43,
+   "bpm": 103.08
+  }
  },
  "measures": [
   {

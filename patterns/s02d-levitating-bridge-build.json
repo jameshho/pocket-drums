@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "levitating-bridge-build",
+ "title": "Levitating · Bridge Fill & Long Build",
+ "difficulty": 3,
+ "style": "Disco Pop",
+ "description": "The bridge. Bar 2 ends with snare, high tom, mid tom on the last three eighth notes. Bar 4 is the long build: one hi-hat, then seven eighth notes on snare + floor tom, getting louder all the way to the half-time section.",
+ "focus": [
+  "Snare → toms fill",
+  "Seven-note build",
+  "Even crescendo"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Bridge groove (bar 61)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "8 t1",
+    "8 t2"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Fill (bar 62)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Bridge groove (bar 65)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 7,
+     "voice": "hands"
+    }
+   ],
+   "label": "Long build (bar 66)"
+  }
+ ],
+ "song": {
+  "title": "Levitating",
+  "artist": "Dua Lipa",
+  "video": "https://www.youtube.com/watch?v=KvWTOEVOeno",
+  "part": "The bridge and its long build"
+ }
+}

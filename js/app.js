@@ -8,6 +8,7 @@ import { Transport } from './audio/transport.js';
 import { NotationRenderer } from './notation/renderer.js';
 import { renderLegend } from './notation/legend.js';
 import { MixerPanel } from './ui/mixer.js';
+import { SongSync } from './ui/song-sync.js';
 import { renderSidebar, renderGrid, renderChips, starsHTML, starText, numText } from './ui/views.js';
 import { store } from './ui/store.js';
 import { KitView } from './visual/kit-view.js';
@@ -18,6 +19,10 @@ const app = $('app');
 
 const engine = new AudioEngine();
 const transport = new Transport(engine);
+const sync = new SongSync(transport, engine, {
+  panel: $('songVideo'), host: $('songYT'), note: $('songNote'), drums: $('songDrums'),
+  offset: $('songOffset'), earlier: $('songEarlier'), later: $('songLater'),
+});
 let repo = null;
 let current = null;
 let renderer = null;
@@ -26,7 +31,7 @@ let kit = null;
 let lanes = null;
 let visualsDirty = true;
 const VIEWS = ['score', 'score-kit', 'lanes-kit'];
-window.pocket = { engine, transport }; // handy for debugging in the console
+window.pocket = { engine, transport, sync }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
 async function boot() {
@@ -75,6 +80,7 @@ function route() {
 }
 
 function showLibrary() {
+  sync.disable();
   transport.stop();
   mixer.toggle(false);
   $('mixBtn').setAttribute('aria-pressed', 'false');
@@ -89,7 +95,7 @@ function showLibrary() {
 
 function openPattern(p) {
   const switching = current && current.id !== p.id;
-  if (switching || !current) transport.stop();
+  if (switching || !current) { sync.attach(p); transport.stop(); }
   current = p;
   store.set('lastPattern', p.id);
   app.dataset.screen = 'practice';
@@ -114,7 +120,7 @@ function openPattern(p) {
   $('sheetWrap').scrollTop = 0;
 
   if (!p.model) {
-    $('sheet').innerHTML = `<div class="err">This pattern could not be loaded: ${p.error}</div>`;
+    $('sheet').innerHTML = `<div class="err">This lesson could not be loaded: ${p.error}</div>`;
     return;
   }
   transport.setModel(p.model);
@@ -137,6 +143,22 @@ function renderSongBar(p) {
   $('songPart').textContent = s.part || '';
   $('songLink').href = s.video;
   $('songLink').title = `Watch ${s.title} on YouTube`;
+  const sb = $('songPlayBtn');
+  sb.hidden = !sync.available(p);
+  sb.setAttribute('aria-pressed', String(sync.active));
+  sb.onclick = () => {
+    if (sync.active) {
+      sync.disable();
+      setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
+    } else {
+      if (!$('songMap').hidden) $('songMapBtn').click(); // make room for the video
+      sync.enable();
+      sync.applyRate(1);
+      showTempo(transport.bpm);
+    }
+    sb.setAttribute('aria-pressed', String(sync.active));
+    requestAnimationFrame(drawScore);
+  };
   renderSongMap(s);
 }
 
@@ -235,8 +257,11 @@ function bindUI() {
   $('prevBtn').onclick = () => step(-1);
   $('nextBtn').onclick = () => step(1);
 
-  $('playBtn').onclick = () => transport.toggle();
-  $('restartBtn').onclick = () => { transport.restart(); renderer.highlight(null); };
+  $('playBtn').onclick = togglePlay;
+  $('restartBtn').onclick = () => {
+    if (sync.active) sync.restart(); else transport.restart();
+    renderer.highlight(null);
+  };
   $('loopBtn').onclick = () => {
     const enabled = !transport.loop.enabled;
     store.set('loop', enabled);
@@ -274,6 +299,7 @@ function bindUI() {
   document.addEventListener('click', (e) => { if (!e.target.closest('.view-pop')) toggleViewMenu(false); });
 
   transport.addEventListener('state', updatePlayUI);
+  sync.addEventListener('state', updatePlayUI);
   transport.addEventListener('ended', () => renderer.highlight(null));
 
   new ResizeObserver(([e]) => {
@@ -290,7 +316,7 @@ function bindUI() {
   document.addEventListener('keydown', (e) => {
     if (app.dataset.screen !== 'practice' || e.target.matches('input, textarea') && e.key !== ' ') return;
     const k = e.key;
-    if (k === ' ') { e.preventDefault(); transport.toggle(); }
+    if (k === ' ') { e.preventDefault(); togglePlay(); }
     else if (k === 'ArrowLeft') step(-1);
     else if (k === 'ArrowRight') step(1);
     else if (k === 'r' || k === 'R') $('restartBtn').click();
@@ -392,13 +418,12 @@ function toggleViewMenu(force) {
   $('viewBtn').setAttribute('aria-expanded', String(open));
 }
 
+// With the song video on, the tempo snaps to the video's playback speeds.
 function setTempo(bpm, save = true) {
+  if (sync.active) { showTempo(sync.tempoFor(bpm, transport.bpm)); return; }
   bpm = Math.max(30, Math.min(240, Math.round(bpm)));
   transport.setTempo(bpm);
-  const r = $('tempo');
-  r.value = bpm;
-  r.style.setProperty('--pct', `${((bpm - 30) / 210) * 100}%`);
-  $('bpm').textContent = bpm;
+  showTempo(bpm);
   if (save && current) {
     const t = { ...store.get('tempos') };
     if (bpm === current.model.tempo.bpm) delete t[current.id]; else t[current.id] = bpm;
@@ -433,13 +458,23 @@ function updateLoopUI() {
   renderer.setLoop(transport.loop);
 }
 
+function showTempo(bpm) {
+  bpm = Math.round(bpm);
+  const r = $('tempo');
+  r.value = bpm;
+  r.style.setProperty('--pct', `${((bpm - 30) / 210) * 100}%`);
+  $('bpm').textContent = bpm;
+}
+
+const togglePlay = () => (sync.active ? sync.toggle() : transport.toggle());
+
 function escapeHTML(t) { return String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 function updatePlayUI() {
-  const playing = transport.playing;
+  const playing = sync.active ? sync.isPlaying() : transport.playing;
   $('playIcon').setAttribute('href', playing ? '#i-pause' : '#i-play');
   $('playBtn').setAttribute('aria-label', playing ? 'Pause' : 'Play');
-  if (!playing) {
+  if (!transport.playing) {
     $('countin').classList.remove('show');
     const pos = transport.position();
     renderer.highlight(pos.tick);
@@ -451,6 +486,7 @@ let lastMeasure = -1;
 function frame() {
   requestAnimationFrame(frame);
   if (!current?.model) return;
+  sync.frame();
   drawVisuals();
   if (!transport.playing) return;
   const pos = transport.position();

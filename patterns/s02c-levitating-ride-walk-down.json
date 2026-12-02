@@ -1,0 +1,111 @@
+{
+ "format": 1,
+ "id": "levitating-ride-walk-down",
+ "title": "Levitating · Ride & Walk-Down",
+ "difficulty": 2,
+ "style": "Disco Pop",
+ "description": "The post-chorus moves the groove to the ride. Bar 2 ends with a walk down the toms (high, mid, floor) on the last three eighth notes. Bar 4 ends with three snare + floor-tom hits, getting louder, into the bridge.",
+ "focus": [
+  "Ride cymbal groove",
+  "High → mid → floor tom walk-down",
+  "Snare + floor-tom build"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Ride groove (bar 53)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 t1",
+    "8 t2",
+    "8 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Tom walk-down (bar 54)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Ride groove (bar 57)"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 4,
+     "to": 7,
+     "voice": "hands"
+    }
+   ],
+   "label": "Build (bar 58)"
+  }
+ ],
+ "song": {
+  "title": "Levitating",
+  "artist": "Dua Lipa",
+  "video": "https://www.youtube.com/watch?v=KvWTOEVOeno",
+  "part": "Post-chorus ride groove"
+ }
+}

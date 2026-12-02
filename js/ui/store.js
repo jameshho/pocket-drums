@@ -16,6 +16,8 @@ const defaults = {
   sideCollapsed: false,
   showInfo: false,
   songMap: false,
+  songDrums: true,
+  songOffsets: {},
 };
 
 let state = { ...defaults };

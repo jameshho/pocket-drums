@@ -41,6 +41,7 @@ export class AudioEngine {
 
     // Small room: short generated impulse response on a send bus.
     this.bus = ctx.createGain();
+    this.bus.gain.value = this.drumsOn === false ? 0 : 1;
     this.bus.connect(this.master);
     const verb = ctx.createConvolver();
     verb.buffer = this._roomImpulse(0.9);
@@ -59,6 +60,12 @@ export class AudioEngine {
   }
 
   /** Must be called from a user gesture (iOS). */
+  /** Mute or unmute every drum (the metronome click stays on). */
+  setDrumsOn(on) {
+    this.drumsOn = on;
+    if (this.bus) this.bus.gain.setTargetAtTime(on ? 1 : 0, this.ctx.currentTime, 0.02);
+  }
+
   async unlock() {
     const ctx = this.ensureContext();
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}

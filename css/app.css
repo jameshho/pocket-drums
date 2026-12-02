@@ -207,6 +207,32 @@ svg { display: block; }
 .sb-map svg { width: 18px; height: 18px; }
 .sb-map[aria-expanded="true"] { border-color: var(--gold); color: var(--gold); }
 
+.sb-song[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+
+/* Play with song: the recording, with the score and drums following it */
+.song-video {
+  flex: none; display: flex; align-items: flex-start; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line);
+  background: var(--gold-soft);
+}
+.song-video[hidden] { display: none; }
+.sv-frame { flex: none; width: min(360px, 45%); aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; }
+.sv-frame > * { display: block; width: 100%; height: 100%; border: 0; }
+.sv-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.sv-note { margin: 0; font-size: 13px; color: var(--muted); }
+.sv-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.sv-tog {
+  height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent;
+  color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.sv-tog[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.sv-sync { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: var(--muted); }
+.sv-sync > span { margin-right: 4px; }
+.sv-sync output { min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+@media (max-width: 760px) {
+  .song-video { flex-direction: column; gap: 8px; padding: 8px 10px; }
+  .sv-frame { width: min(100%, calc(28vh * 16 / 9)); }
+}
+
 /* Song map panel (collapsible, scrolls on its own so the score stays visible) */
 .song-map {
   flex: none; max-height: 38vh; overflow-y: auto; padding: 8px 16px 12px; border-bottom: 1px solid var(--line);

@@ -156,7 +156,7 @@ section letters.
 
 | Chapter | Path (prep → song) |
 |---|---|
-| 6 First Songs | Build-Up → **Levitating** · Boom Bap · Pickup → **Get Lucky** · Power Ballad · Stop Hits → **Thriller** |
+| 6 First Songs | Build-Up → **Levitating** → four Levitating lessons → **Levitating · Full Score** · Boom Bap · Pickup → **Get Lucky** · Power Ballad · Stop Hits → **Thriller** |
 | 7 Rock & Pop Songs | Train Beat · Count the Silence → **Dance Monkey** · One Drop · House Party · Stabs & Flams → **Eye of the Tiger** · Jungle Toms |
 | 9 Pushes & Triplets | Punk Skank · Triplet Steps · Push & Pull → **Livin' On A Prayer** |
 

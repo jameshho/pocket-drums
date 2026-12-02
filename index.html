@@ -52,7 +52,7 @@
   </svg>
 
   <div class="app" id="app" data-screen="library">
-    <aside class="sidebar" id="sidebar" aria-label="Patterns">
+    <aside class="sidebar" id="sidebar" aria-label="Lessons">
       <div class="side-head">
         <a class="brand" href="#/">Pocket<span class="dot">.</span></a>
         <button class="icon-btn only-drawer" id="sideClose" aria-label="Close"><svg><use href="#i-close"/></svg></button>
@@ -64,9 +64,9 @@
     <div class="scrim" id="scrim"></div>
 
     <main class="main">
-      <section class="screen library" id="library" aria-label="Pattern library">
+      <section class="screen library" id="library" aria-label="Lesson library">
         <header class="topbar">
-          <button class="icon-btn only-drawer" data-action="menu" aria-label="Patterns"><svg><use href="#i-menu"/></svg></button>
+          <button class="icon-btn only-drawer" data-action="menu" aria-label="Lessons"><svg><use href="#i-menu"/></svg></button>
           <button class="icon-btn only-wide" data-action="side" aria-label="Hide sidebar" aria-expanded="true"><svg><use href="#i-sidebar"/></svg></button>
           <h1 class="title">Library</h1>
           <div class="chips" id="levelChips" role="tablist"></div>
@@ -77,14 +77,14 @@
 
       <section class="screen practice" id="practice" aria-label="Practice">
         <header class="topbar">
-          <button class="icon-btn only-drawer" data-action="menu" aria-label="Patterns"><svg><use href="#i-menu"/></svg></button>
+          <button class="icon-btn only-drawer" data-action="menu" aria-label="Lessons"><svg><use href="#i-menu"/></svg></button>
           <button class="icon-btn only-wide" data-action="side" aria-label="Hide sidebar" aria-expanded="true"><svg><use href="#i-sidebar"/></svg></button>
           <a class="icon-btn lib-btn" href="#/" aria-label="Library"><svg><use href="#i-grid"/></svg></a>
           <div class="p-title">
             <div class="p-name"><span class="p-num" id="pNum"></span><span id="pTitle"></span></div>
             <div class="p-meta"><span class="stars" id="pStars"></span><span class="lvl-badge" id="pBadge"></span><span class="meta-txt" id="pMeta"></span></div>
           </div>
-          <button class="icon-btn" id="infoBtn" aria-label="About this pattern" aria-expanded="false" aria-controls="pInfo"><svg><use href="#i-info"/></svg></button>
+          <button class="icon-btn" id="infoBtn" aria-label="About this lesson" aria-expanded="false" aria-controls="pInfo"><svg><use href="#i-info"/></svg></button>
           <div class="view-pop">
             <button class="icon-btn" id="viewBtn" aria-label="Display options" aria-expanded="false" aria-controls="viewMenu"><svg><use href="#i-view"/></svg></button>
             <div class="view-menu" id="viewMenu" role="dialog" aria-label="Display options" hidden>
@@ -106,8 +106,8 @@
             </div>
           </div>
           <div class="pager">
-            <button class="icon-btn" id="prevBtn" aria-label="Previous pattern"><svg><use href="#i-prev"/></svg></button>
-            <button class="icon-btn" id="nextBtn" aria-label="Next pattern"><svg><use href="#i-next"/></svg></button>
+            <button class="icon-btn" id="prevBtn" aria-label="Previous lesson"><svg><use href="#i-prev"/></svg></button>
+            <button class="icon-btn" id="nextBtn" aria-label="Next lesson"><svg><use href="#i-next"/></svg></button>
           </div>
         </header>
 
@@ -115,9 +115,25 @@
           <svg class="sb-note"><use href="#i-note"/></svg>
           <div class="sb-text"><div class="sb-title" id="songTitle"></div><div class="sb-part" id="songPart"></div></div>
           <button class="sb-map" id="songMapBtn" aria-expanded="false" aria-controls="songMap" hidden><svg><use href="#i-map"/></svg><span>Song map</span></button>
+          <button class="sb-map sb-song" id="songPlayBtn" aria-pressed="false" aria-controls="songVideo" title="Play the score with the recording" hidden><svg><use href="#i-note"/></svg><span>Play with song</span></button>
           <a class="sb-btn" id="songLink" target="_blank" rel="noopener"><svg><use href="#i-play-yt"/></svg><span>Play along</span></a>
         </div>
         <div class="song-map" id="songMap" hidden></div>
+        <div class="song-video" id="songVideo" hidden>
+          <div class="sv-frame"><div id="songYT"></div></div>
+          <div class="sv-side">
+            <p class="sv-note" id="songNote"></p>
+            <div class="sv-ctrl">
+              <button class="sv-tog" id="songDrums" aria-pressed="true">App drums on</button>
+              <div class="sv-sync" role="group" aria-label="Line up the drums with the recording">
+                <span>Sync</span>
+                <button class="icon-btn" id="songEarlier" aria-label="Drums earlier" title="Drums earlier"><svg><use href="#i-minus"/></svg></button>
+                <output id="songOffset">0.00 s</output>
+                <button class="icon-btn" id="songLater" aria-label="Drums later" title="Drums later"><svg><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div class="stage" id="stage" data-view="score">
           <div class="sheet-wrap" id="sheetWrap">
@@ -126,7 +142,7 @@
               <div class="p-facts" id="pFacts"></div>
             </div>
             <div class="legend" id="legend" hidden>
-              <div class="legend-head"><h2>Symbols in this pattern</h2><button class="icon-btn" id="legendClose" aria-label="Hide legend"><svg><use href="#i-close"/></svg></button></div>
+              <div class="legend-head"><h2>Symbols in this lesson</h2><button class="icon-btn" id="legendClose" aria-label="Hide legend"><svg><use href="#i-close"/></svg></button></div>
               <div class="legend-grid" id="legendGrid"></div>
             </div>
             <div class="sheet" id="sheet"></div>
