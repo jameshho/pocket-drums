@@ -432,6 +432,7 @@ export class NotationRenderer {
     const xAt = this._xAt(m, stave, stopAt);
     this.measureBoxes[m.index] = { beats: xAt ? m.groups.map((g) => ({ tick: m.startTick + g.start, x: xAt(g.start) })) : [] };
 
+    this._drawBuzz(b, overlay);
     if (this.opts.counting) this._drawCounts(m, stave, stopAt, overlay, countY);
     if (this.opts.sticking) this._drawSticking(m, b, overlay, stickY);
     this._drawDynamics(m, stave, b, overlay, dynY);
@@ -584,6 +585,19 @@ export class NotationRenderer {
       if (b.x - a.x >= gap) continue;
       const loser = b.rest ? b : a.rest ? a : null;
       if (loser) { loser.el.remove(); this.timeline = this.timeline.filter((t) => t.el !== loser.el); }
+    }
+  }
+
+  /** Buzz strokes: a "z" across the stem, the usual mark for a multiple-bounce stroke. */
+  _drawBuzz(b, overlay) {
+    for (const o of b.noteObjs) {
+      if (o.disp.rest || !o.item.hits.some((h) => h.buzz)) continue;
+      try {
+        const { topY, baseY } = o.note.getStemExtents();
+        const x = o.note.getStemX();
+        const t = el('text', { x, y: baseY + (topY - baseY) * 0.42 + 4, class: 'buzz' }, overlay);
+        t.textContent = 'z';
+      } catch {}
     }
   }
 

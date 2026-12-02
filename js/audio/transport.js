@@ -275,6 +275,13 @@ export class Transport extends EventTarget {
           for (let k = n; k >= 1; k--) this.engine.hit(e.sound, t - gap * k * (n === 2 ? 0.75 : 1), e.graceVelocity * (e.velocity + 0.2));
         }
         this.engine.hit(e.sound, t, e.velocity);
+        if (e.buzz) {
+          // Buzz (multiple-bounce) stroke: quiet, fading bounces through the written
+          // note value, up to the length a pressed stroke rings (about 0.4 s).
+          const len = Math.min(e.buzz * this._spt, 0.4);
+          const n = Math.max(2, Math.round(len / 0.03));
+          for (let k = 1; k < n; k++) this.engine.hit(e.sound, t + (len * k) / n, e.velocity * (0.5 - 0.22 * (k / n)));
+        }
       }
       if (this.metronome) {
         for (const b of model.beats) {

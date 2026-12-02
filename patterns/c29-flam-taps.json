@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "flam-taps",
+  "title": "Flam Taps",
+  "difficulty": 3,
+  "style": "Rudiment",
+  "description": "The flam tap: a flam, then a quiet tap with the same hand, then the same from the other hand. Sticking: (l)R R, (r)L L. The tap is a low rebound off the accented flam, so the hand that just played the main note stays near the drum. Eighth notes first, then sixteenths. Bar 3 moves each beat to a new drum, and bar 4 uses them as a two-beat fill.",
+  "focus": ["Flam tap", "Flam and tap with the same hand", "Flam taps around the kit"],
+  "tempo": {
+    "bpm": 70,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 s>:fl R", "8 s R", "8 s>:fl L", "8 s L", "8 s>:fl R", "8 s R", "8 s>:fl L", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "Eighths"
+    },
+    {
+      "hands": ["16 s>:fl R", "16 s R", "16 s>:fl L", "16 s L", "16 s>:fl R", "16 s R", "16 s>:fl L", "16 s L", "16 s>:fl R", "16 s R", "16 s>:fl L", "16 s L", "16 s>:fl R", "16 s R", "16 s>:fl L", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Sixteenths"
+    },
+    {
+      "hands": ["16 s>:fl R", "16 s R", "16 s>:fl L", "16 s L", "16 t1>:fl R", "16 t1 R", "16 t1>:fl L", "16 t1 L", "16 t2>:fl R", "16 t2 R", "16 t2>:fl L", "16 t2 L", "16 t3>:fl R", "16 t3 R", "16 t3>:fl L", "16 t3 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Around the kit"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "16 t1>:fl R", "16 t1 R", "16 t2>:fl L", "16 t2 L", "16 t3>:fl R", "16 t3 R", "16 t3>:fl L", "16 t3 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Fill"
+    }
+  ]
+}

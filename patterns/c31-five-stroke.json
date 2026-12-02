@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "five-stroke",
+  "title": "Five-Stroke Roll",
+  "difficulty": 3,
+  "style": "Rudiment",
+  "description": "The five-stroke roll: two doubles and an accented single, R R L L R. Here the doubles are sixteenths on one beat and the accent lands on the next. The next roll starts with the other hand. Bar 2 puts the accents on the toms. In bar 3 the roll leads into the backbeat on 4, and in bar 4 it ends the groove on a crash with the kick.",
+  "focus": ["Five-stroke roll", "Two doubles and an accent", "A roll into the backbeat"],
+  "tempo": {
+    "bpm": 72,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["16 s R", "16 s R", "16 s L", "16 s L", "4 s> R", "16 s L", "16 s L", "16 s R", "16 s R", "4 s> L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "Snare"
+    },
+    {
+      "hands": ["16 s R", "16 s R", "16 s L", "16 s L", "4 t3> R", "16 s L", "16 s L", "16 s R", "16 s R", "4 t1> L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Accents on toms"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "16 s R", "16 s R", "16 s L", "16 s L", "4 s> R"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Into the backbeat"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "16 s R", "16 s R", "16 s L", "16 s L", "4 cr> R"],
+      "feet": ["4 k", "4 r", "4 k", "4 k"],
+      "label": "Ending"
+    }
+  ]
+}

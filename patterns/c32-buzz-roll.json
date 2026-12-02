@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "buzz-roll",
+  "title": "Buzz Roll",
+  "difficulty": 3,
+  "style": "Rudiment",
+  "description": "A buzz stroke presses the stick into the head so it bounces several times, a short \"bzzz\" instead of one note; it is written with a z on the stem. Bar 1 is one buzz per beat. Bar 2 is eighths. In bars 3 and 4 the buzzes are sixteenths, close enough to join into a smooth closed roll, which ends on an accented note. Keep the grip relaxed and the pressure even.",
+  "focus": ["Buzz strokes", "Closed (buzz) roll", "Pressing the stick into the head"],
+  "tempo": {
+    "bpm": 66,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["4 s:z R", "4 s:z L", "4 s:z R", "4 s:z L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mp",
+      "label": "One buzz a beat"
+    },
+    {
+      "hands": ["8 s:z R", "8 s:z L", "8 s:z R", "8 s:z L", "8 s:z R", "8 s:z L", "8 s:z R", "8 s:z L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Eighths"
+    },
+    {
+      "hands": ["16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "4 s> R"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Closed roll"
+    },
+    {
+      "hands": ["16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "16 s:z R", "16 s:z L", "4 s> R"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "hairpins": [
+        {
+          "type": "<",
+          "from": 0,
+          "to": 12
+        }
+      ]
+    }
+  ]
+}

@@ -450,6 +450,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .score .count.rest { fill: var(--dim); font-weight: 400; }
 .score .count.beat.rest { fill: var(--muted); font-weight: 600; }
 .score .stick.grace { font-size: 9.5px; font-weight: 600; text-anchor: end; font-feature-settings: 'cv05' 1; }
+.score .buzz { font: italic 700 13px Georgia, 'Times New Roman', serif; text-anchor: middle; fill: currentColor; pointer-events: none; }
 .score .tempo { color: var(--ink); }
 .score .tempo-stem { stroke: currentColor; stroke-width: 1.1; }
 .score .tempo-txt { font: 600 12px Inter, sans-serif; fill: currentColor; }

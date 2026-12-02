@@ -46,6 +46,7 @@
     "slow-roller": "grooves",
     "bossa-nova": "grooves",
     "swing-time": "grooves",
+    "six-eight": "grooves",
 
     "quarter-steps": "fills",
     "downstairs": "fills",
@@ -58,6 +59,8 @@
     "short-fills": "fills",
     "rudiment-fills": "fills",
     "rolling-home": "fills",
+    "over-to-you": "fills",
+    "your-turn": "fills",
 
     "two-hands": "rudiments",
     "build-up": "rudiments",
@@ -72,6 +75,11 @@
     "flams-and-drags": "rudiments",
     "moving-accents": "rudiments",
     "sixteenth-accents": "rudiments",
+    "flam-taps": "rudiments",
+    "drag-taps": "rudiments",
+    "five-stroke": "rudiments",
+    "buzz-roll": "rudiments",
+    "flam-accents": "rudiments",
 
     "ride-home": "coordination",
     "stop-hits": "coordination",

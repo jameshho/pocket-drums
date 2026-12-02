@@ -227,6 +227,10 @@
         {
           "term": "Ride cymbal",
           "text": "The big cymbal on your right. It plays the same job as the hi-hat with a more open sound, often in a chorus."
+        },
+        {
+          "term": "Your own fill",
+          "text": "A bar labelled \"Your fill\" leaves the hands out so you can make up a fill while the kick keeps the beat. Start simple: landing on time matters more than the notes you choose."
         }
       ],
       "sections": [
@@ -267,6 +271,18 @@
           "patterns": [
             "02-open-road.json",
             "b13-chorus-lights.json"
+          ]
+        },
+        {
+          "title": "Your own fill",
+          "brief": {
+            "goal": "Make up a two-beat fill of your own and come back in on beat 1.",
+            "watch": "Stopping to think, so the fill starts late or the crash comes in early.",
+            "ready": "You can play a different fill in each gap without the kick losing its place."
+          },
+          "note": "So far you've played fills written for you. Now you make your own, on the spot. The hands stop for two beats while the kick keeps every beat going: that gap is yours. Use eighth notes on any drums you like. Simple is fine. A fill that lands on time beats a clever one that doesn't, so try something different each time and keep counting.",
+          "patterns": [
+            "c27-over-to-you.json"
           ]
         },
         {
@@ -509,6 +525,18 @@
           ]
         },
         {
+          "title": "Your own sixteenth fills",
+          "brief": {
+            "goal": "Improvise sixteenth-note fills of two beats and of a whole bar.",
+            "watch": "Losing the count in a bar where only the kick is written.",
+            "ready": "Each fill is different and every one lands on the crash."
+          },
+          "note": "Time to make up fills again, this time with sixteenths. First you get two beats, then a whole bar with nothing written but the kick. A full empty bar is where people lose count, so say \"1 e and a\" out loud all the way through. Mix in eighths and rests if you like. What matters is that the crash lands on 1.",
+          "patterns": [
+            "c28-your-turn.json"
+          ]
+        },
+        {
           "song": "Get Lucky",
           "title": "Get Lucky",
           "brief": {
@@ -537,16 +565,16 @@
         "Rudiments",
         "Technique"
       ],
-      "intro": "Singles, doubles, the paradiddle, flams and drags, on the snare first and then around the kit. Ends with 红色高跟鞋.",
+      "intro": "Singles, doubles, the paradiddle, flams and drags with their taps, and the five-stroke and buzz rolls, on the snare first and then around the kit. Ends with 红色高跟鞋.",
       "brief": {
         "goal": "Play the single stroke roll, double stroke roll and single paradiddle evenly in eighths and sixteenths, play a clean flam and drag, and use each as a fill.",
         "from": "Sixteenth notes in grooves and fills.",
-        "expect": "Five rudiments, each on the snare and then on the kit, then a song with flam and drag fills.",
+        "expect": "Five rudiments, then flam taps, drag taps and two rolls, each on the snare and then on the kit, then a song with flam and drag fills.",
         "watch": "One hand louder than the other, and going for speed too soon.",
         "ready": "Each rudiment sounds even at its written tempo, starting with either hand.",
         "next": "Chapter 7 adds volume: dynamics and accents."
       },
-      "note": "Time to work on your hands. Rudiments are short sticking patterns, and nearly every fill you'll ever play is made from them. You'll learn five: singles, doubles, the paradiddle, the flam and the drag. Each starts on the snare and then moves around the kit, because a rudiment is only useful once it turns into music. Turn on Sticking in the settings so you can see which hand plays what. Go slowly and aim for both hands to sound the same.",
+      "note": "Time to work on your hands. Rudiments are short sticking patterns, and nearly every fill you'll ever play is made from them. You'll learn five: singles, doubles, the paradiddle, the flam and the drag, then their taps and two rolls. Each starts on the snare and then moves around the kit, because a rudiment is only useful once it turns into music. Turn on Sticking in the settings so you can see which hand plays what. Go slowly and aim for both hands to sound the same.",
       "concepts": [
         {
           "term": "Rudiments",
@@ -563,6 +591,10 @@
         {
           "term": "Rudiments on the kit",
           "text": "A rudiment is only useful once it leaves the snare. Move the accents or one hand to the toms and it becomes a fill."
+        },
+        {
+          "term": "Rolls",
+          "text": "Fast strokes that fill time. A five-stroke roll is counted: two doubles and an accent, R R L L R. A buzz (closed) roll is made of pressed strokes that each bounce several times, written with a z on the stem."
         }
       ],
       "sections": [
@@ -600,7 +632,9 @@
           },
           "note": "These two add grace notes, tiny quiet notes just before the main one. For a flam, start with one stick low and one high and drop them together; you should hear \"f-lam\", a single thick note. A drag has two quick grace notes instead of one. If your flams sound like two separate hits, the low stick is too high.",
           "patterns": [
-            "c12-flams-and-drags.json"
+            "c12-flams-and-drags.json",
+            "c29-flam-taps.json",
+            "c30-drag-taps.json"
           ]
         },
         {
@@ -613,6 +647,19 @@
           "note": "Here's the payoff. Each rudiment turns into a one-bar fill: singles down the toms, doubles with the right hand on the toms, a paradiddle with tom accents, and flams. Between fills you play a bar of groove. Count through each fill and land on the crash. After this, the flam and drag fills in 红色高跟鞋 will look familiar.",
           "patterns": [
             "c13-rudiment-fills.json"
+          ]
+        },
+        {
+          "title": "Five-stroke and buzz rolls",
+          "brief": {
+            "goal": "Play a five-stroke roll and a buzz roll on the snare, and end a phrase with each.",
+            "watch": "Doubles that crush together in the five-stroke roll, and buzzes that choke because you squeeze the stick.",
+            "ready": "Each five-stroke roll is five clear notes, and the buzz roll is one smooth sound with no gaps."
+          },
+          "note": "Two rolls to finish your rudiments. The five-stroke roll is two doubles and an accent, R R L L R, and you'll use it to lead into a backbeat and a crash. The buzz roll is different: you press each stroke into the head so it bounces several times, and in sixteenths the buzzes join into one smooth sound. Keep your grip loose, because squeezing chokes the buzz.",
+          "patterns": [
+            "c31-five-stroke.json",
+            "c32-buzz-roll.json"
           ]
         },
         {
@@ -1068,11 +1115,11 @@
         "Feel",
         "Styles"
       ],
-      "intro": "The beat split in three: triplets, the shuffle, 12/8 and quarter-note triplets. Ends with Perfect and Livin' On A Prayer.",
+      "intro": "The beat split in three: triplets, the shuffle, 12/8 and 6/8, quarter-note triplets and the flam accent. Ends with Perfect and Livin' On A Prayer.",
       "brief": {
         "goal": "Count and play eighth-note triplets, hold a shuffle with a triplet fill, play in 12/8, and play quarter-note triplets over a steady kick.",
         "from": "Straight eighths and sixteenths in several styles.",
-        "expect": "Triplets on the snare, the shuffle and its fills, a slow 12/8 groove, quarter-note triplets, then two songs.",
+        "expect": "Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then two songs.",
         "watch": "Uneven triplets: two quick notes and a gap.",
         "ready": "Your shuffle bounces, and your fills swing with it.",
         "next": "Chapter 12 brings in the left foot and four-limb independence."
@@ -1098,6 +1145,14 @@
         {
           "term": "Quarter-note triplets",
           "text": "Three even notes across two beats. They pull against the pulse, so keep the kick steady underneath."
+        },
+        {
+          "term": "6/8",
+          "text": "Six eighth notes in a bar, grouped 3+3 and felt as two beats: \"1 and a, 2 and a\". The tempo counts the dotted quarter, the length of each group."
+        },
+        {
+          "term": "Flam accent",
+          "text": "A flam and two taps in a triplet, (l)R L R, (r)L R L. The lead hand swaps every beat."
         }
       ],
       "sections": [
@@ -1139,6 +1194,18 @@
           ]
         },
         {
+          "title": "Six-eight",
+          "brief": {
+            "goal": "Play a groove in 6/8, felt as two beats of three eighth notes.",
+            "watch": "Feeling six even beats instead of two big ones.",
+            "ready": "You can count \"1 and a, 2 and a\" while the groove sways in two."
+          },
+          "note": "Six-eight is half a bar of twelve-eight: two big beats instead of four, each split in three. Count \"1 and a, 2 and a\" as before. The snare marks the second big beat, so the backbeat comes every half bar. Let the bar sway in two rather than ticking off six equal beats. Lots of ballads and folk songs live here.",
+          "patterns": [
+            "c33-six-eight.json"
+          ]
+        },
+        {
           "title": "Quarter-note triplets",
           "brief": {
             "goal": "Play three even notes across two beats over a steady kick.",
@@ -1148,6 +1215,18 @@
           "note": "A stretch for your ears. Quarter-note triplets fit three even notes across two beats, so they pull against the pulse instead of sitting on it. Keep the kick steady and let your hands float over the top. It will sound wrong before it sounds right. You'll need this for the big fill in Livin' On A Prayer.",
           "patterns": [
             "s18-triplet-steps.json"
+          ]
+        },
+        {
+          "title": "The flam accent",
+          "brief": {
+            "goal": "Play the flam accent in triplets on the snare and as a fill.",
+            "watch": "Heavy flams that pull the triplets uneven.",
+            "ready": "The flams sit on the beat and the two taps after each one are even and low."
+          },
+          "note": "Here's a rudiment that lives in triplets. The flam accent is a flam and two taps, (l)R L R, (r)L R L, so each beat starts with a flam from the other hand. You know flams from chapter 6 and triplets from this chapter; now they go together. Keep the taps low and even, then try it as a fill in a shuffle.",
+          "patterns": [
+            "c34-flam-accents.json"
           ]
         },
         {

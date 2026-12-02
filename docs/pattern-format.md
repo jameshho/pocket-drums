@@ -141,6 +141,7 @@ An entry is a string: `"<duration> <tokens…>"`.
 | `>` suffix | accent, e.g. `s>` |
 | `( )` | ghost note, e.g. `(s)` |
 | `:fl` / `:dr` | flam / drag grace notes, e.g. `s>:fl` |
+| `:z` | buzz (multiple-bounce) stroke, e.g. `16 s:z R`: written with a z on the stem; plays quiet, fading bounces through the note, up to about 0.4 s. Sixteenths of `:z` in alternating sticking make a closed roll |
 | `@0.6` | explicit velocity 0–1, e.g. `t1@0.6` |
 | `R` `L` `B` | sticking (B = both hands) |
 | `pp … ff` | dynamic change from this note on |
