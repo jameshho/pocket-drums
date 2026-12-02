@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "id": "fly-me-to-the-moon-last-chorus",
+ "title": "Fly Me to the Moon · Doubles & Crash Triplets",
+ "difficulty": 5,
+ "style": "Swing",
+ "description": "The last chorus fills in the swing. Bar 1: ride + kick on 1 with a snare double on its last third, snare on 2, ride + kick on the 'and', a snare on the 'and' of 3, then ride + snare and ride + kick. Bar 2 ends with the double on 3 and a snare triplet on 4. Bar 3 is crash + snare in quarter-note triplets: three even hits across two beats. Bar 4 is a triplet fill: snare + floor tom on the first and last third of each beat with the kick in the middle.",
+ "focus": [
+  "Triplet-sixteenth doubles on the snare",
+  "Quarter-note triplets",
+  "Hands and kick inside a triplet"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd",
+      "16 s",
+      "16 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 s",
+      "8 rd"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd s",
+      "8 rd"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hp",
+      "8 k"
+     ]
+    },
+    "4 k",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hp",
+      "8 k"
+     ]
+    }
+   ],
+   "label": "Snare doubles (bar 61)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 rd",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd s",
+      "8 rd"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd",
+      "16 s",
+      "16 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hp",
+      "8 k"
+     ]
+    },
+    "4 k",
+    "4 hp"
+   ],
+   "label": "Double, then snare triplet (bar 62)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 cr s",
+      "4 cr s",
+      "4 cr s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 cr s",
+      "4 cr s",
+      "4 cr s"
+     ]
+    }
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Crash quarter-note triplets (bar 63)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd",
+      "8 s t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 r",
+      "8 s t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 r",
+      "8 s t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 r",
+      "8 s t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 k",
+      "8 r"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 k",
+      "8 r"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 k",
+      "8 r"
+     ]
+    }
+   ],
+   "label": "Triplet fill with kick (bar 66)"
+  }
+ ],
+ "song": {
+  "title": "Fly Me to the Moon",
+  "artist": "Frank Sinatra",
+  "video": "https://www.youtube.com/watch?v=yqEGaqdqbhI",
+  "part": "The last \"In other words\": fills and crash triplets"
+ }
+}

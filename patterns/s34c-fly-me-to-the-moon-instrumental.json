@@ -1,0 +1,142 @@
+{
+ "format": 1,
+ "id": "fly-me-to-the-moon-instrumental",
+ "title": "Fly Me to the Moon · Instrumental",
+ "difficulty": 4,
+ "style": "Swing",
+ "description": "Under the band's instrumental the ride keeps quarter notes and the snare plays 2 and 4. Bar 1 starts with the ride silent (the crash from the push is still ringing) and puts a kick on the swung 'and' of 2 and on 3. Bar 2 adds two quick snares on the last third of beat 1, a double into the snare on 2. Bar 3 puts the kick under the ride on the 'and' of 4. Bar 4 is the hit at the end: snare + floor tom on 1, crash + kick on its 'and', rest, then snare on 4 and kick on its 'and'.",
+ "focus": [
+  "Snare on 2 and 4 under the ride",
+  "Kicks on the swung \"and\"",
+  "Crash and kick hits"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 rd s",
+    "4 rd",
+    "4 rd s"
+   ],
+   "feet": [
+    "4 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hp",
+      "8 k"
+     ]
+    },
+    "4 k",
+    "4 hp"
+   ],
+   "label": "Kick on the 'and' of 2 (bar 37)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd",
+      "16 s",
+      "16 s"
+     ]
+    },
+    "4 s",
+    "4 rd",
+    "4 rd s"
+   ],
+   "feet": [
+    "4 r",
+    "4 hp",
+    "4 k",
+    "4 hp"
+   ],
+   "label": "Snare double (bar 38)"
+  },
+  {
+   "hands": [
+    "4 rd",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd s",
+      "8 rd"
+     ]
+    },
+    "4 rd",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd s",
+      "8 rd"
+     ]
+    }
+   ],
+   "feet": [
+    "4 r",
+    "4 hp",
+    "4 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hp",
+      "8 k"
+     ]
+    }
+   ],
+   "label": "Kick on the 'and' of 4 (bar 40)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 s t3",
+      "8 cr"
+     ]
+    },
+    "4 r",
+    "4 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 s",
+      "8 r"
+     ]
+    }
+   ],
+   "feet": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 r",
+      "8 k"
+     ]
+    },
+    "4 r",
+    "4 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 r",
+      "8 k"
+     ]
+    }
+   ],
+   "label": "Crash hits (bar 52)"
+  }
+ ],
+ "song": {
+  "title": "Fly Me to the Moon",
+  "artist": "Frank Sinatra",
+  "video": "https://www.youtube.com/watch?v=yqEGaqdqbhI",
+  "part": "The band's instrumental"
+ }
+}
