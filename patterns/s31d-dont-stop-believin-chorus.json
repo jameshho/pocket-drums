@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "dont-stop-believin-chorus",
+ "title": "Don't Stop Believin' · Chorus",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The chorus plays these four bars eight times. Bar 2: ride bell on 1, its 'and' and 3, snare on 2 and 4, mid tom on the 'and' of 4. Bar 3: bell on the 'and' of 1 and on 3, floor tom on 4. Bar 4 turns the phrase around: after the bell on 3, the hi-hat stops and the hand plays high tom on the 'and' of 3, snare on 4 and floor tom on its 'and'.",
+ "focus": [
+  "Ride bell on 1, its 'and' and 3",
+  "A different bar 4 each time",
+  "High tom, snare, floor tom"
+ ],
+ "tempo": {
+  "bpm": 121,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh rb",
+    "8 hh t2",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + groove (bar 56)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh rb",
+    "8 hh rb",
+    "8 hh s",
+    "8 hh",
+    "8 hh rb",
+    "8 hh",
+    "8 hh s",
+    "8 hh t2"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare on 4 (bar 57)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh rb",
+    "8 hh s",
+    "8 hh",
+    "8 hh rb",
+    "8 hh",
+    "8 hh t3",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Floor tom on 4 (bar 58)"
+  },
+  {
+   "hands": [
+    "8 hh rb",
+    "8 hh rb",
+    "8 hh s",
+    "8 hh",
+    "8 hh rb",
+    "8 t1",
+    "8 s",
+    "8 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Tom turn (bar 59)"
+  }
+ ],
+ "song": {
+  "title": "Don't Stop Believin'",
+  "artist": "Journey",
+  "video": "https://www.youtube.com/watch?v=dar0A6JQcSY",
+  "part": "The chorus phrase, played eight times to the end"
+ }
+}

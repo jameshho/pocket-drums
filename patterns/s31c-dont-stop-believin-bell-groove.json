@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "dont-stop-believin-bell-groove",
+ "title": "Don't Stop Believin' · Bell Groove & Build",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "In verse 3 the free hand adds the ride bell while the other hand keeps the hi-hat going: in bar 1 on the 'and' of 3, in bar 2 on 3, right before the high tom. Bar 3 ends on 4 with an open hi-hat, mid tom and kick, held for the whole beat. Bar 4 is the build: snare and floor tom together on every eighth note, kick on every beat, getting louder into the pre-chorus.",
+ "focus": [
+  "Hi-hat and ride bell at the same time",
+  "Open hi-hat",
+  "Snare + floor tom build"
+ ],
+ "tempo": {
+  "bpm": 121,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh rb",
+    "8 hh t2",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Bell on the 'and' of 3 (bar 36)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh rb",
+    "8 hh t1",
+    "8 hh",
+    "8 hh t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Bell on 3 (bar 37)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh rb",
+    "4 ho t2"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Open hi-hat on 4 (bar 38)"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 7,
+     "voice": "hands"
+    }
+   ],
+   "label": "Build (bar 39)"
+  }
+ ],
+ "song": {
+  "title": "Don't Stop Believin'",
+  "artist": "Journey",
+  "video": "https://www.youtube.com/watch?v=dar0A6JQcSY",
+  "part": "Verse 3 bell groove and the build into the pre-chorus"
+ }
+}
