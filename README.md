@@ -111,8 +111,7 @@ researched and how to add more.
 practice: tap **Import score** and pick a pattern `.json` file. Imported
 scores are stored only in that browser's localStorage, on that device
 (`js/core/my-scores.js`), and are never part of the published app. Keep
-source files for them in `private/`, which git ignores (except
-`private/levitating-full.json`, which is committed).
+source files for them in `private/`, which git ignores.
 
 ## Adding patterns
 

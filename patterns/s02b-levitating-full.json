@@ -1,10 +1,10 @@
 {
  "format": 1,
- "id": "my-levitating-full",
+ "id": "levitating-full",
  "title": "Levitating · Full Score",
  "difficulty": 2,
  "style": "Disco Pop",
- "description": "The whole song, start to finish, transcribed for personal practice. Main groove with the extra snare on the 'and' of 3, snare + floor-tom builds into each chorus, ride in the post-chorus.",
+ "description": "The whole of Levitating, start to finish: main groove with the extra snare on the 'and' of 3, snare + floor-tom builds into each chorus, ride in the post-chorus. Learn Levitating · Build-Up first.",
  "focus": [
   "Whole-song form",
   "Build fills",
@@ -15,14 +15,90 @@
   "unit": "q"
  },
  "timeSignature": "4/4",
- "private": true,
  "song": {
   "title": "Levitating",
   "artist": "Dua Lipa",
   "part": "Full song",
   "video": "https://www.youtube.com/watch?v=KvWTOEVOeno",
-  "source": "Drummate",
-  "level": "Lv.01"
+  "map": [
+   {
+    "t": 0,
+    "section": "Intro",
+    "play": "Rest, then the snare + floor-tom pickup"
+   },
+   {
+    "t": 10,
+    "section": "Verse",
+    "mark": "A",
+    "play": "Groove; extra snare on the 'and' of 3 in every other bar"
+   },
+   {
+    "t": 28,
+    "section": "Pre-chorus",
+    "mark": "B",
+    "play": "Groove, then the build (bar 4)"
+   },
+   {
+    "t": 38,
+    "section": "Chorus",
+    "mark": "C",
+    "play": "Groove; snare + floor-tom hits to end"
+   },
+   {
+    "t": 56,
+    "section": "Verse 2",
+    "mark": "A",
+    "play": "Rest 3 bars, pickup, then the groove; stop at the end"
+   },
+   {
+    "t": 94,
+    "section": "Pre-chorus",
+    "mark": "B",
+    "play": "Groove, then the build (bar 4)"
+   },
+   {
+    "t": 103,
+    "section": "Chorus",
+    "mark": "C",
+    "play": "Groove; snare + floor-tom hits to end"
+   },
+   {
+    "t": 122,
+    "section": "Post-chorus",
+    "mark": "D",
+    "play": "Ride groove; tom fill, then a snare + floor-tom build"
+   },
+   {
+    "t": 140,
+    "section": "Bridge",
+    "mark": "E",
+    "play": "Groove; tom fill, then a long build"
+   },
+   {
+    "t": 159,
+    "section": "Pre-chorus",
+    "mark": "B",
+    "play": "Half-time: snare on 3"
+   },
+   {
+    "t": 168,
+    "section": "Chorus, drums out",
+    "mark": "C",
+    "play": "Rest 4 bars"
+   },
+   {
+    "t": 178,
+    "section": "Post-chorus",
+    "mark": "D",
+    "play": "Ride groove, then the build (bar 8)"
+   },
+   {
+    "t": 196,
+    "section": "Last chorus",
+    "mark": "C",
+    "play": "Ride groove, then the ending hits"
+   }
+  ]
  },
  "measures": [
   {

@@ -67,6 +67,7 @@
       "patterns": [
         "s01-build-up.json",
         "s02-levitating-build-up.json",
+        "s02b-levitating-full.json",
         "s03-boom-bap.json",
         "s04-pickup.json",
         "s05-get-lucky-pickup.json",
