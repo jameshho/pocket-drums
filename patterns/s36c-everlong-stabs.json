@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "id": "everlong-stabs",
+ "title": "Everlong · Stabs & Pushes",
+ "difficulty": 6,
+ "style": "Rock",
+ "description": "The second half of the chorus leaves beat 1 empty: kick on the 'and' of 1, crash + snare on 2, crash + kick on 3 and the 'and' of 3, crash + snare on 4. Bar 1 pushes a crash onto the 'and' of 4; bar 2 doesn't. Bar 3 starts with a crash on 1 and adds snares on the 'and' and 'a' of 3 and an open hi-hat on the 'and' of 4; bar 4 is a fill: snare, high tom and floor tom sixteenths with the kick on every eighth, ending on a crash on the 'and' of 4.",
+ "focus": [
+  "Crash push on the 'and' of 4",
+  "Crash + snare stabs on 2 and 4",
+  "Sixteenth fill with the kick"
+ ],
+ "tempo": {
+  "bpm": 158,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 cr s",
+    "4 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 r",
+    "4. k",
+    "8 k",
+    "4 k",
+    "8 k"
+   ],
+   "label": "Crash push on the 'and' of 4 (bar 58)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 cr s",
+    "4 cr",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 r",
+    "4. k",
+    "8 k",
+    "4 k",
+    "8 k"
+   ],
+   "label": "Stabs (bar 59)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 cr s",
+    "8 cr",
+    "16 s",
+    "8. s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 r",
+    "4 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Snare on the 'and' and 'a' of 3 (bar 60)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "8. s",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1",
+    "16 t3",
+    "16 t3",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Snare and tom fill (bar 61)"
+  }
+ ],
+ "song": {
+  "title": "Everlong",
+  "artist": "Foo Fighters",
+  "video": "https://www.youtube.com/watch?v=4AggxesLc1k",
+  "part": "Chorus: crash stabs, pushes and fills"
+ }
+}
