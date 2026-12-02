@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "singles",
+  "title": "Singles",
+  "difficulty": 2,
+  "style": "Rudiment",
+  "description": "The single stroke roll: R L R L. It is the first rudiment, and most fills are made of it. Play eighths, then sixteenths, then sixteenths starting with the left hand. Both hands should sound the same: same height, same spot on the drum. Bar 4 takes it around the kit.",
+  "focus": ["Single stroke roll", "Leading with either hand", "Even sound from both hands"],
+  "tempo": {
+    "bpm": 80,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 s R", "8 s L", "8 s R", "8 s L", "8 s R", "8 s L", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "Eighths"
+    },
+    {
+      "hands": ["16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Sixteenths"
+    },
+    {
+      "hands": ["16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Left hand leads"
+    },
+    {
+      "hands": ["16 s R", "16 s L", "16 s R", "16 s L", "16 t1 R", "16 t1 L", "16 t1 R", "16 t1 L", "16 t2 R", "16 t2 L", "16 t2 R", "16 t2 L", "16 t3 R", "16 t3 L", "16 t3 R", "16 t3 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Around the kit"
+    }
+  ]
+}

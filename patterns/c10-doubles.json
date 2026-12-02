@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "doubles",
+  "title": "Doubles",
+  "difficulty": 2,
+  "style": "Rudiment",
+  "description": "The double stroke roll: R R L L. Each hand plays two notes, and the second must be as loud as the first. Start with eighths, then sixteenths. In bar 4 the right hand moves to the floor tom while the left stays on the snare, so you can hear each pair.",
+  "focus": ["Double stroke roll", "Two even notes per hand", "Doubles between two drums"],
+  "tempo": {
+    "bpm": 72,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 s R", "8 s R", "8 s L", "8 s L", "8 s R", "8 s R", "8 s L", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "Eighths"
+    },
+    {
+      "hands": ["16 s R", "16 s R", "16 s L", "16 s L", "16 s R", "16 s R", "16 s L", "16 s L", "16 s R", "16 s R", "16 s L", "16 s L", "16 s R", "16 s R", "16 s L", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Sixteenths"
+    },
+    {
+      "hands": ["16 s R", "16 s R", "16 s L", "16 s L", "16 s R", "16 s R", "16 s L", "16 s L", "16 s R", "16 s R", "16 s L", "16 s L", "16 s R", "16 s R", "16 s L", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "hands": ["16 t3 R", "16 t3 R", "16 s L", "16 s L", "16 t3 R", "16 t3 R", "16 s L", "16 s L", "16 t3 R", "16 t3 R", "16 s L", "16 s L", "16 t3 R", "16 t3 R", "16 s L", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Two drums"
+    }
+  ]
+}

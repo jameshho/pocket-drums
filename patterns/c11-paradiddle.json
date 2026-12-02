@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "paradiddle",
+  "title": "Paradiddle",
+  "difficulty": 3,
+  "style": "Rudiment",
+  "description": "The single paradiddle: R L R R, L R L L. Two singles and a double, so the leading hand swaps every beat. Say \"pa-ra-did-dle\". Accent the first note of each group and keep the other three low. In bar 4 the accents move to the toms: right hand to the floor tom, left to the high tom.",
+  "focus": ["Single paradiddle", "Accent on the first note", "Accents moved to the toms"],
+  "tempo": {
+    "bpm": 76,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 s> R", "8 s L", "8 s R", "8 s R", "8 s> L", "8 s R", "8 s L", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mp",
+      "label": "Eighths"
+    },
+    {
+      "hands": ["16 s> R", "16 s L", "16 s R", "16 s R", "16 s> L", "16 s R", "16 s L", "16 s L", "16 s> R", "16 s L", "16 s R", "16 s R", "16 s> L", "16 s R", "16 s L", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Sixteenths"
+    },
+    {
+      "hands": ["16 s> R", "16 s L", "16 s R", "16 s R", "16 s> L", "16 s R", "16 s L", "16 s L", "16 s> R", "16 s L", "16 s R", "16 s R", "16 s> L", "16 s R", "16 s L", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "hands": ["16 t3> R", "16 s L", "16 s R", "16 s R", "16 t1> L", "16 s R", "16 s L", "16 s L", "16 t3> R", "16 s L", "16 s R", "16 s R", "16 t1> L", "16 s R", "16 s L", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Accents on toms"
+    }
+  ]
+}

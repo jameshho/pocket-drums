@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "free-snare",
+  "title": "Free Snare",
+  "difficulty": 4,
+  "style": "Pop Rock",
+  "description": "The other kind of independence: the ride and both feet repeat (kick on 1 and 3, hi-hat foot on 2 and 4) while the snare moves. Bar 1 is the backbeat. Then the snare shifts to the 'and' of 3, adds the 'and' of 4, and ends up mostly on the 'ands'. If the feet wobble, loop that bar slowly.",
+  "focus": ["Moving the snare over steady feet", "Hi-hat foot on 2 and 4", "Snare on the 'and'"],
+  "tempo": {
+    "bpm": 92,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["4 k", "4 hp", "4 k", "4 hp"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5 s", "8 rd", "8 rd@0.5"],
+      "feet": ["4 k", "4 hp", "4 k", "4 hp"]
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5 s"],
+      "feet": ["4 k", "4 hp", "4 k", "4 hp"]
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5 s", "8 rd", "8 rd@0.5 s", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["4 k", "4 hp", "4 k", "4 hp"]
+    }
+  ]
+}

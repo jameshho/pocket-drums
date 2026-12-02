@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "id": "rolling-home",
+  "title": "Rolling Home",
+  "difficulty": 3,
+  "style": "Blues Shuffle",
+  "description": "Triplet fills for a shuffle. A straight sixteenth fill sounds wrong over a swing feel, so the fill uses triplets too. Bar 2 ends with one triplet on the snare. Bar 4 is a full bar of triplets down the kit. Keep the kick on the beat under both.",
+  "focus": ["Triplet fills", "Shuffle groove into a fill", "Landing on the crash"],
+  "tempo": {
+    "bpm": 88,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 cr", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        }
+      ],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s> R", "8 s L", "8 s R"]
+        }
+      ],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "One-beat fill"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 cr", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        }
+      ],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s> R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t1> L", "8 t1 R", "8 t1 L"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t2> R", "8 t2 L", "8 t2 R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t3> L", "8 t3 R", "8 t3 L"]
+        }
+      ],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Full-bar fill"
+    }
+  ]
+}

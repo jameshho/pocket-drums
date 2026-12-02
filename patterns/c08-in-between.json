@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "in-between",
+  "title": "In Between",
+  "difficulty": 3,
+  "style": "Rock",
+  "description": "The kick lands between the hi-hat notes for the first time. The 'a' is the last sixteenth of a beat, just before the next hi-hat. Count \"1 e and a\" and place the kick on the 'a' of 2 (bar 1), the 'a' of 3 (bar 2) and the 'a' of 1 (bars 3 and 4). The hi-hat must stay even: don't let the hand follow the foot.",
+  "focus": ["Kick on the 'a'", "Sixteenth kicks under eighth hi-hats", "Even hi-hat over a moving kick"],
+  "tempo": {
+    "bpm": 80,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8. r", "16 k", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8. k", "16 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["8. k", "16 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["8. k", "16 k", "4 r", "8. k", "16 k", "4 r"]
+    }
+  ]
+}

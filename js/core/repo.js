@@ -6,7 +6,7 @@
 // The same pattern objects are then organised three ways, never copied:
 //   patterns: lessons without a song, grouped by data/catalog.json categories
 //   songs:    one entry per song (its full score plus its lessons)
-//   chapters: the learning paths, in index.json order
+//   chapters: the course units, in index.json order (grouped into index.json's parts)
 
 import { compilePattern } from './pattern.js';
 import { readMyScores } from './my-scores.js';
@@ -27,7 +27,8 @@ const NC = { cache: 'no-cache' };
 export function flattenIndex(index) {
   const chapters = index.chapters || [{ id: 'all', title: 'Patterns', patterns: index.patterns || [] }];
   const out = [];
-  chapters.forEach((c, ci) => c.patterns.forEach((file) => out.push({ file, chapter: { index: ci, id: c.id, title: c.title, intro: c.intro || '' } })));
+  chapters.forEach((c, ci) => c.patterns.forEach((file) => out.push({ file, chapter: { index: ci, id: c.id, title: c.title, intro: c.intro || '', part: c.part || null,
+    objective: c.objective || '', concepts: c.concepts || [], skills: c.skills || [] } })));
   return out;
 }
 
@@ -55,6 +56,7 @@ export async function loadRepository() {
   return {
     drumMap, catalog, patterns,
     chapters: chapters.filter(Boolean),
+    parts: index.parts || [],
     categories: catalog.categories,
     songs: songsOf(patterns, catalog),
     mine: myScoresChapter(drumMap),

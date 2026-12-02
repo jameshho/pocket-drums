@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "bossa-nova",
+  "title": "Bossa Nova",
+  "difficulty": 4,
+  "style": "Bossa Nova",
+  "description": "A first Latin groove. The kick copies the bass: beat 1, the 'and' of 2, beat 3, the 'and' of 4. Learn it under even hi-hat eighths (bars 1 and 2). Then add the cross-stick clave, a two-bar rhythm: three clicks in the first bar (1, the 'and' of 2, 4) and two in the second (2, the 'and' of 3). Play everything quietly and evenly, with no accents.",
+  "focus": ["Bossa nova kick pattern", "Two-bar cross-stick clave", "Playing softly and evenly"],
+  "tempo": {
+    "bpm": 108,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "8 r", "8 k"],
+      "dynamic": "mp",
+      "label": "Hi-hat and kick"
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "8 r", "8 k"]
+    },
+    {
+      "hands": ["8 hh sx", "8 hh", "8 hh", "8 hh sx", "8 hh", "8 hh", "8 hh sx", "8 hh"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "8 r", "8 k"],
+      "label": "Add the clave"
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh sx", "8 hh", "8 hh", "8 hh sx", "8 hh", "8 hh"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "8 r", "8 k"]
+    }
+  ]
+}

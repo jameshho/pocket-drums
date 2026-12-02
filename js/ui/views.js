@@ -1,5 +1,5 @@
 // Library rendering: navigation, the Home / Patterns / Songs / Paths / My Scores
-// pages, and the shared pieces they are built from (cards, rows, the difficulty
+// pages (Paths is the course), and the shared pieces they are built from (cards, rows, the difficulty
 // indicator). Every page shows the same pattern objects; nothing is copied.
 
 import { LEVELS, levelOf } from '../core/repo.js';
@@ -28,7 +28,7 @@ export const SECTIONS = [
   { id: 'home', title: 'Home', icon: 'i-home' },
   { id: 'patterns', title: 'Patterns', icon: 'i-score' },
   { id: 'songs', title: 'Songs', icon: 'i-note' },
-  { id: 'paths', title: 'Learning Paths', short: 'Paths', icon: 'i-path' },
+  { id: 'paths', title: 'Course', icon: 'i-path' },
   { id: 'mine', title: 'My Scores', icon: 'i-folder' },
 ];
 
@@ -98,10 +98,10 @@ const inLevel = (d, level) => !level || level === 'all' || levelOf(d).name === l
 const byName = (a, b) => a.title.localeCompare(b.title);
 
 const PATTERN_SORTS = [
-  ['path', 'Path order'], ['level-asc', 'Easiest first'], ['level-desc', 'Hardest first'], ['tempo', 'Tempo'], ['name', 'Name'],
+  ['path', 'Course order'], ['level-asc', 'Easiest first'], ['level-desc', 'Hardest first'], ['tempo', 'Tempo'], ['name', 'Name'],
 ];
 const SONG_GROUPS = [['genre', 'Genre'], ['artist', 'Artist'], ['level', 'Difficulty'], ['tempo', 'Tempo'], ['name', 'A–Z']];
-const PATH_SORTS = [['path', 'Path order'], ['level-asc', 'Easiest first'], ['name', 'Name']];
+const PATH_SORTS = [['path', 'Course order'], ['level-asc', 'Easiest first'], ['name', 'Name']];
 const SORTERS = {
   path: (a, b) => a.number - b.number,
   'level-asc': (a, b) => a.difficulty - b.difficulty || a.number - b.number,
@@ -129,8 +129,8 @@ export function toolsHTML(section, st, repo) {
       + `<div class="selects">${levelSelect(st.level)}${select('group', 'Group by', SONG_GROUPS, st.group || 'genre')}</div>`;
   }
   if (section === 'paths') {
-    return search('Search the learning paths')
-      + chips('type', [['all', 'Everything'], ['pattern', 'Patterns'], ['song', 'Songs']], st.type || 'all')
+    return search('Search the course')
+      + chips('type', [['all', 'Everything'], ['pattern', 'Lessons'], ['song', 'Songs']], st.type || 'all')
       + `<div class="selects">${levelSelect(st.level)}${select('sort', 'Sort', PATH_SORTS, st.sort || 'path')}</div>`;
   }
   if (section === 'mine') return search('Search my scores');
@@ -197,14 +197,18 @@ export function renderPage(el, section, st, repo, ctx) {
       }).join('');
   } else if (section === 'paths') {
     const sort = SORTERS[st.sort] || SORTERS.path;
+    const filtered = !!st.q || (st.level && st.level !== 'all') || (st.type && st.type !== 'all');
+    let lastPart = null;
     html = repo.chapters.map((c) => {
       const list = c.patterns.filter((p) => inLevel(p.difficulty, st.level) && matches(hay(p, ctx), st.q)
         && (!st.type || st.type === 'all' || p.kind === st.type)).sort(sort);
       if (!list.length) return '';
-      const done = c.patterns.filter((p) => ctx.practiced[p.id]).length;
-      const prog = `<div class="prog" title="${done} of ${c.patterns.length} practiced"><span style="width:${(done / c.patterns.length) * 100}%"></span></div><span class="prog-t">${done}/${c.patterns.length}</span>`;
-      return `<section class="group path" id="path-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Path ${c.number}</span><h2>${esc(c.title)}</h2><p>${esc(c.intro)}</p><div class="g-prog">${prog}</div></header><div class="rows">${take(list).map((p) => rowHTML(p, ctx)).join('')}</div></section>`;
-    }).join('') || empty('Nothing in the learning paths matches.');
+      const part = repo.parts.find((x) => x.id === c.part);
+      const partHead = part && part !== lastPart ? `<header class="part-head"><h2>${esc(part.title)}</h2><span class="part-lv">${esc(part.level || '')}</span><p>${esc(part.intro || '')}</p></header>` : '';
+      lastPart = part || lastPart;
+      return partHead + unitHTML(c, take(list), ctx, filtered);
+    }).join('') || empty('Nothing in the course matches.');
+    if (html && !filtered) html = outlineHTML(repo, ctx) + html;
   } else if (section === 'mine') {
     const list = repo.mine.patterns.filter((p) => matches(hay(p, ctx), st.q));
     html = `<p class="lead">${esc(repo.mine.intro)}</p><button class="btn-soft" data-import><svg><use href="#i-plus"/></svg><span>Import score</span></button>`
@@ -212,6 +216,29 @@ export function renderPage(el, section, st, repo, ctx) {
   }
   el.innerHTML = html;
   return ids;
+}
+
+/** One course unit: what it teaches (goal, new concepts), then its lessons in order. */
+function unitHTML(c, list, ctx, filtered) {
+  const done = c.patterns.filter((p) => ctx.practiced[p.id]).length;
+  const prog = `<div class="prog" title="${done} of ${c.patterns.length} practiced"><span style="width:${(done / c.patterns.length) * 100}%"></span></div><span class="prog-t">${done}/${c.patterns.length}</span>`;
+  const skills = c.skills.length ? ` · ${c.skills.map(esc).join(' · ')}` : '';
+  const goal = c.objective ? `<p class="u-goal"><b>Goal</b> ${esc(c.objective)}</p>` : '';
+  const concepts = c.concepts.length ? `<details class="u-concepts"${filtered ? '' : ' open'}><summary>New in this unit</summary><dl>${c.concepts.map((k) => `<div><dt>${esc(k.term)}</dt><dd>${esc(k.text)}</dd></div>`).join('')}</dl></details>` : '';
+  return `<section class="group path" id="path-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Unit ${c.number}${skills}</span><h2>${esc(c.title)}</h2><p>${esc(c.intro)}</p>${goal}<div class="g-prog">${prog}</div></header>${concepts}<div class="rows">${list.map((p) => rowHTML(p, ctx)).join('')}</div></section>`;
+}
+
+/** The course at a glance: every unit under its part, with progress. Each links to the unit below. */
+function outlineHTML(repo, ctx) {
+  const parts = repo.parts.length ? repo.parts : [{ id: null, title: 'Units' }];
+  return `<nav class="outline" aria-label="Course outline">${parts.map((part) => {
+    const units = repo.chapters.filter((c) => (part.id ? c.part === part.id : true));
+    if (!units.length) return '';
+    return `<div class="ol-part"><h3>${esc(part.title)}</h3><ol>${units.map((c) => {
+      const done = c.patterns.filter((p) => ctx.practiced[p.id]).length;
+      return `<li><a href="#/paths/${esc(c.id)}"><span class="ol-n">${c.number}</span><span class="ol-t">${esc(c.title)}</span><span class="ol-p${done === c.patterns.length ? ' all' : ''}">${done}/${c.patterns.length}</span></a></li>`;
+    }).join('')}</ol></div>`;
+  }).join('')}</nav>`;
 }
 
 function homeHTML(repo, ctx, take) {
@@ -228,7 +255,7 @@ function homeHTML(repo, ctx, take) {
       [last, nextUp].filter(Boolean).map((p) => (p.song?.sync && p.songRef ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join('')}</div></section>`;
   } else {
     const first = repo.patterns[0];
-    html += `<section class="group welcome"><header class="g-head"><h2>Start practicing</h2><p>Pick a pattern, a song, or follow a learning path from the first groove.</p></header><div class="cards">${patternCard(first, ctx)}</div></section>`;
+    html += `<section class="group welcome"><header class="g-head"><h2>Start practicing</h2><p>Follow the course from the first lesson, or pick a pattern or a song.</p></header><div class="cards">${patternCard(first, ctx)}</div></section>`;
   }
 
   html += group('Favorites', '', favs.length ? cards(take(favs).map((p) => (p.song?.sync && p.songRef ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join(''))
@@ -238,7 +265,7 @@ function homeHTML(repo, ctx, take) {
   html += `<section class="group"><header class="g-head"><h2>Browse</h2></header><div class="tiles">
     <a class="tile" href="#/patterns"><svg><use href="#i-score"/></svg><b>Patterns</b><small>${repo.patterns.filter((p) => !p.song).length} grooves, fills, rudiments and techniques</small></a>
     <a class="tile" href="#/songs"><svg><use href="#i-note"/></svg><b>Songs</b><small>${repo.songs.length} songs with full scores and section lessons</small></a>
-    <a class="tile" href="#/paths"><svg><use href="#i-path"/></svg><b>Learning Paths</b><small>${repo.chapters.length} step-by-step paths from first groove to expert</small></a>
+    <a class="tile" href="#/paths"><svg><use href="#i-path"/></svg><b>Course</b><small>${repo.chapters.length} units from your first count to odd meters, each with a goal and new concepts</small></a>
   </div></section>`;
   return html;
 }

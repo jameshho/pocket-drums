@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "three-limbs",
+  "title": "Three Limbs",
+  "difficulty": 1,
+  "style": "Rock",
+  "description": "The way most teachers build a first beat: one limb at a time. Bar 1 is the hi-hat alone on every beat. Bar 2 adds the kick on 1 and 3. Bars 3 and 4 add the snare on 2 and 4, the backbeat. Loop a single bar until it feels easy before you move on to the next.",
+  "focus": ["Building a beat one limb at a time", "Kick on 1 and 3", "Snare on 2 and 4"],
+  "tempo": {
+    "bpm": 72,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["4 hh", "4 hh", "4 hh", "4 hh"],
+      "dynamic": "mf",
+      "label": "Hi-hat"
+    },
+    {
+      "hands": ["4 hh", "4 hh", "4 hh", "4 hh"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Add the kick"
+    },
+    {
+      "hands": ["4 hh", "4 hh s", "4 hh", "4 hh s"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Add the snare"
+    },
+    {
+      "hands": ["4 hh", "4 hh s", "4 hh", "4 hh s"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    }
+  ]
+}

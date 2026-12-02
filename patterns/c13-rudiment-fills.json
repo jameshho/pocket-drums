@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "rudiment-fills",
+  "title": "Four Rudiments, Four Fills",
+  "difficulty": 3,
+  "style": "Rock",
+  "description": "Every rudiment becomes a fill when you move it around the kit. Each two-bar phrase is a bar of groove and a one-bar fill: singles down the toms, doubles with the right hand on the toms, a paradiddle with tom accents, and flams. Count through each fill and land on the crash.",
+  "focus": ["Rudiments as fills", "Groove, fill, groove", "Singles, doubles, paradiddle, flams"],
+  "tempo": {
+    "bpm": 84,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["16 s R", "16 s L", "16 s R", "16 s L", "16 t1 R", "16 t1 L", "16 t1 R", "16 t1 L", "16 t2 R", "16 t2 L", "16 t2 R", "16 t2 L", "16 t3 R", "16 t3 L", "16 t3 R", "16 t3 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Singles"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["16 t1 R", "16 t1 R", "16 s L", "16 s L", "16 t2 R", "16 t2 R", "16 s L", "16 s L", "16 t3 R", "16 t3 R", "16 s L", "16 s L", "16 t3 R", "16 t3 R", "16 s L", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Doubles"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["16 t3> R", "16 s L", "16 s R", "16 s R", "16 t1> L", "16 s R", "16 s L", "16 s L", "16 t3> R", "16 s L", "16 s R", "16 s R", "16 t1> L", "16 s R", "16 s L", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Paradiddle"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["4 s>:fl R", "4 t1>:fl L", "4 t2>:fl R", "4 t3>:fl L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Flams"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "swing-time",
+  "title": "Swing Time",
+  "difficulty": 4,
+  "style": "Jazz",
+  "description": "The jazz ride pattern: \"ding, ding-a-ding\". Quarter notes on 1 and 3, and on 2 and 4 the first and last note of a triplet. The hi-hat foot closes on 2 and 4, which is where the time sits in jazz. Bar 2 adds a very soft kick on every beat (\"feathering\"). Bars 3 and 4 add quiet snare notes on the last triplet of a beat. This is comping: answering the music, not playing a backbeat.",
+  "focus": ["Jazz ride pattern", "Hi-hat foot on 2 and 4", "Soft snare comping"],
+  "tempo": {
+    "bpm": 120,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": [
+        "4 rd",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 rd", "8 r", "8 rd@0.6"]
+        },
+        "4 rd",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 rd", "8 r", "8 rd@0.6"]
+        }
+      ],
+      "feet": ["4 r", "4 hp", "4 r", "4 hp"],
+      "dynamic": "mp",
+      "label": "Ride and hi-hat foot"
+    },
+    {
+      "hands": [
+        "4 rd",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 rd", "8 r", "8 rd@0.6"]
+        },
+        "4 rd",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 rd", "8 r", "8 rd@0.6"]
+        }
+      ],
+      "feet": ["4 k@0.3", "4 k@0.3 hp", "4 k@0.3", "4 k@0.3 hp"],
+      "label": "Feather the kick"
+    },
+    {
+      "hands": [
+        "4 rd",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 rd", "8 r", "8 rd@0.6 s@0.45"]
+        },
+        "4 rd",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 rd", "8 r", "8 rd@0.6"]
+        }
+      ],
+      "feet": ["4 k@0.3", "4 k@0.3 hp", "4 k@0.3", "4 k@0.3 hp"],
+      "label": "Comping"
+    },
+    {
+      "hands": [
+        "4 rd",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 rd", "8 r", "8 rd@0.6 s@0.45"]
+        },
+        "4 rd",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 rd", "8 r", "8 rd@0.6 s@0.45"]
+        }
+      ],
+      "feet": ["4 k@0.3", "4 k@0.3 hp", "4 k@0.3", "4 k@0.3 hp"]
+    }
+  ]
+}

@@ -60,13 +60,22 @@ through the two.
 ### Index (`patterns/index.json`, format 2)
 
 ```json
-{ "format": 2, "chapters": [
-  { "id": "first-songs", "title": "First Songs", "intro": "…", "patterns": ["s01-build-up.json", "…"] }
+{ "format": 2,
+  "parts": [ { "id": "foundations", "title": "Part 1 · Foundations", "level": "Beginner", "intro": "…" } ],
+  "chapters": [
+    { "id": "sixteenths", "part": "foundations", "title": "Sixteenth Notes",
+      "skills": ["Subdivisions", "Fills"],
+      "intro": "One line shown under the title.",
+      "objective": "What the learner can do at the end of the unit.",
+      "concepts": [ { "term": "Subdivision", "text": "A short explanation." } ],
+      "patterns": ["c07-gear-shift.json", "…"] }
 ] }
 ```
 
-Patterns are numbered in the order they appear here. The older flat format
-`{ "format": 1, "patterns": [...] }` still loads, as a single chapter.
+Each chapter is a course unit. Patterns are numbered in the order they appear
+here. `parts`, `part`, `skills`, `objective` and `concepts` are optional. The
+older flat format `{ "format": 1, "patterns": [...] }` still loads, as a
+single unit.
 
 ## Measures
 

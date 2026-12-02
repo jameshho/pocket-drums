@@ -41,7 +41,7 @@ ROCK = kick8(0, 4)
 # 1 — 8th-note snare build with a crescendo
 v = rise(8)
 pattern('build-up', 'Build-Up', 2, 'Pop', 96,
-  "Three bars of groove, then a bar of eighth notes on the snare that starts quiet and gets louder, landing on the crash. Pop songs use this to build into a chorus. Next up: the same idea in a real song.",
+  "Three bars of groove, then a bar of eighth notes on the snare that starts quiet and gets louder, landing on the crash. Pop songs use this to build into a chorus.",
   ['Crescendo on the snare', 'Alternating sticking', 'Landing on the crash'],
   [bar(hats8(crash=True), ROCK, dynamic='mf'), bar(hats8(), ROCK), {'copy': 1},
    bar([f'8 s@{x} ' + 'RL'[i % 2] for i, x in enumerate(v)], kick8(0, 4), label='Build',

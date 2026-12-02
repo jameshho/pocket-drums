@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "loud-and-soft",
+  "title": "Loud & Soft",
+  "difficulty": 2,
+  "style": "Rock",
+  "description": "One groove at different volumes. Bar 1 is quiet (p): keep the sticks low. Bar 2 grows louder through the bar. Bar 3 is loud (f), and bar 4 comes back down. The tempo must not change with the volume: most players speed up when they get louder.",
+  "focus": ["Playing the same beat at p and f", "Crescendo and decrescendo", "Tempo stays the same"],
+  "tempo": {
+    "bpm": 84,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "dynamic": "p"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "hairpins": [
+        {
+          "type": "<",
+          "from": 0,
+          "to": 7
+        }
+      ]
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "dynamic": "f"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "hairpins": [
+        {
+          "type": ">",
+          "from": 0,
+          "to": 7
+        }
+      ]
+    }
+  ]
+}

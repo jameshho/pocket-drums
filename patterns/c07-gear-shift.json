@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "gear-shift",
+  "title": "Gear Shift",
+  "difficulty": 2,
+  "style": "Snare Study",
+  "description": "The subdivision ladder: quarter notes, then eighths, then sixteenths, all over the same steady kick. The tempo never changes, only how many notes fit in a beat. Count sixteenths \"1 e and a\". Bar 4 changes gear on every beat.",
+  "focus": [
+    "Quarters, eighths, sixteenths",
+    "Counting \"1 e & a\"",
+    "Same tempo, more notes"
+  ],
+  "tempo": {
+    "bpm": 70,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["4 s R", "4 s L", "4 s R", "4 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "Quarters"
+    },
+    {
+      "hands": ["8 s R", "8 s L", "8 s R", "8 s L", "8 s R", "8 s L", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Eighths"
+    },
+    {
+      "hands": ["16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Sixteenths"
+    },
+    {
+      "hands": ["4 s R", "8 s R", "8 s L", "16 s R", "16 s L", "16 s R", "16 s L", "4 s R"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Mixed"
+    }
+  ]
+}

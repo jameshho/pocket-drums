@@ -186,7 +186,7 @@ function renderNavs() {
 }
 
 // What previous / next walk through: the list the lesson was opened from,
-// else the list it was already in, else its song or learning path.
+// else the list it was already in, else its song or course unit.
 const pathOf = (p) => repo.chapters.find((c) => c.patterns.includes(p));
 function pathContext(p) {
   const c = pathOf(p);
@@ -627,7 +627,10 @@ function renderFacts(p) {
   const facts = [`Level ${p.difficulty} · ${levelOf(p.difficulty).name}`, p.style, p.timeSignature, m ? `${unit} = ${m.tempo.bpm}` : '', m ? `${m.measures.length} bars` : ''].filter(Boolean);
   // Patterns already show their techniques in the strip above the score.
   const focus = !p.song ? '' : (p.focus || p.json?.focus || []).map((f) => `<span class="tag">${escapeHTML(f)}</span>`).join('');
-  $('pFacts').innerHTML = `<span>${facts.map(escapeHTML).join(' · ')}</span>${focus}`;
+  // Where the lesson sits in the course, and what its unit is for.
+  const u = p.mine ? null : pathOf(p);
+  const unitLink = !u ? '' : `<a class="p-unit" href="#/paths/${encodeURIComponent(u.id)}"><b>Unit ${u.number} · ${escapeHTML(u.title)}</b>${u.objective ? `<span>Goal: ${escapeHTML(u.objective)}</span>` : ''}</a>`;
+  $('pFacts').innerHTML = `<span>${facts.map(escapeHTML).join(' · ')}</span>${focus}${unitLink}`;
   // Compound meters count the dotted quarter: say so next to the tempo.
   $('bpmUnit').textContent = !m || m.tempo.unit === 'q' ? 'BPM' : `${unit} BPM`;
 }

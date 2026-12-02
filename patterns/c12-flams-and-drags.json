@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "flams-and-drags",
+  "title": "Flams & Drags",
+  "difficulty": 3,
+  "style": "Rudiment",
+  "description": "Two rudiments made of grace notes. A flam is one quiet note just before the main stroke: start with one stick low and one high, and drop both. It should sound like \"f-lam\", not two separate hits. A drag is two quick quiet notes before the stroke. Bars 1 and 2 are flams, bar 3 is drags, and bar 4 uses both in a fill.",
+  "focus": ["Flam", "Drag", "Grace notes low, main note high"],
+  "tempo": {
+    "bpm": 80,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["4 s:fl R", "4 s:fl L", "4 s:fl R", "4 s:fl L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "Flams"
+    },
+    {
+      "hands": ["8 s:fl R", "8 s L", "8 s R", "8 s L", "8 s:fl R", "8 s L", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "hands": ["4 s:dr R", "4 s:dr L", "4 s:dr R", "4 s:dr L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Drags"
+    },
+    {
+      "hands": ["4 s>:fl R", "4 t1>:fl L", "8 s:dr R", "8 s L", "4 t3>:fl R"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Fill"
+    }
+  ]
+}

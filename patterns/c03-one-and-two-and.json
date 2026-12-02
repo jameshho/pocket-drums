@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "one-and-two-and",
+  "title": "One And Two And",
+  "difficulty": 1,
+  "style": "Snare Study",
+  "description": "Eighth notes split each beat in two. Count \"1 and 2 and 3 and 4 and\": the right hand plays the numbers and the left plays the \"ands\". The kick stays on the beat, so you can hear the eighth notes fit two to a kick. Bars 3 and 4 mix quarters and eighths.",
+  "focus": [
+    "Eighth notes",
+    "Counting \"1 & 2 &\"",
+    "Right hand on the beat"
+  ],
+  "tempo": {
+    "bpm": 70,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["4 s R", "4 s R", "4 s R", "4 s R"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "Quarters"
+    },
+    {
+      "hands": ["8 s R", "8 s L", "8 s R", "8 s L", "8 s R", "8 s L", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Eighths"
+    },
+    {
+      "hands": ["4 s R", "8 s R", "8 s L", "4 s R", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Mixed"
+    },
+    {
+      "hands": ["8 s R", "8 s L", "4 s R", "8 s R", "8 s L", "4 s R"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    }
+  ]
+}

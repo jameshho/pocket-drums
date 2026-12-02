@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "sixteenth-accents",
+  "title": "Sixteenth Accents",
+  "difficulty": 3,
+  "style": "Snare Study",
+  "description": "Alternating sixteenths with one accent per beat. First on the beat, then on the 'and' (both right hand), then on the 'e', which is the left hand. Bar 4 accents every third note, so the accent swaps hands each time and crosses the beat. Keep the taps low and even.",
+  "focus": ["Accents on 1, e, & and a", "Left-hand accents", "Groups of three"],
+  "tempo": {
+    "bpm": 76,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "On the beat"
+    },
+    {
+      "hands": ["16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "On the 'and'"
+    },
+    {
+      "hands": ["16 s@0.4 R", "16 s> L", "16 s@0.4 R", "16 s@0.4 L", "16 s@0.4 R", "16 s> L", "16 s@0.4 R", "16 s@0.4 L", "16 s@0.4 R", "16 s> L", "16 s@0.4 R", "16 s@0.4 L", "16 s@0.4 R", "16 s> L", "16 s@0.4 R", "16 s@0.4 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "On the 'e'"
+    },
+    {
+      "hands": ["16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s> L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s> L", "16 s@0.4 R", "16 s@0.4 L", "16 s> R", "16 s@0.4 L", "16 s@0.4 R", "16 s@0.4 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Every third note"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "id": "one-trip-let",
+  "title": "One Trip Let",
+  "difficulty": 2,
+  "style": "Snare Study",
+  "description": "Triplets split the beat in three. Count \"1 trip let, 2 trip let\". Bar 1 is eighth notes, two per beat; bar 2 is triplets, three per beat, over the same kick. With alternating sticking each beat starts on the other hand. Bar 3 accents the beat, and bar 4 moves a triplet to each drum.",
+  "focus": [
+    "Eighth-note triplets",
+    "Counting \"1 trip let\"",
+    "The leading hand swaps each beat"
+  ],
+  "tempo": {
+    "bpm": 72,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 s R", "8 s L", "8 s R", "8 s L", "8 s R", "8 s L", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "Eighths"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s L", "8 s R", "8 s L"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s L", "8 s R", "8 s L"]
+        }
+      ],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Triplets"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s> R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s> L", "8 s R", "8 s L"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s> R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s> L", "8 s R", "8 s L"]
+        }
+      ],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Accent the beat"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t1 L", "8 t1 R", "8 t1 L"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t2 R", "8 t2 L", "8 t2 R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t3 L", "8 t3 R", "8 t3 L"]
+        }
+      ],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Around the kit"
+    }
+  ]
+}

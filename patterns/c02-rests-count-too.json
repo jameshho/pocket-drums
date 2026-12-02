@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "rests-count-too",
+  "title": "Rests Count Too",
+  "difficulty": 1,
+  "style": "Snare Study",
+  "description": "A rest is a beat you count but don't play. The kick keeps the pulse on every beat while the snare leaves beats out. Keep saying the count through the gaps. Bar 3 has half notes, which last two beats each.",
+  "focus": ["Quarter rests", "Half notes", "Keeping the pulse through silence"],
+  "tempo": {
+    "bpm": 70,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["4 s R", "4 s L", "4 s R", "4 r"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["4 s R", "4 r", "4 s R", "4 r"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "hands": ["2 s R", "2 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Half notes"
+    },
+    {
+      "hands": ["4 r", "4 s R", "4 r", "4 s R"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Snare on 2 and 4"
+    }
+  ]
+}

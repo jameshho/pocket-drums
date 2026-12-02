@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "short-fills",
+  "title": "Short Fills",
+  "difficulty": 1,
+  "style": "Rock",
+  "description": "A fill doesn't need a whole bar. Bar 2 keeps the groove going and fills only beat 4, with two eighth notes on the snare. Bar 4 fills beats 3 and 4, from the snare to the toms. After each fill, land on the crash and the kick together on beat 1.",
+  "focus": ["One-beat fill", "Two-beat fill", "Crash on beat 1 after a fill"],
+  "tempo": {
+    "bpm": 84,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 s R", "8 s L"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "One-beat fill"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 s R", "8 s L", "8 t1 R", "8 t3 L"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Two-beat fill"
+    }
+  ]
+}

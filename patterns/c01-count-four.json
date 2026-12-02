@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "id": "count-four",
+  "title": "Count Four",
+  "difficulty": 1,
+  "style": "Snare Study",
+  "description": "Quarter notes: one note on every beat. Count \"1 2 3 4\" out loud and alternate hands on the snare. In bar 3 the kick joins on 1 and 3, and in bar 4 on every beat. Each kick should land exactly with the stick, as one sound.",
+  "focus": ["Quarter notes", "Counting out loud", "Kick and hand together"],
+  "tempo": {
+    "bpm": 70,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["4 s R", "4 s L", "4 s R", "4 s L"],
+      "dynamic": "mf",
+      "label": "Hands"
+    },
+    {
+      "hands": ["4 s R", "4 s L", "4 s R", "4 s L"]
+    },
+    {
+      "hands": ["4 s R", "4 s L", "4 s R", "4 s L"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Kick on 1 and 3"
+    },
+    {
+      "hands": ["4 s R", "4 s L", "4 s R", "4 s L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Kick on every beat"
+    }
+  ]
+}

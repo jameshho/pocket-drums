@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "moving-accents",
+  "title": "Moving Accents",
+  "difficulty": 2,
+  "style": "Snare Study",
+  "description": "An accent is a louder note; the quiet notes around it are taps. The difference comes from stick height: high for accents, low for taps. The hands keep alternating eighths while the accent moves: on the beats, then on the 'ands', then in a 3-3-2 pattern. In bar 4 the same accents move to the toms.",
+  "focus": ["Accents and taps", "Stick height", "Accents in a 3-3-2 grouping"],
+  "tempo": {
+    "bpm": 80,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 s> R", "8 s@0.4 L", "8 s> R", "8 s@0.4 L", "8 s> R", "8 s@0.4 L", "8 s> R", "8 s@0.4 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "On the beat"
+    },
+    {
+      "hands": ["8 s@0.4 R", "8 s> L", "8 s@0.4 R", "8 s> L", "8 s@0.4 R", "8 s> L", "8 s@0.4 R", "8 s> L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "On the 'and'"
+    },
+    {
+      "hands": ["8 s> R", "8 s@0.4 L", "8 s@0.4 R", "8 s> L", "8 s@0.4 R", "8 s@0.4 L", "8 s> R", "8 s@0.4 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "3-3-2"
+    },
+    {
+      "hands": ["8 t3> R", "8 s@0.4 L", "8 s@0.4 R", "8 t1> L", "8 s@0.4 R", "8 s@0.4 L", "8 t3> R", "8 s@0.4 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "On the toms"
+    }
+  ]
+}

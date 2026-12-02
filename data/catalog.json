@@ -16,6 +16,15 @@
     "heartland": "fundamentals",
     "back-alley": "fundamentals",
     "sixteen-slow": "fundamentals",
+    "count-four": "fundamentals",
+    "rests-count-too": "fundamentals",
+    "one-and-two-and": "fundamentals",
+    "three-limbs": "fundamentals",
+    "kick-menu": "fundamentals",
+    "gear-shift": "fundamentals",
+    "in-between": "fundamentals",
+    "loud-and-soft": "fundamentals",
+    "one-trip-let": "fundamentals",
 
     "open-road": "grooves",
     "half-moon": "grooves",
@@ -34,6 +43,8 @@
     "punk-skank": "grooves",
     "rolling-shuffle": "grooves",
     "velvet-shuffle": "grooves",
+    "bossa-nova": "grooves",
+    "swing-time": "grooves",
 
     "quarter-steps": "fills",
     "downstairs": "fills",
@@ -43,6 +54,9 @@
     "pickup": "fills",
     "tom-tales": "fills",
     "coda": "fills",
+    "short-fills": "fills",
+    "rudiment-fills": "fills",
+    "rolling-home": "fills",
 
     "two-hands": "rudiments",
     "build-up": "rudiments",
@@ -51,6 +65,12 @@
     "sixteen-streets": "rudiments",
     "paradiddle-funk": "rudiments",
     "ascension": "rudiments",
+    "singles": "rudiments",
+    "doubles": "rudiments",
+    "paradiddle": "rudiments",
+    "flams-and-drags": "rudiments",
+    "moving-accents": "rudiments",
+    "sixteenth-accents": "rudiments",
 
     "ride-home": "coordination",
     "stop-hits": "coordination",
@@ -64,6 +84,9 @@
     "cross-currents": "coordination",
     "seven-bridges": "coordination",
     "quarter-turn": "coordination",
+    "left-foot-time": "coordination",
+    "free-snare": "coordination",
+    "whisper-and-crack": "coordination",
     "quintessence": "coordination"
   },
   "songs": {

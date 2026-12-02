@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "kick-menu",
+  "title": "Kick Menu",
+  "difficulty": 2,
+  "style": "Rock",
+  "description": "Four kick patterns in a row, one per bar, over the same hands. A: kick on 1 and 3. B: add the 'and' of 3. C: the 'and' of 2 as well. D: two kicks on 1 and on 3. Your hands should not change at all when the kick does. Loop any bar that trips you up.",
+  "focus": ["Four kick patterns", "Changing the kick without stopping", "Hands on autopilot"],
+  "tempo": {
+    "bpm": 84,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf",
+      "label": "A"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "label": "B"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "8 r", "8 k", "8 k", "8 k", "4 r"],
+      "label": "C"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["8 k", "8 k", "4 r", "8 k", "8 k", "4 r"],
+      "label": "D"
+    }
+  ]
+}

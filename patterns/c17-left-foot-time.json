@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "left-foot-time",
+  "title": "Left Foot Time",
+  "difficulty": 3,
+  "style": "Rock",
+  "description": "The left foot becomes the timekeeper: it closes the hi-hat on every beat while the right hand rides. Start with the feet alone if you need to. The kick pattern changes each bar, and the left foot must not change with it.",
+  "focus": ["Hi-hat foot on every beat", "Four limbs, three rhythms", "Kick changes over a steady left foot"],
+  "tempo": {
+    "bpm": 88,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["4 k hp", "4 hp", "4 k hp", "4 hp"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["4 k hp", "4 hp", "8 k hp", "8 k", "4 hp"]
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["4 k hp", "8 hp", "8 k", "4 k hp", "4 hp"]
+    },
+    {
+      "hands": ["8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5", "8 rd", "8 rd@0.5", "8 rd s", "8 rd@0.5"],
+      "feet": ["8 k hp", "8 k", "4 hp", "8 k hp", "8 k", "4 hp"]
+    }
+  ]
+}

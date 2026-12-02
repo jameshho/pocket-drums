@@ -263,7 +263,7 @@ pattern('easy-shuffle', 'Easy Shuffle', 2, 'Blues Shuffle', 88,
 KV = kick8(0, 3, 4)
 KC = kick8(0, 3, 4, 5)
 pattern('encore', 'Encore', 2, 'Song Form', 100,
-  "The beginner path's finale: an eight-bar song with a hi-hat verse, a fill into a ride chorus with open hi-hat lifts, and a sixteenth-note snare fill back to the top. It uses most of what you've learned in this path.",
+  "An eight-bar song with a hi-hat verse, a fill into a ride chorus with open hi-hat lifts, and a sixteenth-note snare fill back to the top. It uses most of what you've learned so far.",
   ['Song form', 'Fills as transitions', 'Hi-hat to ride'],
   [bar(hats8(crash=True), KV, dynamic='mf', label='Verse'), bar(hats8(), KV), bar(hats8(opens=(7,)), KV),
    bar(hats8()[:4] + ['8 s R', '8 s L', '8 t1 R', '8 t3 L'], kick8(0, 3, 4, 6)),
