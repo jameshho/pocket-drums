@@ -9,6 +9,7 @@ import { NotationRenderer } from './notation/renderer.js';
 import { renderLegend } from './notation/legend.js';
 import { MixerPanel } from './ui/mixer.js';
 import { SongSync } from './ui/song-sync.js';
+import { SpeedTrainer } from './ui/trainer.js';
 import { renderSidebar, renderGrid, renderChips, starsHTML, starText, numText } from './ui/views.js';
 import { store } from './ui/store.js';
 import { KitView } from './visual/kit-view.js';
@@ -27,11 +28,12 @@ let repo = null;
 let current = null;
 let renderer = null;
 let mixer = null;
+let trainer = null;
 let kit = null;
 let lanes = null;
 let visualsDirty = true;
 const VIEWS = ['score', 'score-kit', 'lanes-kit'];
-window.pocket = { engine, transport, sync }; // handy for debugging in the console
+window.pocket = { engine, transport, sync, get trainer() { return trainer; } }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
 async function boot() {
@@ -40,6 +42,18 @@ async function boot() {
   kit = new KitView($('kitWrap'), repo.drumMap);
   lanes = new LanesView($('lanes'), repo.drumMap);
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset') });
+  trainer = new SpeedTrainer({
+    transport, sync,
+    pattern: () => current,
+    showTempo,
+    restoreTempo: () => current?.model && setTempo(store.get('tempos')[current.id] ?? current.model.tempo.bpm, false),
+    enableLoop: () => { store.set('loop', true); transport.setLoop({ enabled: true }); updateLoopUI(); },
+    onOpen: closeMixer,
+    els: {
+      btn: $('trainerBtn'), tag: $('trainerTag'), panel: $('trainer'), close: $('trainerClose'), power: $('trainerPower'), note: $('trainerNote'),
+      rows: Object.fromEntries(['startPct', 'startBpm', 'step', 'every', 'everyUnit', 'targetPct', 'targetBpm'].map((k) => [k, $(`tr_${k}`)])),
+    },
+  });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
   bindUI();
   applySettings();
@@ -82,8 +96,8 @@ function route() {
 function showLibrary() {
   sync.disable();
   transport.stop();
-  mixer.toggle(false);
-  $('mixBtn').setAttribute('aria-pressed', 'false');
+  closeMixer();
+  trainer.toggle(false);
   app.dataset.screen = 'library';
   current = null;
   renderSidebar($('sideList'), repo.chapters, null, repo.mine);
@@ -128,6 +142,8 @@ function openPattern(p) {
   visualsDirty = true;
   transport.setLoop({ enabled: store.get('loop'), start: 0, end: p.model.measures.length - 1 });
   setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
+  trainer.begin(); // the trainer shows its start tempo until play
+  trainer.render();
   drawScore();
   updateLoopUI();
   updatePlayUI();
@@ -150,6 +166,7 @@ function renderSongBar(p) {
     if (sync.active) {
       sync.disable();
       setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
+      trainer.begin();
     } else {
       if (!$('songMap').hidden) $('songMapBtn').click(); // make room for the video
       sync.enable();
@@ -259,7 +276,11 @@ function bindUI() {
 
   $('playBtn').onclick = togglePlay;
   $('restartBtn').onclick = () => {
-    if (sync.active) sync.restart(); else transport.restart();
+    if (sync.active) sync.restart();
+    else {
+      trainer.begin(); // back to the start tempo when the trainer is on
+      transport.restart();
+    }
     renderer.highlight(null);
   };
   $('loopBtn').onclick = () => {
@@ -267,6 +288,7 @@ function bindUI() {
     store.set('loop', enabled);
     transport.setLoop({ enabled });
     updateLoopUI();
+    trainer.render();
   };
   $('loopLabel').parentElement.addEventListener('dblclick', () => {
     transport.setLoop({ start: 0, end: current.model.measures.length - 1 });
@@ -283,8 +305,8 @@ function bindUI() {
 
   $('metroBtn').onclick = () => { store.set('metronome', !store.get('metronome')); applySettings(); };
   $('countBtn').onclick = () => { store.set('countIn', (store.get('countIn') + 1) % 3); applySettings(); };
-  $('mixBtn').onclick = () => { toggleViewMenu(false); mixer.toggle(); $('mixBtn').setAttribute('aria-pressed', String(mixer.open)); };
-  $('mixClose').onclick = () => { mixer.toggle(false); $('mixBtn').setAttribute('aria-pressed', 'false'); };
+  $('mixBtn').onclick = () => { toggleViewMenu(false); trainer.toggle(false); mixer.toggle(); $('mixBtn').setAttribute('aria-pressed', String(mixer.open)); };
+  $('mixClose').onclick = closeMixer;
   document.querySelectorAll('[data-toggle]').forEach((b) => (b.onclick = () => {
     const k = b.dataset.toggle;
     store.set(k, !store.get(k));
@@ -295,11 +317,13 @@ function bindUI() {
     if (b.closest('.stage')) return;
     b.onclick = () => { setView(b.dataset.view); toggleViewMenu(false); };
   });
-  $('viewBtn').onclick = (e) => { e.stopPropagation(); mixer.toggle(false); $('mixBtn').setAttribute('aria-pressed', 'false'); toggleViewMenu(); };
+  $('viewBtn').onclick = (e) => { e.stopPropagation(); closeMixer(); trainer.toggle(false); toggleViewMenu(); };
   document.addEventListener('click', (e) => { if (!e.target.closest('.view-pop')) toggleViewMenu(false); });
 
   transport.addEventListener('state', updatePlayUI);
+  transport.addEventListener('state', () => trainer.render());
   sync.addEventListener('state', updatePlayUI);
+  sync.addEventListener('state', () => trainer.render());
   transport.addEventListener('ended', () => renderer.highlight(null));
 
   new ResizeObserver(([e]) => {
@@ -325,7 +349,7 @@ function bindUI() {
     else if (k === 'v' || k === 'V') setView(VIEWS[(VIEWS.indexOf(store.get('view')) + 1) % VIEWS.length]);
     else if (k === '+' || k === '=') setTempo(transport.bpm + 1);
     else if (k === '-' || k === '_') setTempo(transport.bpm - 1);
-    else if (k === 'Escape') { mixer.toggle(false); closeDrawer(); toggleViewMenu(false); }
+    else if (k === 'Escape') { closeMixer(); trainer.toggle(false); closeDrawer(); toggleViewMenu(false); }
   });
 }
 
@@ -337,6 +361,11 @@ function holdRepeat(btn, fn) {
 }
 
 function closeDrawer() { app.classList.remove('drawer'); }
+
+function closeMixer() {
+  mixer.toggle(false);
+  $('mixBtn').setAttribute('aria-pressed', 'false');
+}
 
 // Notation size: 70–160 % of the automatic size, persisted.
 const SIZE_MIN = 0.7, SIZE_MAX = 1.6;
@@ -424,6 +453,7 @@ function setTempo(bpm, save = true) {
   bpm = Math.max(30, Math.min(240, Math.round(bpm)));
   transport.setTempo(bpm);
   showTempo(bpm);
+  if (trainer?.active) { trainer.render(); save = false; } // ramp tempos are not the saved tempo
   if (save && current) {
     const t = { ...store.get('tempos') };
     if (bpm === current.model.tempo.bpm) delete t[current.id]; else t[current.id] = bpm;
@@ -466,7 +496,12 @@ function showTempo(bpm) {
   $('bpm').textContent = bpm;
 }
 
-const togglePlay = () => (sync.active ? sync.toggle() : transport.toggle());
+// With the speed trainer on, every start (after a stop or a pause) begins the ramp again.
+const togglePlay = () => {
+  if (sync.active) return sync.toggle();
+  if (!transport.playing && trainer.active) trainer.begin();
+  return transport.toggle();
+};
 
 function escapeHTML(t) { return String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 

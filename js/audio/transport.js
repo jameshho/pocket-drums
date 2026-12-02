@@ -1,5 +1,6 @@
 // Transport: look-ahead scheduler that plays a compiled pattern model through
 // the AudioEngine. Handles tempo, measure looping, count-in and metronome.
+// Emits 'wrap' each time playback reaches the end of the loop range and repeats.
 //
 // Time model: a monotonically increasing "linear tick" L. L < 0 is the
 // count-in; L >= 0 maps onto pattern ticks via posOf(), which wraps inside the
@@ -122,6 +123,7 @@ export class Transport extends EventTarget {
     this.baseL = 0;
     this.basePos = startPos;
     this.endL = null;
+    this.wrapL = -Infinity;
     this.playing = true;
     this.ticker.start();
     this._schedule();
@@ -256,6 +258,13 @@ export class Transport extends EventTarget {
         }
       }
       l += chunk;
+      if (r.loop && hi >= r.end - 1e-6 && !(l < this.wrapL + 1)) {
+        // One pass through the loop range is done. Listeners may change the
+        // tempo here: setTempo re-anchors at the cursor, i.e. on the boundary.
+        this.wrapL = l;
+        this.cursorL = l;
+        this._emit('wrap');
+      }
       if (!r.loop && hi >= r.end) {
         this.endL = l + model.unitTicks * 0.25; // let the last notes ring briefly before stopping
         l = Infinity;
