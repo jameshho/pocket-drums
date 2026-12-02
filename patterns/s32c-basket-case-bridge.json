@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "id": "basket-case-bridge",
+ "title": "Basket Case · Open Hi-Hat & Flams",
+ "difficulty": 4,
+ "style": "Punk Rock",
+ "description": "Bars 1 and 2 are the \"Am I just paranoid\" part: an open hi-hat on every beat, snare on 2 and 4, kick on 1, 3 and the 'and' of 2 and 4. Bar 2 ends with a kick on the 'a' of 3 and a flam on 4. Bars 3 and 4 are from the bridge: flams on every beat with hi-hat + kick on the 'and's, then a flam on 1, silence, a kick on the 'and' of 3 and a flam on 4.",
+ "focus": [
+  "Open hi-hat on every beat",
+  "Flams on the snare",
+  "Kick on the 'a' of 3"
+ ],
+ "tempo": {
+  "bpm": 175,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "8 r",
+    "4 ho",
+    "8 ho s",
+    "8 r"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Open hi-hat on every beat (bar 50)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "8 ho s",
+    "8 r",
+    "8. ho",
+    "16 r",
+    "8 s:fl",
+    "8 r"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Dotted kick and flam (bar 53)"
+  },
+  {
+   "hands": [
+    "8 s:fl",
+    "8 hh",
+    "8 s:fl",
+    "8 hh",
+    "8 s:fl",
+    "8 hh",
+    "8 s:fl",
+    "8 hh"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Flammed snare eighths (bar 60)"
+  },
+  {
+   "hands": [
+    "4 s:fl",
+    "4 r",
+    "4 r",
+    "8 s:fl",
+    "8 r"
+   ],
+   "feet": [
+    "2 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Stop (bar 61)"
+  }
+ ],
+ "song": {
+  "title": "Basket Case",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=w8wansKtBzo",
+  "part": "\"Am I just paranoid\" and the bridge"
+ }
+}
