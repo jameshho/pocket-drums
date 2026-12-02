@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "id": "basket-case-entrance",
+ "title": "Basket Case · Band Entrance",
+ "difficulty": 4,
+ "style": "Punk Rock",
+ "description": "The fill where the band comes in. Bar 1: crash + kick on 1, then snare sixteenths through beat 2, crash on 3 and an open hi-hat + kick on its 'and', snare on 4 and a crash pushed onto its 'and'. Bar 2 rests on 1, opens the hi-hat on its 'and', then plays snare sixteenths, starting beats 3 and 4 on the high tom. Bars 3 and 4 are the groove with its crash push.",
+ "focus": [
+  "Sixteenth-note snare fill",
+  "Open hi-hat on an off-beat",
+  "Crash on the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 175,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 cr",
+    "8 ho",
+    "8 s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash + snare sixteenths (bar 12)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "2. r"
+   ],
+   "label": "Snare and high tom (bar 13)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash push (bar 14)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "After the push (bar 15)"
+  }
+ ],
+ "song": {
+  "title": "Basket Case",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=w8wansKtBzo",
+  "part": "The fill where the band comes in (also before the second and last chorus)"
+ }
+}
