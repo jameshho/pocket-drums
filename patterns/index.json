@@ -159,7 +159,7 @@
             "watch": "Speeding up when the kick gets busier.",
             "ready": "You can play all three back to back without stopping."
           },
-          "note": "You have the basic beat, so let's make it move. These three grooves each add or shift a single kick. The second one puts the kick right before the snare, and it will try to pull your hand along with it. Slow the tempo and listen to the hi-hat: if it stays even, you're doing it right. Aim to play all three back to back without stopping.",
+          "note": "You have the basic beat, so let's make it move. These three grooves each add or shift a single kick. The second one puts the kick straight after the snare, and it will try to pull your hand along with it. Slow the tempo and listen to the hi-hat: if it stays even, you're doing it right. Aim to play all three back to back without stopping.",
           "patterns": [
             "b01-back-porch.json",
             "b02-lean-forward.json",
@@ -490,7 +490,7 @@
             "watch": "The hi-hat hand following the foot.",
             "ready": "The hi-hat stays even while the kick lands in the gap."
           },
-          "note": "Until now every kick has lined up with a hi-hat note. Here it lands in the gap between two, on the \"a\", with no hand to hold on to. Your hi-hat hand will want to follow the foot; don't let it. Count \"1 e and a\" out loud and go slowly. This is one of the bigger coordination steps in the course, so expect it to take a few sessions.",
+          "note": "Until now every kick has landed on a beat or an \"and\". Here it lands on a sixteenth in the gap between two hi-hats, on the \"a\", with no hand to hold on to. Your hi-hat hand will want to follow the foot; don't let it. Count \"1 e and a\" out loud and go slowly. This is one of the bigger coordination steps in the course, so expect it to take a few sessions.",
           "patterns": [
             "c08-in-between.json",
             "05-sixteen-streets.json"
