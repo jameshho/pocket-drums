@@ -4,6 +4,7 @@ node_modules/
 .claude/settings.local.json
 .claude/worktrees/
 
-# Private, personal-use scores (never commit or publish)
+# Private, personal-use scores (not committed, except where un-ignored below)
 levitating/
-private/
+private/*
+!private/levitating-full.json
