@@ -1,0 +1,123 @@
+{
+ "format": 1,
+ "id": "viva-la-vida-bridge",
+ "title": "Viva la Vida · Bridge Fills",
+ "difficulty": 5,
+ "style": "Pop Rock",
+ "description": "Bar 1 is the pickup after the break: rest for two and a half beats, then sixteenths down the toms from high to floor, with the kick on the last one. Bar 2 answers with off-beat crash and kick hits between snare notes. Bar 3 plays half-open hi-hat with the snare on 2 and 3, then a sixteenth-note snare run. Bar 4 is the ride groove that follows: crash on 1, snare on 2 and 4, kick on every beat.",
+ "focus": [
+  "Sixteenth-note tom pickup",
+  "Syncopated crash + kick",
+  "Half-open hi-hat and snare run"
+ ],
+ "tempo": {
+  "bpm": 138,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "2 r",
+    "8 r",
+    "16 t1",
+    "16 t1",
+    "16 t2",
+    "16 t2",
+    "16 t3",
+    "16 r"
+   ],
+   "feet": [
+    "2. r",
+    "8. r",
+    "16 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 2,
+     "to": 6,
+     "voice": "hands"
+    }
+   ],
+   "label": "Tom pickup (bar 94)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 s",
+    "8 cr",
+    "8 r",
+    "8 s",
+    "4 cr",
+    "8 s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash hits (bar 95)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 r",
+    "8 hf s",
+    "8 r",
+    "8 hf s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 4,
+     "to": 10,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare run (bar 96)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + ride groove (bar 97)"
+  }
+ ],
+ "song": {
+  "title": "Viva la Vida",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=cZod6H42XIk",
+  "part": "The fill out of the break, and the bridge"
+ }
+}

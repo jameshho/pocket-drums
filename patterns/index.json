@@ -77,7 +77,12 @@
         "s05-get-lucky-pickup.json",
         "s06-power-ballad.json",
         "s07-stop-hits.json",
-        "s08-thriller-chorus-hits.json"
+        "s08-thriller-chorus-hits.json",
+        "s23a-viva-la-vida-verse.json",
+        "s23b-viva-la-vida-build.json",
+        "s23c-viva-la-vida-chorus.json",
+        "s23d-viva-la-vida-bridge.json",
+        "s23e-viva-la-vida-full.json"
       ]
     },
     {
