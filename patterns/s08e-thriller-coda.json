@@ -1,0 +1,97 @@
+{
+ "format": 1,
+ "id": "thriller-coda",
+ "title": "Thriller · Coda",
+ "difficulty": 4,
+ "style": "Funk Pop",
+ "description": "The coda after the last chorus. Bar 1: crash + kick on 1, snare on 2, crash + kick on the 'and' of 2, rest on 3, then snare + floor tom on 4. Bar 2 is a tom fill with no kick: snare, high tom, mid tom, snare, mid tom, floor tom, snare on 4. Bar 3 is the build (crash, five snare + floor-tom eighths, four snare sixteenths), into the last chorus on bar 4.",
+ "focus": [
+  "Hits with a rest on 3",
+  "Snare → toms → snare fill",
+  "Build into the crash"
+ ],
+ "tempo": {
+  "bpm": 118,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 s",
+    "8 cr",
+    "4 r",
+    "4 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Coda hits (bar 107)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 s",
+    "8 t1",
+    "8 t2",
+    "8 s",
+    "8 t2",
+    "8 t3",
+    "4 s"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Tom fill (bar 108)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "2. r"
+   ],
+   "label": "Build (bar 109)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Last chorus (bar 110)"
+  }
+ ],
+ "song": {
+  "title": "Thriller",
+  "artist": "Michael Jackson",
+  "video": "https://www.youtube.com/watch?v=SPAd-4dzFu0",
+  "part": "The coda into the last chorus"
+ }
+}
