@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Full Boulevard of Broken Dreams (Green Day) score, transcribed from the video's paged score.
 
-Source: https://www.youtube.com/watch?v=78Rnh_yKE3I (DRUMMATE [Lv.04], 83.5 BPM). The
+Source: https://www.youtube.com/watch?v=78Rnh_yKE3I ([Lv.04], 83.5 BPM). The
 first six bars of the video are guitar only; the drums come in at the video's bar 7 on
 "known", so the score starts there: our bar 1 is the video's bar 7, and the video's
 bar 90 is our last bar (84). The outro's repeat is written out.

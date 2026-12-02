@@ -606,7 +606,7 @@ function loopSection(k) {
 // Highlight the section that is playing (or where playback will start).
 let activeSection = -1;
 function markSections() {
-  if (!sections.length) return;
+  if (!sections.length || !current?.model) return; // also runs while switching patterns
   const row = $('sections');
   const pos = transport.playing ? transport.position().tick : (transport.pausedPos ?? transport.region().start);
   const bar = pos == null ? -1 : barOf(pos).index;

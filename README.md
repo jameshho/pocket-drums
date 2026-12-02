@@ -1,16 +1,21 @@
 # Pocket — drum practice
 
-An offline-first drum practice PWA for phones and iPads. It has 75 lessons
+An offline-first drum practice PWA for phones and iPads. It has 115 lessons
 rated from 1 to 10 stars, including a 20-step beginner path that
 follows on from First Light. It also has engraved drum notation with synced
 highlighting, a sampled acoustic kit, tempo from 30 to 240 BPM, bar looping,
-count-in, a metronome and a mixer.
+count-in, a metronome, a mixer and a speed trainer. In the library, the ▶ on
+each card plays the first two bars, so you can hear a pattern before opening it.
 
 While playing, tap anywhere in the score to jump to the nearest beat. While
 stopped, tap a first and last bar, or drag across bars, to choose what to loop;
 the × on the Loop button goes back to all bars. Full-song scores whose bars
 carry section labels show a row of section buttons above the score: tap one to
 jump there, long-press it (or tap the current one again) to loop that section.
+
+The **Trainer** starts a loop slower than written (70% by default) and adds a
+few BPM every couple of passes until it reaches the target tempo
+(`js/ui/trainer.js`). It is off while Play with song sets the tempo.
 
 Three ways to read a pattern (header switcher, or press `V`):
 
@@ -106,16 +111,27 @@ and tom walk-down, the bridge build, half time and the drums-out chorus),
 taken from the full score by `tools/levitating-lessons.py`. Then the whole song
 is a lesson of its own, **Levitating · Full Score**.
 
-Dani California works the same way: four lessons on its hardest parts (the
-verse groove with open hi-hats, the pre-chorus snare run, the chorus with its
-linear figure, the sextuplet fill and outro fills), taken from the full score
-by `tools/dani-california-lessons.py`, then **Dani California · Full Score**.
-海闊天空 (Beyond) follows the same pattern, from `tools/hai-kuo-tian-kong-lessons.py`.
-Its full score starts where the drums come in (the video's bar 33).
+Every song now works this way: four 4-bar lessons on its hardest parts, then
+**<Song> · Full Score**, the whole song from where the drums come in. Songs
+that started with a single drill (Get Lucky, Thriller, Dance Monkey, Eye of the
+Tiger, Livin' On A Prayer) keep it as the first step. Each full score is
+written by its own script, `tools/<song>.py`, and its lessons by
+`tools/<song>-lessons.py`, which takes bars from the full score; the bar
+numbers in a lesson's labels are the full score's.
 
-Each full score is written by its own script, which the lessons script then
-reads: `tools/levitating.py`, `tools/dani-california.py` and
-`tools/hai-kuo-tian-kong.py`.
+| Song | Full score | Lessons |
+|---|---|---|
+| Levitating | 86 bars | rests and pickups, ride and tom walk-down, bridge build, half time |
+| Get Lucky | 118 bars | ride intro, verse snare run, tom pickups, breakdown |
+| Thriller | 161 bars | intro stabs, groove fills, bridge, coda |
+| Yellow | 87 bars | open hi-hat intro, verse groove, chorus and its stop, tom fill and outro |
+| Dance Monkey | 78 bars | verse grooves, into the chorus, chorus fills, last chorus |
+| Eye of the Tiger | 99 bars | intro stabs, intro fills, verse fills, last-chorus fill |
+| 海闊天空 | 68 bars | verse to pre-chorus, build, chorus and open hi-hats, last-chorus fills |
+| Boulevard of Broken Dreams | 84 bars | verse groove, chorus, bridge stabs, chorus endings |
+| Viva la Vida | 117 bars | verse cross-stick, build, chorus toms, bridge fills |
+| Livin' On A Prayer | 110 bars | intro and verse, chorus, hits and pushes, build with 3/4 triplets |
+| Dani California | 113 bars | verse groove, pre-chorus run, chorus, sextuplet fill and outro |
 
 ### Play with song
 
@@ -126,16 +142,18 @@ embeds the YouTube recording and locks the score and the app's drums to it
 the exact tick and picking the video up again after buffering, pausing or
 seeking. Tapping the score or a section button while it plays seeks the
 recording too, and the drums re-join on the tapped beat. Loop a section and the
-recording replays from one bar before it each time. The tempo control switches between the video's speeds (0.5×,
-0.75×, 1×, 1.25×). **App drums** mutes the app's kit so you hear only the
+recording replays from one bar before it each time. The **Speed** buttons
+(100%, 75%, 50%, remembered per lesson) slow the recording down, and the drums
+and the shown tempo follow; the tempo − / + and slider step through the same
+speeds. **App drums** mutes the app's kit so you hear only the
 record, and **Sync** nudges the drums earlier or later in 0.02 s steps (saved
 per lesson). A score can set `song.sync.hideVideo` to play only the sound of
-the recording (Dani California and 海闊天空 do). The video needs an internet connection.
+the recording (every full score does). The video needs an internet connection.
 
 | Chapter | Songs |
 |---|---|
-| First Songs | Levitating, Get Lucky, Thriller |
-| Rock & Pop Songs | Dance Monkey, Eye of the Tiger, 海闊天空 |
+| First Songs | Levitating, Get Lucky, Thriller, Yellow |
+| Rock & Pop Songs | Dance Monkey, Eye of the Tiger, 海闊天空, Boulevard of Broken Dreams, Viva la Vida |
 | Pushes & Triplets | Livin' On A Prayer, Dani California |
 
 [docs/song-research.md](docs/song-research.md) describes how the songs were

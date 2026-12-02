@@ -63,7 +63,7 @@
     {
       "id": "first-songs",
       "title": "First Songs",
-      "intro": "Each song comes with a prep lesson first. Learn the hard part on its own, then play it as it appears in the song, then play along with the video.",
+      "intro": "Each song comes with a prep lesson first. Learn the hard part on its own, then play it as it appears in the song. Levitating, Get Lucky, Thriller and Yellow also have lessons on their hardest parts and a full score to play with the recording.",
       "patterns": [
         "s01-build-up.json",
         "s02-levitating-build-up.json",
@@ -83,17 +83,22 @@
         "s06-power-ballad.json",
         "s07-stop-hits.json",
         "s08-thriller-chorus-hits.json",
-        "s23a-viva-la-vida-verse.json",
-        "s23b-viva-la-vida-build.json",
-        "s23c-viva-la-vida-chorus.json",
-        "s23d-viva-la-vida-bridge.json",
-        "s23e-viva-la-vida-full.json"
+        "s08b-thriller-intro.json",
+        "s08c-thriller-fills.json",
+        "s08d-thriller-bridge.json",
+        "s08e-thriller-coda.json",
+        "s08f-thriller-full.json",
+        "s25a-yellow-intro.json",
+        "s25b-yellow-verse.json",
+        "s25c-yellow-chorus.json",
+        "s25d-yellow-fills.json",
+        "s25e-yellow-full.json"
       ]
     },
     {
       "id": "rock-pop-songs",
       "title": "Rock & Pop Songs",
-      "intro": "Cross-stick, stops, four on the floor, stabs and flams, with two songs to play along with, then 海闊天空: four lessons and its full score.",
+      "intro": "Cross-stick, stops, four on the floor, stabs and flams, then five songs with lessons and a full score: Dance Monkey, Eye of the Tiger, 海闊天空, Boulevard of Broken Dreams and Viva la Vida.",
       "patterns": [
         "s09-train-beat.json",
         "s10-count-the-silence.json",
@@ -122,7 +127,12 @@
         "s24b-boulevard-of-broken-dreams-chorus.json",
         "s24c-boulevard-of-broken-dreams-bridge.json",
         "s24d-boulevard-of-broken-dreams-fills.json",
-        "s24e-boulevard-of-broken-dreams-full.json"
+        "s24e-boulevard-of-broken-dreams-full.json",
+        "s23a-viva-la-vida-verse.json",
+        "s23b-viva-la-vida-build.json",
+        "s23c-viva-la-vida-chorus.json",
+        "s23d-viva-la-vida-bridge.json",
+        "s23e-viva-la-vida-full.json"
       ]
     },
     {
@@ -137,7 +147,7 @@
     {
       "id": "pushes-triplets",
       "title": "Pushes & Triplets",
-      "intro": "Speed, quarter-note triplets and crash pushes, then two songs: a big arena-rock song and Dani California, with four lessons before its full score.",
+      "intro": "Speed, quarter-note triplets and crash pushes, then two songs with lessons and a full score: Livin' On A Prayer and Dani California.",
       "patterns": [
         "s17-punk-skank.json",
         "s18-triplet-steps.json",

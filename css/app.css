@@ -267,7 +267,7 @@ svg { display: block; }
 .card .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
 /* Listen-before-opening preview: a round ▶ beside the link, in the card's bottom-right corner. */
 .card-wrap { position: relative; display: grid; min-width: 0; }
-.card-wrap.has-listen .card .foot { padding-right: 42px; }
+.card-wrap.has-listen .card .foot { padding-right: 42px; flex-wrap: wrap; gap: 4px 10px; }
 .card-listen {
   position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
   color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold); transition: background .15s, color .15s;

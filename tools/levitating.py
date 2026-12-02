@@ -129,7 +129,7 @@ score = {
             {'t': 178, 'section': 'Post-chorus', 'mark': 'D', 'play': 'Ride groove, then the build (bar 8)'},
             {'t': 196, 'section': 'Last chorus', 'mark': 'C', 'play': 'Ride groove, then the ending hits'},
         ],
-        'sync': {'start': 4.43, 'bpm': 103.08},
+        'sync': {'start': 4.43, 'bpm': 103.08, 'hideVideo': True},
     },
     'measures': measures,
 }

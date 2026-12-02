@@ -101,7 +101,8 @@
   ],
   "sync": {
    "start": 4.43,
-   "bpm": 103.08
+   "bpm": 103.08,
+   "hideVideo": true
   }
  },
  "measures": [
