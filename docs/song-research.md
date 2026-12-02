@@ -5,11 +5,6 @@ YouTube, so the process can be repeated for more songs.
 
 ## Ground rules
 
-- **Only short excerpts.** Each song gets a 2–4 bar practice drill of its
-  hardest pattern, written in our own pattern format. We don't copy complete
-  scores, since this repo and site are public (the one exception is the
-  Levitating full score). The full song is played along with the linked
-  video.
 - **Link the exact video.** Every song drill carries a `song.video` link to the
   specific video it was taken from.
 - **Beginner first.** Use the level in the video title
