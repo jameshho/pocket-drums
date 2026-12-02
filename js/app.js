@@ -1,12 +1,14 @@
 // App controller: routing, practice screen wiring and the playback UI loop.
 
-import { loadRepository, levelOf } from './core/repo.js';
+import { loadRepository, levelOf, myScoresChapter } from './core/repo.js';
+import { saveMyScore, removeMyScore } from './core/my-scores.js';
+import { compilePattern } from './core/pattern.js';
 import { AudioEngine } from './audio/engine.js';
 import { Transport } from './audio/transport.js';
 import { NotationRenderer } from './notation/renderer.js';
 import { renderLegend } from './notation/legend.js';
 import { MixerPanel } from './ui/mixer.js';
-import { renderSidebar, renderGrid, renderChips, starsHTML, starText } from './ui/views.js';
+import { renderSidebar, renderGrid, renderChips, starsHTML, starText, numText } from './ui/views.js';
 import { store } from './ui/store.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
@@ -65,7 +67,8 @@ function route() {
   const m = /^#\/p\/(.+)$/.exec(location.hash);
   closeDrawer();
   if (m) {
-    const p = repo.patterns.find((x) => x.id === decodeURIComponent(m[1]));
+    const id = decodeURIComponent(m[1]);
+    const p = repo.patterns.find((x) => x.id === id) || repo.mine.patterns.find((x) => x.id === id);
     if (p) return openPattern(p);
   }
   showLibrary();
@@ -77,10 +80,10 @@ function showLibrary() {
   $('mixBtn').setAttribute('aria-pressed', 'false');
   app.dataset.screen = 'library';
   current = null;
-  renderSidebar($('sideList'), repo.chapters, null);
+  renderSidebar($('sideList'), repo.chapters, null, repo.mine);
   const filter = store.get('levelFilter');
   renderChips($('levelChips'), filter, (id) => { store.set('levelFilter', id); showLibrary(); });
-  renderGrid($('grid'), repo.chapters, filter);
+  renderGrid($('grid'), repo.chapters, filter, repo.mine);
   document.title = 'Pocket — Drum Practice';
 }
 
@@ -90,9 +93,9 @@ function openPattern(p) {
   current = p;
   store.set('lastPattern', p.id);
   app.dataset.screen = 'practice';
-  renderSidebar($('sideList'), repo.chapters, p.id);
+  renderSidebar($('sideList'), repo.chapters, p.id, repo.mine);
   $('sideList').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
-  $('pNum').textContent = String(p.number).padStart(2, '0');
+  $('pNum').textContent = numText(p);
   $('pTitle').textContent = p.title;
   $('pStars').outerHTML = starsHTML(p.difficulty).replace('class="stars"', 'class="stars" id="pStars"');
   $('pBadge').innerHTML = `<svg><use href="#i-star"/></svg>${starText(p.difficulty)}`;
@@ -104,9 +107,10 @@ function openPattern(p) {
   legendFor = null;
   renderSongBar(p);
   document.title = `${p.title} — Pocket`;
-  const idx = repo.patterns.indexOf(p);
+  const list = listOf(p);
+  const idx = list.indexOf(p);
   $('prevBtn').disabled = idx <= 0;
-  $('nextBtn').disabled = idx >= repo.patterns.length - 1;
+  $('nextBtn').disabled = idx >= list.length - 1;
   $('sheetWrap').scrollTop = 0;
 
   if (!p.model) {
@@ -168,11 +172,51 @@ function drawScore() {
   renderer.setLoop(transport.loop);
 }
 
+// Previous/next stay inside the learning path, or inside My Scores.
+const listOf = (p) => (p.mine ? repo.mine.patterns : repo.patterns);
+
 function step(dir) {
   if (!current) return;
-  const idx = repo.patterns.indexOf(current) + dir;
-  const p = repo.patterns[idx];
+  const list = listOf(current);
+  const p = list[list.indexOf(current) + dir];
   if (p) location.hash = `#/p/${p.id}`;
+}
+
+// ---------------- My Scores ----------------
+function refreshMine() {
+  repo.mine = myScoresChapter(repo.drumMap);
+}
+
+async function importScore(file) {
+  let json;
+  try {
+    json = JSON.parse(await file.text());
+    if (!json || typeof json !== 'object' || !json.id || !Array.isArray(json.measures)) throw new Error('This file is not a Pocket score.');
+    compilePattern(json, repo.drumMap); // reject anything the app cannot play
+  } catch (e) {
+    alert(`Could not import ${file.name}.\n${e.message}`);
+    return;
+  }
+  let id;
+  try { id = saveMyScore(json); } catch {
+    alert('Could not save the score: this device\'s storage is full or blocked (for example in a private window).');
+    return;
+  }
+  refreshMine();
+  location.hash = `#/p/${encodeURIComponent(id)}`;
+  if (current?.id === id) route(); // re-importing the open score: redraw it
+}
+
+function onGridClick(e) {
+  if (e.target.closest('[data-import]')) { $('importFile').click(); return; }
+  const rm = e.target.closest('[data-remove]');
+  if (!rm) return;
+  e.preventDefault();
+  const p = repo.mine.patterns.find((x) => x.id === rm.dataset.remove);
+  if (!p || !confirm(`Remove "${p.title}" from this device? This cannot be undone unless you import the file again.`)) return;
+  removeMyScore(p.id);
+  refreshMine();
+  showLibrary();
 }
 
 // ---------------- Controls ----------------
@@ -186,6 +230,8 @@ function bindUI() {
   $('sizeVal').onclick = () => setNotationSize(1);
   $('sideClose').onclick = closeDrawer;
   $('scrim').onclick = closeDrawer;
+  $('grid').addEventListener('click', onGridClick);
+  $('importFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importScore(f); };
   $('prevBtn').onclick = () => step(-1);
   $('nextBtn').onclick = () => step(1);
 

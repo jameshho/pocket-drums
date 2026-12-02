@@ -14,16 +14,20 @@ export function starsHTML(d) {
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
 
-export function renderSidebar(listEl, chapters, currentId) {
-  listEl.innerHTML = chapters.map((c) => `<div class="side-group"><h3><span class="ch-t">${esc(c.title)}</span><span>Ch ${c.number}</span></h3>${c.patterns.map((p) => `
+/** Number shown for a pattern: its place in the path, or "My" for a private score. */
+export const numText = (p) => (p.mine ? 'My' : pad(p.number));
+
+export function renderSidebar(listEl, chapters, currentId, mine) {
+  const groups = mine?.patterns.length ? [mine, ...chapters] : chapters;
+  listEl.innerHTML = groups.map((c) => `<div class="side-group${c.mine ? ' is-mine' : ''}"><h3><span class="ch-t">${esc(c.title)}</span><span>${c.mine ? 'This device' : `Ch ${c.number}`}</span></h3>${c.patterns.map((p) => `
       <a class="side-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}>
-        <span class="n">${pad(p.number)}</span><span class="t">${p.song ? '<svg class="note"><use href="#i-note"/></svg>' : ''}${esc(p.title)}</span>
+        <span class="n">${numText(p)}</span><span class="t">${p.song ? '<svg class="note"><use href="#i-note"/></svg>' : ''}${esc(p.title)}</span>
         <span class="lv"><svg><use href="#i-star"/></svg>${starText(p.difficulty)}</span>
       </a>`).join('')}</div>`).join('');
 }
 
 export function renderChips(el, active, onPick) {
-  const opts = [{ id: 'all', label: 'All' }, { id: 'songs', label: 'Songs' }, ...LEVELS.map((l) => ({ id: l.name, label: l.name }))];
+  const opts = [{ id: 'all', label: 'All' }, { id: 'mine', label: 'My Scores' }, { id: 'songs', label: 'Songs' }, ...LEVELS.map((l) => ({ id: l.name, label: l.name }))];
   el.innerHTML = opts.map((o) => `<button class="chip" role="tab" data-id="${o.id}" aria-selected="${o.id === active}">${o.label}</button>`).join('');
   el.onclick = (e) => {
     const b = e.target.closest('.chip');
@@ -49,20 +53,39 @@ export function renderChips(el, active, onPick) {
 function cardHTML(p) {
   const song = p.song ? `<div class="song-tag"><svg><use href="#i-note"/></svg><span>${esc(p.song.title)} · ${esc(p.song.artist)}</span></div>` : '';
   return `
-    <a class="card${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}">
-      <div class="row"><span class="num">${pad(p.number)}</span><span class="lvl">${p.song ? 'Song' : levelOf(p.difficulty).name}</span></div>
+    <a class="card${p.song ? ' is-song' : ''}${p.mine ? ' is-mine' : ''}" href="#/p/${esc(p.id)}">
+      <div class="row"><span class="num">${numText(p)}</span><span class="lvl">${p.mine ? 'Full score' : p.song ? 'Song' : levelOf(p.difficulty).name}</span></div>
       <h2>${esc(p.title)}</h2>
       ${song || `<div class="style">${esc(p.style)}</div>`}
       <p>${esc(p.description)}</p>
-      <div class="foot">${starsHTML(p.difficulty)}<span>${esc(p.timeSignature)} · ${p.tempo?.bpm ?? ''} BPM</span></div>
+      <div class="foot">${starsHTML(p.difficulty)}<span>${p.model ? `${p.model.measures.length} bars · ` : ''}${p.tempo?.bpm ?? ''} BPM</span></div>
     </a>`;
 }
 
-/** filter: 'all' (chapters), 'songs', or a level name. */
-export function renderGrid(el, chapters, filter) {
+function mineCardHTML(p) {
+  return `<div class="mine-card">${cardHTML(p)}<button class="mine-rm" data-remove="${esc(p.id)}" aria-label="Remove ${esc(p.title)} from this device" title="Remove from this device"><svg><use href="#i-trash"/></svg></button></div>`;
+}
+
+function mineSection(mine, alwaysShow) {
+  if (!mine || (!mine.patterns.length && !alwaysShow)) return '';
+  const empty = mine.patterns.length ? '' : '<p class="mine-empty">No scores yet. Import a score file (.json) to keep it here.</p>';
+  return `
+      <section class="chapter mine">
+        <header class="ch-head"><span class="ch-num">Private · on this device</span><h2>${esc(mine.title)}</h2><p>${esc(mine.intro)}</p>
+          <button class="mine-import" data-import><svg><use href="#i-plus"/></svg><span>Import score</span></button></header>
+        ${empty}<div class="cards">${mine.patterns.map(mineCardHTML).join('')}</div>
+      </section>`;
+}
+
+/** filter: 'all' (chapters), 'mine', 'songs', or a level name. */
+export function renderGrid(el, chapters, filter, mine) {
   const all = chapters.flatMap((c) => c.patterns);
+  if (filter === 'mine') {
+    el.innerHTML = mineSection(mine, true);
+    return;
+  }
   if (filter === 'all' || !filter) {
-    el.innerHTML = chapters.map((c) => `
+    el.innerHTML = mineSection(mine, false) + chapters.map((c) => `
       <section class="chapter">
         <header class="ch-head"><span class="ch-num">Chapter ${c.number}</span><h2>${esc(c.title)}</h2>${c.intro ? `<p>${esc(c.intro)}</p>` : ''}</header>
         <div class="cards">${c.patterns.map(cardHTML).join('')}</div>

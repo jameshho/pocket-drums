@@ -548,3 +548,21 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .tempo-val { min-width: 64px; }
   .tog .unit { display: none; }
 }
+
+/* ---------- My Scores ---------- */
+.chapter.mine .ch-num { color: var(--muted); }
+.mine-import {
+  margin-top: 10px; height: 34px; padding: 0 12px 0 8px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--gold); background: var(--gold-soft);
+}
+.mine-import svg { width: 18px; height: 18px; }
+.mine-import:hover { filter: brightness(1.15); }
+.mine-empty { margin: 0 2px; font-size: 13px; color: var(--muted); }
+.mine-card { position: relative; display: grid; }
+.mine-card .card { padding-right: 48px; }
+.mine-rm {
+  position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; color: var(--muted);
+}
+.mine-rm svg { width: 18px; height: 18px; }
+.mine-rm:hover { color: #d9534f; background: var(--surface-2); }
+.side-group.is-mine h3 span:last-child { text-transform: none; letter-spacing: 0; }

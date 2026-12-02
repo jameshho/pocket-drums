@@ -48,28 +48,30 @@ pattern('build-up', 'Build-Up', 2, 'Pop', 96,
    bar([f'8 s@{x} ' + 'RL'[i % 2] for i, x in enumerate(v)], kick8(0, 4), label='Build',
        hairpins=[{'type': '<', 'from': 0, 'to': 7}])])
 
-# 2 — Levitating
-v = rise(5, 0.4, 0.95)
+# 2 — Levitating (the pre-chorus, section B)
+v = rise(4, 0.45, 0.85)
 pattern('levitating-build-up', 'Levitating · Build-Up', 2, 'Disco Pop', 103,
-  "From Levitating: the main groove, with a crash every two bars, and the one-bar build before the chorus. Eighth notes on snare and high tom get louder, ending with two crash hits on 4 and the 'and' of 4. Play along with the video once you're comfortable.",
-  ['Song groove', 'Snare-and-tom build', 'Crash hits on 4 and the "and"'],
-  [bar(hats8(crash=True), ROCK, dynamic='mf', label='Groove'), bar(hats8(), ROCK),
+  "From Levitating: the pre-chorus. The groove has a crash every two bars and an extra snare on the 'and' of 3 in bar 2. Bar 4 is the build into the chorus: snare and floor tom together, getting louder, ending with crash and snare on the 'and' of 3 and on 4. Play along with the video once you're comfortable.",
+  ['Song groove', 'Snare + floor-tom build', 'Crash hits on the "and" of 3 and on 4'],
+  [bar(hats8(crash=True), ROCK, dynamic='mf', label='Pre-chorus'),
+   bar(['8 hh', '8 hh@0.5', '8 hh s', '8 hh@0.5', '8 hh', '8 hh@0.5 s', '8 hh s', '8 hh@0.5'], ROCK),
    bar(hats8(crash=True), ROCK),
-   bar(['8 hh'] + [f'8 s@{x} t1@{x} ' + 'LRLRL'[i] for i, x in enumerate(v)] + ['8 cr> R', '8 cr> R'],
-       kick8(0, 6, 7), label='Build', hairpins=[{'type': '<', 'from': 1, 'to': 5}])])
-song('Levitating', 'Dua Lipa', 'Groove and the build into the chorus', 'KvWTOEVOeno', 'Lv.01', [
-  (0, 'Intro', '', 'Rest, then come in on the pickup'),
-  (8, 'Verse', 'A', 'Groove (bars 1–3)'),
-  (36, 'Chorus', 'C', 'Groove, with a snare pickup at the end'),
-  (55, 'Verse 2', 'A', 'Rest 3 bars, then the groove; stop at the end'),
-  (92, 'Pre-chorus', 'B', 'Groove, then the build (bar 4)'),
-  (101, 'Chorus', 'C', 'Groove'),
-  (120, 'Post-chorus', 'D', 'Groove; build at the end'),
-  (139, 'Bridge', 'E', 'Groove; build at the end'),
-  (157, 'Pre-chorus', 'B', 'Groove; stop at the end'),
-  (167, 'Chorus, drums out', 'C', 'Rest 4 bars'),
-  (176, 'Post-chorus', 'D', 'Groove; build at the end'),
-  (195, 'Last chorus', 'C', 'Groove, then the ending hits'),
+   bar(['8 cr'] + [f'8 s@{x} t3@{x}' for x in v] + ['8 cr> s>', '4 cr> s>'],
+       kick8(0), label='Build', hairpins=[{'type': '<', 'from': 0, 'to': 5}])])
+song('Levitating', 'Dua Lipa', 'The pre-chorus and the build into the chorus', 'KvWTOEVOeno', 'Lv.01', [
+  (0, 'Intro', '', 'Rest, then the snare + floor-tom pickup'),
+  (10, 'Verse', 'A', "Groove; extra snare on the 'and' of 3 in every other bar"),
+  (28, 'Pre-chorus', 'B', 'Groove, then the build (bar 4)'),
+  (38, 'Chorus', 'C', 'Groove; snare + floor-tom hits to end'),
+  (56, 'Verse 2', 'A', 'Rest 3 bars, pickup, then the groove; stop at the end'),
+  (94, 'Pre-chorus', 'B', 'Groove, then the build (bar 4)'),
+  (103, 'Chorus', 'C', 'Groove; snare + floor-tom hits to end'),
+  (122, 'Post-chorus', 'D', 'Ride groove; tom fill, then a snare + floor-tom build'),
+  (140, 'Bridge', 'E', 'Groove; tom fill, then a long build'),
+  (159, 'Pre-chorus', 'B', 'Half-time: snare on 3'),
+  (168, 'Chorus, drums out', 'C', 'Rest 4 bars'),
+  (178, 'Post-chorus', 'D', 'Ride groove, then the build (bar 8)'),
+  (196, 'Last chorus', 'C', 'Ride groove, then the ending hits'),
 ])
 
 # 3 — boom bap (common groove)

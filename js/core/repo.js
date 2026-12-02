@@ -4,6 +4,7 @@
 // of the learning path: numbering and previous/next follow it.
 
 import { compilePattern } from './pattern.js';
+import { readMyScores } from './my-scores.js';
 
 export const LEVELS = [
   { name: 'Beginner', min: 1, max: 2 },
@@ -32,11 +33,7 @@ export async function loadRepository() {
   ]);
   const patterns = await Promise.all(flattenIndex(index).map(async ({ file, chapter }, i) => {
     const json = await fetch(`patterns/${file}`, NC).then((r) => r.json());
-    let model = null, error = null;
-    try { model = compilePattern(json, drumMap); } catch (e) { error = e.message; console.error(file, e); }
-    return { file, order: i, chapter, id: json.id, title: json.title, difficulty: json.difficulty, style: json.style,
-      description: json.description, tempo: json.tempo, timeSignature: json.timeSignature || '4/4',
-      song: json.song || null, json, model, error };
+    return toEntry(json, drumMap, { file, order: i, chapter });
   }));
   patterns.forEach((p, i) => (p.number = i + 1));
   const chapters = [];
@@ -44,5 +41,21 @@ export async function loadRepository() {
     if (!chapters[p.chapter.index]) chapters[p.chapter.index] = { ...p.chapter, number: p.chapter.index + 1, patterns: [] };
     chapters[p.chapter.index].patterns.push(p);
   }
-  return { drumMap, patterns, chapters: chapters.filter(Boolean) };
+  return { drumMap, patterns, chapters: chapters.filter(Boolean), mine: myScoresChapter(drumMap) };
+}
+
+function toEntry(json, drumMap, extra) {
+  let model = null, error = null;
+  try { model = compilePattern(json, drumMap); } catch (e) { error = e.message; console.error(json.id, e); }
+  return { ...extra, id: json.id, title: json.title, difficulty: json.difficulty, style: json.style,
+    description: json.description, tempo: json.tempo, timeSignature: json.timeSignature || '4/4',
+    song: json.song || null, json, model, error };
+}
+
+/** The My Scores chapter, rebuilt from this device's storage (see my-scores.js). */
+export function myScoresChapter(drumMap) {
+  const chapter = { id: 'mine', title: 'My Scores', mine: true,
+    intro: 'Full scores you import for your own practice. They are stored only on this device and are never uploaded or shared.' };
+  const patterns = readMyScores().map((json, i) => ({ ...toEntry(json, drumMap, { chapter }), mine: true, number: i + 1 }));
+  return { ...chapter, patterns };
 }
