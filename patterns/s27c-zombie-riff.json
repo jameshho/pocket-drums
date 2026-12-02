@@ -1,0 +1,145 @@
+{
+ "format": 1,
+ "id": "zombie-riff",
+ "title": "Zombie · Instrumental Riff",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The instrumental plays the guitar riff. Beat 1 is two crashes with the kick. Then: snare, kick and crash or hi-hat on 2, an open hi-hat + kick on its 'and' and a snare on its 'a'; on 3, a hi-hat + kick, a snare on the 'e' and a hi-hat + kick on the 'and'; crash + snare on 4. The kick plays with every hi-hat. Bar 4 ends in two beats of snare sixteenths with the kick on each beat and its 'and'.",
+ "focus": [
+  "Snare between hi-hat and kick",
+  "Sixteenth-note snare run",
+  "Crash on the beat"
+ ],
+ "tempo": {
+  "bpm": 84,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "16 ho",
+    "16 s",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 cr s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Crash + riff (bar 70)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 ho s",
+    "16 ho",
+    "16 s",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Riff (bar 71)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 ho s",
+    "16 ho",
+    "16 s",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 cr s",
+    "16 ho",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 k",
+    "16 k",
+    "16 r"
+   ],
+   "label": "Snare on the 'a' of 4 (bar 72)"
+  },
+  {
+   "hands": [
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 cr s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 k",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r"
+   ],
+   "label": "Snare sixteenths (bar 73)"
+  }
+ ],
+ "song": {
+  "title": "Zombie",
+  "artist": "The Cranberries",
+  "video": "https://www.youtube.com/watch?v=RGI-Qd88KR4",
+  "part": "The instrumental riff"
+ }
+}

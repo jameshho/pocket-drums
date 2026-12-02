@@ -1,0 +1,167 @@
+{
+ "format": 1,
+ "id": "zombie-verse",
+ "title": "Zombie · Verse Groove",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The verse moves the hi-hat to sixteenth notes and the snare to a cross-stick on 2 and 4: lay the stick across the snare and click the rim. The kick stays where it was in the intro. Bar 2 drops the kick on the 'and' of 1 and the 'and' of 4 and opens the hi-hat on the last two sixteenths. Bar 4 ends with a high tom on the 'and' of 4 and a crash on its 'a'.",
+ "focus": [
+  "Sixteenth-note hi-hat",
+  "Cross-stick on 2 and 4",
+  "Small fills inside the groove"
+ ],
+ "tempo": {
+  "bpm": 84,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 cr",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 sx",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 sx",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "8 r",
+    "16 k",
+    "16 r"
+   ],
+   "label": "Crash + sixteenths (bar 10)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 sx",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 sx",
+    "16 hh",
+    "16 ho",
+    "16 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat on the 'and' and 'a' of 4 (bar 11)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 sx",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 sx",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "8 r",
+    "16 k",
+    "16 r"
+   ],
+   "label": "Groove (bar 12)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 sx",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 sx",
+    "16 hh",
+    "16 t1",
+    "16 cr"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "4 r"
+   ],
+   "label": "High tom + crash (bar 13)"
+  }
+ ],
+ "song": {
+  "title": "Zombie",
+  "artist": "The Cranberries",
+  "video": "https://www.youtube.com/watch?v=RGI-Qd88KR4",
+  "part": "Verse groove and its small fills"
+ }
+}

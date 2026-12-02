@@ -1,0 +1,131 @@
+{
+ "format": 1,
+ "id": "zombie-last-chorus",
+ "title": "Zombie · Last Chorus",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "In the last chorus the kick plays every eighth note. Bars 1 and 2 put the riff on the open hi-hat, with the snare on the 'a' of 2 and the 'e' of 3; bar 2 ends with crash + snare on 4 and its 'and'. Bar 3 plays crash + snare + kick on every beat with an open hi-hat on each 'and'. Bar 4 is snare + open hi-hat on every eighth, a crash on the 'and' of 3, then snare, snare, high tom, high tom.",
+ "focus": [
+  "Kick on every eighth",
+  "Crash + snare on every beat",
+  "Snare and high tom fill"
+ ],
+ "tempo": {
+  "bpm": 84,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "16 ho",
+    "16 s",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 cr s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Riff on the hi-hat (bar 90)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "16 ho",
+    "16 s",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 cr s",
+    "8 cr s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Two crashes on 4 (bar 91)"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Crash and snare on every beat (bar 94)"
+  },
+  {
+   "hands": [
+    "8 ho s",
+    "8 ho s",
+    "8 ho s",
+    "8 ho s",
+    "8 ho s",
+    "8 cr s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r"
+   ],
+   "label": "Snare and tom fill (bar 97)"
+  }
+ ],
+ "song": {
+  "title": "Zombie",
+  "artist": "The Cranberries",
+  "video": "https://www.youtube.com/watch?v=RGI-Qd88KR4",
+  "part": "Last-chorus riff, crash beats and the fill"
+ }
+}
