@@ -6,12 +6,10 @@ import { compilePattern } from './core/pattern.js';
 import { AudioEngine } from './audio/engine.js';
 import { Transport } from './audio/transport.js';
 import { NotationRenderer } from './notation/renderer.js';
-import { renderLegend } from './notation/legend.js';
 import { MixerPanel } from './ui/mixer.js';
 import { SongSync } from './ui/song-sync.js';
 import { CardPreview } from './ui/preview.js';
-import { SpeedTrainer } from './ui/trainer.js';
-import { SECTIONS, renderNav, renderSideList, renderPage, toolsHTML, diffHTML } from './ui/views.js';
+import { SECTIONS, renderNav, renderSideList, renderPage, renderChapter, toolsHTML, diffHTML, numText, coverHTML } from './ui/views.js';
 import { store } from './ui/store.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
@@ -32,15 +30,14 @@ let repo = null;
 let current = null;
 let renderer = null;
 let mixer = null;
-let trainer = null;
 let kit = null;
 let lanes = null;
 let visualsDirty = true;
 let section = 'home'; // the library page last shown
-let navList = null; // { title, ids }: what previous / next and the sidebar walk through
-let lastListing = { section: null, ids: [] }; // what the library page on show lists
+let navList = null; // { title, ids, chapter }: the sections previous / next and the sidebar walk through
+let chapterId = null; // the chapter overview on show
 const VIEWS = ['score', 'score-kit', 'lanes-kit'];
-window.pocket = { engine, transport, sync, preview, get trainer() { return trainer; } }; // handy for debugging in the console
+window.pocket = { engine, transport, sync, preview, get renderer() { return renderer; } }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
 async function boot() {
@@ -48,19 +45,7 @@ async function boot() {
   renderer = new NotationRenderer($('sheet'), repo.drumMap, { onMeasureTap, onMeasureDrag });
   kit = new KitView($('kitWrap'), repo.drumMap);
   lanes = new LanesView($('lanes'), repo.drumMap);
-  mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('moreBtn') });
-  trainer = new SpeedTrainer({
-    transport, sync,
-    pattern: () => current,
-    showTempo,
-    restoreTempo: () => current?.model && setTempo(store.get('tempos')[current.id] ?? current.model.tempo.bpm, false),
-    enableLoop: () => { store.set('loop', true); transport.setLoop({ enabled: true }); updateLoopUI(); },
-    onOpen: () => { closeMixer(); closeMenus(); },
-    els: {
-      btn: $('trainerBtn'), tag: $('trainerTag'), panel: $('trainer'), close: $('trainerClose'), power: $('trainerPower'), note: $('trainerNote'),
-      rows: Object.fromEntries(['startPct', 'startBpm', 'step', 'every', 'everyUnit', 'targetPct', 'targetBpm'].map((k) => [k, $(`tr_${k}`)])),
-    },
-  });
+  mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
   bindUI();
   bindLibrary();
@@ -114,7 +99,7 @@ function markPracticed(id) {
 }
 
 // ---------------- Routing ----------------
-// #/ home · #/patterns · #/songs · #/paths[/<path id>] · #/mine · #/p/<id>
+// #/ home · #/patterns · #/songs · #/paths · #/c/<chapter id> · #/mine · #/p/<id>
 function route() {
   preview.stop(); // opening a pattern or re-showing the library ends any card preview
   closeDrawer();
@@ -124,34 +109,43 @@ function route() {
     const p = findPattern(decodeURIComponent(m[1]));
     if (p) return openPattern(p);
   }
+  const c = /^#\/c\/(.+)$/.exec(h);
+  if (c) {
+    const ch = repo.chapters.find((x) => x.id === decodeURIComponent(c[1]));
+    if (ch) return showLibrary('chapter', ch);
+  }
   const s = /^#\/(patterns|songs|paths|mine)(?:\/(.+))?$/.exec(h);
-  showLibrary(s ? s[1] : 'home', s?.[2] && decodeURIComponent(s[2]));
+  // Old #/paths/<unit> links open that chapter's overview.
+  const old = s?.[1] === 'paths' && s[2] && repo.chapters.find((x) => x.id === decodeURIComponent(s[2]));
+  if (old) return showLibrary('chapter', old);
+  showLibrary(s ? s[1] : 'home');
 }
 
-function showLibrary(sec, anchor = null) {
+function showLibrary(sec, chapter = null) {
   preview.stop();
   sync.disable();
   transport.stop();
   closeMixer();
-  closeMenus();
-  trainer.toggle(false);
+  closeSettings();
   setFocus(false);
   app.dataset.screen = 'library';
-  const changed = sec !== section || $('libTools').dataset.for !== sec;
+  const id = chapter?.id || null;
+  const changed = sec !== section || id !== chapterId || $('libTools').dataset.for !== sec;
   section = sec;
+  chapterId = id;
   current = null;
   renderNavs();
-  const meta = SECTIONS.find((x) => x.id === sec);
+  const meta = chapter ? { title: `Chapter ${chapter.number}` } : SECTIONS.find((x) => x.id === sec);
   $('libTitle').textContent = meta.title;
-  document.title = sec === 'home' ? 'Pocket — Drum Practice' : `${meta.title} — Pocket`;
+  $('libBack').hidden = !chapter;
+  document.title = sec === 'home' ? 'Pocket — Drum Practice' : `${chapter ? chapter.title : meta.title} — Pocket`;
   if (changed) {
-    $('libTools').innerHTML = toolsHTML(sec, libState(sec), repo);
+    $('libTools').innerHTML = chapter ? '' : toolsHTML(sec, libState(sec), repo);
     $('libTools').dataset.for = sec;
     $('libTools').hidden = !$('libTools').innerHTML;
     $('libScroll').scrollTop = 0;
   }
   renderResults();
-  if (anchor) requestAnimationFrame(() => $(`path-${anchor}`)?.scrollIntoView({ block: 'start' }));
 }
 
 const qs = {}; // search text per page (not persisted)
@@ -166,69 +160,55 @@ function setLibState(sec, patch) {
 }
 
 function renderResults() {
-  const ids = renderPage($('grid'), section, libState(section), repo, viewCtx());
-  lastListing = { section, ids };
+  if (section === 'chapter') {
+    const c = repo.chapters.find((x) => x.id === chapterId);
+    renderChapter($('grid'), c, repo, viewCtx());
+  } else renderPage($('grid'), section, libState(section), repo, viewCtx());
 }
 
 function renderNavs() {
-  renderNav($('nav'), current ? null : section, {
+  renderNav($('nav'), current ? null : section === 'chapter' ? 'paths' : section, {
     patterns: repo.patterns.filter((p) => !p.song).length, songs: repo.songs.length, paths: repo.chapters.length,
     mine: repo.mine.patterns.length || null,
   });
   if (current) {
-    renderSideList($('sideList'), navList?.title || '', navItems(), current.id, practiced());
+    renderSideList($('sideList'), navList?.title || '', navItems(), current.id);
     $('sideList').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  } else if (section === 'chapter') {
+    const c = repo.chapters.find((x) => x.id === chapterId);
+    renderSideList($('sideList'), c ? `${c.number} · ${c.title}` : '', c?.patterns || [], null);
   } else {
     // In the library the sidebar keeps favorites at hand.
     const favs = [...favorites()].map(findPattern).filter(Boolean);
-    renderSideList($('sideList'), favs.length ? 'Favorites' : '', favs, null, practiced());
+    renderSideList($('sideList'), favs.length ? 'Favorites' : '', favs, null);
   }
 }
 
-// What previous / next walk through: the list the lesson was opened from,
-// else the list it was already in, else its song or course unit.
-const pathOf = (p) => repo.chapters.find((c) => c.patterns.includes(p));
-function pathContext(p) {
-  const c = pathOf(p);
-  return c ? { title: c.title, ids: c.patterns.map((x) => x.id) } : { title: '', ids: [p.id] };
-}
-const songContext = (p) => ({ title: p.songRef.title, ids: p.songRef.items.map((x) => x.id) });
-
+// Previous / next walk through the sections of the pattern's chapter
+// (or My Scores, for an imported score).
 function contextFor(p) {
-  const from = lastListing.section;
-  if (from && from !== 'home' && lastListing.ids.includes(p.id)) {
-    if (from === 'paths') return pathContext(p);
-    if (from === 'songs' && p.songRef) return songContext(p);
-    return { title: SECTIONS.find((s) => s.id === from).title, ids: lastListing.ids };
-  }
-  if (navList?.ids.includes(p.id)) return navList;
-  if (p.mine) return { title: 'My Scores', ids: repo.mine.patterns.map((x) => x.id) };
-  if (p.songRef) return songContext(p);
-  return pathContext(p);
+  if (p.mine) return { title: 'My Scores', ids: repo.mine.patterns.map((x) => x.id), chapter: null };
+  const c = p.chapterRef;
+  return c ? { title: `${c.number} · ${c.title}`, ids: c.patterns.map((x) => x.id), chapter: c } : { title: '', ids: [p.id], chapter: null };
 }
 const navItems = () => (navList?.ids || []).map(findPattern).filter(Boolean);
+const nextChapter = () => navList?.chapter && repo.chapters[repo.chapters.indexOf(navList.chapter) + 1];
+const overviewHref = (p) => (p.mine ? '#/mine' : p.chapterRef ? `#/c/${encodeURIComponent(p.chapterRef.id)}` : '#/');
 
 function openPattern(p) {
   const switching = current && current.id !== p.id;
   if (switching || !current) { sync.attach(p); transport.stop(); }
   current = p;
   navList = contextFor(p);
-  lastListing = { section: null, ids: [] }; // only the first open after browsing follows the listing
   store.set('lastPattern', p.id);
   app.dataset.screen = 'practice';
   app.dataset.kind = p.song?.sync ? 'song' : p.song ? 'lesson' : 'pattern';
-  closeMenus();
+  if (switching) closeSettings();
   renderNavs();
   renderHeader(p);
-  $('pDesc').textContent = p.description || '';
-  renderFacts(p);
-  legendFor = null;
   renderContext(p);
   document.title = `${p.title} — Pocket`;
-  const list = navItems();
-  const idx = list.indexOf(p);
-  $('prevBtn').disabled = idx <= 0;
-  $('nextBtn').disabled = idx < 0 || idx >= list.length - 1;
+  updatePager();
   $('sheetWrap').scrollTop = 0;
 
   if (!p.model) {
@@ -242,40 +222,50 @@ function openPattern(p) {
   setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
   renderSections(p);
   showTempoRef();
-  trainer.begin(); // the trainer shows its start tempo until play
-  trainer.render();
   drawScore();
   updateLoopUI();
   updatePlayUI();
   showLoopHint();
 }
 
+// Previous / next section in the header. On a chapter's last section, Next becomes Next chapter.
+function updatePager() {
+  const list = navItems();
+  const idx = list.indexOf(current);
+  const nc = idx === list.length - 1 ? nextChapter() : null;
+  $('prevBtn').disabled = idx <= 0;
+  $('nextBtn').disabled = !nc && (idx < 0 || idx >= list.length - 1);
+  $('nextBtn').classList.toggle('to-chapter', !!nc);
+  const label = nc ? `Next chapter: ${nc.number} · ${nc.title}` : 'Next section';
+  $('nextBtn').setAttribute('aria-label', label);
+  $('nextBtn').title = `${label} (→)`;
+}
+
 function renderHeader(p) {
   $('pTitle').textContent = p.title;
-  const bits = [];
-  if (p.song) bits.push(`<span>${escapeHTML(p.song.artist)}</span>`);
-  else if (p.mine) bits.push('<span>My score</span>');
-  else bits.push(`<span>${escapeHTML(catTitle(p.category))}</span>`);
-  bits.push(`<span class="pm-style">${escapeHTML(p.songRef?.genre || p.style)}</span>`);
-  $('pMeta').innerHTML = `${diffHTML(p.difficulty)}<span class="pm-txt">${bits.join('<span class="sep">·</span>')}</span>`;
+  $('pCover').innerHTML = p.songRef ? coverHTML(p.songRef, 'sm') : ''; // songs only; patterns keep their header
+  $('pCover').hidden = !p.songRef;
+  const where = p.mine ? 'My score' : p.chapterRef ? `${numText(p)} · ${p.chapterRef.title}` : '';
+  $('pMeta').innerHTML = `<span class="pm-txt">${escapeHTML(where)}</span>${diffHTML(p.difficulty)}`;
+  const back = $('backBtn');
+  back.href = overviewHref(p);
+  const label = p.mine ? 'Back to My Scores' : 'Chapter overview';
+  back.setAttribute('aria-label', label);
+  back.title = label;
   updateFavBtn();
 }
 
 function updateFavBtn() {
   if (!current) return;
   const on = favorites().has(current.id);
-  $('favBtn').setAttribute('aria-pressed', String(on));
+  for (const b of [$('favBtn'), $('setFav')]) b.setAttribute('aria-pressed', String(on));
   $('favBtn').setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites');
   $('favBtn').title = on ? 'Remove from favorites' : 'Add to favorites';
 }
 
-// The strip under the header: technique tags and the speed trainer (patterns), the song a
-// lesson belongs to, or a full song's sections and Play with song.
+// The slim strip under the header appears only when there is something to play from it:
+// a song's parts (Intro, Verse…) and Play with song. Song links live in Settings.
 function renderContext(p) {
-  const info = $('ctxInfo');
-  if (p.song?.sync) info.innerHTML = '';
-  else if (p.song) info.innerHTML = `<span class="ctx-song"><svg><use href="#i-note"/></svg><b>${escapeHTML(p.song.title)}</b><span>${escapeHTML(p.song.part || '')}</span></span>`;
-  else info.innerHTML = (p.json?.focus || []).slice(0, 3).map((f) => `<span class="tag">${escapeHTML(f)}</span>`).join('');
   const full = p.songRef?.full;
   const fl = $('fullScoreLink');
   fl.hidden = !full || full === p;
@@ -283,7 +273,6 @@ function renderContext(p) {
   const link = $('songLink');
   link.hidden = !p.song;
   if (p.song) { link.href = p.song.video; link.title = `Watch ${p.song.title} on YouTube`; }
-  $('trainerBtn').hidden = !!p.song?.sync;
   const sb = $('songPlayBtn');
   sb.hidden = !sync.available(p);
   sb.setAttribute('aria-pressed', String(sync.active));
@@ -291,22 +280,27 @@ function renderContext(p) {
     if (sync.active) {
       sync.disable();
       setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
-      trainer.begin();
     } else {
       sync.enable(); // at this lesson's saved song speed
       showTempo(transport.bpm);
     }
     sb.setAttribute('aria-pressed', String(sync.active));
-    updateMoreState();
     requestAnimationFrame(drawScore);
   };
+  updateCtx();
 }
+const updateCtx = () => { $('ctx').hidden = $('sections').hidden && $('songPlayBtn').hidden; };
 
+// Redrawing (new size, counting on/off…) keeps the reader's place in the score.
 function drawScore() {
   if (!current?.model || !$('sheetWrap').offsetParent) return;
+  const wrap = $('sheetWrap');
+  const had = wrap.scrollHeight > wrap.clientHeight + 1;
+  const ratio = had ? wrap.scrollTop / (wrap.scrollHeight - wrap.clientHeight) : 0;
   renderer.render(current.model, { counting: store.get('counting'), sticking: store.get('sticking'), size: store.get('notationSize') });
-  updateLegend();
   renderer.setLoop(transport.loop);
+  if (had) wrap.scrollTop = ratio * Math.max(0, wrap.scrollHeight - wrap.clientHeight);
+  rowCache = null;
 }
 
 function step(dir) {
@@ -314,6 +308,10 @@ function step(dir) {
   const list = navItems();
   const p = list[list.indexOf(current) + dir];
   if (p) location.hash = `#/p/${encodeURIComponent(p.id)}`;
+  else if (dir > 0 && list.indexOf(current) === list.length - 1) {
+    const nc = nextChapter();
+    if (nc) location.hash = `#/c/${encodeURIComponent(nc.id)}`;
+  }
 }
 
 // ---------------- My Scores ----------------
@@ -398,13 +396,9 @@ function onGridClick(e) {
 function bindUI() {
   document.querySelectorAll('[data-action="menu"]').forEach((b) => (b.onclick = () => app.classList.add('drawer')));
   document.querySelectorAll('[data-action="side"]').forEach((b) => (b.onclick = () => { store.set('sideCollapsed', !store.get('sideCollapsed')); applySettings(); }));
-  $('backBtn').onclick = (e) => {
-    // Back to the library page the lesson was opened from.
-    e.preventDefault();
-    location.hash = section === 'home' ? '#/' : `#/${section}`;
-  };
-  $('favBtn').onclick = () => { if (current) { toggleFavorite(current.id); updateFavBtn(); } };
-  $('legendClose').onclick = () => { store.set('legend', false); applySettings(); };
+  const toggleFav = () => { if (current) { toggleFavorite(current.id); updateFavBtn(); renderNavs(); } };
+  $('favBtn').onclick = toggleFav;
+  $('setFav').onclick = toggleFav;
   $('sizeDown').onclick = () => setNotationSize(store.get('notationSize') - 0.1);
   $('sizeUp').onclick = () => setNotationSize(store.get('notationSize') + 0.1);
   $('sizeVal').onclick = () => setNotationSize(1);
@@ -418,10 +412,7 @@ function bindUI() {
   $('playBtn').onclick = togglePlay;
   $('restartBtn').onclick = () => {
     if (sync.active) sync.restart();
-    else {
-      trainer.begin(); // back to the start tempo when the trainer is on
-      transport.restart();
-    }
+    else transport.restart();
     renderer.highlight(null);
   };
   $('loopBtn').onclick = () => {
@@ -429,14 +420,11 @@ function bindUI() {
     store.set('loop', enabled);
     transport.setLoop({ enabled });
     updateLoopUI();
-    trainer.render();
   };
   $('loopLabel').parentElement.addEventListener('dblclick', clearLoop);
   $('loopClear').onclick = clearLoop;
   $('loopHint').onclick = hideLoopHint;
 
-  const tempo = $('tempo');
-  tempo.oninput = () => setTempo(Number(tempo.value));
   $('tempoDown').onclick = () => setTempo(transport.bpm - 1);
   $('tempoUp').onclick = () => setTempo(transport.bpm + 1);
   holdRepeat($('tempoDown'), () => setTempo(transport.bpm - 2));
@@ -465,12 +453,10 @@ function bindUI() {
     store.set('countIn', Number(b.dataset.count));
     applySettings();
   };
-  $('mixBtn').onclick = () => { closeMenus(); trainer.toggle(false); mixer.toggle(true); };
+  $('mixBtn').onclick = () => { closeSettings(); mixer.toggle(true); };
   $('mixClose').onclick = closeMixer;
-  $('mixMuteAll').addEventListener('click', updateMoreState);
-  $('mixReset').addEventListener('click', updateMoreState);
-  $('trainerOpen').onclick = () => { closeMenus(); trainer.toggle(true); };
-  $('trainerPower').addEventListener('click', updateMoreState);
+  $('mixMuteAll').addEventListener('click', updateMixState);
+  $('mixReset').addEventListener('click', updateMixState);
   $('focusBtn').onclick = () => setFocus(!app.classList.contains('focus'));
 
   document.querySelectorAll('[data-toggle]').forEach((b) => (b.onclick = () => {
@@ -480,16 +466,15 @@ function bindUI() {
     drawScore();
   }));
   document.querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => setView(b.dataset.view)));
-  bindPop($('setBtn'), $('setMenu'));
-  bindPop($('moreBtn'), $('moreMenu'));
-  document.addEventListener('click', (e) => { if (!e.target.closest('.pop')) closeMenus(); });
+  $('setBtn').onclick = () => ($('settings').hidden ? openSettings() : closeSettings());
+  $('setClose').onclick = closeSettings;
+  $('setScrim').onclick = closeSettings;
+  $('fullScoreLink').addEventListener('click', closeSettings);
 
   transport.addEventListener('state', updatePlayUI);
   transport.addEventListener('seek', updatePlayUI);
-  transport.addEventListener('state', () => trainer.render());
   transport.addEventListener('state', () => { if (transport.playing && current) markPracticed(current.id); });
   sync.addEventListener('state', updatePlayUI);
-  sync.addEventListener('state', () => trainer.render());
   sync.addEventListener('rate', () => showTempo(transport.bpm));
   transport.addEventListener('ended', () => renderer.highlight(null));
 
@@ -499,7 +484,7 @@ function bindUI() {
 
   let rt;
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(drawScore, 120); }).observe($('sheetWrap'));
-  new ResizeObserver(() => { visualsDirty = true; }).observe($('stage'));
+  new ResizeObserver(() => { visualsDirty = true; rowCache = null; }).observe($('stage'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { lanes.readColors(); visualsDirty = true; });
   transport.addEventListener('loop', () => (visualsDirty = true));
   transport.addEventListener('tempo', () => (visualsDirty = true));
@@ -519,44 +504,43 @@ function bindUI() {
     else if (k === 'r' || k === 'R') $('restartBtn').click();
     else if (k === 'l' || k === 'L') $('loopBtn').click();
     else if (k === 'm' || k === 'M') $('metroBtn').click();
-    else if (k === 'f' || k === 'F') setFocus(!app.classList.contains('focus'));
+    else if ((k === 'f' || k === 'F') && !narrow()) setFocus(!app.classList.contains('focus'));
     else if (k === 'v' || k === 'V') setView(VIEWS[(VIEWS.indexOf(store.get('view')) + 1) % VIEWS.length]);
     else if (k === '+' || k === '=') setTempo(transport.bpm + 1);
     else if (k === '-' || k === '_') setTempo(transport.bpm - 1);
     else if (k === 'Escape') {
-      if (app.querySelector('.menu:not([hidden])') || mixer.open || trainer.open) { closeMixer(); trainer.toggle(false); closeMenus(); }
+      if (!$('settings').hidden || mixer.open) { closeMixer(); closeSettings(); }
       else if (app.classList.contains('focus')) setFocus(false);
       closeDrawer();
     }
   });
+  // Focus mode is a wide-screen feature: leaving the wide layout leaves it.
+  matchMedia(NARROW).addEventListener?.('change', () => { if (narrow()) setFocus(false); });
 }
 
-function bindPop(btn, menu) {
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = menu.hidden;
-    closeMenus();
-    if (open) { closeMixer(); trainer.toggle(false); }
-    menu.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
-  });
+const NARROW = '(max-width: 760px)';
+const narrow = () => matchMedia(NARROW).matches;
+
+// Settings float over the practice screen: nothing underneath moves, stops or scrolls.
+function openSettings() {
+  closeMixer();
+  $('settings').hidden = false;
+  $('setScrim').hidden = false;
+  $('setBtn').setAttribute('aria-expanded', 'true');
+  $('setLesson').hidden = !current;
+  updateMixState();
+  requestAnimationFrame(() => $('setClose').focus({ preventScroll: true }));
 }
 
-function closeMenus() {
-  for (const [b, m] of [['setBtn', 'setMenu'], ['moreBtn', 'moreMenu']]) {
-    $(m).hidden = true;
-    $(b).setAttribute('aria-expanded', 'false');
-  }
+function closeSettings() {
+  if ($('settings').hidden) return;
+  $('settings').hidden = true;
+  $('setScrim').hidden = true;
+  $('setBtn').setAttribute('aria-expanded', 'false');
 }
 
-// The More menu says what is on inside it.
-function updateMoreState() {
-  if (!trainer) return;
-  const on = trainer.cfg.on;
-  $('trainerState').textContent = on ? (sync.active ? 'Paused' : 'On') : 'Off';
-  $('trainerOpen').classList.toggle('on', !!on);
+function updateMixState() {
   $('mixState').textContent = engine.allMuted ? 'Muted' : '';
-  $('moreBtn').classList.toggle('has-on', !!on && !sync.active);
 }
 
 function holdRepeat(btn, fn) {
@@ -570,22 +554,22 @@ function closeDrawer() { app.classList.remove('drawer'); }
 
 function closeMixer() {
   mixer?.toggle(false);
-  updateMoreState();
+  updateMixState();
 }
 
 // ---------------- Focus mode ----------------
 // Only the score (or lanes) and the essential transport: no sidebar, header, lesson
 // details or secondary settings. The line playing stays at the top and the screen stays awake.
 function setFocus(on) {
+  if (on && narrow()) on = false;
   if (on === app.classList.contains('focus')) return;
   app.classList.toggle('focus', on);
   $('focusBtn').setAttribute('aria-pressed', String(on));
   $('focusBtn').setAttribute('aria-label', on ? 'Exit focus mode' : 'Focus mode');
   $('focusBtn').title = on ? 'Exit focus mode (F or Esc)' : 'Focus mode (F)';
   $('focusIcon').setAttribute('href', on ? '#i-focus-exit' : '#i-focus');
-  closeMenus();
+  closeSettings();
   closeMixer();
-  trainer?.toggle(false);
   updateWakeLock();
   visualsDirty = true;
   lastMeasure = -1;
@@ -620,21 +604,6 @@ function setNotationSize(v) {
   drawScore();
 }
 
-// About panel: description plus the facts.
-function renderFacts(p) {
-  const m = p.model;
-  const unit = m?.tempo.unit === 'q.' ? '♩.' : m?.tempo.unit === 'h' ? '𝅗𝅥' : m?.tempo.unit === '8' ? '♪' : '♩';
-  const facts = [`Level ${p.difficulty} · ${levelOf(p.difficulty).name}`, p.style, p.timeSignature, m ? `${unit} = ${m.tempo.bpm}` : '', m ? `${m.measures.length} bars` : ''].filter(Boolean);
-  // Patterns already show their techniques in the strip above the score.
-  const focus = !p.song ? '' : (p.focus || p.json?.focus || []).map((f) => `<span class="tag">${escapeHTML(f)}</span>`).join('');
-  // Where the lesson sits in the course, and what its unit is for.
-  const u = p.mine ? null : pathOf(p);
-  const unitLink = !u ? '' : `<a class="p-unit" href="#/paths/${encodeURIComponent(u.id)}"><b>Unit ${u.number} · ${escapeHTML(u.title)}</b>${u.objective ? `<span>Goal: ${escapeHTML(u.objective)}</span>` : ''}</a>`;
-  $('pFacts').innerHTML = `<span>${facts.map(escapeHTML).join(' · ')}</span>${focus}${unitLink}`;
-  // Compound meters count the dotted quarter: say so next to the tempo.
-  $('bpmUnit').textContent = !m || m.tempo.unit === 'q' ? 'BPM' : `${unit} BPM`;
-}
-
 // Under the BPM: a song's original tempo, or a pattern's written tempo. Tap to go back to it.
 function showTempoRef() {
   const p = current;
@@ -645,15 +614,9 @@ function showTempoRef() {
   ref.textContent = orig ? `Original ${orig}` : `Written ${bpm}`;
   ref.title = `Back to ${bpm} BPM`;
   ref.classList.toggle('off', Math.round(transport.bpm) !== bpm);
-}
-
-let legendFor = null;
-function updateLegend() {
-  const show = !!store.get('legend') && !!current?.model;
-  $('legend').hidden = !show;
-  if (!show || legendFor === current.id) return;
-  legendFor = current.id;
-  renderLegend($('legendGrid'), current.model, repo.drumMap, renderer, { counting: store.get('counting') });
+  // Compound meters count the dotted quarter: say so next to the tempo.
+  const u = p.model.tempo.unit;
+  $('bpmUnit').textContent = u === 'q' ? 'BPM' : `${u === 'q.' ? '♩.' : u === 'h' ? '𝅗𝅥' : '♪'} BPM`;
 }
 
 function applySettings() {
@@ -664,21 +627,19 @@ function applySettings() {
     b.setAttribute('aria-label', collapsed ? 'Show sidebar' : 'Hide sidebar');
     b.title = collapsed ? 'Show sidebar' : 'Hide sidebar';
   });
-  $('pInfo').hidden = !store.get('showInfo');
   const size = store.get('notationSize') || 1;
   $('sizeVal').textContent = `${Math.round(size * 100)}%`;
   $('sizeDown').disabled = size <= SIZE_MIN + 1e-9;
   $('sizeUp').disabled = size >= SIZE_MAX - 1e-9;
-  legendFor = null;
-  updateLegend();
   transport.metronome = store.get('metronome');
   transport.countInBars = store.get('countIn');
   $('metroBtn').setAttribute('aria-pressed', String(transport.metronome));
   const ci = transport.countInBars;
   $('countSeg').querySelectorAll('[data-count]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.count) === ci)));
   document.querySelectorAll('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(!!store.get(b.dataset.toggle))));
-  lanes?.setOptions({ sticking: store.get('sticking') });
-  updateMoreState();
+  document.documentElement.classList.toggle('notes-colored', !!store.get('colorNotes'));
+  lanes?.setOptions({ sticking: store.get('sticking'), colored: !!store.get('colorNotes') });
+  updateMixState();
   visualsDirty = true;
 }
 
@@ -697,7 +658,6 @@ function setTempo(bpm, save = true) {
   bpm = Math.max(30, Math.min(240, Math.round(bpm)));
   transport.setTempo(bpm);
   showTempo(bpm);
-  if (trainer?.active) { trainer.render(); save = false; } // ramp tempos are not the saved tempo
   if (save && current) {
     const t = { ...store.get('tempos') };
     if (bpm === current.model.tempo.bpm) delete t[current.id]; else t[current.id] = bpm;
@@ -802,10 +762,10 @@ function renderSections(p) {
   const row = $('sections');
   sections = p.model ? sectionsOf(p.model) : [];
   row.hidden = !sections.length;
+  updateCtx();
   row.innerHTML = !sections.length ? '' : '<button class="chip sec-chip sec-all" data-k="all" title="Play the whole song">Full song</button>'
     + sections.map((s, k) => `<button class="chip sec-chip" data-k="${k}" title="Practise ${escapeHTML(s.label)}: loop bars ${s.start + 1}–${s.end + 1}">${escapeHTML(s.label)}</button>`).join('');
   row.scrollLeft = 0;
-  $('ctxInfo').hidden = sections.length > 0;
   activeSection = -2;
   markSections();
 }
@@ -873,18 +833,13 @@ function markSections() {
 // ---------------- Tempo display ----------------
 function showTempo(bpm) {
   bpm = Math.round(bpm);
-  const r = $('tempo');
-  r.value = bpm;
-  r.style.setProperty('--pct', `${((bpm - 30) / 210) * 100}%`);
   if (document.activeElement !== $('bpmInput')) $('bpmInput').value = bpm;
   if (current?.model) $('tempoRef').classList.toggle('off', bpm !== current.model.tempo.bpm);
 }
 
-// With the speed trainer on, every start (after a stop or a pause) begins the ramp again.
 const togglePlay = () => {
   preview.stop();
   if (sync.active) return sync.toggle();
-  if (!transport.playing && trainer.active) trainer.begin();
   return transport.toggle();
 };
 
@@ -997,22 +952,43 @@ function drawVisuals() {
   if (view === 'lanes-kit') lanes.draw(win);
 }
 
-// Keep the bar that is playing in view. In focus mode its line is kept at the top,
-// so the lines that follow are visible without touching the screen.
+// The score's lines (systems), top to bottom, in px within the scrolling area.
+let rowCache = null;
+function scoreRows() {
+  if (rowCache) return rowCache;
+  const wrap = $('sheetWrap');
+  const svg = $('sheet').querySelector('svg');
+  if (!svg || !current?.model) return [];
+  const off = svg.getBoundingClientRect().top - wrap.getBoundingClientRect().top + wrap.scrollTop;
+  const rows = [];
+  current.model.measures.forEach((m, i) => {
+    const r = renderer.measureRect(i);
+    if (!r) return;
+    const last = rows[rows.length - 1];
+    if (last && Math.abs(last.top - (off + r.top)) < 2) { last.bottom = Math.max(last.bottom, off + r.bottom); last.end = i; }
+    else rows.push({ top: off + r.top, bottom: off + r.bottom, start: i, end: i });
+  });
+  return (rowCache = rows);
+}
+
+// Keep the music ahead in view. When the line playing is the second-to-last line fully
+// on screen (or below it, or above the top after a loop), that line moves to the top,
+// so the next lines are already visible before they are needed. In focus mode the
+// line playing is always kept at the top.
 function autoScroll(mi, force = false) {
   const wrap = $('sheetWrap');
-  const r = renderer.measureRect(mi);
-  const svg = $('sheet').querySelector('svg');
-  if (!r || !svg) return;
-  const top = svg.getBoundingClientRect().top - wrap.getBoundingClientRect().top + wrap.scrollTop;
-  const a = top + r.top, b = top + r.bottom;
-  const focus = app.classList.contains('focus');
-  const target = Math.max(0, a - (focus ? 4 : 12));
-  if (focus || force) {
-    if (Math.abs(wrap.scrollTop - target) > 2) wrap.scrollTo({ top: target, behavior: 'smooth' });
-  } else if (a < wrap.scrollTop || b > wrap.scrollTop + wrap.clientHeight) {
-    wrap.scrollTo({ top: target, behavior: 'smooth' });
-  }
+  const rows = scoreRows();
+  const k = rows.findIndex((r) => mi >= r.start && mi <= r.end);
+  if (k < 0) return;
+  const row = rows[k];
+  const target = Math.max(0, Math.min(row.top - 6, wrap.scrollHeight - wrap.clientHeight));
+  const go = () => { if (Math.abs(wrap.scrollTop - target) > 2) wrap.scrollTo({ top: target, behavior: 'smooth' }); };
+  if (force || app.classList.contains('focus')) return go();
+  const top = wrap.scrollTop, bottom = top + wrap.clientHeight;
+  if (row.top < top - 1 || row.bottom > bottom + 1) return go(); // off screen
+  const visible = rows.filter((r) => r.top >= top - 1 && r.bottom <= bottom + 1);
+  const lastVisible = rows.indexOf(visible[visible.length - 1]);
+  if (lastVisible < rows.length - 1 && k >= lastVisible - 1) go();
 }
 
 requestAnimationFrame(frame);

@@ -48,6 +48,11 @@ export async function loadRepository() {
     if (!chapters[p.chapter.index]) chapters[p.chapter.index] = { ...p.chapter, number: p.chapter.index + 1, patterns: [] };
     chapters[p.chapter.index].patterns.push(p);
   }
+  // Chapters and their sections: each pattern is one section of its chapter ("3.2").
+  chapters.filter(Boolean).forEach((c, ci) => {
+    c.number = ci + 1;
+    c.patterns.forEach((p, k) => { p.chapterRef = c; p.sectionNo = k + 1; });
+  });
   const fallback = catalog.categories[0].id;
   for (const p of patterns) {
     p.kind = p.song ? 'song' : 'pattern';
@@ -81,6 +86,7 @@ function songsOf(patterns, catalog) {
     const bpm = Math.round(full?.song.sync.bpm || main.tempo?.bpm || 0);
     const song = {
       id: slug(title), title, artist: main.song.artist, genre: catalog.songs[title]?.genre || main.style,
+      cover: catalog.songs[title]?.cover || null, // optional album artwork, e.g. "covers/levitating.jpg"
       difficulty: main.difficulty, bpm, full, lessons, main, items: full ? [full, ...lessons] : lessons,
     };
     list.forEach((p) => (p.songRef = song));

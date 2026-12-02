@@ -178,6 +178,7 @@ export class NotationRenderer {
     const keys = hits.map(({ def }) => (def.head && def.head !== 'n' ? `${def.key}/${def.head}` : def.key));
     const n = new VF.StaveNote({ keys, duration: it.duration + dots, stem_direction: stem, auto_stem: false });
     n.setAttribute('id', it.id);
+    n.laneOfKey = hits.map(({ def }) => (def.lane === 'hhfoot' ? 'hihat' : def.lane)); // per key, for color-coded heads
     if (it.dots) VF.Dot.buildAndAttach([n], { all: true });
     const above = voiceName === 'hands' ? VF.Modifier.Position.ABOVE : VF.Modifier.Position.BELOW;
     if (hits.some(({ h }) => h.accent)) n.addModifier(new VF.Articulation('a>').setPosition(above), 0);
@@ -425,6 +426,7 @@ export class NotationRenderer {
       if (!prev || (o.item.voice === 'hands' && !o.disp.rest) || (prev.rest && !o.disp.rest)) stopAt.set(o.offset, { x, rest: o.disp.rest });
       const elx = !o.disp.rest && svg.querySelector(`#vf-${CSS.escape(o.item.id)}`);
       if (elx) this.timeline.push({ start: o.item.tick, end: o.item.tick + o.item.ticks, el: elx, id: o.item.id });
+      if (elx) this._tagHeads(o.note, svg);
     }
     for (const [offset, s] of stopAt) this.stops.push({ tick: m.startTick + offset, x: s.x, measure: m.index });
     const xAt = this._xAt(m, stave, stopAt);
@@ -433,6 +435,22 @@ export class NotationRenderer {
     if (this.opts.counting) this._drawCounts(m, stave, stopAt, overlay, countY);
     if (this.opts.sticking) this._drawSticking(m, b, overlay, stickY);
     this._drawDynamics(m, stave, b, overlay, dynY);
+  }
+
+  /**
+   * Give each drawn notehead group its instrument color as --nc. CSS applies
+   * it only with color-coded notes on, so toggling needs no redraw. VexFlow
+   * builds heads bottom-up for stems up and top-down for stems down.
+   */
+  _tagHeads(note, svg) {
+    const lanes = note.laneOfKey, heads = note._noteHeads, skp = note.sortedKeyProps;
+    if (!lanes || !heads || !skp) return;
+    const up = note.getStemDirection() === this.VF.Stem.UP;
+    heads.forEach((nh, j) => {
+      const lane = lanes[skp[up ? j : skp.length - 1 - j]?.index];
+      const g = lane && svg.querySelector(`#vf-${CSS.escape(nh.getAttribute('id'))}`);
+      if (g) g.style.setProperty('--nc', `var(--c-${lane})`);
+    });
   }
 
   /** x of any offset in a measure, interpolated between the drawn note positions. */

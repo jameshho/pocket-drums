@@ -4,6 +4,7 @@ const KEY = 'pocket.settings.v1';
 const defaults = {
   counting: true,
   sticking: true,
+  colorNotes: false,
   metronome: false,
   countIn: 1,
   loop: true,
@@ -12,10 +13,8 @@ const defaults = {
   tempos: {},
   lastPattern: null,
   levelFilter: 'all',
-  legend: false,
   notationSize: 1,
   sideCollapsed: false,
-  showInfo: false,
   songDrums: true,
   songOffsets: {},
   loopHintSeen: false,

@@ -8,19 +8,26 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const pad = (n) => String(n).padStart(2, '0');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
-/** Number shown for a pattern: its place in the paths, or "My" for a private score. */
-export const numText = (p) => (p.mine ? 'My' : pad(p.number));
+/** Number shown for a pattern: chapter and section ("3.2"), or "My" for a private score. */
+export const numText = (p) => (p.mine ? 'My' : p.chapterRef ? `${p.chapterRef.number}.${p.sectionNo}` : pad(p.number));
 
 // ---------------- Difficulty ----------------
-// One indicator everywhere: five segments for the tier, then the 1–10 level.
-const tierIndex = (d) => LEVELS.indexOf(levelOf(d)) + 1;
-
-export function diffHTML(d, { name = true } = {}) {
+// One indicator everywhere: five stars, in half stars (level 1–10). The level and its
+// name are in the tooltip and for screen readers only.
+export function diffHTML(d) {
   if (!d) return '';
-  const t = tierIndex(d), lvl = levelOf(d).name;
-  let bars = '';
-  for (let i = 1; i <= 5; i++) bars += `<i${i <= t ? ' class="on"' : ''}></i>`;
-  return `<span class="diff" data-tier="${t}" title="Level ${d} of 10 · ${lvl}" aria-label="Level ${d} of 10, ${lvl}"><span class="diff-bars" aria-hidden="true">${bars}</span><b aria-hidden="true">${d}</b>${name ? `<span class="diff-n" aria-hidden="true">${lvl}</span>` : ''}</span>`;
+  const lvl = levelOf(d).name;
+  return `<span class="stars" style="--v:${d * 10}%" title="Level ${d} of 10 · ${lvl}" role="img" aria-label="Level ${d} of 10, ${lvl}"></span>`;
+}
+
+// ---------------- Album covers ----------------
+// A square cover for a song: its artwork when data/catalog.json gives one
+// ("cover": "covers/<file>.jpg"), else a neutral placeholder. Patterns have none.
+export function coverHTML(song, cls = '') {
+  if (!song) return '';
+  return song.cover
+    ? `<span class="cover ${cls}"><img src="${esc(song.cover)}" alt="" loading="lazy" decoding="async"></span>`
+    : `<span class="cover is-empty ${cls}" aria-hidden="true"><svg><use href="#i-note"/></svg></span>`;
 }
 
 // ---------------- Navigation ----------------
@@ -40,14 +47,13 @@ export function renderNav(el, active, counts) {
 }
 
 /** The list beside the practice screen: the lessons around the open one. */
-export function renderSideList(el, title, items, currentId, practiced) {
-  el.innerHTML = !items.length ? '' : `<h3>${esc(title)}</h3>` + items.map((p) => sideItem(p, currentId, practiced)).join('');
+export function renderSideList(el, title, items, currentId) {
+  el.innerHTML = !items.length ? '' : `<h3>${esc(title)}</h3>` + items.map((p) => sideItem(p, currentId)).join('');
 }
 
-function sideItem(p, currentId, practiced) {
+function sideItem(p, currentId) {
   return `<a class="side-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}>
     <span class="n">${numText(p)}</span><span class="t">${esc(p.title)}</span>
-    ${practiced[p.id] ? '<svg class="done" aria-label="Practiced"><use href="#i-check"/></svg>' : ''}<span class="lv">${p.difficulty ?? ''}</span>
   </a>`;
 }
 
@@ -72,9 +78,11 @@ export function songCard(s, ctx) {
   const lessons = s.lessons.length ? ` · ${plural(s.lessons.length, 'lesson')}` : '';
   return `<div class="card-wrap">
     <a class="card is-song" href="#/p/${esc(s.main.id)}" data-open="${esc(s.main.id)}">
-      <span class="c-kicker">${esc(ctx.byGenre ? (s.full ? 'Full score' : 'Song lessons') : s.genre)}</span>
-      <h3>${esc(s.title)}</h3>
-      <span class="c-sub">${esc(s.artist)}</span>
+      <span class="c-song">${coverHTML(s)}<span class="c-song-t">
+        <span class="c-kicker">${esc(ctx.byGenre ? (s.full ? 'Full score' : 'Song lessons') : s.genre)}</span>
+        <h3>${esc(s.title)}</h3>
+        <span class="c-sub">${esc(s.artist)}</span>
+      </span></span>
       <span class="c-foot">${diffHTML(s.difficulty)}<span class="c-facts">${s.bpm} BPM${lessons}</span></span>
     </a>${favBtn(s.main.id, ctx.favs, s.title)}${listenBtn(s.main)}
   </div>`;
@@ -85,9 +93,8 @@ export function rowHTML(p, ctx, { num = true } = {}) {
   const sub = p.song ? `${p.song.title} · ${p.song.artist}` : p.mine ? 'My score' : ctx.catTitle(p.category);
   return `<a class="row-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" data-open="${esc(p.id)}">
     ${num ? `<span class="r-n">${numText(p)}</span>` : ''}
-    <span class="r-t"><b>${p.song ? '<svg class="note"><use href="#i-note"/></svg>' : ''}${esc(p.title)}</b><small>${esc(sub)}</small></span>
-    ${ctx.practiced[p.id] ? '<svg class="done" aria-label="Practiced"><use href="#i-check"/></svg>' : '<span></span>'}
-    ${diffHTML(p.difficulty, { name: false })}
+    <span class="r-t">${p.songRef ? coverHTML(p.songRef) : ''}<span class="r-tt"><b>${esc(p.title)}</b><small>${esc(sub)}</small></span></span>
+    ${diffHTML(p.difficulty)}
   </a>`;
 }
 
@@ -206,9 +213,9 @@ export function renderPage(el, section, st, repo, ctx) {
       const part = repo.parts.find((x) => x.id === c.part);
       const partHead = part && part !== lastPart ? `<header class="part-head"><h2>${esc(part.title)}</h2><span class="part-lv">${esc(part.level || '')}</span><p>${esc(part.intro || '')}</p></header>` : '';
       lastPart = part || lastPart;
-      return partHead + unitHTML(c, take(list), ctx, filtered);
+      return partHead + unitHTML(c, take(list), ctx);
     }).join('') || empty('Nothing in the course matches.');
-    if (html && !filtered) html = outlineHTML(repo, ctx) + html;
+    if (html && !filtered) html = outlineHTML(repo) + html;
   } else if (section === 'mine') {
     const list = repo.mine.patterns.filter((p) => matches(hay(p, ctx), st.q));
     html = `<p class="lead">${esc(repo.mine.intro)}</p><button class="btn-soft" data-import><svg><use href="#i-plus"/></svg><span>Import score</span></button>`
@@ -218,27 +225,56 @@ export function renderPage(el, section, st, repo, ctx) {
   return ids;
 }
 
-/** One course unit: what it teaches (goal, new concepts), then its lessons in order. */
-function unitHTML(c, list, ctx, filtered) {
-  const done = c.patterns.filter((p) => ctx.practiced[p.id]).length;
-  const prog = `<div class="prog" title="${done} of ${c.patterns.length} practiced"><span style="width:${(done / c.patterns.length) * 100}%"></span></div><span class="prog-t">${done}/${c.patterns.length}</span>`;
+/** One chapter in the course list: what it teaches, then its sections. The heading opens the chapter overview. */
+function unitHTML(c, list, ctx) {
   const skills = c.skills.length ? ` · ${c.skills.map(esc).join(' · ')}` : '';
-  const goal = c.objective ? `<p class="u-goal"><b>Goal</b> ${esc(c.objective)}</p>` : '';
-  const concepts = c.concepts.length ? `<details class="u-concepts"${filtered ? '' : ' open'}><summary>New in this unit</summary><dl>${c.concepts.map((k) => `<div><dt>${esc(k.term)}</dt><dd>${esc(k.text)}</dd></div>`).join('')}</dl></details>` : '';
-  return `<section class="group path" id="path-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Unit ${c.number}${skills}</span><h2>${esc(c.title)}</h2><p>${esc(c.intro)}</p>${goal}<div class="g-prog">${prog}</div></header>${concepts}<div class="rows">${list.map((p) => rowHTML(p, ctx)).join('')}</div></section>`;
+  return `<section class="group path" id="path-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Chapter ${c.number}${skills}</span><h2><a class="u-link" href="#/c/${esc(c.id)}">${esc(c.title)}<svg><use href="#i-next"/></svg></a></h2><p>${esc(c.intro)}</p></header><div class="rows">${list.map((p) => rowHTML(p, ctx)).join('')}</div></section>`;
 }
 
-/** The course at a glance: every unit under its part, with progress. Each links to the unit below. */
-function outlineHTML(repo, ctx) {
-  const parts = repo.parts.length ? repo.parts : [{ id: null, title: 'Units' }];
+/** The course at a glance: every chapter under its part. Each opens its overview. */
+function outlineHTML(repo) {
+  const parts = repo.parts.length ? repo.parts : [{ id: null, title: 'Chapters' }];
   return `<nav class="outline" aria-label="Course outline">${parts.map((part) => {
     const units = repo.chapters.filter((c) => (part.id ? c.part === part.id : true));
     if (!units.length) return '';
-    return `<div class="ol-part"><h3>${esc(part.title)}</h3><ol>${units.map((c) => {
-      const done = c.patterns.filter((p) => ctx.practiced[p.id]).length;
-      return `<li><a href="#/paths/${esc(c.id)}"><span class="ol-n">${c.number}</span><span class="ol-t">${esc(c.title)}</span><span class="ol-p${done === c.patterns.length ? ' all' : ''}">${done}/${c.patterns.length}</span></a></li>`;
-    }).join('')}</ol></div>`;
+    return `<div class="ol-part"><h3>${esc(part.title)}</h3><ol>${units.map((c) => `<li><a href="#/c/${esc(c.id)}"><span class="ol-n">${c.number}</span><span class="ol-t">${esc(c.title)}</span><span class="ol-p">${c.patterns.length}</span></a></li>`).join('')}</ol></div>`;
   }).join('')}</nav>`;
+}
+
+/**
+ * A chapter overview: its description and instructions (goal, what is new), then every
+ * section with its own description. The practice screen's back button returns here.
+ */
+export function renderChapter(el, c, repo, ctx) {
+  if (!c) { el.innerHTML = empty('This chapter does not exist.'); return; }
+  const part = repo.parts.find((x) => x.id === c.part);
+  const i = repo.chapters.indexOf(c);
+  const prev = repo.chapters[i - 1], next = repo.chapters[i + 1];
+  const first = c.patterns[0];
+  const kicker = [part?.title, c.skills.join(' · ')].filter(Boolean).map(esc).join(' · ');
+  const goal = c.objective ? `<p class="u-goal"><b>Goal</b> ${esc(c.objective)}</p>` : '';
+  const guide = c.concepts.length ? `<section class="ch-guide"><h3>Before you play</h3><dl>${c.concepts.map((k) => `<div><dt>${esc(k.term)}</dt><dd>${esc(k.text)}</dd></div>`).join('')}</dl></section>` : '';
+  const secs = c.patterns.map((p) => {
+    const sub = p.song ? `${p.song.title} · ${p.song.artist}` : (p.json?.focus || []).join(' · ');
+    return `<li><a class="ch-sec${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}">
+      <span class="r-n">${numText(p)}</span>
+      <span class="ch-sec-t">${p.songRef ? coverHTML(p.songRef) : ''}<span class="ch-sec-tt"><b>${esc(p.title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${p.description ? `<span class="ch-desc">${esc(p.description)}</span>` : ''}</span></span>
+      ${diffHTML(p.difficulty)}
+    </a></li>`;
+  }).join('');
+  const navLink = (ch, dir) => (ch ? `<a class="ch-nav-${dir}" href="#/c/${esc(ch.id)}"><small>${dir === 'prev' ? 'Previous' : 'Next'} chapter</small><b>${ch.number} · ${esc(ch.title)}</b></a>` : '<span></span>');
+  el.innerHTML = `<article class="chapter">
+    <header class="ch-head">
+      ${kicker ? `<span class="g-kicker">${kicker}</span>` : ''}
+      <h2>${esc(c.title)}</h2>
+      <p class="ch-intro">${esc(c.intro)}</p>
+      ${goal}
+      ${first ? `<a class="btn-start" href="#/p/${esc(first.id)}"><svg><use href="#i-play"/></svg>Start with ${numText(first)} · ${esc(first.title)}</a>` : ''}
+    </header>
+    ${guide}
+    <section class="ch-secs-wrap"><h3>Sections</h3><ol class="ch-secs">${secs}</ol></section>
+    <nav class="ch-nav" aria-label="Chapters">${navLink(prev, 'prev')}${navLink(next, 'next')}</nav>
+  </article>`;
 }
 
 function homeHTML(repo, ctx, take) {
@@ -265,7 +301,7 @@ function homeHTML(repo, ctx, take) {
   html += `<section class="group"><header class="g-head"><h2>Browse</h2></header><div class="tiles">
     <a class="tile" href="#/patterns"><svg><use href="#i-score"/></svg><b>Patterns</b><small>${repo.patterns.filter((p) => !p.song).length} grooves, fills, rudiments and techniques</small></a>
     <a class="tile" href="#/songs"><svg><use href="#i-note"/></svg><b>Songs</b><small>${repo.songs.length} songs with full scores and section lessons</small></a>
-    <a class="tile" href="#/paths"><svg><use href="#i-path"/></svg><b>Course</b><small>${repo.chapters.length} units from your first count to odd meters, each with a goal and new concepts</small></a>
+    <a class="tile" href="#/paths"><svg><use href="#i-path"/></svg><b>Course</b><small>${repo.chapters.length} chapters from your first count to odd meters, each with a goal and instructions</small></a>
   </div></section>`;
   return html;
 }

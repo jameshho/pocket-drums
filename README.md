@@ -1,72 +1,75 @@
 # Pocket — drum practice
 
-An offline-first drum practice PWA for phones, iPads and desktops. It has 193
-lessons organised into a 16-unit course and rated on one 10-level difficulty scale, engraved drum notation with
-synced highlighting, a sampled acoustic kit, tempo from 30 to 240 BPM, bar
-looping, count-in, a metronome, a mixer and a speed trainer.
+An offline-first drum practice PWA, designed for a phone held upright first and
+scaling up to iPads and desktops. It works as an interactive reference book: 193
+patterns organised into 16 chapters, each split into sections, with engraved
+drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
+240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
+tracking or progress display.
 
 ## Library
 
 The sidebar (collapsible on desktop, a drawer on phones) has five sections:
 
-- **Home**: Continue (the last lesson practiced and the next one in the course),
-  **Favorites** (tap the heart on any card or in a lesson's header) and
-  **Recently practiced** (a lesson counts once playback starts).
-- **Patterns**: every lesson without a song, in five categories: Fundamentals,
-  Grooves, Fills, Rudiments, and Coordination & Techniques. Cards show the
-  difficulty, the main technique and the number of bars.
-- **Songs**: one card per song (its full score, plus its section lessons in the
-  sidebar once opened), grouped by genre, artist, difficulty or tempo. Cards
-  show the artist, difficulty, genre and original BPM.
-- **Course**: the 16 units in four parts, with an outline and progress. Each
-  unit states its goal and explains its new concepts before its lessons. It
-  lists the same patterns and songs as the other pages; nothing is copied.
+- **Home**: Continue (the last pattern played and the one after it),
+  **Favorites** and **Recently practiced** (a pattern counts once playback starts).
+- **Patterns**: every pattern without a song, in five categories: Fundamentals,
+  Grooves, Fills, Rudiments, and Coordination & Techniques.
+- **Songs**: one card per song, with a square album cover (a neutral placeholder
+  until artwork is added; see `covers/README.md`), grouped by genre, artist,
+  difficulty or tempo.
+- **Course**: the 16 chapters in four parts. Each chapter opens its **chapter
+  overview** (`#/c/<chapter id>`): its description, goal, "Before you play"
+  instructions and every section (numbered "3.2") with its own description.
 - **My Scores**: scores you import (see below).
 
 Each page has search (press `/`), filters (category, genre, level) and a sort or
-group-by menu. Categories and genres live in `data/catalog.json`. The ▶ on each
-card plays the first two bars, so you can hear a pattern before opening it.
-Previous / next and the sidebar list in a lesson follow the page it was opened
-from.
+group-by menu. Categories, genres and album covers live in `data/catalog.json`.
+The ▶ on each card plays the first two bars.
 
-Difficulty is 1–10 everywhere, in five tiers: Beginner (1–2), Elementary (3–4),
-Intermediate (5–6), Advanced (7–8) and Expert (9–10). The indicator shows the
-tier as five bars, then the level.
+Difficulty is 1–10, shown everywhere as five stars in half stars (level 3 = 1½
+stars); the level and its tier name (Beginner … Expert) are in the tooltip.
 
 ## Practice
 
-The header holds the title, artist or category, difficulty, a favorite button,
-the view selector, the settings menu (about this lesson, counting, sticking,
-symbol legend and notation size) and previous / next. Under it, a slim strip
-shows a pattern's techniques and the **Speed trainer**, a song lesson's song
-and a link to its full score, or a full song's sections and **Play with song**.
+The practice screen keeps its header and playback controls fixed; only the
+score scrolls.
 
-The toolbar at the bottom keeps play / pause, restart, loop and metronome, and
-the tempo in large numbers (type a value, use − / +, or the slider on wide
-screens). Under the tempo is the pattern's written tempo, or the song's original
-BPM; tap it to go back to it. **⋯** opens count-in, the speed trainer and the
-mixer (with Mute all). A thin bar along the top of the toolbar shows progress
-through the whole piece and the loop range; tap or drag it to move. In the score
-a gold line marks the note playing, the bar playing is shaded, and bars outside
-the loop range fade.
+The header holds back (to the chapter overview), the section number, chapter,
+stars and title (with a small album cover for song sections), previous / next
+section and the settings button. On a chapter's last section, Next becomes
+**Next chapter** and opens that chapter's overview. ← / → do the same.
+
+**Settings** (the sliders icon) is one overlay — a bottom sheet on phones — that
+floats over the practice screen, so the layout, playback and scroll position do
+not change. It holds Favorite, song links (full score, video), counting,
+sticking, color-coded notes, notation size, count-in and the mixer. Display and
+audio preferences (view, notation options, size, metronome, count-in, mixer,
+loop) are saved on the device and apply to every pattern and chapter.
+
+A slim strip under the header appears only for songs and patterns with named
+parts: Full song, each part (Intro, Verse…) and **Play with song**.
+
+The toolbar keeps play / pause, restart, loop and metronome, the tempo in large
+numbers (type a value or use − / +; the written or original tempo underneath
+resets it) and the three view tabs. A thin bar along its top shows the position
+and loop range; tap or drag it to move. In the score a gold line marks the note
+playing and bars outside the loop range fade.
 
 While playing, tap anywhere in the score to jump to the nearest beat. While
 stopped, tap a first and last bar, or drag across bars, to choose what to loop;
-the × on the Loop button goes back to all bars. On a full song, **Full song**
-plays everything and each section button (Intro, Verse, Chorus…) loops that
-section from its first bar; tap it again to go back to the full song.
+the × on the Loop button goes back to all bars.
 
-The **Speed trainer** starts a loop slower than written (70% by default) and
-adds a few BPM every couple of passes until it reaches the target tempo
-(`js/ui/trainer.js`). It is off while Play with song sets the tempo.
+The score scrolls itself: when playback reaches the second-to-last line fully on
+screen, that line moves to the top so the next lines are visible ahead of time.
 
-**Focus mode** (the corners button, or `F`; `Esc` leaves) hides the sidebar,
-header, lesson details and secondary settings, keeps only play, restart, loop,
-metronome and tempo, keeps the line playing at the top of the screen, and keeps
-the screen awake where the browser supports it (the Screen Wake Lock API). The
-screen is also kept awake while playing.
+**Focus mode** (wide screens only: the corners button, or `F`; `Esc` leaves)
+hides the sidebar and header and keeps the line playing at the top. The screen
+is kept awake while playing.
 
-Three ways to read a pattern (header selector, or press `V`):
+Every control has a touch target of at least 44 × 44 px.
+
+Three ways to read a pattern (the view tabs in the toolbar, or press `V`):
 
 - **Score**: notation only.
 - **Score + Kit**: notation beside or above a top-down kit whose pads light up
@@ -153,7 +156,7 @@ The course is one route from the first count to odd meters, set in
 `patterns/index.json`: four parts, 16 units. Each unit has a goal
 (`objective`), short explanations of what is new (`concepts`), skill tags and
 its lessons in order. Lessons are numbered in course order, not by difficulty.
-A lesson's About panel shows its unit and the unit's goal.
+Each chapter overview shows its goal and instructions.
 
 The order follows the sequence that graded syllabi and method books share
 (RSL Rockschool and Trinity Rock & Pop grades, Alfred's Drum Method, Reed's
@@ -253,8 +256,10 @@ record, and **Sync** nudges the drums earlier or later in 0.02 s steps (saved
 per lesson). A score can set `song.sync.hideVideo` to play only the sound of
 the recording (every full score does). The video needs an internet connection.
 
+[docs/adding-a-song.md](docs/adding-a-song.md) is the checklist for adding a
+song, and `tools/add-song.py` does the shared edits in one step.
 [docs/song-research.md](docs/song-research.md) describes how the songs were
-researched and how to add more.
+researched, song by song.
 
 ## My Scores (private)
 

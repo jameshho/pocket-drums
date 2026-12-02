@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const include = ['index.html', 'manifest.webmanifest', 'css', 'js', 'data', 'patterns', 'samples', 'fonts', 'icons', 'vendor'];
+const include = ['index.html', 'manifest.webmanifest', 'css', 'js', 'data', 'patterns', 'samples', 'fonts', 'icons', 'covers', 'vendor'];
 const skip = /(\.map|\.md|LICENSE.*|\.txt|\.DS_Store)$/;
 const files = [];
 const walk = (p) => {

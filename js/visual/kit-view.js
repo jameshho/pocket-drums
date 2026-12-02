@@ -39,7 +39,7 @@ export class KitView {
 
     // Pedals first (under everything)
     for (const [pad, x] of [['hihat', 72], ['kick', 318]]) {
-      const g = el('g', { class: 'pedal' }, svg);
+      const g = el('g', { class: 'pedal', style: `--pc: var(--c-${pad})` }, svg);
       el('rect', { x, y: pad === 'kick' ? 338 : 318, width: 24, height: 56, rx: 6, class: 'pedal-plate' }, g);
       add(pad, 'pedal', el('rect', { x, y: pad === 'kick' ? 338 : 318, width: 24, height: 56, rx: 6, class: 'glow' }, g));
     }
@@ -47,7 +47,8 @@ export class KitView {
     const order = ['kick', 'snare', 'floor', 'tom1', 'tom2', 'hihat', 'crash', 'ride'];
     for (const id of order) {
       const p = PADS[id];
-      const g = el('g', { class: `pad pad-${p.type}` }, svg);
+      // --pc: this part's color for color-coded notes (unused when off).
+      const g = el('g', { class: `pad pad-${p.type}`, style: `--pc: var(--c-${id})` }, svg);
       if (p.type === 'kick') {
         el('ellipse', { cx: p.cx, cy: p.cy, rx: p.rx, ry: p.ry, class: 'shell' }, g);
         el('ellipse', { cx: p.cx, cy: p.cy, rx: p.rx - 7, ry: p.ry - 6, class: 'head' }, g);
