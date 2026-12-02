@@ -1,0 +1,134 @@
+{
+ "format": 1,
+ "id": "smells-like-teen-spirit-into-chorus",
+ "title": "Smells Like Teen Spirit · Into the Chorus",
+ "difficulty": 5,
+ "style": "Grunge",
+ "description": "The second half of the pre-chorus adds the kick on every eighth note except 2 and 4, under open hi-hats. Bar 3 is the fill: snare sixteenths with the kick on each beat and its 'and', snare and kick on beat 3 ending with a kick on its 'a', then a flam on 4 and a kick on its 'and'. Bar 4 is the chorus: a crash + kick held on 1, kick on the 'a', and the main groove with the kick alone on the 'and' of 4.",
+ "focus": [
+  "Kick on every eighth but 2 and 4",
+  "Snare sixteenths over the kick",
+  "Flam into the chorus"
+ ],
+ "tempo": {
+  "bpm": 118,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on every eighth (bar 28)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash + open hi-hats (bar 29)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 r",
+    "8 s:fl",
+    "8 r"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 r",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare and kick fill (bar 30)"
+  },
+  {
+   "hands": [
+    "8. cr",
+    "16 r",
+    "8 ho s",
+    "16 ho",
+    "16 s",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho s",
+    "8 r"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "4 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Chorus groove (bar 31)"
+  }
+ ],
+ "song": {
+  "title": "Smells Like Teen Spirit",
+  "artist": "Nirvana",
+  "video": "https://www.youtube.com/watch?v=DEQtno7BEUU",
+  "part": "End of the pre-chorus, the fill and the chorus"
+ }
+}

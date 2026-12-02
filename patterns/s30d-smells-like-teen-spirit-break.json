@@ -1,0 +1,146 @@
+{
+ "format": 1,
+ "id": "smells-like-teen-spirit-break",
+ "title": "Smells Like Teen Spirit · Break",
+ "difficulty": 5,
+ "style": "Grunge",
+ "description": "Bar 1 ends the chorus on the crash, with the kick on the 'a' of 1, 2 and 3. Bar 2 is the break: crash and kick on 1, kick on its 'and', open hi-hat + snare on 2, then a sixteenth-note triplet of kick, kick, floor tom, a snare on 3, open hi-hat + kick on its 'and', and silence on 4. Bar 3 answers with kicks on the 'e' and 'a' of 3 and 4 between open hi-hats, the floor tom on 4. Bar 4 ends the break with four snare sixteenths on 4.",
+ "focus": [
+  "Sixteenth-note triplet",
+  "Kick on the e and the a",
+  "Snare sixteenths on 4"
+ ],
+ "tempo": {
+  "bpm": 118,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r",
+    "16 r",
+    "16 k",
+    "8 r",
+    "16 r",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash, kick on the 'a' (bar 42)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 r",
+    "8 ho s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "16 r",
+      "16 r",
+      "16 t3"
+     ]
+    },
+    "8 s",
+    "8 ho",
+    "4 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "16 k",
+      "16 k",
+      "16 r"
+     ]
+    },
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Triplet kick and floor tom (bar 43)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 r",
+    "8 ho s",
+    "16 ho",
+    "16 r",
+    "16 ho s",
+    "16 r",
+    "16 ho",
+    "16 r",
+    "16 ho t3",
+    "16 r",
+    "16 ho",
+    "16 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k"
+   ],
+   "label": "Sixteenth kicks (bar 44)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 r",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare fill (bar 46)"
+  }
+ ],
+ "song": {
+  "title": "Smells Like Teen Spirit",
+  "artist": "Nirvana",
+  "video": "https://www.youtube.com/watch?v=DEQtno7BEUU",
+  "part": "The break after the chorus"
+ }
+}
