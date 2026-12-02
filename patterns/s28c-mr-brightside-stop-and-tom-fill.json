@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "mr-brightside-stop-and-tom-fill",
+ "title": "Mr. Brightside · Stop & Tom Fill",
+ "difficulty": 5,
+ "style": "Rock",
+ "description": "Bar 1 stops after beat 1: count the three empty beats. Bar 2 comes back in on the 'and' of 1 with crash + snare, kicks on 2 and its 'and', open hi-hat + snare on 3 and its 'and', kick on 4. Bar 4 is the fill: sixteenth notes going snare, high tom, floor tom, high tom, floor tom, high tom, twice, then snare, high tom, floor tom, floor tom. The groups of six cross the beat, so keep counting 1 e and a.",
+ "focus": [
+  "Counting through a stop",
+  "Snare, high tom, floor tom in sixteenths",
+  "Grouping 6 + 6 + 4"
+ ],
+ "tempo": {
+  "bpm": 148,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 ho",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "2. r"
+   ],
+   "label": "Stop (bar 63)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 cr s",
+    "4 r",
+    "8 ho s",
+    "8 ho s",
+    "4 r"
+   ],
+   "feet": [
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "4 r",
+    "4 k"
+   ],
+   "label": "Pickup back in (bar 64)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 71)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 t1",
+    "16 t3",
+    "16 t1",
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 t1",
+    "16 t3",
+    "16 t1",
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare-tom fill, 6 + 6 + 4 (bar 72)"
+  }
+ ],
+ "song": {
+  "title": "Mr. Brightside",
+  "artist": "The Killers",
+  "video": "https://www.youtube.com/watch?v=NcHlfMHVSaM",
+  "part": "The stop in verse 2 and the snare-tom fill into its second half"
+ }
+}
