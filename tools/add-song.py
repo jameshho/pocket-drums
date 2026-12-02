@@ -72,8 +72,10 @@ def place_in_index(text, chapter_id, title, files):
     return json.dumps(idx, indent=2, ensure_ascii=False) + '\n', chapters[chapter_id]
 
 
-def set_genre(text, title, genre):
-    entry = f'    {json.dumps(title, ensure_ascii=False)}: {{ "genre": {json.dumps(genre)} }}'
+def set_genre(text, title, genre, cover=None):
+    """Set the song's catalog line; `cover` is its artwork (covers/<slug>.jpg) when that file exists."""
+    art = f', "cover": {json.dumps(cover)}' if cover else ''
+    entry = f'    {json.dumps(title, ensure_ascii=False)}: {{ "genre": {json.dumps(genre)}{art} }}'
     line = re.compile(r'^    ' + re.escape(json.dumps(title, ensure_ascii=False)) + r': \{[^\n]*?\}(,?)$', re.M)
     m = line.search(text)
     if m:
@@ -156,7 +158,8 @@ def main():
 
         files['patterns/index.json'], chapter = place_in_index(files['patterns/index.json'], info['chapter'], title, lessons + [full])
         intros[info['chapter']] = chapter
-        files['data/catalog.json'] = set_genre(files['data/catalog.json'], title, info['genre'])
+        files['data/catalog.json'] = set_genre(files['data/catalog.json'], title, info['genre'],
+                                              f'covers/{slug}.jpg' if os.path.exists(P(f'covers/{slug}.jpg')) else None)
 
         bars = len(score['measures'])
         files['README.md'] = upsert_row(files['README.md'], r'^\| ' + re.escape(title) + r' \| \d+ bars \|.*$',

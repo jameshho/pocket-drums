@@ -412,7 +412,13 @@ function bindUI() {
   $('sizeVal').onclick = () => setNotationSize(1);
   $('sideClose').onclick = closeDrawer;
   $('scrim').onclick = closeDrawer;
-  document.addEventListener('visibilitychange', () => { if (document.hidden) preview.stop(); updateWakeLock(); });
+  // Nothing plays while the app can't be seen: locked screen, home screen, another app or
+  // tab, or closing. Playback pauses where it was (tap Play to carry on) and the audio
+  // hardware is released; a call or another app taking the audio pauses it the same way.
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseEverything(true); updateWakeLock(); });
+  window.addEventListener('pagehide', () => pauseEverything(true));
+  document.addEventListener('freeze', () => pauseEverything(true));
+  engine.onInterrupt = () => pauseEverything(false);
   $('importFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importScore(f); };
   $('prevBtn').onclick = () => step(-1);
   $('nextBtn').onclick = () => step(1);
@@ -842,6 +848,14 @@ function showTempo(bpm) {
   bpm = Math.round(bpm);
   if (document.activeElement !== $('bpmInput')) $('bpmInput').value = bpm;
   if (current?.model) $('tempoRef').classList.toggle('off', bpm !== current.model.tempo.bpm);
+}
+
+/** Pause the practice transport, the song video and any card preview; `release` also suspends the audio. */
+function pauseEverything(release) {
+  preview.stop();
+  if (sync.active) sync.pause();
+  else transport.pause();
+  if (release) engine.sleep();
 }
 
 const togglePlay = () => {

@@ -74,9 +74,10 @@ for each of its five patterns in `data/lesson-notes.json`. Run
 `python3 tools/course-notes.py --check` to see what is missing, then
 `python3 tools/course-notes.py` and `node tools/build-sw.mjs`. Use `--dry-run` to see what it would change.
 
-Album artwork is optional: put a square image in `covers/` and add
-`"cover": "covers/<file>.jpg"` to the song's entry in `data/catalog.json`
-(see `covers/README.md`). Without it the song shows a neutral placeholder.
+Album artwork is optional: save it as `covers/<slug>.jpg`, 256 × 256, before
+running add-song.py, which then adds `"cover"` to the song's entry in
+`data/catalog.json` (see `covers/README.md`). Without it the song shows a
+neutral placeholder.
 
 ## 4. Check it in the app
 
