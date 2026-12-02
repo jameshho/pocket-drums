@@ -99,7 +99,7 @@ function markPracticed(id) {
 }
 
 // ---------------- Routing ----------------
-// #/ home · #/patterns · #/songs · #/paths · #/c/<chapter id> · #/mine · #/p/<id>
+// #/ home · #/patterns · #/songs · #/paths · #/c/<chapter id>[/<section>] · #/mine · #/p/<id>
 function route() {
   preview.stop(); // opening a pattern or re-showing the library ends any card preview
   closeDrawer();
@@ -109,10 +109,10 @@ function route() {
     const p = findPattern(decodeURIComponent(m[1]));
     if (p) return openPattern(p);
   }
-  const c = /^#\/c\/(.+)$/.exec(h);
+  const c = /^#\/c\/([^/]+)(?:\/(\d+))?$/.exec(h); // #/c/<chapter id>[/<section number>]
   if (c) {
     const ch = repo.chapters.find((x) => x.id === decodeURIComponent(c[1]));
-    if (ch) return showLibrary('chapter', ch);
+    if (ch) return showLibrary('chapter', ch, c[2]);
   }
   const s = /^#\/(patterns|songs|paths|mine)(?:\/(.+))?$/.exec(h);
   // Old #/paths/<unit> links open that chapter's overview.
@@ -121,7 +121,7 @@ function route() {
   showLibrary(s ? s[1] : 'home');
 }
 
-function showLibrary(sec, chapter = null) {
+function showLibrary(sec, chapter = null, secNo = null) {
   preview.stop();
   sync.disable();
   transport.stop();
@@ -146,6 +146,8 @@ function showLibrary(sec, chapter = null) {
     $('libScroll').scrollTop = 0;
   }
   renderResults();
+  // #/c/<chapter>/<n> opens the overview at that section (also where Back returns to).
+  if (chapter && secNo) requestAnimationFrame(() => document.getElementById(`sec-${secNo}`)?.scrollIntoView({ block: 'start' }));
 }
 
 const qs = {}; // search text per page (not persisted)
@@ -193,7 +195,7 @@ function contextFor(p) {
 }
 const navItems = () => (navList?.ids || []).map(findPattern).filter(Boolean);
 const nextChapter = () => navList?.chapter && repo.chapters[repo.chapters.indexOf(navList.chapter) + 1];
-const overviewHref = (p) => (p.mine ? '#/mine' : p.chapterRef ? `#/c/${encodeURIComponent(p.chapterRef.id)}` : '#/');
+const overviewHref = (p) => (p.mine ? '#/mine' : p.chapterRef ? `#/c/${encodeURIComponent(p.chapterRef.id)}/${p.sectionNo}` : '#/');
 
 function openPattern(p) {
   const switching = current && current.id !== p.id;
@@ -207,6 +209,8 @@ function openPattern(p) {
   renderNavs();
   renderHeader(p);
   renderContext(p);
+  $('setNote').textContent = p.note || p.description || '';
+  $('setNote').hidden = !$('setNote').textContent;
   document.title = `${p.title} — Pocket`;
   updatePager();
   $('sheetWrap').scrollTop = 0;
@@ -236,7 +240,7 @@ function updatePager() {
   $('prevBtn').disabled = idx <= 0;
   $('nextBtn').disabled = !nc && (idx < 0 || idx >= list.length - 1);
   $('nextBtn').classList.toggle('to-chapter', !!nc);
-  const label = nc ? `Next chapter: ${nc.number} · ${nc.title}` : 'Next section';
+  const label = nc ? `Next chapter: ${nc.number} · ${nc.title}` : 'Next pattern';
   $('nextBtn').setAttribute('aria-label', label);
   $('nextBtn').title = `${label} (→)`;
 }
@@ -245,7 +249,7 @@ function renderHeader(p) {
   $('pTitle').textContent = p.title;
   $('pCover').innerHTML = p.songRef ? coverHTML(p.songRef, 'sm') : ''; // songs only; patterns keep their header
   $('pCover').hidden = !p.songRef;
-  const where = p.mine ? 'My score' : p.chapterRef ? `${numText(p)} · ${p.chapterRef.title}` : '';
+  const where = p.mine ? 'My score' : p.chapterRef ? `${numText(p)} · ${p.song ? p.chapterRef.title : p.sectionRef.title}` : '';
   $('pMeta').innerHTML = `<span class="pm-txt">${escapeHTML(where)}</span>${diffHTML(p.difficulty)}`;
   const back = $('backBtn');
   back.href = overviewHref(p);
@@ -762,7 +766,7 @@ function renderSections(p) {
   sections = p.model ? sectionsOf(p.model) : [];
   row.hidden = !sections.length;
   updateCtx();
-  row.innerHTML = !sections.length ? '' : '<button class="chip sec-chip sec-all" data-k="all" title="Play the whole song">Full song</button>'
+  row.innerHTML = !sections.length ? '' : `<button class="chip sec-chip sec-all" data-k="all" title="Play every bar">${p.song ? 'Full song' : 'All bars'}</button>`
     + sections.map((s, k) => `<button class="chip sec-chip" data-k="${k}" title="Practise ${escapeHTML(s.label)}: loop bars ${s.start + 1}–${s.end + 1}">${escapeHTML(s.label)}</button>`).join('');
   row.scrollLeft = 0;
   activeSection = -2;

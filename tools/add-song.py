@@ -6,7 +6,7 @@ the full score e, e.g. `patterns/s27a…s27e-zombie-*.json`) plus a short info
 file, `tools/songs/<slug>.json`:
 
     {
-      "unit": "songs-2",                 // Repertoire unit in patterns/index.json
+      "unit": "styles",                  // id of the chapter in patterns/index.json the song closes
       "genre": "Rock",                   // data/catalog.json songs genre
       "lessons": "intro & crash pushes, cross-stick verse, riff, last chorus",
       "level": "—",                      // the video's level, if it shows one
@@ -19,14 +19,14 @@ Then:
     python3 tools/add-song.py zombie            # or several slugs at once
     python3 tools/add-song.py zombie --dry-run  # show what would change
 
-It (re)places the song in `patterns/index.json` (lessons, then the full score,
-at the end of the unit), sets the genre in `data/catalog.json`, adds or
+It (re)places the song in `patterns/index.json` as a song section (lessons, then
+the full score) at the end of that chapter, sets the genre in `data/catalog.json`, adds or
 replaces its rows in the README song table and the research doc's findings
-table, adds it to both docs' Repertoire lists, updates the README's lesson
+table, updates the README's lesson
 count, then runs the validator, rebuilds `sw.js` and checks every song
 against the shared rules. Running it again for the same song changes nothing.
-Chapter intros name their songs in prose, so it prints the unit's intro for
-you to update by hand.
+Chapter intros name their songs in prose, so it prints the chapter's intro for
+you to update by hand, and reminds you to write the teaching notes.
 """
 import argparse, glob, json, os, re, subprocess, sys
 
@@ -50,18 +50,25 @@ def song_files(slug):
     return prefix, lessons, full
 
 
-def place_in_index(text, unit, files):
+def all_files(idx):
+    return [f for c in idx['chapters'] for sec in c['sections'] for f in sec['patterns']]
+
+
+def place_in_index(text, unit, title, files):
+    """The song is one section of its chapter: {"song": title, "patterns": lessons + full score}."""
     idx = json.loads(text)
     chapters = {c['id']: c for c in idx['chapters']}
     if unit not in chapters:
-        sys.exit(f'unknown unit {unit!r}; units: {", ".join(chapters)}')
-    pats = chapters[unit]['patterns']
-    placed = all(f in pats for f in files) and \
-        pats[pats.index(files[0]):pats.index(files[0]) + len(files)] == files
-    if not placed:  # already in place: leave its position alone
+        sys.exit(f'unknown chapter {unit!r}; chapters: {", ".join(chapters)}')
+    mine = [sec for sec in chapters[unit]['sections'] if sec.get('song') == title]
+    if not (mine and mine[0]['patterns'] == files):  # already in place: leave it alone
+        keep = mine[0] if mine else {}
         for c in idx['chapters']:
-            c['patterns'] = [f for f in c['patterns'] if f not in files]
-        chapters[unit]['patterns'] += files
+            c['sections'] = [sec for sec in c['sections'] if sec.get('song') != title]
+            for sec in c['sections']:
+                sec['patterns'] = [f for f in sec['patterns'] if f not in files]
+        chapters[unit]['sections'].append({'song': title, 'title': title, 'brief': keep.get('brief', {}),
+                                           'note': keep.get('note', ''), 'patterns': files})
     return json.dumps(idx, indent=2, ensure_ascii=False) + '\n', chapters[unit]
 
 
@@ -90,25 +97,10 @@ def upsert_row(text, key_re, row, after_header):
     return text[:end] + row + '\n' + text[end:]
 
 
-def add_to_list_row(text, row_re, title):
-    """Append title to the comma list in the last cell of the matching table row."""
-    m = re.search(row_re, text, re.M)
-    if not m:
-        print(f'  ! no row matching {row_re!r}; add {title} by hand')
-        return text
-    line = m.group(0)
-    cells = line.rstrip('|').rstrip().split('|')
-    names = [n.strip() for n in cells[-1].split(',') if n.strip()]
-    if title in names:
-        return text
-    cells[-1] = ' ' + ', '.join(names + [title]) + ' '
-    return text[:m.start()] + '|'.join(cells) + '|' + text[m.end():]
-
-
 def check_songs():
     """The shared rules every song follows; returns a list of problems."""
     idx = json.loads(read('patterns/index.json'))
-    order = [f for c in idx['chapters'] for f in c['patterns']]
+    order = all_files(idx)
     cat = json.loads(read('data/catalog.json'))
     problems = []
     for path in sorted(glob.glob(P('patterns', 's*-full.json'))):
@@ -157,15 +149,13 @@ def main():
         song, title = score['song'], score['song']['title']
         print(f'{title} ({prefix}): {len(lessons)} lessons + {full} → {info["unit"]}, {info["genre"]}')
 
-        files['patterns/index.json'], chapter = place_in_index(files['patterns/index.json'], info['unit'], lessons + [full])
+        files['patterns/index.json'], chapter = place_in_index(files['patterns/index.json'], info['unit'], title, lessons + [full])
         intros[info['unit']] = chapter
         files['data/catalog.json'] = set_genre(files['data/catalog.json'], title, info['genre'])
 
-        unit_name = chapter['title'].split(' · ')[0]
         bars = len(score['measures'])
         files['README.md'] = upsert_row(files['README.md'], r'^\| ' + re.escape(title) + r' \| \d+ bars \|.*$',
                                         f'| {title} | {bars} bars | {info["lessons"]} |', '| Song | Full score | Lessons |')
-        files['README.md'] = add_to_list_row(files['README.md'], r'^\| \| \d+ ' + re.escape(unit_name) + r' \|.*$', title)
 
         vid = re.search(r'v=([\w-]{11})', song['video']).group(1)
         tempo = score['tempo']['bpm']
@@ -174,10 +164,8 @@ def main():
                f'{info.get("tempo", tempo)} | {info["groove"]} | {info["hardest"]} |')
         files['docs/song-research.md'] = upsert_row(files['docs/song-research.md'], r'^\| ' + re.escape(title) + r' – .*$',
                                                     row, '| Song | Video | Level | Tempo |')
-        files['docs/song-research.md'] = add_to_list_row(files['docs/song-research.md'],
-                                                         r'^\| ' + re.escape(unit_name) + r' \(`' + re.escape(info['unit']) + r'`\) \|.*$', title)
 
-    count = sum(len(c['patterns']) for c in json.loads(files['patterns/index.json'])['chapters'])
+    count = len(all_files(json.loads(files['patterns/index.json'])))
     files['README.md'] = re.sub(r'((?:It has|reference book:) )\d+(\s)', rf'\g<1>{count}\2', files['README.md'], count=1)
 
     changed = [k for k, v in files.items() if v != read(k)]
@@ -196,7 +184,10 @@ def main():
     problems = check_songs()
     print('song rules:', 'all songs pass' if not problems else 'problems:\n  ' + '\n  '.join(problems))
     for unit, c in intros.items():
-        print(f'\nUpdate the intro of {unit} ("{c["title"]}") by hand if it names its songs:\n  {c.get("intro", "")}')
+        print(f'\nChapter {unit} ("{c["title"]}"): its intro and note name its songs; update them by hand:\n  {c.get("intro", "")}')
+    print('\nThen write the teaching notes (docs/course-notes.md says how): the song section\'s "brief" and "note"\n'
+          'in patterns/index.json, and an entry for each new pattern in data/lesson-notes.json.\n'
+          'Finish with: python3 tools/course-notes.py')
     if ok.returncode or problems:
         sys.exit(1)
 

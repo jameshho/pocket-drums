@@ -173,16 +173,13 @@ its bars are copied from the full score (the comment above each drill names
 the bars). Section names (verse, pre-chorus…) are our reading of the video's
 section letters.
 
-### Current song chapters
+### Where the songs sit
 
-The songs are in the three Repertoire units of `patterns/index.json`; each
-song's four lessons come just before its full score.
-
-| Unit | Songs |
-|---|---|
-| Repertoire I (`songs-1`) | Levitating, Yellow, Get Lucky, Thriller, Circles |
-| Repertoire II (`songs-2`) | Dance Monkey, 海闊天空, 红色高跟鞋, Boulevard of Broken Dreams, Eye of the Tiger, Viva la Vida, Perfect, Don't Stop Believin', Uptown Funk, Zombie, Basket Case |
-| Repertoire III (`songs-3`) | Livin' On A Prayer, Dani California, Mr. Brightside, Smells Like Teen Spirit, Californication, Fly Me to the Moon, Everlong, Hysteria |
+Each song is one section of a chapter in `patterns/index.json`: its four
+lessons, then its full score. A song closes the chapter that teaches its main
+skill; the rest are in the three Songbook chapters. The README's course table
+lists every chapter's songs, and `unit` in `tools/songs/<slug>.json` names the
+chapter.
 
 ### Ideas for the next batch
 

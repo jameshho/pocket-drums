@@ -1,0 +1,39 @@
+{
+  "grouping": [
+    2,
+    2,
+    3
+  ],
+  "format": 1,
+  "id": "first-seven",
+  "title": "First Seven",
+  "difficulty": 6,
+  "style": "Rock",
+  "description": "Your first odd meter. A bar of 7/8 has seven eighth notes, felt as three groups: 2+2+3. Say \"1 2, 1 2, 1 2 3\". The hi-hat plays all seven, the kick starts the first and third groups, and the snare starts the second and ends the bar. Bar 4 is a fill that follows the same groups.",
+  "focus": ["7/8 time", "Counting 2+2+3", "A backbeat in an odd meter"],
+  "tempo": {
+    "bpm": 120,
+    "unit": "q"
+  },
+  "timeSignature": "7/8",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s"],
+      "feet": ["4 k", "4 r", "4. k"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s"],
+      "feet": ["4 k", "4 r", "4. k"]
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s"],
+      "feet": ["4 k", "4 r", "4. k"]
+    },
+    {
+      "hands": ["8 s> R", "8 s L", "8 t1> R", "8 t1 L", "8 t3> R", "8 t3 L", "8 t3 R"],
+      "feet": ["4 k", "4 k", "4. k"],
+      "label": "Fill"
+    }
+  ]
+}

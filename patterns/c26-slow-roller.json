@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "id": "slow-roller",
+  "title": "Slow Roller",
+  "difficulty": 7,
+  "style": "Half-Time Shuffle",
+  "description": "The half-time shuffle, built in two steps. Bars 1 and 2 are the frame: shuffled hi-hats, one big backbeat on beat 3, and kicks on 1 and on the last triplet of 2 and 4. Bars 3 and 4 add a ghost note in the middle of the triplet on beats 2 and 4. Those ghosts are what makes this groove roll, and the next pattern puts one in every beat.",
+  "focus": ["Half-time shuffle", "Backbeat on 3", "First ghost notes inside a shuffle"],
+  "tempo": {
+    "bpm": 80,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 cr", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s>", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        }
+      ],
+      "feet": [
+        "4 k",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 r", "8 r", "8 k"]
+        },
+        "4 r",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 r", "8 r", "8 k"]
+        }
+      ],
+      "dynamic": "mf",
+      "label": "The frame"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s>", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        }
+      ],
+      "feet": [
+        "4 k",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 r", "8 r", "8 k"]
+        },
+        "4 r",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 r", "8 r", "8 k"]
+        }
+      ]
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 (s)", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s>", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 (s)", "8 hh@0.5"]
+        }
+      ],
+      "feet": [
+        "4 k",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 r", "8 r", "8 k"]
+        },
+        "4 r",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 r", "8 r", "8 k"]
+        }
+      ],
+      "label": "Add two ghosts"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 (s)", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s>", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 (s)", "8 hh@0.5"]
+        }
+      ],
+      "feet": [
+        "4 k",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 r", "8 r", "8 k"]
+        },
+        "4 r",
+        {
+          "tuplet": "3:2",
+          "notes": ["8 r", "8 r", "8 k"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,29 +1,29 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
     {
       "id": "foundations",
       "title": "Part 1 · Foundations",
       "level": "Beginner",
-      "intro": "Steady time, your first beats and fills, and the basic sounds of the hi-hat."
+      "intro": "Steady time, your first beats and fills, and the sounds of the hi-hat. You play your first three songs."
     },
     {
       "id": "building-blocks",
       "title": "Part 2 · Building Blocks",
-      "level": "Elementary",
-      "intro": "Sixteenth notes, the first rudiments, dynamics and the stops and transitions that songs are made of. It ends with four songs."
+      "level": "Beginner to Elementary",
+      "intro": "Sixteenth notes, the first rudiments, dynamics, and the stops and hits that songs are made of."
     },
     {
       "id": "styles-coordination",
       "title": "Part 3 · Styles & Coordination",
       "level": "Elementary to Intermediate",
-      "intro": "Grooves from other styles, triplet feels and four-limb independence, then six more songs."
+      "intro": "Grooves from other styles, triplet feels and four-limb independence."
     },
     {
       "id": "intermediate",
       "title": "Part 4 · Intermediate & Beyond",
       "level": "Intermediate to Expert",
-      "intro": "Ghost notes and funk, two harder songs, then odd meters, polyrhythm and long-form pieces."
+      "intro": "Ghost notes and funk, the hardest songs, then odd meters, polyrhythm and the final pieces."
     }
   ],
   "chapters": [
@@ -36,7 +36,15 @@
         "Counting"
       ],
       "intro": "Before any beat: a steady pulse, counted out loud, in quarter notes, rests and eighth notes.",
-      "objective": "Play quarter and eighth notes in time with a click while counting out loud, and put together a simple beat with three limbs.",
+      "brief": {
+        "goal": "Play quarter and eighth notes in time with a click while counting out loud, and build a simple beat with three limbs.",
+        "from": "Nothing. This is the start.",
+        "expect": "Snare-only exercises with the metronome, then a beat built one limb at a time.",
+        "watch": "Going quiet on the count as soon as the hands get busy.",
+        "ready": "You can keep Three Limbs going for a minute without losing the count.",
+        "next": "Chapter 2 turns that beat into real grooves."
+      },
+      "note": "Welcome. Before we play a single beat, we're going to get your sense of time working, because everything else is built on it. You'll start on the snare alone with the metronome on: quarter notes, rests, then eighth notes, all counted out loud. Counting out loud feels silly, and it's the habit that will help you most. By the end you'll put hi-hat, kick and snare together into your first beat. When you can keep that going for a minute, chapter 2 turns it into real grooves.",
       "concepts": [
         {
           "term": "Pulse",
@@ -55,11 +63,44 @@
           "text": "A rest is a beat you count but don't play. Silence takes up time just as a note does."
         }
       ],
-      "patterns": [
-        "c01-count-four.json",
-        "c02-rests-count-too.json",
-        "c03-one-and-two-and.json",
-        "c04-three-limbs.json"
+      "sections": [
+        {
+          "title": "Quarter notes and rests",
+          "brief": {
+            "goal": "Play one note per beat, and keep counting through beats you leave out.",
+            "watch": "Rushing through the rests.",
+            "ready": "The kick and the stick land as one sound, and the count never stops."
+          },
+          "note": "Start here, sticks in hand and the metronome on. You'll play one note on every beat and say \"1 2 3 4\" as you go, then leave some beats out and keep counting through the silence. The kick joins in partway. Listen for the kick and the stick landing as a single sound. If you hear two, slow down.",
+          "patterns": [
+            "c01-count-four.json",
+            "c02-rests-count-too.json"
+          ]
+        },
+        {
+          "title": "Eighth notes",
+          "brief": {
+            "goal": "Split the beat in two and count \"1 and 2 and\".",
+            "watch": "Speeding up when the notes get closer together.",
+            "ready": "You can move between quarters and eighths without the kick changing speed."
+          },
+          "note": "Now we split each beat in two. Say \"1 and 2 and\": your right hand plays the numbers and your left plays the \"ands\". The kick keeps marking the beat underneath, so you can hear two notes fitting into each one. Don't speed up when the notes get closer together. The beat hasn't changed, only how many notes fit inside it.",
+          "patterns": [
+            "c03-one-and-two-and.json"
+          ]
+        },
+        {
+          "title": "Your first beat",
+          "brief": {
+            "goal": "Put hi-hat, kick and snare together, one limb at a time.",
+            "watch": "Adding the next limb before the last one is comfortable.",
+            "ready": "You can loop the full beat for a minute."
+          },
+          "note": "Here's the moment you've been waiting for. You'll build a real drum beat one limb at a time: hi-hat first, then the kick on 1 and 3, then the snare on 2 and 4. Loop each bar until it's comfortable before moving to the next. It may take a few tries for your limbs to agree with each other. Everyone goes through that.",
+          "patterns": [
+            "c04-three-limbs.json"
+          ]
+        }
       ]
     },
     {
@@ -71,7 +112,15 @@
         "Coordination"
       ],
       "intro": "The eighth-note rock beat and the kick patterns that turn it into different grooves.",
-      "objective": "Hold an eighth-note hi-hat and a backbeat on 2 and 4 while the kick plays any pattern of eighth notes.",
+      "brief": {
+        "goal": "Hold an eighth-note hi-hat and a backbeat on 2 and 4 while the kick plays any pattern of eighth notes.",
+        "from": "Counting quarters and eighths, and a beat built one limb at a time.",
+        "expect": "One new kick at a time. The hands never change.",
+        "watch": "The right hand copying the foot.",
+        "ready": "Every groove loops at its written tempo with an even hi-hat.",
+        "next": "First fills, and your first full song at the end of chapter 3."
+      },
+      "note": "You can count, and you've put three limbs together. Now we turn that into real grooves. Your hands will play the same thing through most of the chapter: eighth notes on the hi-hat, snare on 2 and 4. The changes happen in your right foot, one kick at a time. Each new kick will feel clumsy for a few minutes, and that's normal. When they all loop comfortably you're ready for fills, and for your first full song at the end of the next chapter.",
       "concepts": [
         {
           "term": "Groove",
@@ -90,14 +139,58 @@
           "text": "The kick on every beat. Where it meets the snare, the two must land as one sound."
         }
       ],
-      "patterns": [
-        "01-first-light.json",
-        "b03-big-sky.json",
-        "b01-back-porch.json",
-        "b02-lean-forward.json",
-        "b11-heartland.json",
-        "b04-neon-floor.json",
-        "c05-kick-menu.json"
+      "sections": [
+        {
+          "title": "The eighth-note beat",
+          "brief": {
+            "goal": "Play eighth notes on the hi-hat with the kick on 1 and 3 and the snare on 2 and 4.",
+            "watch": "An uneven hi-hat, or a snare that is quieter than the hi-hat.",
+            "ready": "It loops at 80 BPM and the snare is the loudest thing you hear."
+          },
+          "note": "This is the beat behind thousands of songs. The hi-hat now plays eighth notes, so there are two hi-hats for every count, while the kick and snare stay where you learned them. A crash opens the phrase and the last bar adds a second kick. Keep the hi-hat even and let the snare on 2 and 4 be the loudest thing you play.",
+          "patterns": [
+            "01-first-light.json"
+          ]
+        },
+        {
+          "title": "Kick variations",
+          "brief": {
+            "goal": "Add a kick on the \"and\" of 3, then the \"and\" of 2, then two kicks in a row.",
+            "watch": "Speeding up when the kick gets busier.",
+            "ready": "You can play all three back to back without stopping."
+          },
+          "note": "You have the basic beat, so let's make it move. These three grooves each add or shift a single kick. The second one puts the kick right before the snare, and it will try to pull your hand along with it. Slow the tempo and listen to the hi-hat: if it stays even, you're doing it right. Aim to play all three back to back without stopping.",
+          "patterns": [
+            "b01-back-porch.json",
+            "b02-lean-forward.json",
+            "b11-heartland.json"
+          ]
+        },
+        {
+          "title": "A quarter-note hi-hat and four on the floor",
+          "brief": {
+            "goal": "Place kicks with no hi-hat note to line up with, and play the kick on every beat.",
+            "watch": "Kick and snare landing slightly apart on 2 and 4.",
+            "ready": "Kick and snare sound like one note where they meet."
+          },
+          "note": "Two changes of scenery. First the hi-hat drops back to quarter notes, which leaves some kicks with no hi-hat to lean on, so you place them by counting. Then the kick moves to every beat, the sound of dance music. On 2 and 4 the kick and snare should hit as one note. Listen for a flam, two notes slightly apart, and tighten it up.",
+          "patterns": [
+            "b03-big-sky.json",
+            "b04-neon-floor.json"
+          ]
+        },
+        {
+          "title": "Putting the kicks together",
+          "brief": {
+            "goal": "Change the kick pattern every bar without the hands changing.",
+            "watch": "Stopping between bars to think.",
+            "ready": "All four bars flow as one phrase."
+          },
+          "note": "Time to check what you've built. This pattern strings four kick patterns together, one per bar, with no stopping in between. Your hands should carry on as if nothing has changed. If one bar trips you up, loop it on its own, then put it back in the line. Once this flows, you're ready to leave the groove for the first time and play a fill.",
+          "patterns": [
+            "c05-kick-menu.json"
+          ]
+        }
       ]
     },
     {
@@ -108,8 +201,16 @@
         "Fills",
         "Phrasing"
       ],
-      "intro": "Leaving the groove for a beat or a bar, moving around the toms, and coming back in on time.",
-      "objective": "Play three bars of groove and a one-bar fill in quarter or eighth notes, and land on the crash on beat 1 without the tempo changing.",
+      "intro": "Leaving the groove for a beat or a bar, moving around the toms, and coming back in on time. Ends with your first song, Circles.",
+      "brief": {
+        "goal": "Play three bars of groove and a one-bar fill in quarter or eighth notes, and land on the crash on beat 1 without the tempo changing.",
+        "from": "Steady eighth-note grooves with different kick patterns.",
+        "expect": "Fills in quarter notes, then eighths, then the ride cymbal and a verse that becomes a chorus, then Circles.",
+        "watch": "Speeding up during the fill and coming back in late.",
+        "ready": "You can play Circles with the recording at 75% speed.",
+        "next": "Chapter 4 changes the sound and feel of the groove with the hi-hat."
+      },
+      "note": "Your grooves are steady, so now you get to break away from them. A fill is a short phrase around the drums that leads into the next part of the song. We'll start with one note per beat, move to eighth notes, then try the ride cymbal and a verse that turns into a chorus. Almost everyone speeds up during fills at first, so keep counting. The chapter ends with your first complete song, Circles.",
       "concepts": [
         {
           "term": "Fill",
@@ -128,12 +229,64 @@
           "text": "The big cymbal on your right. It plays the same job as the hi-hat with a more open sound, often in a chorus."
         }
       ],
-      "patterns": [
-        "b05-quarter-steps.json",
-        "c06-short-fills.json",
-        "b09-downstairs.json",
-        "02-open-road.json",
-        "b13-chorus-lights.json"
+      "sections": [
+        {
+          "title": "A fill in quarter notes",
+          "brief": {
+            "goal": "Play a one-bar fill with one note per beat and land on the crash.",
+            "watch": "Losing the count when the hands leave the hi-hat.",
+            "ready": "The crash lands exactly on beat 1 every time round."
+          },
+          "note": "Your first fill is as simple as they come: one note on each beat, moving from the snare down through the toms. The pattern is three bars of groove, then the fill, then a crash on beat 1 as the loop starts again. That crash is the landing. Count the fill exactly as you count the groove, and get your hand back to the hi-hat straight after the crash.",
+          "patterns": [
+            "b05-quarter-steps.json"
+          ]
+        },
+        {
+          "title": "Eighth-note fills",
+          "brief": {
+            "goal": "Play eighth-note fills of a full bar, two beats and one beat, and a fill that grows louder.",
+            "watch": "Uneven hands, and a kick that stops when the fill starts.",
+            "ready": "Each fill ends on the crash without a gap or a rush."
+          },
+          "note": "Now the fills move twice as fast. You'll walk down the kit two notes per drum, try shorter fills that take only one or two beats, and finish with a build that starts quiet and grows into the crash. Use alternating hands, right then left. The kick keeps going under some of these, which will feel odd at first. Short fills are the ones you'll use most in real songs.",
+          "patterns": [
+            "b09-downstairs.json",
+            "c06-short-fills.json",
+            "s01-build-up.json"
+          ]
+        },
+        {
+          "title": "The ride and a change of section",
+          "brief": {
+            "goal": "Keep time on the ride cymbal, and use a fill to move from a verse to a chorus.",
+            "watch": "The tempo jumping when the chorus gets louder.",
+            "ready": "The eight bars sound like one piece of music, not two grooves."
+          },
+          "note": "Fills exist to connect parts of a song, so let's connect some. First your right hand moves to the ride cymbal, which does the hi-hat's job with a bigger, more open sound. Then you'll play eight bars that go from a hi-hat verse, through a fill, into a louder chorus. The challenge is keeping the tempo the same when the energy lifts.",
+          "patterns": [
+            "02-open-road.json",
+            "b13-chorus-lights.json"
+          ]
+        },
+        {
+          "song": "Circles",
+          "title": "Circles",
+          "brief": {
+            "why": "Your first whole song: the eighth-note groove from Part 1 with short three-note fills that land on a crash, exactly what this chapter taught.",
+            "how": "Play the four short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "The bridge, where the drums drop out and you come back with three snares from the 'and' of 3.",
+            "ready": "You get from the intro to the last crash with the recording at 75% without losing your place."
+          },
+          "note": "Here is your first complete song. Circles is built from the groove you already own, plus a three-note fill at the end of each phrase that lands on a crash. Start with the four short lessons, then open the full score and use Play with song at 75%. The bridge is the place people get lost, because the drums drop out. Keep counting through it and you'll be fine.",
+          "patterns": [
+            "s37a-circles-verses.json",
+            "s37b-circles-groove.json",
+            "s37c-circles-chorus-fills.json",
+            "s37d-circles-bridge.json",
+            "s37e-circles-full.json"
+          ]
+        }
       ]
     },
     {
@@ -145,8 +298,16 @@
         "Feel",
         "Syncopation"
       ],
-      "intro": "Open hi-hats, half time, a snare on every beat and the first off-beat snares.",
-      "objective": "Open and close the hi-hat in time, and change the feel of a groove by moving the snare.",
+      "intro": "Open hi-hats, half time, a snare on every beat and the first off-beat snares. Ends with Yellow and Levitating.",
+      "brief": {
+        "goal": "Open and close the hi-hat in time, and change the feel of a groove by moving the snare.",
+        "from": "Grooves, fills and a first full song.",
+        "expect": "The left foot opening the hi-hat, half time, and snare notes off the beat, then two songs.",
+        "watch": "Open hi-hats that ring too long, and extra snares as loud as the backbeat.",
+        "ready": "You can play Yellow and Levitating with the recordings at 75% speed.",
+        "next": "Part 2 starts with sixteenth notes."
+      },
+      "note": "You can play a groove, add a fill and get through a song. This chapter is about making the same beat feel different. You'll open the hi-hat with your left foot for that \"tss\" sound, drop into half time so the groove feels twice as heavy, and place snare notes off the beat. Your left foot is new to all this, so give it time. Two songs close the chapter, Yellow and Levitating, and that completes Part 1.",
       "concepts": [
         {
           "term": "Open hi-hat",
@@ -165,13 +326,83 @@
           "text": "The same notes can sound stiff or relaxed. Softer off-beat hi-hats and an even backbeat make a groove feel good."
         }
       ],
-      "patterns": [
-        "b07-breathing-room.json",
-        "b10-saturday-night.json",
-        "b06-half-moon.json",
-        "b08-motor-city.json",
-        "b12-back-alley.json",
-        "03-downtown.json"
+      "sections": [
+        {
+          "title": "Open hi-hat",
+          "brief": {
+            "goal": "Open the hi-hat on an \"and\" and close it cleanly on the next beat.",
+            "watch": "A washy sound from closing late.",
+            "ready": "Every open note is a short \"tss\" that stops on the beat."
+          },
+          "note": "Your left foot gets a job. Lift it slightly as you hit the hi-hat and the cymbals ring; press down and they close. You'll open on the \"and\" of 4 and close on beat 1, then open on every \"and\" for a disco groove. Aim for a short, clean \"tss\" that stops exactly on the next note. If it sounds washy, close a little sooner.",
+          "patterns": [
+            "b07-breathing-room.json",
+            "b10-saturday-night.json"
+          ]
+        },
+        {
+          "title": "Half time",
+          "brief": {
+            "goal": "Move the backbeat to beat 3 and keep the tempo.",
+            "watch": "Rushing because of the extra space.",
+            "ready": "Beat 3 lands heavily and the eighth notes stay even."
+          },
+          "note": "Here's a neat trick. Move the snare from 2 and 4 to beat 3 and the groove suddenly feels half as fast and twice as heavy, even though the tempo hasn't moved. Keep counting eighth notes so the space doesn't tempt you to rush. Let beat 3 land with real weight.",
+          "patterns": [
+            "b06-half-moon.json"
+          ]
+        },
+        {
+          "title": "Moving the snare",
+          "brief": {
+            "goal": "Play snare notes away from 2 and 4, softer than the backbeat.",
+            "watch": "Every snare note coming out at the same volume.",
+            "ready": "The backbeat still stands out clearly from the extra notes."
+          },
+          "note": "The snare doesn't have to stay on 2 and 4. First you'll play it on every beat, soul style, with 2 and 4 still the loudest. Then you'll add an extra snare on the \"and\" of 4, played softer, like an answer to the backbeat. The last groove combines an off-beat kick with an open hi-hat. Getting loud and soft notes out of the same hand is the real skill here.",
+          "patterns": [
+            "b08-motor-city.json",
+            "b12-back-alley.json",
+            "03-downtown.json"
+          ]
+        },
+        {
+          "song": "Yellow",
+          "title": "Yellow",
+          "brief": {
+            "why": "It uses the chapter's open and closed hi-hat throughout: a loose open intro, a closed verse with the hi-hat opening on the 'and' of 4, and off-beat kicks.",
+            "how": "Work through the four short lessons, then play the full score with Play with song at 75%.",
+            "watch": "The chorus ending: one crash and kick on beat 1, then silence while you keep counting.",
+            "ready": "You can switch between the loose intro sound and the tight verse sound with the recording at 75%."
+          },
+          "note": "Yellow is a slow song that depends on how your hi-hat sounds. The intro is loose and open, the verse is tight and closed with one open note on the \"and\" of 4, and the chorus moves to the crash. Take the four lessons first, then the full score at 75%. Each chorus ends with a sudden stop, so count through the silence and wait for the next section.",
+          "patterns": [
+            "s25a-yellow-intro.json",
+            "s25b-yellow-verse.json",
+            "s25c-yellow-chorus.json",
+            "s25d-yellow-fills.json",
+            "s25e-yellow-full.json"
+          ]
+        },
+        {
+          "song": "Levitating",
+          "title": "Levitating",
+          "brief": {
+            "why": "It finishes Part 1 with the chapter's other two ideas: an extra snare off the beat on the 'and' of 3, and a half-time section, with the fills and ride from earlier chapters.",
+            "how": "Take the five short lessons one at a time, then the full score with Play with song at 75%.",
+            "watch": "The places where the drums stop for whole bars, and the pickup that brings you back in.",
+            "ready": "You play the half-time pre-chorus and come back in after every rest with the recording at 75%."
+          },
+          "note": "Levitating pulls together everything from Part 1. The groove has an extra snare on the \"and\" of 3, there are builds on the snare and floor tom, a ride section, and a pre-chorus in half time. Do the five short lessons first, then the full score at 75%. The drums drop out several times, and coming back in on time is the real test. Keep counting through every rest.",
+          "patterns": [
+            "s02-levitating-build-up.json",
+            "s02b-levitating-rest-and-pickup.json",
+            "s02c-levitating-ride-walk-down.json",
+            "s02d-levitating-bridge-build.json",
+            "s02e-levitating-half-time.json",
+            "s02f-levitating-full.json"
+          ]
+        }
       ]
     },
     {
@@ -183,8 +414,16 @@
         "Fills",
         "Grooves"
       ],
-      "intro": "Four notes to a beat: counting them, playing them on the hi-hat with one hand and two, and using them in fills and kick patterns.",
-      "objective": "Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.",
+      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky.",
+      "brief": {
+        "goal": "Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.",
+        "from": "Eighth-note grooves and fills, open hi-hats, three songs.",
+        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky.",
+        "watch": "Playing faster than you can play evenly.",
+        "ready": "Encore runs top to bottom without the tempo wobbling.",
+        "next": "Chapter 6 trains your hands with rudiments."
+      },
+      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, and then Get Lucky.",
       "concepts": [
         {
           "term": "Sixteenth notes",
@@ -203,16 +442,91 @@
           "text": "A kick between two hi-hat notes. It is the first time a foot plays on its own, with no hand to line up with."
         }
       ],
-      "patterns": [
-        "c07-gear-shift.json",
-        "b14-sixteen-slow.json",
-        "b15-city-lights.json",
-        "b16-two-hands.json",
-        "s04-pickup.json",
-        "b18-round-trip.json",
-        "s06-power-ballad.json",
-        "c08-in-between.json",
-        "05-sixteen-streets.json"
+      "sections": [
+        {
+          "title": "Counting sixteenths",
+          "brief": {
+            "goal": "Move between quarters, eighths and sixteenths over a steady kick.",
+            "watch": "The kick speeding up with the hands.",
+            "ready": "The last bar, which changes on every beat, feels easy."
+          },
+          "note": "One exercise, and it's an important one. You'll play quarter notes, then eighths, then sixteenths, all over the same steady kick. Say \"1 e and a\" for the sixteenths. The kick is your anchor: it must not speed up when your hands do. The last bar changes gear on every beat, which is exactly what fills ask of you.",
+          "patterns": [
+            "c07-gear-shift.json"
+          ]
+        },
+        {
+          "title": "Sixteenth hi-hats",
+          "brief": {
+            "goal": "Play sixteenths on the hi-hat with one hand, then with alternating hands.",
+            "watch": "A stiff wrist, and every hi-hat note at the same volume.",
+            "ready": "The hi-hat sounds smooth, with the beats slightly stronger than the notes between."
+          },
+          "note": "Sixteenths on the hi-hat give a groove a smoother, busier feel. At slow tempos one hand plays them all, so keep that wrist loose and make the notes on the beat a little stronger than the ones between. Then both hands share the work, alternating on the hi-hat, with the right hand dropping to the snare on 2 and 4. That move will feel strange for a day or two.",
+          "patterns": [
+            "b14-sixteen-slow.json",
+            "b15-city-lights.json",
+            "b16-two-hands.json"
+          ]
+        },
+        {
+          "title": "Sixteenth fills",
+          "brief": {
+            "goal": "Play one-beat and two-beat sixteenth fills and land on the crash.",
+            "watch": "Fills that speed up, and a kick that drops out.",
+            "ready": "Each fill sounds as even as the groove around it."
+          },
+          "note": "Sixteenth-note fills are the ones you hear in almost every song. You'll learn a short pickup that mixes an eighth with two sixteenths, then one-beat and two-beat fills around the toms, then a slow ballad where the sixteenths have nowhere to hide. Keep the kick on the beat while your hands travel, and always land on the crash.",
+          "patterns": [
+            "s04-pickup.json",
+            "b18-round-trip.json",
+            "s06-power-ballad.json"
+          ]
+        },
+        {
+          "title": "Kicks between the hats",
+          "brief": {
+            "goal": "Place a kick on the \"a\", between two hi-hat notes.",
+            "watch": "The hi-hat hand following the foot.",
+            "ready": "The hi-hat stays even while the kick lands in the gap."
+          },
+          "note": "Until now every kick has lined up with a hi-hat note. Here it lands in the gap between two, on the \"a\", with no hand to hold on to. Your hi-hat hand will want to follow the foot; don't let it. Count \"1 e and a\" out loud and go slowly. This is one of the bigger coordination steps in the course, so expect it to take a few sessions.",
+          "patterns": [
+            "c08-in-between.json",
+            "05-sixteen-streets.json"
+          ]
+        },
+        {
+          "title": "Putting it together",
+          "brief": {
+            "goal": "Play an eight-bar section with a verse, a chorus and two fills.",
+            "watch": "The tempo changing between sections.",
+            "ready": "You can play it three times in a row without stopping."
+          },
+          "note": "Let's use everything so far. Encore is an eight-bar song section: a hi-hat verse with one open hi-hat, a fill into a ride chorus, and a sixteenth-note fill back to the top. Nothing in it is new. The job is to move between the parts without the tempo wobbling. Play it through a few times, then go and enjoy Get Lucky.",
+          "patterns": [
+            "b20-encore.json"
+          ]
+        },
+        {
+          "song": "Get Lucky",
+          "title": "Get Lucky",
+          "brief": {
+            "why": "Its fills are short pickups that mix eighths and sixteenths on the snare and toms, so it puts the chapter's counting to use inside steady eight-bar phrases.",
+            "how": "Learn the five short lessons, one pickup at a time, then play the full score with Play with song at 75%.",
+            "watch": "Each phrase ends with a slightly different pickup, and the breakdown leaves you with only the hi-hat on 2 and 4.",
+            "ready": "You play the right pickup at the end of each phrase with the recording at 75%, and the groove stays relaxed."
+          },
+          "note": "Get Lucky is one steady groove for four minutes, and the interest is in the pickups. Each eight-bar phrase ends with a small fill that uses the sixteenth notes you've just learned, and no two sections use quite the same one. Learn them in the five short lessons, then try the full score at 75%. Count the phrases as you play so every pickup arrives in the right bar.",
+          "patterns": [
+            "s05-get-lucky-pickup.json",
+            "s05b-get-lucky-ride-intro.json",
+            "s05c-get-lucky-verse-run.json",
+            "s05d-get-lucky-tom-pickups.json",
+            "s05e-get-lucky-breakdown.json",
+            "s05f-get-lucky-full.json"
+          ]
+        }
       ]
     },
     {
@@ -223,8 +537,16 @@
         "Rudiments",
         "Technique"
       ],
-      "intro": "Singles, doubles, the paradiddle, flams and drags, on the snare first and then around the kit.",
-      "objective": "Play the single stroke roll, double stroke roll and single paradiddle evenly in eighths and sixteenths, play a clean flam and drag, and use each one as a fill.",
+      "intro": "Singles, doubles, the paradiddle, flams and drags, on the snare first and then around the kit. Ends with 红色高跟鞋.",
+      "brief": {
+        "goal": "Play the single stroke roll, double stroke roll and single paradiddle evenly in eighths and sixteenths, play a clean flam and drag, and use each as a fill.",
+        "from": "Sixteenth notes in grooves and fills.",
+        "expect": "Five rudiments, each on the snare and then on the kit, then a song with flam and drag fills.",
+        "watch": "One hand louder than the other, and going for speed too soon.",
+        "ready": "Each rudiment sounds even at its written tempo, starting with either hand.",
+        "next": "Chapter 7 adds volume: dynamics and accents."
+      },
+      "note": "Time to work on your hands. Rudiments are short sticking patterns, and nearly every fill you'll ever play is made from them. You'll learn five: singles, doubles, the paradiddle, the flam and the drag. Each starts on the snare and then moves around the kit, because a rudiment is only useful once it turns into music. Turn on Sticking in the settings so you can see which hand plays what. Go slowly and aim for both hands to sound the same.",
       "concepts": [
         {
           "term": "Rudiments",
@@ -243,12 +565,74 @@
           "text": "A rudiment is only useful once it leaves the snare. Move the accents or one hand to the toms and it becomes a fill."
         }
       ],
-      "patterns": [
-        "c09-singles.json",
-        "c10-doubles.json",
-        "c11-paradiddle.json",
-        "c12-flams-and-drags.json",
-        "c13-rudiment-fills.json"
+      "sections": [
+        {
+          "title": "Singles and doubles",
+          "brief": {
+            "goal": "Play alternating strokes and two-per-hand strokes evenly, leading with either hand.",
+            "watch": "A weak second note in each double.",
+            "ready": "You cannot hear which hand is playing."
+          },
+          "note": "Two stickings to start. Singles alternate, right left right left, and you already use them in every fill. Doubles give each hand two notes, right right left left, and the second note of each pair likes to come out weaker. Lift it up to match the first. You'll also start a pattern with your left hand, which will feel backwards. That's the point: it evens your hands out.",
+          "patterns": [
+            "c09-singles.json",
+            "c10-doubles.json"
+          ]
+        },
+        {
+          "title": "The paradiddle",
+          "brief": {
+            "goal": "Play R L R R, L R L L with an accent on the first note of each group.",
+            "watch": "All four notes at the same volume.",
+            "ready": "The accents swap hands smoothly and the other notes stay low."
+          },
+          "note": "The paradiddle mixes the two: right left right right, left right left left. Say \"pa-ra-did-dle\" as you play. Because of the double, the leading hand swaps every beat. Accent the first note of each group and keep the rest low. In the last bar the accents move to the toms and it starts to sound like music.",
+          "patterns": [
+            "c11-paradiddle.json"
+          ]
+        },
+        {
+          "title": "Flams and drags",
+          "brief": {
+            "goal": "Play a flam and a drag with quiet grace notes.",
+            "watch": "Flams that sound like two separate hits.",
+            "ready": "Each flam is one thick note, with either hand leading."
+          },
+          "note": "These two add grace notes, tiny quiet notes just before the main one. For a flam, start with one stick low and one high and drop them together; you should hear \"f-lam\", a single thick note. A drag has two quick grace notes instead of one. If your flams sound like two separate hits, the low stick is too high.",
+          "patterns": [
+            "c12-flams-and-drags.json"
+          ]
+        },
+        {
+          "title": "Rudiments as fills",
+          "brief": {
+            "goal": "Turn each rudiment into a one-bar fill between bars of groove.",
+            "watch": "Losing the count inside the fill.",
+            "ready": "All four fills land on the crash."
+          },
+          "note": "Here's the payoff. Each rudiment turns into a one-bar fill: singles down the toms, doubles with the right hand on the toms, a paradiddle with tom accents, and flams. Between fills you play a bar of groove. Count through each fill and land on the crash. After this, the flam and drag fills in 红色高跟鞋 will look familiar.",
+          "patterns": [
+            "c13-rudiment-fills.json"
+          ]
+        },
+        {
+          "song": "红色高跟鞋",
+          "title": "红色高跟鞋",
+          "brief": {
+            "why": "It puts the chapter's flam and drag into a real fill, and its snare notes on the 'a' of 2 and sixteenth-note hi-hat need the even hands that rudiments build.",
+            "how": "Go through the four short lessons, then play the full score with Play with song at 50% before trying 75%.",
+            "watch": "The fill out of the first chorus: a sixteenth-note tom run, a flam on 3 and a drag on 4.",
+            "ready": "The flam and drag fill comes out clean and you land on the next verse with the recording at 75%."
+          },
+          "note": "红色高跟鞋 is where your rudiments turn into music. The groove moves the snare around, including a quiet note on the \"a\" of 2, and the fill after the first chorus uses a flam and a drag together. Work through the four short lessons, then start the full score at 50%, because that fill needs time. The last chorus switches to sixteenth-note hi-hats, so save some energy for it.",
+          "patterns": [
+            "s26a-hong-se-gao-gen-xie-verse.json",
+            "s26b-hong-se-gao-gen-xie-pre-chorus.json",
+            "s26c-hong-se-gao-gen-xie-last-chorus.json",
+            "s26d-hong-se-gao-gen-xie-fills.json",
+            "s26e-hong-se-gao-gen-xie-full.json"
+          ]
+        }
       ]
     },
     {
@@ -260,8 +644,16 @@
         "Accents",
         "Control"
       ],
-      "intro": "Playing quietly and loudly on purpose, growing through a bar, and making single notes stand out.",
-      "objective": "Play a groove at two clearly different volumes without changing tempo, shape a crescendo, and play accents and quiet taps in the same stream of notes.",
+      "intro": "Playing quietly and loudly on purpose, and making single notes stand out. Ends with 海闊天空 and Zombie.",
+      "brief": {
+        "goal": "Play a groove at two clearly different volumes without changing tempo, and play accents and quiet taps in the same stream of notes.",
+        "from": "Rudiments and sixteenth-note fills.",
+        "expect": "One groove at several volumes, accents that move around, the train beat, then two songs.",
+        "watch": "Speeding up when you get louder.",
+        "ready": "Someone listening can clearly hear your quiet and your loud.",
+        "next": "Chapter 8 covers stops, hits and pushes."
+      },
+      "note": "Good drummers don't only play the right notes; they play them at the right volume. In this chapter you'll play the same groove quietly and loudly, and make single notes jump out of a stream of quiet ones. The secret is stick height: low sticks for quiet, high sticks for loud. Watch your tempo, because most people speed up as they get louder. Two songs finish the chapter, 海闊天空 and Zombie, and both grow from a restrained verse into a big chorus.",
       "concepts": [
         {
           "term": "Dynamics",
@@ -280,25 +672,101 @@
           "text": "Most players speed up when they get louder and slow down when they get quieter. Practise both with the metronome on."
         }
       ],
-      "patterns": [
-        "c14-loud-and-soft.json",
-        "s01-build-up.json",
-        "c15-moving-accents.json",
-        "c16-sixteenth-accents.json",
-        "s09-train-beat.json"
+      "sections": [
+        {
+          "title": "Loud and soft",
+          "brief": {
+            "goal": "Play one groove quietly, loudly, and growing between the two.",
+            "watch": "The tempo creeping up with the volume.",
+            "ready": "The quiet bar and the loud bar sound clearly different at the same tempo."
+          },
+          "note": "One groove, four volumes. You'll play it quietly, let it grow through a bar, play it loud, then bring it back down. Keep the sticks close to the drums for the quiet bars; it takes more control than playing loud. Leave the metronome on and check that your tempo doesn't creep up with the volume.",
+          "patterns": [
+            "c14-loud-and-soft.json"
+          ]
+        },
+        {
+          "title": "Accents and taps",
+          "brief": {
+            "goal": "Play accents on any note of an alternating pattern while the other notes stay quiet.",
+            "watch": "Taps that are too loud, so the accents disappear.",
+            "ready": "Left-hand accents are as strong as right-hand ones."
+          },
+          "note": "An accent is one loud note among quiet ones, which we call taps. Your hands keep alternating while the accent moves around: on the beat, off the beat, then every third note. Keep the taps really low, about an inch off the head, so the accents have something to stand out from. When the accent falls on your left hand it will feel weak at first. Give it time.",
+          "patterns": [
+            "c15-moving-accents.json",
+            "c16-sixteenth-accents.json"
+          ]
+        },
+        {
+          "title": "The train beat",
+          "brief": {
+            "goal": "Use accents and taps as a groove.",
+            "watch": "Sixteenths that get louder between the accents.",
+            "ready": "It sounds like a train: a soft, steady roll with a clear 2 and 4."
+          },
+          "note": "Now accents become a groove. The train beat is a stream of quiet sixteenths on the snare with accents on 2 and 4, over a kick on 1 and 3. It's the sound of country and rockabilly. Everything you practised in the last section is here: low taps, high accents, steady hands.",
+          "patterns": [
+            "s09-train-beat.json"
+          ]
+        },
+        {
+          "song": "海闊天空",
+          "title": "海闊天空",
+          "brief": {
+            "why": "The song grows from a soft half-time cross-stick verse to a full chorus on sixteenth-note hi-hats, so it uses the chapter's control of loud and soft and fills that get louder.",
+            "how": "Do the four short lessons, then play the full score with Play with song at 75%.",
+            "watch": "The last chorus, with a different fill every four bars including sixteenth-note triplets.",
+            "ready": "The verse sounds clearly gentler than the chorus and you keep the tempo with the recording at 75%."
+          },
+          "note": "海闊天空 is a slow song that keeps building. The verse is a light cross-stick in half time, the pre-chorus adds kick and snare, and the chorus opens up on sixteenth-note hi-hats. Make each step sound bigger, without speeding up. Learn the four short lessons, then play the full score at 75%. The last chorus has a new fill every four bars, so give that lesson extra time.",
+          "patterns": [
+            "s22a-hai-kuo-tian-kong-verse.json",
+            "s22b-hai-kuo-tian-kong-build.json",
+            "s22c-hai-kuo-tian-kong-chorus.json",
+            "s22d-hai-kuo-tian-kong-fills.json",
+            "s22e-hai-kuo-tian-kong-full.json"
+          ]
+        },
+        {
+          "song": "Zombie",
+          "title": "Zombie",
+          "brief": {
+            "why": "It's the chapter's loud and soft in one song: a light cross-stick verse on sixteenth hi-hats against a heavy open hi-hat chorus, plus a bridge built on hi-hat accents.",
+            "how": "Learn the four short lessons, then play the full score with Play with song at 50% and move to 75%.",
+            "watch": "The crash and snare on the 'and' of 4 that pushes into the next bar, and the busy kick underneath.",
+            "ready": "Your verse is clearly quieter than your chorus and the crash pushes land with the recording at 75%."
+          },
+          "note": "Zombie is all about contrast. The verse is light, with sixteenth-note hi-hats and a cross-stick, and the chorus is heavy, with open hi-hats and crashes that push in on the \"and\" of 4. The kick is busier than anything so far, so start the full score at 50% after the four short lessons. It's a long song. Play the verses softly and you'll have energy left for the last chorus.",
+          "patterns": [
+            "s27a-zombie-intro.json",
+            "s27b-zombie-verse.json",
+            "s27c-zombie-riff.json",
+            "s27d-zombie-last-chorus.json",
+            "s27e-zombie-full.json"
+          ]
+        }
       ]
     },
     {
       "id": "song-form",
       "part": "building-blocks",
-      "title": "Stops, Hits & Song Form",
+      "title": "Stops, Hits & Pushes",
       "skills": [
         "Song form",
         "Reading",
         "Timing"
       ],
-      "intro": "What songs ask for besides a groove: silence, hits with the band, crashes that come early and changes between sections.",
-      "objective": "Count through a bar of silence and come back in on time, play written hits and pushes, and play an eight-bar section that changes from verse to chorus.",
+      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller and Don't Stop Believin'.",
+      "brief": {
+        "goal": "Count through a silence and come back in on time, and play written hits, stabs and pushes.",
+        "from": "Dynamics and accents, and five songs.",
+        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then three songs that use them.",
+        "watch": "Coming back in early after a stop, and restarting the count on a pushed crash.",
+        "ready": "You come back in on time after a stop, every time.",
+        "next": "Songbook I: two songs to finish Part 2."
+      },
+      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come three songs that are full of them: Dance Monkey, Thriller and Don't Stop Believin'.",
       "concepts": [
         {
           "term": "Stops",
@@ -321,23 +789,108 @@
           "text": "Songs are built from sections: intro, verse, chorus, bridge. The drummer marks each change with a fill, a crash, or a change of cymbal or volume."
         }
       ],
-      "patterns": [
-        "s10-count-the-silence.json",
-        "s07-stop-hits.json",
-        "s14-stabs-and-flams.json",
-        "s19-push-and-pull.json",
-        "b20-encore.json"
+      "sections": [
+        {
+          "title": "Hits and stops",
+          "brief": {
+            "goal": "Play crash hits with the band, and count through six beats of silence.",
+            "watch": "Coming in early after the silence.",
+            "ready": "You re-enter exactly on beat 4 of the next bar without looking at the score."
+          },
+          "note": "First, hits: crashes the whole band plays together, in place of the groove. Let them ring. Then a stop, where you play one crash and count six beats of silence before coming back in with two snare notes. You'll also meet the cross-stick, the quiet click you get by laying the stick across the snare. Keep counting through the gap at the same speed. The urge to come in early is strong.",
+          "patterns": [
+            "s07-stop-hits.json",
+            "s10-count-the-silence.json"
+          ]
+        },
+        {
+          "title": "Stabs and pushes",
+          "brief": {
+            "goal": "Play short, stopped crashes, and a crash that comes an eighth note early.",
+            "watch": "Losing the count after a push.",
+            "ready": "The groove after each push starts in the right place."
+          },
+          "note": "Two sharper tools. A stab is a short hit: crash and kick together, with the cymbal grabbed by hand so it stops dead. A push is a crash that arrives an eighth note early, on the \"and\" of 4, and rings across the next beat 1. Both can make you lose the count, so keep it going in your head and don't restart it on the crash.",
+          "patterns": [
+            "s14-stabs-and-flams.json",
+            "s19-push-and-pull.json"
+          ]
+        },
+        {
+          "song": "Dance Monkey",
+          "title": "Dance Monkey",
+          "brief": {
+            "why": "It's full of the chapter's stops: a crash on beat 1 and silence in the verse, and a whole silent bar before each chorus.",
+            "how": "Take the five short lessons first, then play the full score with Play with song at 75%.",
+            "watch": "The silent bar before each chorus, where it's easy to come back in early.",
+            "ready": "You come in on the crash after every stop and silent bar with the recording at 75%."
+          },
+          "note": "Dance Monkey is the first of three songs built around stops. The verse is sparse, with a crash on beat 1 and then nothing, and every pre-chorus ends with a full bar of silence before the chorus. The grooves are simple, so the five short lessons are mostly about counting. Then play the full score at 75%. Count the silent bars out loud until coming back in feels safe.",
+          "patterns": [
+            "s11-dance-monkey-stops.json",
+            "s11b-dance-monkey-verses.json",
+            "s11c-dance-monkey-into-chorus.json",
+            "s11d-dance-monkey-chorus-fills.json",
+            "s11e-dance-monkey-last-chorus.json",
+            "s11f-dance-monkey-full.json"
+          ]
+        },
+        {
+          "song": "Thriller",
+          "title": "Thriller",
+          "brief": {
+            "why": "Uses the chapter's band hits, crash stabs and a stop, set around a groove you already know.",
+            "how": "The five short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The coda, bars 107 to 109: hits with a silent beat 3, a tom fill with no kick, then the build.",
+            "ready": "You land every chorus crash on beat 1 and get through the coda without losing the count."
+          },
+          "note": "Thriller puts this chapter to work. The groove is the plain eighth-note beat, so your attention can go to the crash stabs in the intro, the build fill before each chorus and the chorus hits. Do the five short lessons first, then play the full score with Play with song at 75%. The coda is the hard part: three different bars in a row. Keep counting through it.",
+          "patterns": [
+            "s08-thriller-chorus-hits.json",
+            "s08b-thriller-intro.json",
+            "s08c-thriller-fills.json",
+            "s08d-thriller-bridge.json",
+            "s08e-thriller-coda.json",
+            "s08f-thriller-full.json"
+          ]
+        },
+        {
+          "song": "Don't Stop Believin'",
+          "title": "Don't Stop Believin'",
+          "brief": {
+            "why": "Each pre-chorus ends in two bars of crash hits and counted rests, the main skill of this chapter.",
+            "how": "The four short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "Keeping the hi-hat hand steady while the other hand moves between snare, toms and ride bell.",
+            "ready": "You come back in on beat 1 after both sets of crash hits, and the hi-hat never stumbles."
+          },
+          "note": "Don't Stop Believin' ends each pre-chorus with two bars of crash hits and counted rests, just what this chapter has trained. The rest asks for something else: one hand stays on the hi-hat while the other plays snare, toms and later the ride bell. That split takes a while to settle. Take the four lessons in order, then the full score with Play with song at 75%.",
+          "patterns": [
+            "s31a-dont-stop-believin-groove.json",
+            "s31b-dont-stop-believin-hits.json",
+            "s31c-dont-stop-believin-bell-groove.json",
+            "s31d-dont-stop-believin-chorus.json",
+            "s31e-dont-stop-believin-full.json"
+          ]
+        }
       ]
     },
     {
-      "id": "songs-1",
+      "id": "songbook-1",
       "part": "building-blocks",
-      "title": "Repertoire I · First Songs",
+      "title": "Songbook I",
       "skills": [
         "Songs"
       ],
-      "intro": "Five songs that use Parts 1 and 2: Levitating, Yellow, Get Lucky, Thriller and Circles. Each has short lessons on its hardest parts, then a full score to play with the recording.",
-      "objective": "Play a whole song from the first bar to the last with the recording, following the form and keeping your place.",
+      "intro": "Two songs to finish Part 2: Boulevard of Broken Dreams and Eye of the Tiger.",
+      "brief": {
+        "goal": "Play two full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.",
+        "from": "All of Parts 1 and 2.",
+        "expect": "Nothing new to learn; longer songs with more sections.",
+        "watch": "Skipping the short lessons and going straight to the full score.",
+        "ready": "You can play both with the recordings at full speed.",
+        "next": "Part 3: other styles, triplets and independence."
+      },
+      "note": "You've finished Part 2, and that deserves some music. These two songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.",
       "concepts": [
         {
           "term": "Learn the hard bars first",
@@ -352,35 +905,44 @@
           "text": "When you make a mistake in a song, don't stop. Keep counting and come back in on the next beat 1. Recovering is a skill of its own."
         }
       ],
-      "patterns": [
-        "s02-levitating-build-up.json",
-        "s02b-levitating-rest-and-pickup.json",
-        "s02c-levitating-ride-walk-down.json",
-        "s02d-levitating-bridge-build.json",
-        "s02e-levitating-half-time.json",
-        "s02f-levitating-full.json",
-        "s25a-yellow-intro.json",
-        "s25b-yellow-verse.json",
-        "s25c-yellow-chorus.json",
-        "s25d-yellow-fills.json",
-        "s25e-yellow-full.json",
-        "s05-get-lucky-pickup.json",
-        "s05b-get-lucky-ride-intro.json",
-        "s05c-get-lucky-verse-run.json",
-        "s05d-get-lucky-tom-pickups.json",
-        "s05e-get-lucky-breakdown.json",
-        "s05f-get-lucky-full.json",
-        "s08-thriller-chorus-hits.json",
-        "s08b-thriller-intro.json",
-        "s08c-thriller-fills.json",
-        "s08d-thriller-bridge.json",
-        "s08e-thriller-coda.json",
-        "s08f-thriller-full.json",
-        "s37a-circles-verses.json",
-        "s37b-circles-groove.json",
-        "s37c-circles-chorus-fills.json",
-        "s37d-circles-bridge.json",
-        "s37e-circles-full.json"
+      "sections": [
+        {
+          "song": "Boulevard of Broken Dreams",
+          "title": "Boulevard of Broken Dreams",
+          "brief": {
+            "why": "A slow song that uses Part 2: sixteenth fills, stabs, flams, a choked crash and builds that get louder.",
+            "how": "The four short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The two chorus endings: the drag fill in bar 20 and the choked stop in bar 46.",
+            "ready": "You play the whole song with the recording and every section change arrives on time."
+          },
+          "note": "Boulevard of Broken Dreams is slow, 84 BPM, which gives you room to think. It draws on most of Part 2: a sixteenth fill out of the verse, tom stabs and flams in the bridge, and crash builds that get louder. The first two choruses end in different ways, so give the fourth lesson extra care. After the lessons, play the full score with Play with song at 75%.",
+          "patterns": [
+            "s24a-boulevard-of-broken-dreams-verse.json",
+            "s24b-boulevard-of-broken-dreams-chorus.json",
+            "s24c-boulevard-of-broken-dreams-bridge.json",
+            "s24d-boulevard-of-broken-dreams-fills.json",
+            "s24e-boulevard-of-broken-dreams-full.json"
+          ]
+        },
+        {
+          "song": "Eye of the Tiger",
+          "title": "Eye of the Tiger",
+          "brief": {
+            "why": "Choked crash stabs open it, flams end its sections, and every fill has to land back on a steady groove.",
+            "how": "The five short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The intro stabs, which fall on the \"a\" of 3 and the \"and\" of 4 with long rests around them.",
+            "ready": "Your intro stabs line up with the recording, and the kick stays even on every beat after that."
+          },
+          "note": "You know this intro even if you've never played it: eight bars of choked crash and kick stabs, placed between the beats with long rests around them. After that it's one steady groove, kick on every beat, with a short fill ending each section. Work through the five lessons, then try the full score with Play with song at 75%. Count sixteenths all through the intro.",
+          "patterns": [
+            "s15-eye-of-the-tiger-stabs.json",
+            "s15b-eye-of-the-tiger-intro-stabs.json",
+            "s15c-eye-of-the-tiger-intro-fills.json",
+            "s15d-eye-of-the-tiger-verse-fills.json",
+            "s15e-eye-of-the-tiger-last-chorus.json",
+            "s15f-eye-of-the-tiger-full.json"
+          ]
+        }
       ]
     },
     {
@@ -391,8 +953,16 @@
         "Styles",
         "Grooves"
       ],
-      "intro": "Hip-hop, house, reggae, a waltz, a tom groove and punk: one signature groove from each.",
-      "objective": "Recognise and play the basic groove of six styles, and say what makes each one sound like itself.",
+      "intro": "Hip-hop, a waltz, house, reggae, a tom groove and punk: one signature groove from each. Ends with Uptown Funk and Basket Case.",
+      "brief": {
+        "goal": "Recognise and play the basic groove of six styles, and say what makes each one sound like itself.",
+        "from": "Rock and pop grooves, fills, dynamics and song form.",
+        "expect": "Six short grooves, each with one new idea, then a funk-pop song and a punk song.",
+        "watch": "Playing every style with a rock feel.",
+        "ready": "Each groove sounds like its style without the score in front of you.",
+        "next": "Chapter 11 splits the beat in three."
+      },
+      "note": "So far you've mostly played rock and pop. Drummers get asked for much more, so here's a quick trip through other styles: hip-hop, a waltz, house, reggae, a tom groove and punk. Each has a signature, usually where the kick and snare fall. Listen to a song or two in each style before you practise; it helps more than you'd think. The chapter ends with Uptown Funk and the fast punk of Basket Case.",
       "concepts": [
         {
           "term": "Style",
@@ -411,13 +981,82 @@
           "text": "Fast styles need loose hands and small movements. If your arms tense up, slow down and build the tempo with the speed trainer."
         }
       ],
-      "patterns": [
-        "s03-boom-bap.json",
-        "s13-house-party.json",
-        "s12-one-drop.json",
-        "04-lantern-waltz.json",
-        "s16-jungle-toms.json",
-        "s17-punk-skank.json"
+      "sections": [
+        {
+          "title": "Hip-hop and a waltz",
+          "brief": {
+            "goal": "Play a laid-back hip-hop beat and a groove in 3/4.",
+            "watch": "Rushing the hip-hop beat, and counting four in the waltz.",
+            "ready": "The hip-hop beat sits back and the waltz sways in three."
+          },
+          "note": "Two relaxed grooves to begin. Boom bap is the classic hip-hop beat: a heavy kick, a fat snare and a laid-back feel, played slightly behind the click. Then a waltz, your first pattern with three beats in a bar instead of four. Count \"1 2 3\" and let it sway. Neither is technically hard. The challenge is making them feel right.",
+          "patterns": [
+            "s03-boom-bap.json",
+            "04-lantern-waltz.json"
+          ]
+        },
+        {
+          "title": "House and reggae",
+          "brief": {
+            "goal": "Play four on the floor at a dance tempo, and a groove with nothing on beat 1.",
+            "watch": "Filling in the empty beat 1 in reggae.",
+            "ready": "You can feel beat 3 as home in the one drop."
+          },
+          "note": "Two grooves with opposite ideas about beat 1. House puts the kick on every beat with an open hi-hat on each \"and\", and it has to stay rock steady at a quick tempo. Reggae's one drop leaves beat 1 empty and puts kick and cross-stick together on beat 3. That empty \"one\" will feel wrong for a while. Think of beat 3 as home.",
+          "patterns": [
+            "s13-house-party.json",
+            "s12-one-drop.json"
+          ]
+        },
+        {
+          "title": "Toms and punk",
+          "brief": {
+            "goal": "Play a groove on the floor tom, and a fast punk beat with relaxed hands.",
+            "watch": "Tense shoulders and a tight grip at speed.",
+            "ready": "You can hold the punk beat for a full minute without tightening up."
+          },
+          "note": "Now for something louder. First you swap the hi-hat for the floor tom and the beat turns deep and tribal, with your hands moving between tom and snare. Then punk: kick and snare taking turns at 160 BPM. The notes are simple; the speed is the test. Keep your shoulders and grip loose, and build up from a slower tempo if your arms tighten.",
+          "patterns": [
+            "s16-jungle-toms.json",
+            "s17-punk-skank.json"
+          ]
+        },
+        {
+          "song": "Uptown Funk",
+          "title": "Uptown Funk",
+          "brief": {
+            "why": "A funk-pop song with the kick on every beat, as in the house groove, and a feel of its own on top.",
+            "how": "The four short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The \"hey, hey, hey\" bar that ends the chorus: flams on 2, 3 and 4 with the kick in between.",
+            "ready": "The groove stays even for the whole song and the flam bars land with the recording."
+          },
+          "note": "Uptown Funk shows how much feel changes a familiar beat. The kick is on every beat, as in the house groove, but the open hi-hats, builds and flams make it funk. Work through the four lessons first; the chorus lesson has the hardest bar, flams with the kick between them. Then play the full score with Play with song at 75%, aiming for a steady, relaxed groove.",
+          "patterns": [
+            "s29a-uptown-funk-verse.json",
+            "s29b-uptown-funk-pre-chorus.json",
+            "s29c-uptown-funk-chorus.json",
+            "s29d-uptown-funk-outro.json",
+            "s29e-uptown-funk-full.json"
+          ]
+        },
+        {
+          "song": "Basket Case",
+          "title": "Basket Case",
+          "brief": {
+            "why": "Punk at full speed: 175 BPM, faster than the punk groove in this chapter, with crash pushes and quick fills.",
+            "how": "The four short lessons well under tempo, then the full score with Play with song at 50%, then 75%.",
+            "watch": "The crash pushed onto the \"and\" of 4, and leaving the next beat 1 empty.",
+            "ready": "You get through the song at full speed with loose arms and the pushes in the right place."
+          },
+          "note": "Basket Case is the speed test of this chapter: 175 BPM, faster than the punk groove you just learned. The hi-hat and snare are familiar, but the kick sits on the \"and\"s and the crash keeps arriving early, on the \"and\" of 4. Learn the four lessons well under tempo. Then play the full score with Play with song at 50%, and move to 75% when your arms stay loose.",
+          "patterns": [
+            "s32a-basket-case-verse.json",
+            "s32b-basket-case-entrance.json",
+            "s32c-basket-case-bridge.json",
+            "s32d-basket-case-fills.json",
+            "s32e-basket-case-full.json"
+          ]
+        }
       ]
     },
     {
@@ -429,8 +1068,16 @@
         "Feel",
         "Styles"
       ],
-      "intro": "The beat split in three: triplets, the shuffle, 12/8 and quarter-note triplets.",
-      "objective": "Count and play eighth-note triplets, hold a shuffle groove with a triplet fill, and play in 12/8.",
+      "intro": "The beat split in three: triplets, the shuffle, 12/8 and quarter-note triplets. Ends with Perfect and Livin' On A Prayer.",
+      "brief": {
+        "goal": "Count and play eighth-note triplets, hold a shuffle with a triplet fill, play in 12/8, and play quarter-note triplets over a steady kick.",
+        "from": "Straight eighths and sixteenths in several styles.",
+        "expect": "Triplets on the snare, the shuffle and its fills, a slow 12/8 groove, quarter-note triplets, then two songs.",
+        "watch": "Uneven triplets: two quick notes and a gap.",
+        "ready": "Your shuffle bounces, and your fills swing with it.",
+        "next": "Chapter 12 brings in the left foot and four-limb independence."
+      },
+      "note": "Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to \"1 trip let\". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with Perfect, a slow 12/8 ballad, and Livin' On A Prayer.",
       "concepts": [
         {
           "term": "Triplets",
@@ -453,13 +1100,93 @@
           "text": "Three even notes across two beats. They pull against the pulse, so keep the kick steady underneath."
         }
       ],
-      "patterns": [
-        "c20-one-trip-let.json",
-        "b19-easy-shuffle.json",
-        "c21-rolling-home.json",
-        "06-ember-ballad.json",
-        "s18-triplet-steps.json",
-        "09-rolling-shuffle.json"
+      "sections": [
+        {
+          "title": "Counting triplets",
+          "brief": {
+            "goal": "Play three even notes per beat and count \"1 trip let\".",
+            "watch": "Rushing the first two notes and leaving a gap.",
+            "ready": "You can switch between eighths and triplets over a steady kick."
+          },
+          "note": "Start by hearing the difference. You'll play eighth notes, two per beat, then triplets, three per beat, over the same kick. Say \"1 trip let, 2 trip let\". With alternating hands, each beat begins on the other hand, which takes some getting used to. Keep the three notes evenly spaced; a common slip is rushing the first two and leaving a gap.",
+          "patterns": [
+            "c20-one-trip-let.json"
+          ]
+        },
+        {
+          "title": "The shuffle",
+          "brief": {
+            "goal": "Play a shuffle groove and fill it with triplets.",
+            "watch": "Straight fills over a swung groove.",
+            "ready": "Groove and fill share the same bounce."
+          },
+          "note": "Take a triplet, leave out the middle note, and you have the shuffle: long, short, long, short. It's the heartbeat of blues and early rock 'n' roll. Get the groove bouncing first, then add the fills, which are triplets too. A straight fill over a shuffle sounds stiff, so the fill has to swing along with the groove.",
+          "patterns": [
+            "b19-easy-shuffle.json",
+            "c21-rolling-home.json"
+          ]
+        },
+        {
+          "title": "Twelve-eight",
+          "brief": {
+            "goal": "Count and play a slow groove in 12/8.",
+            "watch": "Rushing because the tempo is slow.",
+            "ready": "You can count all twelve eighth notes while you play."
+          },
+          "note": "12/8 is the triplet feel written a different way: four slow beats, each with three eighth notes inside, counted \"1 and a, 2 and a\". It's the sound of slow ballads. This pattern is slow, and slow is hard, because every note is exposed. Count all twelve and let the groove roll. It sets you up for Perfect at the end of the chapter.",
+          "patterns": [
+            "06-ember-ballad.json"
+          ]
+        },
+        {
+          "title": "Quarter-note triplets",
+          "brief": {
+            "goal": "Play three even notes across two beats over a steady kick.",
+            "watch": "The kick drifting to follow the hands.",
+            "ready": "The triplets sound even and the kick stays on the beat."
+          },
+          "note": "A stretch for your ears. Quarter-note triplets fit three even notes across two beats, so they pull against the pulse instead of sitting on it. Keep the kick steady and let your hands float over the top. It will sound wrong before it sounds right. You'll need this for the big fill in Livin' On A Prayer.",
+          "patterns": [
+            "s18-triplet-steps.json"
+          ]
+        },
+        {
+          "song": "Perfect",
+          "title": "Perfect",
+          "brief": {
+            "why": "A slow 12/8 ballad that uses the twelve-eight groove and the triplet-feel fills from this chapter.",
+            "how": "The four short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The flam fills in the second half, and rushing the slow tempo.",
+            "ready": "You play the whole song with the recording, counting all twelve eighths, without speeding up."
+          },
+          "note": "Perfect is the twelve-eight groove from this chapter turned into a whole song. It starts gently, with a cross-stick on 2 and 4, then moves to the snare and finally the ride, and the fills grow as it goes. Take the four lessons first, then the full score with Play with song at 75%. Slow songs are easy to rush, so keep counting.",
+          "patterns": [
+            "s33a-perfect-groove.json",
+            "s33b-perfect-interlude.json",
+            "s33c-perfect-fills.json",
+            "s33d-perfect-last-chorus.json",
+            "s33e-perfect-full.json"
+          ]
+        },
+        {
+          "song": "Livin' On A Prayer",
+          "title": "Livin' On A Prayer",
+          "brief": {
+            "why": "The quarter-note triplets from this chapter are its big fill, at the end of each pre-chorus and in a 3/4 bar before the last chorus.",
+            "how": "The five short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The 3/4 bar of triplets at bar 94, which is one beat shorter than every other bar.",
+            "ready": "Your triplet fills are even, and you hit the last-chorus crash on beat 1 after the 3/4 bar."
+          },
+          "note": "This is where the quarter-note triplets pay off. The fill at the end of each pre-chorus is three even notes across two beats, on the toms, with no kick to lean on. Later come crash pushes in the guitar solo and one bar with only three beats. Take the five lessons in order, then play the full score with Play with song at 75%.",
+          "patterns": [
+            "s20-livin-on-a-prayer-triplets.json",
+            "s20b-livin-on-a-prayer-verse.json",
+            "s20c-livin-on-a-prayer-chorus.json",
+            "s20d-livin-on-a-prayer-pushes.json",
+            "s20e-livin-on-a-prayer-build.json",
+            "s20f-livin-on-a-prayer-full.json"
+          ]
+        }
       ]
     },
     {
@@ -471,8 +1198,16 @@
         "Coordination",
         "Styles"
       ],
-      "intro": "The left foot joins in. Hold a repeating part with some limbs while another one changes, then use it in jazz and bossa nova.",
-      "objective": "Keep time with the hi-hat foot under a ride groove, change the kick or the snare without disturbing the other limbs, and play basic swing and bossa nova time.",
+      "intro": "The left foot joins in. Hold a repeating part with some limbs while another changes, then use it in swing and bossa nova. Ends with Fly Me to the Moon.",
+      "brief": {
+        "goal": "Keep time with the hi-hat foot under a ride groove, change the kick or the snare without disturbing the other limbs, and play basic swing and bossa nova time.",
+        "from": "Triplets and the shuffle, and grooves in six styles.",
+        "expect": "The left foot as timekeeper, a snare that moves over steady feet, swing, bossa nova, a four-limb song section, then a swing song.",
+        "watch": "The steady limbs changing whenever another limb does something new.",
+        "ready": "Your feet keep going while you think about your hands.",
+        "next": "Songbook II: three bigger songs to finish Part 3."
+      },
+      "note": "Up to now your limbs have mostly moved together. Independence means each one can hold its own part while another changes. It isn't a talent you're born with; it comes from slow, patient practice of how the limbs line up. You'll bring in your left foot as a timekeeper, free up the kick and the snare, then use it all in swing and bossa nova. Expect to feel like a beginner again for a little while. Fly Me to the Moon is your reward.",
       "concepts": [
         {
           "term": "Independence",
@@ -495,24 +1230,94 @@
           "text": "In swing the ride cymbal carries the time and the snare and kick comment on it. In bossa nova the kick copies the bass and the cross-stick plays a two-bar clave."
         }
       ],
-      "patterns": [
-        "b17-ride-home.json",
-        "c17-left-foot-time.json",
-        "c18-free-snare.json",
-        "c22-swing-time.json",
-        "c19-bossa-nova.json",
-        "08-bell-tower.json"
+      "sections": [
+        {
+          "title": "The hi-hat foot",
+          "brief": {
+            "goal": "Close the hi-hat with the left foot on 2 and 4, then on every beat, under a ride groove.",
+            "watch": "The left foot stopping when the kick changes.",
+            "ready": "The left foot keeps going through every kick pattern."
+          },
+          "note": "Your left foot has been opening the hi-hat. Now it keeps time. With your right hand on the ride, the left foot closes the hi-hat on 2 and 4, then on every beat, while the kick changes underneath. Try the feet alone first. If the left foot stops whenever the kick does something new, slow down until it doesn't.",
+          "patterns": [
+            "b17-ride-home.json",
+            "c17-left-foot-time.json"
+          ]
+        },
+        {
+          "title": "A free snare",
+          "brief": {
+            "goal": "Move the snare off the backbeat while the ride and both feet repeat.",
+            "watch": "The feet following the snare hand.",
+            "ready": "Each bar loops without the feet changing."
+          },
+          "note": "Now the other way round. The ride and both feet lock into a repeating part, and the snare moves away from 2 and 4 onto the \"ands\". Your feet will try to follow your hand. Loop one bar at a time, slowly, until they stop noticing what the snare is doing.",
+          "patterns": [
+            "c18-free-snare.json"
+          ]
+        },
+        {
+          "title": "Swing and bossa nova",
+          "brief": {
+            "goal": "Play the jazz ride pattern with the hi-hat foot on 2 and 4, and a bossa nova with a cross-stick clave.",
+            "watch": "Playing them too loudly.",
+            "ready": "Both grooves stay soft and even for a full minute."
+          },
+          "note": "Two styles that depend on what you've just built. In swing, the ride plays \"ding, ding-a-ding\" and the hi-hat foot snaps shut on 2 and 4, while the snare only adds quiet comments. In bossa nova, the kick copies the bass line while a cross-stick plays a two-bar rhythm on top. Play both softly. They're about touch, not power.",
+          "patterns": [
+            "c22-swing-time.json",
+            "c19-bossa-nova.json"
+          ]
+        },
+        {
+          "title": "Four limbs in a song",
+          "brief": {
+            "goal": "Play a quiet verse that builds into a loud chorus using all four limbs.",
+            "watch": "Losing the hi-hat foot when the chorus arrives.",
+            "ready": "The verse and chorus sound like two different volumes of the same song."
+          },
+          "note": "Here's a song section that needs all four limbs. A quiet cross-stick verse builds through a snare crescendo into a loud chorus, with the ride bell, rimshots and the hi-hat foot all going at once. It pulls together the dynamics from Part 2 and the left foot from this chapter. Take the chorus on its own first.",
+          "patterns": [
+            "08-bell-tower.json"
+          ]
+        },
+        {
+          "song": "Fly Me to the Moon",
+          "title": "Fly Me to the Moon",
+          "brief": {
+            "why": "A swing tune that uses the chapter's swing time, the ride, and the hi-hat foot on 2 and 4.",
+            "how": "Short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The crash quarter-note triplets in the last chorus (bars 63 and 64).",
+            "ready": "You keep the swing going softly from start to finish, fills included."
+          },
+          "note": "Here's your reward for all that patient work. Fly Me to the Moon is a swing tune, so it uses what you just learned: the swing rhythm, the ride, and your left foot on 2 and 4. Work through the four short lessons, then play the full score at 75%. Keep the verses soft. The crash triplets in the last chorus are the tricky spot, so count them.",
+          "patterns": [
+            "s34a-fly-me-to-the-moon-hi-hat-swing.json",
+            "s34b-fly-me-to-the-moon-triplet-build.json",
+            "s34c-fly-me-to-the-moon-instrumental.json",
+            "s34d-fly-me-to-the-moon-last-chorus.json",
+            "s34e-fly-me-to-the-moon-full.json"
+          ]
+        }
       ]
     },
     {
-      "id": "songs-2",
+      "id": "songbook-2",
       "part": "styles-coordination",
-      "title": "Repertoire II · Rock & Pop Songs",
+      "title": "Songbook II",
       "skills": [
         "Songs"
       ],
-      "intro": "Eleven songs with cross-stick verses, stops, four on the floor, stabs and flams: Dance Monkey, 海闊天空, 红色高跟鞋, Boulevard of Broken Dreams, Eye of the Tiger, Viva la Vida, Perfect, Don't Stop Believin', Uptown Funk, Zombie and Basket Case.",
-      "objective": "Play longer songs with several different sections, and keep the dynamics of verse, chorus and bridge apart.",
+      "intro": "Three bigger songs to finish Part 3: Viva la Vida, Mr. Brightside and Smells Like Teen Spirit.",
+      "brief": {
+        "goal": "Play three longer songs with several sections, keeping verse, chorus and bridge at different volumes.",
+        "from": "All of Parts 1 to 3.",
+        "expect": "More stamina and more detail than any song so far.",
+        "watch": "Starting at full speed.",
+        "ready": "You can play each one through with the recording.",
+        "next": "Part 4 starts with ghost notes."
+      },
+      "note": "Part 3 is done, and you now have styles, triplets and four working limbs. These three songs are a step up in stamina and detail: Viva la Vida, Mr. Brightside and Smells Like Teen Spirit. They're longer and busier than anything so far, so use the slower song speeds and learn each one section by section. Play the verses softer than the choruses.",
       "concepts": [
         {
           "term": "Map the song",
@@ -527,64 +1332,61 @@
           "text": "A four-minute song is a lot longer than a four-bar loop. Stay relaxed, and breathe."
         }
       ],
-      "patterns": [
-        "s11-dance-monkey-stops.json",
-        "s11b-dance-monkey-verses.json",
-        "s11c-dance-monkey-into-chorus.json",
-        "s11d-dance-monkey-chorus-fills.json",
-        "s11e-dance-monkey-last-chorus.json",
-        "s11f-dance-monkey-full.json",
-        "s22a-hai-kuo-tian-kong-verse.json",
-        "s22b-hai-kuo-tian-kong-build.json",
-        "s22c-hai-kuo-tian-kong-chorus.json",
-        "s22d-hai-kuo-tian-kong-fills.json",
-        "s22e-hai-kuo-tian-kong-full.json",
-        "s26a-hong-se-gao-gen-xie-verse.json",
-        "s26b-hong-se-gao-gen-xie-pre-chorus.json",
-        "s26c-hong-se-gao-gen-xie-last-chorus.json",
-        "s26d-hong-se-gao-gen-xie-fills.json",
-        "s26e-hong-se-gao-gen-xie-full.json",
-        "s24a-boulevard-of-broken-dreams-verse.json",
-        "s24b-boulevard-of-broken-dreams-chorus.json",
-        "s24c-boulevard-of-broken-dreams-bridge.json",
-        "s24d-boulevard-of-broken-dreams-fills.json",
-        "s24e-boulevard-of-broken-dreams-full.json",
-        "s15-eye-of-the-tiger-stabs.json",
-        "s15b-eye-of-the-tiger-intro-stabs.json",
-        "s15c-eye-of-the-tiger-intro-fills.json",
-        "s15d-eye-of-the-tiger-verse-fills.json",
-        "s15e-eye-of-the-tiger-last-chorus.json",
-        "s15f-eye-of-the-tiger-full.json",
-        "s23a-viva-la-vida-verse.json",
-        "s23b-viva-la-vida-build.json",
-        "s23c-viva-la-vida-chorus.json",
-        "s23d-viva-la-vida-bridge.json",
-        "s23e-viva-la-vida-full.json",
-        "s33a-perfect-groove.json",
-        "s33b-perfect-interlude.json",
-        "s33c-perfect-fills.json",
-        "s33d-perfect-last-chorus.json",
-        "s33e-perfect-full.json",
-        "s31a-dont-stop-believin-groove.json",
-        "s31b-dont-stop-believin-hits.json",
-        "s31c-dont-stop-believin-bell-groove.json",
-        "s31d-dont-stop-believin-chorus.json",
-        "s31e-dont-stop-believin-full.json",
-        "s29a-uptown-funk-verse.json",
-        "s29b-uptown-funk-pre-chorus.json",
-        "s29c-uptown-funk-chorus.json",
-        "s29d-uptown-funk-outro.json",
-        "s29e-uptown-funk-full.json",
-        "s27a-zombie-intro.json",
-        "s27b-zombie-verse.json",
-        "s27c-zombie-riff.json",
-        "s27d-zombie-last-chorus.json",
-        "s27e-zombie-full.json",
-        "s32a-basket-case-verse.json",
-        "s32b-basket-case-entrance.json",
-        "s32c-basket-case-bridge.json",
-        "s32d-basket-case-fills.json",
-        "s32e-basket-case-full.json"
+      "sections": [
+        {
+          "song": "Viva la Vida",
+          "title": "Viva la Vida",
+          "brief": {
+            "why": "The gentlest of the three: one tempo and a kick on every beat, but many sections to remember.",
+            "how": "Short lessons first, then the full score with Play with song at 75%.",
+            "watch": "Coming back in with the tom pickup after the break.",
+            "ready": "You know which section comes next without looking ahead."
+          },
+          "note": "Start Songbook II here. Your kick plays every beat for almost the whole song, which leaves your attention free for the hands: cross-stick in the verses, toms in the chorus, the ride later on. The four short lessons cover each of those. Then try the full score at 75%. Count carefully through the break where the drums drop out, because you come back in mid-bar.",
+          "patterns": [
+            "s23a-viva-la-vida-verse.json",
+            "s23b-viva-la-vida-build.json",
+            "s23c-viva-la-vida-chorus.json",
+            "s23d-viva-la-vida-bridge.json",
+            "s23e-viva-la-vida-full.json"
+          ]
+        },
+        {
+          "song": "Mr. Brightside",
+          "title": "Mr. Brightside",
+          "brief": {
+            "why": "A stamina test: two-handed sixteenth hi-hat at 148 BPM for most of the song.",
+            "how": "Short lessons first, then the full score with Play with song at 50%, later 75%.",
+            "watch": "The snare and tom fill grouped 6 + 6 + 4 in verse 2.",
+            "ready": "Your hands are still even and relaxed in the last chorus."
+          },
+          "note": "This one is about keeping going. The two-handed sixteenth hi-hat you learned earlier now runs at 148 BPM for most of the song. Learn the four short lessons, then open the full score at 50% and only move up when your arms stay loose. The fill in verse 2 crosses the beat, so give it extra time. Breathe in the bridge.",
+          "patterns": [
+            "s28a-mr-brightside-verse.json",
+            "s28b-mr-brightside-pre-chorus.json",
+            "s28c-mr-brightside-stop-and-tom-fill.json",
+            "s28d-mr-brightside-bridge.json",
+            "s28e-mr-brightside-full.json"
+          ]
+        },
+        {
+          "song": "Smells Like Teen Spirit",
+          "title": "Smells Like Teen Spirit",
+          "brief": {
+            "why": "It needs flams, sixteenth-note kicks and a big contrast between quiet and loud sections.",
+            "how": "Short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The break after the chorus, with its fast triplet of two kicks and a floor tom.",
+            "ready": "Quiet verses, loud choruses, and both breaks played in time."
+          },
+          "note": "Part 3 ends with a song about loud and quiet. The verses sit low on a closed hi-hat, and the choruses open everything up. You already have the flams and sixteenth kicks it needs. Take the four short lessons in order, then play the full score at 75%. The break after the chorus has a quick triplet for your kick, and it deserves slow practice.",
+          "patterns": [
+            "s30a-smells-like-teen-spirit-intro.json",
+            "s30b-smells-like-teen-spirit-verse.json",
+            "s30c-smells-like-teen-spirit-into-chorus.json",
+            "s30d-smells-like-teen-spirit-break.json",
+            "s30e-smells-like-teen-spirit-full.json"
+          ]
+        }
       ]
     },
     {
@@ -596,8 +1398,16 @@
         "Dynamics",
         "Syncopation"
       ],
-      "intro": "Very quiet snare notes between the backbeats, sixteenth-note syncopation, a paradiddle groove and linear playing.",
-      "objective": "Play ghost notes that stay clearly quieter than the backbeat, and hold a syncopated sixteenth-note funk groove.",
+      "intro": "Very quiet snare notes between the backbeats, in straight grooves and a shuffle, then a paradiddle groove and linear playing. Ends with Californication.",
+      "brief": {
+        "goal": "Play ghost notes that stay clearly quieter than the backbeat, and hold a syncopated sixteenth-note funk groove.",
+        "from": "Accents and taps, sixteenth kicks, the shuffle and the hi-hat foot.",
+        "expect": "Ghost notes in a straight groove and a shuffle, two funk approaches, a four-limb dance groove, then a song.",
+        "watch": "Ghost notes that are too loud.",
+        "ready": "A listener hears the backbeat first and the ghosts only as texture.",
+        "next": "Songbook III: the three hardest songs."
+      },
+      "note": "This is where your grooves start to sound professional. Ghost notes are very quiet snare taps between the main notes, and they're what gives funk and R&B their glide. They rely on the accent and tap control you built in the dynamics chapter. You'll add them to a straight groove, then a shuffle, then try two funk approaches: a paradiddle groove and linear playing. Go gently; this takes weeks, not days. Californication closes the chapter.",
       "concepts": [
         {
           "term": "Ghost notes",
@@ -616,23 +1426,94 @@
           "text": "No two limbs hit at the same time. The kick, snare and hi-hat take turns to make one line of sixteenth notes."
         }
       ],
-      "patterns": [
-        "c23-whisper-and-crack.json",
-        "07-ghost-town.json",
-        "10-paradiddle-funk.json",
-        "11-linear-motion.json",
-        "12-afterglow.json"
+      "sections": [
+        {
+          "title": "Ghost notes",
+          "brief": {
+            "goal": "Play ghost notes clearly quieter than the backbeat.",
+            "watch": "The ghost that follows a backbeat coming out too loud.",
+            "ready": "Someone listening hears the backbeat first and the ghosts only as texture."
+          },
+          "note": "Remember accents and taps from the dynamics chapter? Ghost notes are the same idea taken further: taps so quiet they're felt more than heard. Your left hand now needs two heights, a full stroke for the backbeat and barely an inch for the ghosts. The hard part is the ghost that follows a backbeat, because the stick wants to bounce back up. Go slowly, and be patient with this one.",
+          "patterns": [
+            "c23-whisper-and-crack.json",
+            "07-ghost-town.json"
+          ]
+        },
+        {
+          "title": "Ghost notes in a shuffle",
+          "brief": {
+            "goal": "Fill the middle of each triplet with a ghost note under a shuffled ride.",
+            "watch": "Ghosts as loud as the ride.",
+            "ready": "The shuffle rolls without a gap and still swings."
+          },
+          "note": "Remember the shuffle? Here it is again with the gap filled in. Your right hand swings on the ride while your left drops a ghost note into the middle of every triplet, so the groove rolls without a break. Keep those ghosts barely audible. If they're as loud as the ride, it stops swinging.",
+          "patterns": [
+            "09-rolling-shuffle.json"
+          ]
+        },
+        {
+          "title": "Funk stickings",
+          "brief": {
+            "goal": "Play a paradiddle as a groove, and a linear groove where the limbs take turns.",
+            "watch": "Trying to play them at tempo before the pattern is memorised.",
+            "ready": "You can play each from memory, slowly."
+          },
+          "note": "Two ways funk drummers build grooves. The first splits a paradiddle between the hi-hat and snare, so the sticking decides where the ghost notes and backbeats fall. The second is linear playing, where the kick, snare and hi-hat take turns and pass one line of notes between them. Both feel like puzzles at first. Learn them a beat at a time.",
+          "patterns": [
+            "10-paradiddle-funk.json",
+            "11-linear-motion.json"
+          ]
+        },
+        {
+          "title": "Both feet in a dance groove",
+          "brief": {
+            "goal": "Play four on the floor while the left foot opens and closes the hi-hat on every beat.",
+            "watch": "The left foot drifting off the beat.",
+            "ready": "Feet alone, then with each hand added, all stay locked."
+          },
+          "note": "One more groove before the song. The right foot plays four on the floor while the left foot closes the open hi-hats on every beat, with ghost notes and half-open hats on top. It asks a lot of all four limbs at once. Start with the feet alone, then add one hand at a time.",
+          "patterns": [
+            "12-afterglow.json"
+          ]
+        },
+        {
+          "song": "Californication",
+          "title": "Californication",
+          "brief": {
+            "why": "A syncopated sixteenth groove with snare notes on the 'e' and 'a', where the chapter's ghost notes sit.",
+            "how": "Short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The crash push held over the bar line in the chorus.",
+            "ready": "The verse groove stays light and even, and the pushes don't move your beat 1."
+          },
+          "note": "Californication puts this chapter's touch into a real song. Its verse groove places the snare on the 'e' and 'a' between the hi-hats, right where you've been playing ghost notes, so the same light left hand applies. Do the four short lessons, then the full score at 75%. In the chorus a crash arrives early and rings over beat 1. Keep counting through it.",
+          "patterns": [
+            "s35a-californication-verse.json",
+            "s35b-californication-pre-chorus.json",
+            "s35c-californication-chorus.json",
+            "s35d-californication-fills.json",
+            "s35e-californication-full.json"
+          ]
+        }
       ]
     },
     {
-      "id": "songs-3",
+      "id": "songbook-3",
       "part": "intermediate",
-      "title": "Repertoire III · Pushes & Triplets",
+      "title": "Songbook III",
       "skills": [
         "Songs"
       ],
-      "intro": "Rock songs that need everything so far: Livin' On A Prayer, with its pushes and quarter-note triplet fill, Dani California, with its sextuplet fill, then Mr. Brightside, Smells Like Teen Spirit, Californication, Fly Me to the Moon (swing), Everlong and Hysteria.",
-      "objective": "Play songs with pushed crashes, bars of 3/4 and fast fills, at the tempo of the recording.",
+      "intro": "The three hardest songs: Dani California, Everlong and Hysteria.",
+      "brief": {
+        "goal": "Play fast, long songs with busy fills at the tempo of the recording.",
+        "from": "Everything up to ghost notes and funk.",
+        "expect": "Speed, stamina and very little rest.",
+        "watch": "Tension in the arms and shoulders.",
+        "ready": "You can finish each song at full speed without tightening up.",
+        "next": "The two advanced chapters: odd meters, then the masterclass pieces."
+      },
+      "note": "Three songs that will push you: Dani California, Everlong and Hysteria. They're faster, they last longer, and they don't give you much rest. This is the hardest music in the course so far, so there's no shame in living at 50% or 75% speed for a while. Learn the short lessons first, build up section by section, and stay relaxed. When these feel good, you're ready for the advanced chapters.",
       "concepts": [
         {
           "term": "Pushes in context",
@@ -647,61 +1528,82 @@
           "text": "Use the 50% and 75% song speeds, or the speed trainer on a looped section, and only move up when a section is clean three times in a row."
         }
       ],
-      "patterns": [
-        "s20-livin-on-a-prayer-triplets.json",
-        "s20b-livin-on-a-prayer-verse.json",
-        "s20c-livin-on-a-prayer-chorus.json",
-        "s20d-livin-on-a-prayer-pushes.json",
-        "s20e-livin-on-a-prayer-build.json",
-        "s20f-livin-on-a-prayer-full.json",
-        "s21a-dani-california-verse.json",
-        "s21b-dani-california-pre-chorus.json",
-        "s21c-dani-california-chorus.json",
-        "s21d-dani-california-fills.json",
-        "s21e-dani-california-full.json",
-        "s28a-mr-brightside-verse.json",
-        "s28b-mr-brightside-pre-chorus.json",
-        "s28c-mr-brightside-stop-and-tom-fill.json",
-        "s28d-mr-brightside-bridge.json",
-        "s28e-mr-brightside-full.json",
-        "s30a-smells-like-teen-spirit-intro.json",
-        "s30b-smells-like-teen-spirit-verse.json",
-        "s30c-smells-like-teen-spirit-into-chorus.json",
-        "s30d-smells-like-teen-spirit-break.json",
-        "s30e-smells-like-teen-spirit-full.json",
-        "s35a-californication-verse.json",
-        "s35b-californication-pre-chorus.json",
-        "s35c-californication-chorus.json",
-        "s35d-californication-fills.json",
-        "s35e-californication-full.json",
-        "s34a-fly-me-to-the-moon-hi-hat-swing.json",
-        "s34b-fly-me-to-the-moon-triplet-build.json",
-        "s34c-fly-me-to-the-moon-instrumental.json",
-        "s34d-fly-me-to-the-moon-last-chorus.json",
-        "s34e-fly-me-to-the-moon-full.json",
-        "s36a-everlong-verse.json",
-        "s36b-everlong-chorus.json",
-        "s36c-everlong-stabs.json",
-        "s36d-everlong-build-outro.json",
-        "s36e-everlong-full.json",
-        "s38a-hysteria-intro.json",
-        "s38b-hysteria-verse.json",
-        "s38c-hysteria-chorus.json",
-        "s38d-hysteria-fills.json",
-        "s38e-hysteria-full.json"
+      "sections": [
+        {
+          "song": "Dani California",
+          "title": "Dani California",
+          "brief": {
+            "why": "Sixteenth-note kicks, a linear chorus figure, crash pushes and the chapter's sextuplets in one song.",
+            "how": "Short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The sextuplet fill out of the last chorus.",
+            "ready": "The verse groove feels easy and the big fill lands on the next bar."
+          },
+          "note": "Start with this one; it's the most approachable of the three. Its verse is a funk groove with a kick on the 'a' of 2, and the chorus uses a small linear figure like the ones from the last chapter. Go through the four short lessons, then the full score at 75%. One fill near the end packs twelve notes into two beats. It's meant to take time.",
+          "patterns": [
+            "s21a-dani-california-verse.json",
+            "s21b-dani-california-pre-chorus.json",
+            "s21c-dani-california-chorus.json",
+            "s21d-dani-california-fills.json",
+            "s21e-dani-california-full.json"
+          ]
+        },
+        {
+          "song": "Everlong",
+          "title": "Everlong",
+          "brief": {
+            "why": "The speed test: fast two-handed sixteenths, crashes that cross the beat, and pushes on the 'and' of 4.",
+            "how": "Short lessons first with the speed trainer, then the full score with Play with song at 50%.",
+            "watch": "The chorus, where crash and snare hit every three eighth notes.",
+            "ready": "You play it through at 75% without tightening up, then try full speed."
+          },
+          "note": "Everlong is fast, and that's the whole challenge. Your hands play sixteenths on the hi-hat at 158 BPM while the kick moves off the beat. Take the short lessons slowly, then play the full score at 50%. Stay there as long as you need. In the chorus the crashes fall every three eighths, across the beat. Count it in threes until it clicks.",
+          "patterns": [
+            "s36a-everlong-verse.json",
+            "s36b-everlong-chorus.json",
+            "s36c-everlong-stabs.json",
+            "s36d-everlong-build-outro.json",
+            "s36e-everlong-full.json"
+          ]
+        },
+        {
+          "song": "Hysteria",
+          "title": "Hysteria",
+          "brief": {
+            "why": "The hardest coordination so far: syncopated kicks that follow the bass, flam fills and a hi-hat pedal intro.",
+            "how": "Short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The chorus kick on the 'a' of 1, 2 and 3 under a busy pair of hands.",
+            "ready": "You switch between the verse and chorus kick patterns without hesitating."
+          },
+          "note": "The last song before the advanced chapters, and the trickiest to coordinate. Each section has its own kick pattern: on every beat in the riff, on the 'e' in the verse, on the 'a' in the chorus. Learn each one in the short lessons, then play the full score at 75%. The chorus will feel like patting your head and rubbing your stomach. Go slowly.",
+          "patterns": [
+            "s38a-hysteria-intro.json",
+            "s38b-hysteria-verse.json",
+            "s38c-hysteria-chorus.json",
+            "s38d-hysteria-fills.json",
+            "s38e-hysteria-full.json"
+          ]
+        }
       ]
     },
     {
-      "id": "advanced",
+      "id": "odd-meters",
       "part": "intermediate",
-      "title": "Odd Meters & Advanced Studies",
+      "title": "Odd Meters & Polyrhythm",
       "skills": [
         "Odd meters",
         "Polyrhythm",
-        "Phrasing"
+        "Touch"
       ],
-      "intro": "Melodic tom playing, a full bossa nova, 7/8 and 5/4, three against four, a half-time shuffle and a long final piece.",
-      "objective": "Feel odd meters in groups of two and three, hold a polyrhythm against a steady groove, and shape a long piece with dynamics.",
+      "intro": "Seven and five beats in a bar, a tom melody, a full bossa nova, and three against four.",
+      "brief": {
+        "goal": "Feel 7/8 and 5/4 in groups of two and three, and hold a three-note cycle against a 4/4 groove.",
+        "from": "Ghost notes, funk grooves and the hardest songs.",
+        "expect": "Two plain odd-meter grooves, two grooves about sound and touch, then odd meter with ghost notes and a polyrhythm.",
+        "watch": "Counting every note instead of feeling the groups.",
+        "ready": "You can play Seven Bridges without counting out loud.",
+        "next": "The masterclass pieces."
+      },
+      "note": "You've come a long way. Most music has four beats in a bar, and this chapter takes that away. You'll play in seven and in five, which are easier than they sound once you feel them as short groups of two and three. Then come two richer grooves, on the toms and in bossa nova, and a pattern where one hand plays a three-note cycle against a four-beat groove. Count out loud again, as you did in chapter 1. It helps just as much here.",
       "concepts": [
         {
           "term": "Odd meters",
@@ -712,6 +1614,84 @@
           "text": "Two different pulses at once. An accent every three sixteenths against a 4/4 groove only lines up again after three bars."
         },
         {
+          "term": "Touch",
+          "text": "How hard and where you hit. Two of these grooves are simple to count and hard to make sound good; the work is in the volume of each note."
+        }
+      ],
+      "sections": [
+        {
+          "title": "First odd meters",
+          "brief": {
+            "goal": "Play a plain groove in 7/8 (2+2+3) and in 5/4 (3+2).",
+            "watch": "Adding or dropping a beat to make the bar feel like four.",
+            "ready": "You can say the groups out loud while you play."
+          },
+          "note": "Two gentle introductions. Seven-eight is seven eighth notes grouped 2+2+3; say \"1 2, 1 2, 1 2 3\". Five-four is five beats felt as 3+2. Both use a plain hi-hat groove so you can concentrate on the count. The bar will feel too short or too long for a while. Keep saying the groups out loud until it feels natural.",
+          "patterns": [
+            "c24-first-seven.json",
+            "c25-five-to-go.json"
+          ]
+        },
+        {
+          "title": "Melody and touch",
+          "brief": {
+            "goal": "Shape a tom melody from quiet to loud, and play a four-limb bossa nova softly.",
+            "watch": "Everything at one volume.",
+            "ready": "The tom groove tells a story and the bossa stays at a whisper."
+          },
+          "note": "Two grooves that are about sound more than counting. The first is a melody played on three toms, growing from quiet to loud, with rimshots, flams and a sextuplet fill. The second is a full bossa nova with four independent limbs, played at a whisper. Shape the volume carefully in both; that's what makes them music.",
+          "patterns": [
+            "13-tom-tales.json",
+            "14-cross-currents.json"
+          ]
+        },
+        {
+          "title": "Seven with ghost notes",
+          "brief": {
+            "goal": "Play a 7/8 groove with ghost notes and feel it without counting every note.",
+            "watch": "Ghost notes pulling the groups out of shape.",
+            "ready": "The groove feels natural, not counted."
+          },
+          "note": "Back to seven, now with the details added. This groove is 2+2+3 with ghost notes smoothing it out, and a fill that accents each group. Aim to feel it instead of counting every note. If you lose it, go back to saying the groups out loud.",
+          "patterns": [
+            "15-seven-bridges.json"
+          ]
+        },
+        {
+          "title": "Three against four",
+          "brief": {
+            "goal": "Accent every third sixteenth note on the ride bell over a 4/4 groove.",
+            "watch": "The backbeat moving to follow the bell.",
+            "ready": "You can play the full three-bar cycle and land together again."
+          },
+          "note": "Your first polyrhythm. The ride bell accents every third sixteenth note while the rest of the groove stays in ordinary 4/4, so the accents drift across the bar and only line up again after three bars. Your hi-hat foot holds quarter notes to keep you anchored. Learn where each accent lands one bar at a time.",
+          "patterns": [
+            "16-quarter-turn.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masterclass",
+      "part": "intermediate",
+      "title": "Masterclass Pieces",
+      "skills": [
+        "Feel",
+        "Phrasing",
+        "Control"
+      ],
+      "intro": "The half-time shuffle, drags and fast runs, a 5/4 fusion groove and a long final piece.",
+      "brief": {
+        "goal": "Play a half-time shuffle with consistent ghost notes, and shape a long piece with dynamics.",
+        "from": "Odd meters, polyrhythm and everything before them.",
+        "expect": "Four long studies where the feel matters more than the notes.",
+        "watch": "Rushing to full tempo before each part is under control.",
+        "ready": "You can play Coda from top to bottom.",
+        "next": "That is the end of the course. Go and play songs."
+      },
+      "note": "This is the final chapter, and the hardest playing in the course. The notes themselves won't surprise you: ghost notes, triplets, flams, drags and odd meters are all things you've met. What's new is how much happens at once, and how much the feel matters. Take these slowly, one bar at a time, and expect each to take weeks. When you can play Coda from top to bottom, you've finished the course.",
+      "concepts": [
+        {
           "term": "Half-time shuffle",
           "text": "A shuffle with the backbeat on 3 and ghost notes on the middle triplet. It is one of the hardest grooves to make feel good."
         },
@@ -720,15 +1700,56 @@
           "text": "At this level the notes are the easy part. Shape each phrase with dynamics, and make the toms and cymbals sound like a melody."
         }
       ],
-      "patterns": [
-        "13-tom-tales.json",
-        "14-cross-currents.json",
-        "15-seven-bridges.json",
-        "16-quarter-turn.json",
-        "17-velvet-shuffle.json",
-        "18-ascension.json",
-        "19-quintessence.json",
-        "20-coda.json"
+      "sections": [
+        {
+          "title": "The half-time shuffle",
+          "brief": {
+            "goal": "Play a half-time shuffle with a ghost note inside every triplet.",
+            "watch": "Ghost notes that get louder as the groove gets comfortable.",
+            "ready": "The backbeat cracks and the ghosts stay whisper quiet for a full minute."
+          },
+          "note": "The half-time shuffle is one of the most admired grooves in drumming. You'll build it in two steps: first the frame, with shuffled hi-hats and a single backbeat on beat 3, then a version with a ghost note inside every triplet and a fast fill. The ghosts must stay whisper quiet while the backbeat cracks. Be patient; drummers spend years polishing this one.",
+          "patterns": [
+            "c26-slow-roller.json",
+            "17-velvet-shuffle.json"
+          ]
+        },
+        {
+          "title": "Drags and fast runs",
+          "brief": {
+            "goal": "Add drags and open hi-hats to a sixteenth groove, and play hand-hand-foot sextuplets.",
+            "watch": "Joining the groove and the runs before each works alone.",
+            "ready": "The runs are even and the snare build grows smoothly from quiet to loud."
+          },
+          "note": "A workout in control. Over a sixteenth-note hi-hat groove you'll add drags, sharp open hi-hats and ghost notes, then break into runs that go hand, hand, foot in sextuplets, and finish with a thirty-second-note snare build from quiet to loud. Learn the groove and the runs separately before joining them.",
+          "patterns": [
+            "18-ascension.json"
+          ]
+        },
+        {
+          "title": "Five-four fusion",
+          "brief": {
+            "goal": "Play a detailed 5/4 groove phrased 3+2, with a quintuplet fill.",
+            "watch": "Losing the 3+2 shape under the details.",
+            "ready": "The bar feels natural with all the layers in."
+          },
+          "note": "Five-four again, with everything added. The groove is phrased 3+2 and moves from hi-hat to ride to bell, with drags and ghost notes for texture. The fill divides the beat into five. Say \"1 2 3, 1 2\" until the bar feels natural, then add the details one layer at a time.",
+          "patterns": [
+            "19-quintessence.json"
+          ]
+        },
+        {
+          "title": "The final piece",
+          "brief": {
+            "goal": "Play an eight-bar piece that uses nearly everything in the course.",
+            "watch": "Treating it as eight separate bars.",
+            "ready": "It sounds like one piece of music with a clear shape."
+          },
+          "note": "The last piece. Coda is a complete eight-bar song section that uses nearly everything in the course: a ghost-note verse, a cross-stick pre-chorus that swells, a ride-bell chorus, a half-time tom breakdown, a quarter-note triplet figure, and a finale of flams and drags. Learn it a section at a time, then join them up. Then take a moment to notice how far you've come since Count Four.",
+          "patterns": [
+            "20-coda.json"
+          ]
+        }
       ]
     }
   ]

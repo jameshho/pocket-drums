@@ -43,6 +43,7 @@
     "punk-skank": "grooves",
     "rolling-shuffle": "grooves",
     "velvet-shuffle": "grooves",
+    "slow-roller": "grooves",
     "bossa-nova": "grooves",
     "swing-time": "grooves",
 
@@ -87,6 +88,8 @@
     "left-foot-time": "coordination",
     "free-snare": "coordination",
     "whisper-and-crack": "coordination",
+    "first-seven": "coordination",
+    "five-to-go": "coordination",
     "quintessence": "coordination"
   },
   "songs": {

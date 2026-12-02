@@ -53,7 +53,7 @@ Recent examples: `tools/zombie.py` (with `points`), `tools/everlong.py`.
 
 ## 3. Add it to the app
 
-Write `tools/songs/<slug>.json` (the Repertoire unit, the genre, a one-line
+Write `tools/songs/<slug>.json` (`unit`: the id of the chapter the song closes, or a Songbook chapter; the genre, a one-line
 lesson summary and the research-doc cells; see the top of
 `tools/add-song.py`), then run:
 
@@ -61,12 +61,18 @@ lesson summary and the research-doc cells; see the top of
 python3 tools/add-song.py <slug>
 ```
 
-It places the lessons and full score at the end of the unit in
-`patterns/index.json`, sets the genre in `data/catalog.json`, adds the rows to
+It adds the song as a section (lessons, then the full score) at the end of that
+chapter in `patterns/index.json`, sets the genre in `data/catalog.json`, adds the rows to
 the README and `docs/song-research.md`, updates the lesson count, runs the
 validator, rebuilds `sw.js` and checks every song against the shared rules.
-Running it again changes nothing. Update the unit's intro by hand if it names
-its songs. Use `--dry-run` to see what it would change.
+Running it again changes nothing. Update the chapter's intro and note by hand if
+they name its songs.
+
+Then write the teaching notes, as [course-notes.md](course-notes.md) describes:
+`brief` and `note` for the song's section in `patterns/index.json`, and an entry
+for each of its five patterns in `data/lesson-notes.json`. Run
+`python3 tools/course-notes.py --check` to see what is missing, then
+`python3 tools/course-notes.py` and `node tools/build-sw.mjs`. Use `--dry-run` to see what it would change.
 
 Album artwork is optional: put a square image in `covers/` and add
 `"cover": "covers/<file>.jpg"` to the song's entry in `data/catalog.json`

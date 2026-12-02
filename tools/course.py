@@ -83,8 +83,9 @@ K13 = ['4 k', '4 r', '4 k', '4 r']
 P = []
 
 
-def lesson(n, slug, title, difficulty, style, bpm, focus, description, measures, ts='4/4'):
+def lesson(n, slug, title, difficulty, style, bpm, focus, description, measures, ts='4/4', grouping=None):
     P.append((f'c{n:02d}-{slug}.json', {
+        **({'grouping': grouping} if grouping else {}),
         'format': 1, 'id': slug, 'title': title, 'difficulty': difficulty, 'style': style,
         'description': description, 'focus': focus, 'tempo': {'bpm': bpm, 'unit': 'q'},
         'timeSignature': ts, 'measures': measures,
@@ -331,12 +332,49 @@ def ghosts(g, crash=False):
 lesson(23, 'whisper-and-crack', 'Whisper & Crack', 4, 'Funk', 80,
        ['Ghost note control', 'Two stick heights in one hand', 'Ghosts around the backbeat'],
        "Ghost notes are taps so quiet they are felt more than heard. The left hand needs two heights: a full stroke for the backbeat and about an inch for a ghost. "
-       "Bar 1 adds one ghost on the 'a' of 2. Bar 2 adds another on the 'e' of 3, straight after the backbeat, which is the hard one: "
-       "the stick has to stop low after the loud note. Bars 3 and 4 add a ghost on the 'a' of 4 and a busier kick.",
+       "Bar 1 adds one ghost on the 'a' of 2, the next note your left hand plays after the backbeat. Bar 2 adds another on the 'e' of 3. "
+       "The hard part is the change of height: the stick has to stay low after the loud note. Bars 3 and 4 add a ghost on the 'a' of 4 and a busier kick.",
        [bar(ghosts((7,), crash=True), k16(0, 8), dynamic='mf'),
         bar(ghosts((7, 9)), k16(0, 8)),
         bar(ghosts((7, 9, 15)), k16(0, 8)),
         bar(ghosts((7, 9, 15)), k16(0, 8, 10))])
+
+
+# ---------------------------------------------------------------- Chapter 16: odd meters and the half-time shuffle
+SEVEN = ['8 hh', '8 hh', '8 hh s', '8 hh', '8 hh', '8 hh', '8 hh s']
+lesson(24, 'first-seven', 'First Seven', 6, 'Rock', 120,
+       ['7/8 time', 'Counting 2+2+3', 'A backbeat in an odd meter'],
+       "Your first odd meter. A bar of 7/8 has seven eighth notes, felt as three groups: 2+2+3. Say \"1 2, 1 2, 1 2 3\". "
+       "The hi-hat plays all seven, the kick starts the first and third groups, and the snare starts the second and ends the bar. Bar 4 is a fill that follows the same groups.",
+       [bar(['8 cr'] + SEVEN[1:], ['4 k', '4 r', '4. k'], dynamic='mf'),
+        bar(SEVEN, ['4 k', '4 r', '4. k']),
+        bar(SEVEN, ['4 k', '4 r', '4. k']),
+        bar(['8 s> R', '8 s L', '8 t1> R', '8 t1 L', '8 t3> R', '8 t3 L', '8 t3 R'], ['4 k', '4 k', '4. k'], label='Fill')],
+       ts='7/8', grouping=[2, 2, 3])
+
+FIVE = ['8 hh', '8 hh' + OFF, '8 hh', '8 hh' + OFF, '8 hh s', '8 hh' + OFF, '8 hh', '8 hh' + OFF, '8 hh s', '8 hh' + OFF]
+FIVE_K = ['4 k', '8 r', '8 k', '4 r', '4 k', '4 r']
+lesson(25, 'five-to-go', 'Five to Go', 6, 'Rock', 100,
+       ['5/4 time', 'Feeling 3+2', 'Snare on 3 and 5'],
+       "Five beats in a bar, felt as 3+2: \"1 2 3, 1 2\". The kick starts each group (beats 1 and 4) and the snare ends each one (beats 3 and 5), "
+       "with one extra kick on the 'and' of 2. Count all five beats out loud until the bar stops feeling too long. Bar 4 fills the last two beats.",
+       [bar(['8 cr'] + FIVE[1:], FIVE_K, dynamic='mf'),
+        bar(FIVE, FIVE_K),
+        bar(FIVE, FIVE_K),
+        bar(FIVE[:6] + ['8 s> R', '8 s L', '8 t1 R', '8 t3 L'], FIVE_K, label='Fill')],
+       ts='5/4')
+
+HT, HTS = T('hh', 'r', 'hh' + OFF), T('hh s>', 'r', 'hh' + OFF)
+HTG = T('hh', '(s)', 'hh' + OFF)
+HT_K = ['4 k', T('r', 'r', 'k'), '4 r', T('r', 'r', 'k')]
+lesson(26, 'slow-roller', 'Slow Roller', 7, 'Half-Time Shuffle', 80,
+       ['Half-time shuffle', 'Backbeat on 3', 'First ghost notes inside a shuffle'],
+       "The half-time shuffle, built in two steps. Bars 1 and 2 are the frame: shuffled hi-hats, one big backbeat on beat 3, and kicks on 1 and on the last triplet of 2 and 4. "
+       "Bars 3 and 4 add a ghost note in the middle of the triplet on beats 2 and 4. Those ghosts are what makes this groove roll, and the next pattern puts one in every beat.",
+       [bar([T('cr', 'r', 'hh' + OFF), HT, HTS, HT], HT_K, dynamic='mf', label='The frame'),
+        bar([HT, HT, HTS, HT], HT_K),
+        bar([HT, HTG, HTS, HTG], HT_K, label='Add two ghosts'),
+        bar([HT, HTG, HTS, HTG], HT_K)])
 
 
 def dump(obj):

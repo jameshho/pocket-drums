@@ -72,25 +72,43 @@ segment beyond the ends, and plays the drums at each segment's tempo. Keep
 for the song, and uses it when there are no points. One point every 4–8 bars
 is plenty; time them from the score cursor (see `tools/zombie.py`).
 
-### Index (`patterns/index.json`, format 2)
+### Index (`patterns/index.json`, format 3)
 
 ```json
-{ "format": 2,
+{ "format": 3,
   "parts": [ { "id": "foundations", "title": "Part 1 · Foundations", "level": "Beginner", "intro": "…" } ],
   "chapters": [
-    { "id": "sixteenths", "part": "foundations", "title": "Sixteenth Notes",
-      "skills": ["Subdivisions", "Fills"],
-      "intro": "One line shown under the title.",
-      "objective": "What the learner can do at the end of the unit.",
-      "concepts": [ { "term": "Subdivision", "text": "A short explanation." } ],
-      "patterns": ["c07-gear-shift.json", "…"] }
+    { "id": "first-grooves", "part": "foundations", "title": "First Grooves",
+      "skills": ["Grooves", "Coordination"],
+      "intro": "One line shown in the course list.",
+      "brief": { "goal": "…", "from": "…", "expect": "…", "watch": "…", "ready": "…", "next": "…" },
+      "note": "The teacher's message at the top of the chapter overview.",
+      "concepts": [ { "term": "Backbeat", "text": "A short explanation." } ],
+      "sections": [
+        { "title": "Kick variations",
+          "brief": { "goal": "…", "watch": "…", "ready": "…" },
+          "note": "The teacher's message for this section.",
+          "patterns": ["b01-back-porch.json", "b02-lean-forward.json"] },
+        { "song": "Circles", "title": "Circles",
+          "brief": { "why": "…", "how": "…", "watch": "…", "ready": "…" },
+          "note": "…",
+          "patterns": ["s37a-circles-verses.json", "…", "s37e-circles-full.json"] }
+      ] }
 ] }
 ```
 
-Each chapter is a course unit. Patterns are numbered in the order they appear
-here. `parts`, `part`, `skills`, `objective` and `concepts` are optional. The
-older flat format `{ "format": 1, "patterns": [...] }` still loads, as a
-single unit.
+A chapter is split into sections; a section is a named topic with one or more
+patterns, or one song (`song` is its title) with its lessons and full score.
+Sections are numbered "2.2" and their patterns "2.2a", "2.2b" in the order they
+appear here. `brief.goal` is shown as the chapter's Goal; the other `brief`
+lines are not shown and are the source the `note` is written from (see
+[course-notes.md](course-notes.md)). Each pattern's own note is in
+`data/lesson-notes.json`, keyed by pattern id: `{ "brief": { "new", "tip",
+"ready" }, "note" }`.
+
+Older indexes still load: a chapter with `patterns` and no `sections` gets one
+section per pattern, and the flat `{ "format": 1, "patterns": [...] }` loads as
+a single chapter.
 
 ## Measures
 

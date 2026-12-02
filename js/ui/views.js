@@ -8,8 +8,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const pad = (n) => String(n).padStart(2, '0');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
-/** Number shown for a pattern: chapter and section ("3.2"), or "My" for a private score. */
-export const numText = (p) => (p.mine ? 'My' : p.chapterRef ? `${p.chapterRef.number}.${p.sectionNo}` : pad(p.number));
+/** Number shown for a pattern: chapter, section and its place in it ("3.2b"), or "My" for a private score. */
+export const numText = (p) => (p.mine ? 'My' : p.chapterRef ? `${p.chapterRef.number}.${p.sectionNo}${p.itemNo ? String.fromCharCode(96 + p.itemNo) : ''}` : pad(p.number));
+const secNum = (sec) => `${sec.chapter.number}.${sec.number}`;
+const songOf = (sec) => (sec.song ? sec.patterns[0]?.songRef : null);
 
 // ---------------- Difficulty ----------------
 // One indicator everywhere: five stars, in half stars (level 1–10). The level and its
@@ -213,7 +215,7 @@ export function renderPage(el, section, st, repo, ctx) {
       const part = repo.parts.find((x) => x.id === c.part);
       const partHead = part && part !== lastPart ? `<header class="part-head"><h2>${esc(part.title)}</h2><span class="part-lv">${esc(part.level || '')}</span><p>${esc(part.intro || '')}</p></header>` : '';
       lastPart = part || lastPart;
-      return partHead + unitHTML(c, take(list), ctx);
+      return partHead + unitHTML(c, take(list), ctx, filtered || (st.sort && st.sort !== 'path'));
     }).join('') || empty('Nothing in the course matches.');
     if (html && !filtered) html = outlineHTML(repo) + html;
   } else if (section === 'mine') {
@@ -225,10 +227,24 @@ export function renderPage(el, section, st, repo, ctx) {
   return ids;
 }
 
-/** One chapter in the course list: what it teaches, then its sections. The heading opens the chapter overview. */
-function unitHTML(c, list, ctx) {
+/**
+ * One chapter in the course list: what it teaches, then its sections (each opens at its
+ * place in the chapter overview). While searching, filtering or sorting, the matching
+ * patterns are listed instead.
+ */
+function unitHTML(c, list, ctx, flat) {
   const skills = c.skills.length ? ` · ${c.skills.map(esc).join(' · ')}` : '';
-  return `<section class="group path" id="path-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Chapter ${c.number}${skills}</span><h2><a class="u-link" href="#/c/${esc(c.id)}">${esc(c.title)}<svg><use href="#i-next"/></svg></a></h2><p>${esc(c.intro)}</p></header><div class="rows">${list.map((p) => rowHTML(p, ctx)).join('')}</div></section>`;
+  const rows = flat ? list.map((p) => rowHTML(p, ctx)).join('') : c.sections.map((sec) => {
+    const song = songOf(sec);
+    const sub = song ? `Song · ${song.artist}` : sec.patterns.length > 1 ? sec.patterns.map((p) => p.title).join(' · ') : (sec.patterns[0].title !== sec.title ? sec.patterns[0].title : (sec.patterns[0].json?.focus || [])[0] || '');
+    const top = Math.max(...sec.patterns.map((p) => p.difficulty || 0));
+    return `<a class="row-item${song ? ' is-song' : ''}" href="#/c/${esc(c.id)}/${sec.number}">
+      <span class="r-n">${secNum(sec)}</span>
+      <span class="r-t">${song ? coverHTML(song) : ''}<span class="r-tt"><b>${esc(sec.title)}</b><small>${esc(sub)}</small></span></span>
+      ${diffHTML(top)}
+    </a>`;
+  }).join('');
+  return `<section class="group path" id="path-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Chapter ${c.number}${skills}</span><h2><a class="u-link" href="#/c/${esc(c.id)}">${esc(c.title)}<svg><use href="#i-next"/></svg></a></h2><p>${esc(c.intro)}</p></header><div class="rows">${rows}</div></section>`;
 }
 
 /** The course at a glance: every chapter under its part. Each opens its overview. */
@@ -237,13 +253,13 @@ function outlineHTML(repo) {
   return `<nav class="outline" aria-label="Course outline">${parts.map((part) => {
     const units = repo.chapters.filter((c) => (part.id ? c.part === part.id : true));
     if (!units.length) return '';
-    return `<div class="ol-part"><h3>${esc(part.title)}</h3><ol>${units.map((c) => `<li><a href="#/c/${esc(c.id)}"><span class="ol-n">${c.number}</span><span class="ol-t">${esc(c.title)}</span><span class="ol-p">${c.patterns.length}</span></a></li>`).join('')}</ol></div>`;
+    return `<div class="ol-part"><h3>${esc(part.title)}</h3><ol>${units.map((c) => `<li><a href="#/c/${esc(c.id)}"><span class="ol-n">${c.number}</span><span class="ol-t">${esc(c.title)}</span><span class="ol-p">${c.sections.length}</span></a></li>`).join('')}</ol></div>`;
   }).join('')}</nav>`;
 }
 
 /**
- * A chapter overview: its description and instructions (goal, what is new), then every
- * section with its own description. The practice screen's back button returns here.
+ * A chapter overview: the teacher's note and goal, the words it introduces, then every
+ * section with its own note and its patterns. The practice screen's back button returns here.
  */
 export function renderChapter(el, c, repo, ctx) {
   if (!c) { el.innerHTML = empty('This chapter does not exist.'); return; }
@@ -251,28 +267,37 @@ export function renderChapter(el, c, repo, ctx) {
   const i = repo.chapters.indexOf(c);
   const prev = repo.chapters[i - 1], next = repo.chapters[i + 1];
   const first = c.patterns[0];
-  const kicker = [part?.title, c.skills.join(' · ')].filter(Boolean).map(esc).join(' · ');
+  const kicker = [part?.title, `Chapter ${c.number}`, c.skills.join(' · ')].filter(Boolean).map(esc).join(' · ');
   const goal = c.objective ? `<p class="u-goal"><b>Goal</b> ${esc(c.objective)}</p>` : '';
-  const guide = c.concepts.length ? `<section class="ch-guide"><h3>Before you play</h3><dl>${c.concepts.map((k) => `<div><dt>${esc(k.term)}</dt><dd>${esc(k.text)}</dd></div>`).join('')}</dl></section>` : '';
-  const secs = c.patterns.map((p) => {
-    const sub = p.song ? `${p.song.title} · ${p.song.artist}` : (p.json?.focus || []).join(' · ');
+  const guide = c.concepts.length ? `<details class="ch-guide"><summary>Words you'll meet</summary><dl>${c.concepts.map((k) => `<div><dt>${esc(k.term)}</dt><dd>${esc(k.text)}</dd></div>`).join('')}</dl></details>` : '';
+  const item = (p) => {
+    const sub = (p.json?.focus || []).slice(0, 3).join(' · ');
+    const text = p.note || p.description || '';
     return `<li><a class="ch-sec${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}">
       <span class="r-n">${numText(p)}</span>
-      <span class="ch-sec-t">${p.songRef ? coverHTML(p.songRef) : ''}<span class="ch-sec-tt"><b>${esc(p.title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${p.description ? `<span class="ch-desc">${esc(p.description)}</span>` : ''}</span></span>
+      <span class="ch-sec-t"><span class="ch-sec-tt"><b>${esc(p.title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${text ? `<span class="ch-desc">${esc(text)}</span>` : ''}</span></span>
       ${diffHTML(p.difficulty)}
     </a></li>`;
+  };
+  const secs = c.sections.map((sec) => {
+    const song = songOf(sec);
+    return `<section class="ch-part${song ? ' is-song' : ''}" id="sec-${sec.number}">
+      <header class="ch-part-h">${song ? coverHTML(song) : ''}<span><span class="g-kicker">${secNum(sec)}${song ? ' · Song' : ''}</span><h3>${esc(sec.title)}</h3>${song ? `<small>${esc(song.artist)}</small>` : ''}</span></header>
+      ${sec.note ? `<p class="ch-note">${esc(sec.note)}</p>` : ''}
+      <ol class="ch-secs">${sec.patterns.map(item).join('')}</ol>
+    </section>`;
   }).join('');
   const navLink = (ch, dir) => (ch ? `<a class="ch-nav-${dir}" href="#/c/${esc(ch.id)}"><small>${dir === 'prev' ? 'Previous' : 'Next'} chapter</small><b>${ch.number} · ${esc(ch.title)}</b></a>` : '<span></span>');
   el.innerHTML = `<article class="chapter">
     <header class="ch-head">
       ${kicker ? `<span class="g-kicker">${kicker}</span>` : ''}
       <h2>${esc(c.title)}</h2>
-      <p class="ch-intro">${esc(c.intro)}</p>
+      <p class="ch-intro">${esc(c.note || c.intro)}</p>
       ${goal}
       ${first ? `<a class="btn-start" href="#/p/${esc(first.id)}"><svg><use href="#i-play"/></svg>Start with ${numText(first)} · ${esc(first.title)}</a>` : ''}
     </header>
     ${guide}
-    <section class="ch-secs-wrap"><h3>Sections</h3><ol class="ch-secs">${secs}</ol></section>
+    ${secs}
     <nav class="ch-nav" aria-label="Chapters">${navLink(prev, 'prev')}${navLink(next, 'next')}</nav>
   </article>`;
 }
@@ -301,7 +326,7 @@ function homeHTML(repo, ctx, take) {
   html += `<section class="group"><header class="g-head"><h2>Browse</h2></header><div class="tiles">
     <a class="tile" href="#/patterns"><svg><use href="#i-score"/></svg><b>Patterns</b><small>${repo.patterns.filter((p) => !p.song).length} grooves, fills, rudiments and techniques</small></a>
     <a class="tile" href="#/songs"><svg><use href="#i-note"/></svg><b>Songs</b><small>${repo.songs.length} songs with full scores and section lessons</small></a>
-    <a class="tile" href="#/paths"><svg><use href="#i-path"/></svg><b>Course</b><small>${repo.chapters.length} chapters from your first count to odd meters, each with a goal and instructions</small></a>
+    <a class="tile" href="#/paths"><svg><use href="#i-path"/></svg><b>Course</b><small>${repo.chapters.length} chapters from your first count to odd meters, each with a goal, a teacher's note and a song to play</small></a>
   </div></section>`;
   return html;
 }

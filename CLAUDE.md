@@ -12,3 +12,15 @@ the README song table or `docs/song-research.md` for a song; add-song.py does it
 Before transcribing, check the video allows embedding:
 `https://www.youtube.com/oembed?url=<video url>&format=json` must return 200.
 Never put YouTube channel names in files.
+
+After add-song.py, write the song's teaching notes by hand: `brief` and `note`
+on its section in `patterns/index.json` (the one hand-edit of that file a song
+needs) and an entry per pattern in `data/lesson-notes.json`.
+
+## Course notes
+
+Every chapter, section and pattern has a teaching note written from short
+labelled lines (`brief`). [docs/course-notes.md](docs/course-notes.md) explains
+the voice and the limits and is generated: after changing a note or a brief, run
+`python3 tools/course-notes.py`, then `node tools/build-sw.mjs`. Change the
+brief and the note together so they keep saying the same thing.

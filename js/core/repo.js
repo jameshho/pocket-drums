@@ -1,7 +1,7 @@
 // Loads the drum map, the catalog and every pattern listed in patterns/index.json.
 // Adding a pattern = drop a JSON file in /patterns and list it in a chapter of
 // index.json. The order of chapters (and of patterns inside them) is the order
-// of the learning paths: numbering follows it.
+// of the course: numbering follows it.
 //
 // The same pattern objects are then organised three ways, never copied:
 //   patterns: lessons without a song, grouped by data/catalog.json categories
@@ -23,24 +23,43 @@ export const levelOf = (d) => LEVELS.find((l) => d >= l.min && d <= l.max) || LE
 
 const NC = { cache: 'no-cache' };
 
-/** index.json → [{ file, chapter }] in path order. Accepts the old flat format too. */
+/**
+ * A chapter's sections. Format 3 lists them (`sections: [{ title, note, patterns }]`, a song's
+ * lessons and full score being one section with `song`); an older chapter with only
+ * `patterns` gets one section per pattern, named after it.
+ */
+export function sectionsOf(c) {
+  if (Array.isArray(c.sections)) return c.sections;
+  return (c.patterns || []).map((file) => ({ title: null, patterns: [file] }));
+}
+
+/** index.json → [{ file, chapter, section }] in course order. Accepts the old flat format too. */
 export function flattenIndex(index) {
   const chapters = index.chapters || [{ id: 'all', title: 'Patterns', patterns: index.patterns || [] }];
   const out = [];
-  chapters.forEach((c, ci) => c.patterns.forEach((file) => out.push({ file, chapter: { index: ci, id: c.id, title: c.title, intro: c.intro || '', part: c.part || null,
-    objective: c.objective || '', concepts: c.concepts || [], skills: c.skills || [] } })));
+  chapters.forEach((c, ci) => {
+    const chapter = { index: ci, id: c.id, title: c.title, intro: c.intro || '', part: c.part || null,
+      note: c.note || '', objective: c.brief?.goal || c.objective || '', concepts: c.concepts || [], skills: c.skills || [] };
+    sectionsOf(c).forEach((sec, si) => {
+      const section = { index: si, title: sec.title || null, note: sec.note || '', song: sec.song || null };
+      sec.patterns.forEach((file) => out.push({ file, chapter, section }));
+    });
+  });
   return out;
 }
 
 export async function loadRepository() {
-  const [drumMap, index, catalog] = await Promise.all([
+  const [drumMap, index, catalog, notes] = await Promise.all([
     fetch('data/drum-map.json', NC).then((r) => r.json()),
     fetch('patterns/index.json', NC).then((r) => r.json()),
     fetch('data/catalog.json', NC).then((r) => r.json()),
+    fetch('data/lesson-notes.json', NC).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
   ]);
-  const patterns = await Promise.all(flattenIndex(index).map(async ({ file, chapter }, i) => {
+  const patterns = await Promise.all(flattenIndex(index).map(async ({ file, chapter, section }, i) => {
     const json = await fetch(`patterns/${file}`, NC).then((r) => r.json());
-    return toEntry(json, drumMap, { file, order: i, chapter });
+    const p = toEntry(json, drumMap, { file, order: i, chapter, section });
+    p.note = notes[p.id]?.note || ''; // the teacher's note for this pattern (data/lesson-notes.json)
+    return p;
   }));
   patterns.forEach((p, i) => (p.number = i + 1));
   const chapters = [];
@@ -48,10 +67,22 @@ export async function loadRepository() {
     if (!chapters[p.chapter.index]) chapters[p.chapter.index] = { ...p.chapter, number: p.chapter.index + 1, patterns: [] };
     chapters[p.chapter.index].patterns.push(p);
   }
-  // Chapters and their sections: each pattern is one section of its chapter ("3.2").
+  // Chapters and their sections. A section is a named topic (or a song) holding one or
+  // more patterns: section "3.2", its patterns "3.2a", "3.2b"….
   chapters.filter(Boolean).forEach((c, ci) => {
     c.number = ci + 1;
-    c.patterns.forEach((p, k) => { p.chapterRef = c; p.sectionNo = k + 1; });
+    c.sections = [];
+    for (const p of c.patterns) {
+      let sec = c.sections[p.section.index];
+      if (!sec) sec = c.sections[p.section.index] = { ...p.section, number: p.section.index + 1, chapter: c, patterns: [] };
+      sec.patterns.push(p);
+      p.chapterRef = c; p.sectionRef = sec; p.sectionNo = sec.number;
+    }
+    c.sections = c.sections.filter(Boolean);
+    for (const sec of c.sections) {
+      if (!sec.title) sec.title = sec.patterns[0].title;
+      sec.patterns.forEach((p, k) => (p.itemNo = sec.patterns.length > 1 ? k + 1 : 0));
+    }
   });
   const fallback = catalog.categories[0].id;
   for (const p of patterns) {
