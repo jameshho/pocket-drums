@@ -39,9 +39,9 @@ export function flattenIndex(index) {
   const out = [];
   chapters.forEach((c, ci) => {
     const chapter = { index: ci, id: c.id, title: c.title, intro: c.intro || '', part: c.part || null,
-      note: c.note || '', objective: c.brief?.goal || c.objective || '', concepts: c.concepts || [], skills: c.skills || [] };
+      note: c.note || '', objective: c.brief?.goal || c.objective || '', ready: c.brief?.ready || '', concepts: c.concepts || [], skills: c.skills || [] };
     sectionsOf(c).forEach((sec, si) => {
-      const section = { index: si, title: sec.title || null, note: sec.note || '', song: sec.song || null };
+      const section = { index: si, title: sec.title || null, note: sec.note || '', ready: sec.brief?.ready || '', song: sec.song || null };
       sec.patterns.forEach((file) => out.push({ file, chapter, section }));
     });
   });

@@ -20,7 +20,7 @@ The sidebar (collapsible on desktop, a drawer on phones) has five sections:
   difficulty or tempo.
 - **Course**: the 17 chapters in four parts, each listing its sections. A chapter
   opens its **chapter overview** (`#/c/<chapter id>`): the teacher's note, the
-  goal, the words it introduces, then every section (numbered "3.2") with its
+  goal and its "Ready when" test, the words it introduces, then every section (numbered "3.2") with its
   note and its patterns ("3.2a"), each with its own note.
 - **My Scores**: scores you import (see below).
 

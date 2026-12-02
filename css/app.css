@@ -748,3 +748,5 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .ch-part-h .cover { width: 56px; height: 56px; flex: none; }
 .ch-note { margin: 10px 0 8px; max-width: 66ch; font-size: 14px; line-height: 1.55; color: var(--ink); opacity: .9; }
 .set-note { margin: 0 4px 12px; font-size: 14px; line-height: 1.5; color: var(--ink); opacity: .9; }
+.ch-head .u-goal + .u-goal { margin-top: 4px; }
+.ch-part > .u-ready { margin: 8px 8px 0; max-width: 66ch; font-size: 14px; line-height: 1.5; }

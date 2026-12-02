@@ -268,7 +268,9 @@ export function renderChapter(el, c, repo, ctx) {
   const prev = repo.chapters[i - 1], next = repo.chapters[i + 1];
   const first = c.patterns[0];
   const kicker = [part?.title, `Chapter ${c.number}`, c.skills.join(' · ')].filter(Boolean).map(esc).join(' · ');
-  const goal = c.objective ? `<p class="u-goal"><b>Goal</b> ${esc(c.objective)}</p>` : '';
+  // The finish line, from brief.ready: a concrete test for moving on (no tracking, only text).
+  const readyHTML = (text) => (text ? `<p class="u-goal u-ready"><b>Ready when</b> ${esc(text)}</p>` : '');
+  const goal = (c.objective ? `<p class="u-goal"><b>Goal</b> ${esc(c.objective)}</p>` : '') + readyHTML(c.ready);
   const guide = c.concepts.length ? `<details class="ch-guide"><summary>Words you'll meet</summary><dl>${c.concepts.map((k) => `<div><dt>${esc(k.term)}</dt><dd>${esc(k.text)}</dd></div>`).join('')}</dl></details>` : '';
   const item = (p) => {
     const sub = (p.json?.focus || []).slice(0, 3).join(' · ');
@@ -285,6 +287,7 @@ export function renderChapter(el, c, repo, ctx) {
       <header class="ch-part-h">${song ? coverHTML(song) : ''}<span><span class="g-kicker">${secNum(sec)}${song ? ' · Song' : ''}</span><h3>${esc(sec.title)}</h3>${song ? `<small>${esc(song.artist)}</small>` : ''}</span></header>
       ${sec.note ? `<p class="ch-note">${esc(sec.note)}</p>` : ''}
       <ol class="ch-secs">${sec.patterns.map(item).join('')}</ol>
+      ${readyHTML(sec.ready)}
     </section>`;
   }).join('');
   const navLink = (ch, dir) => (ch ? `<a class="ch-nav-${dir}" href="#/c/${esc(ch.id)}"><small>${dir === 'prev' ? 'Previous' : 'Next'} chapter</small><b>${ch.number} · ${esc(ch.title)}</b></a>` : '<span></span>');

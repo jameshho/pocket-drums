@@ -100,7 +100,8 @@ is plenty; time them from the score cursor (see `tools/zombie.py`).
 A chapter is split into sections; a section is a named topic with one or more
 patterns, or one song (`song` is its title) with its lessons and full score.
 Sections are numbered "2.2" and their patterns "2.2a", "2.2b" in the order they
-appear here. `brief.goal` is shown as the chapter's Goal; the other `brief`
+appear here. `brief.goal` is shown as the chapter's Goal and `brief.ready` as "Ready when"
+(under the chapter's goal and at the end of each section); the other `brief`
 lines are not shown and are the source the `note` is written from (see
 [course-notes.md](course-notes.md)). Each pattern's own note is in
 `data/lesson-notes.json`, keyed by pattern id: `{ "brief": { "new", "tip",
