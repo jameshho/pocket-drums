@@ -36,12 +36,13 @@ window.pocket = { engine, transport, sync }; // handy for debugging in the conso
 // ---------------- Boot ----------------
 async function boot() {
   repo = await loadRepository();
-  renderer = new NotationRenderer($('sheet'), repo.drumMap, { onMeasureTap });
+  renderer = new NotationRenderer($('sheet'), repo.drumMap, { onMeasureTap, onMeasureDrag });
   kit = new KitView($('kitWrap'), repo.drumMap);
   lanes = new LanesView($('lanes'), repo.drumMap);
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset') });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
   bindUI();
+  bindSections();
   applySettings();
   setView(store.get('view') || 'score');
   window.addEventListener('hashchange', route);
@@ -128,9 +129,11 @@ function openPattern(p) {
   visualsDirty = true;
   transport.setLoop({ enabled: store.get('loop'), start: 0, end: p.model.measures.length - 1 });
   setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
+  renderSections(p);
   drawScore();
   updateLoopUI();
   updatePlayUI();
+  showLoopHint();
 }
 
 // Song drills: show which song the pattern comes from and link the play-along video.
@@ -241,10 +244,9 @@ function bindUI() {
     transport.setLoop({ enabled });
     updateLoopUI();
   };
-  $('loopLabel').parentElement.addEventListener('dblclick', () => {
-    transport.setLoop({ start: 0, end: current.model.measures.length - 1 });
-    updateLoopUI();
-  });
+  $('loopLabel').parentElement.addEventListener('dblclick', clearLoop);
+  $('loopClear').onclick = clearLoop;
+  $('loopHint').onclick = hideLoopHint;
 
   const tempo = $('tempo');
   tempo.oninput = () => setTempo(Number(tempo.value));
@@ -272,6 +274,7 @@ function bindUI() {
   document.addEventListener('click', (e) => { if (!e.target.closest('.view-pop')) toggleViewMenu(false); });
 
   transport.addEventListener('state', updatePlayUI);
+  transport.addEventListener('seek', updatePlayUI);
   sync.addEventListener('state', updatePlayUI);
   transport.addEventListener('ended', () => renderer.highlight(null));
 
@@ -404,10 +407,17 @@ function setTempo(bpm, save = true) {
   }
 }
 
-// Tap a bar: first tap selects it, a second tap on another bar extends the range,
+const isPlaying = () => (sync.active ? sync.isPlaying() : transport.playing);
+const barCount = () => current.model.measures.length;
+const barOf = (tick) => current.model.measures.find((m) => tick >= m.startTick && tick < m.startTick + m.ticks) || current.model.measures[0];
+
+// Tap a bar while playing: jump to the nearest beat. While stopped: choose bars to loop —
+// first tap selects it, a second tap on another bar extends the range,
 // tapping inside a multi-bar range narrows to that bar, tapping the only selected bar resets.
-function onMeasureTap(i) {
-  const n = current.model.measures.length;
+function onMeasureTap(i, tick) {
+  hideLoopHint();
+  if (isPlaying()) { jumpTo(tick); return; }
+  const n = barCount();
   const { start, end, enabled } = transport.loop;
   const all = start === 0 && end === n - 1;
   let next;
@@ -421,14 +431,148 @@ function onMeasureTap(i) {
   updateLoopUI();
 }
 
+// Drag across bars: select that continuous range (follows the finger as it moves).
+function onMeasureDrag(a, b) {
+  hideLoopHint();
+  store.set('loop', true);
+  transport.setLoop({ enabled: true, start: Math.min(a, b), end: Math.max(a, b) });
+  updateLoopUI();
+}
+
+/** Move playback (or the start position when stopped) to `tick`. Outside the loop range, the range resets to All. */
+function jumpTo(tick) {
+  const i = barOf(tick).index;
+  const { start, end, enabled } = transport.loop;
+  if (enabled && (i < start || i > end)) {
+    transport.setLoop({ start: 0, end: barCount() - 1 });
+    updateLoopUI();
+  }
+  if (sync.active) sync.seek(tick); else transport.seek(tick);
+  lastMeasure = -1;
+  if (!isPlaying()) autoScroll(i);
+}
+
+function clearLoop() {
+  if (!current?.model) return;
+  transport.setLoop({ start: 0, end: barCount() - 1 });
+  updateLoopUI();
+}
+
 function updateLoopUI() {
   if (!current?.model) return;
   const { start, end, enabled } = transport.loop;
-  const n = current.model.measures.length;
+  const n = barCount();
+  const all = start === 0 && end === n - 1;
   $('loopBtn').setAttribute('aria-pressed', String(enabled));
-  $('loopLabel').textContent = start === end ? `Bar ${start + 1}` : (start === 0 && end === n - 1 ? 'All' : `${start + 1}–${end + 1}`);
-  $('loopBtn').title = 'Loop — tap bars in the score to choose, double-tap here to reset';
+  $('loopLabel').textContent = start === end ? `Bar ${start + 1}` : (all ? 'All' : `${start + 1}–${end + 1}`);
+  $('loopBtn').title = 'Loop — tap or drag across bars in the score to choose, × to play all';
+  $('loopClear').hidden = all;
   renderer.setLoop(transport.loop);
+  markSections();
+}
+
+// One-time hint, the first time any lesson is opened.
+let hintTimer;
+function showLoopHint() {
+  if (store.get('loopHintSeen') || !current?.model) return;
+  store.set('loopHintSeen', true);
+  $('loopHint').hidden = false;
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(hideLoopHint, 7000);
+}
+function hideLoopHint() { clearTimeout(hintTimer); $('loopHint').hidden = true; }
+
+// ---------------- Section buttons (full songs) ----------------
+// One chip per labelled section, in order. Tap: jump to its first bar. Long-press or
+// tap the active chip again: loop that section.
+let sections = [];
+function sectionsOf(model) {
+  const out = [];
+  for (const m of model.measures) {
+    if (!m.label) continue;
+    const label = m.label.replace(/\s*\(bar \d+\)\s*$/i, '').trim();
+    if (out.length && out[out.length - 1].label === label) continue;
+    out.push({ label, start: m.index });
+  }
+  out.forEach((s, k) => (s.end = (out[k + 1]?.start ?? model.measures.length) - 1));
+  if (out.length && out[0].start > 0) out[0].start = 0; // bars before the first label belong to it
+  return out.length >= 3 ? out : [];
+}
+
+function renderSections(p) {
+  const row = $('sections');
+  sections = p.model ? sectionsOf(p.model) : [];
+  row.hidden = !sections.length;
+  row.innerHTML = sections.map((s, k) => `<button class="chip sec-chip" data-k="${k}" title="${escapeHTML(s.label)} · bars ${s.start + 1}–${s.end + 1}. Long-press to loop it">${escapeHTML(s.label)}</button>`).join('');
+  row.scrollLeft = 0;
+  activeSection = -1;
+  markSections();
+}
+
+function bindSections() {
+  const row = $('sections');
+  let press = null;
+  row.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.sec-chip');
+    if (!b) return;
+    const k = Number(b.dataset.k);
+    press = { k, x: e.clientX, y: e.clientY, long: false };
+    press.timer = setTimeout(() => { press.long = true; loopSection(k); navigator.vibrate?.(10); }, 480);
+  });
+  const cancel = () => { if (press) clearTimeout(press.timer); };
+  row.addEventListener('pointermove', (e) => { if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) cancel(); });
+  row.addEventListener('pointercancel', cancel);
+  row.addEventListener('pointerup', cancel);
+  row.addEventListener('contextmenu', (e) => { if (e.target.closest('.sec-chip')) e.preventDefault(); });
+  row.addEventListener('click', (e) => {
+    const b = e.target.closest('.sec-chip');
+    if (!b) return;
+    const k = Number(b.dataset.k);
+    if (press?.k === k && press.long) { press = null; return; } // long-press already looped it
+    press = null;
+    hideLoopHint();
+    if (k === activeSection && !isLoopedSection(k)) loopSection(k);
+    else jumpTo(current.model.measures[sections[k].start].startTick);
+  });
+  row.addEventListener('scroll', () => fadeRow(row));
+  new ResizeObserver(() => fadeRow(row)).observe(row);
+}
+
+function fadeRow(row) {
+  row.classList.toggle('fade-l', row.scrollLeft > 2);
+  row.classList.toggle('fade-r', row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
+}
+
+const isLoopedSection = (k) => {
+  const { start, end, enabled } = transport.loop;
+  return enabled && sections[k] && start === sections[k].start && end === sections[k].end;
+};
+
+function loopSection(k) {
+  const s = sections[k];
+  store.set('loop', true);
+  transport.setLoop({ enabled: true, start: s.start, end: s.end });
+  updateLoopUI();
+  jumpTo(current.model.measures[s.start].startTick);
+}
+
+// Highlight the section that is playing (or where playback will start).
+let activeSection = -1;
+function markSections() {
+  if (!sections.length) return;
+  const row = $('sections');
+  const pos = transport.playing ? transport.position().tick : (transport.pausedPos ?? transport.region().start);
+  const bar = pos == null ? -1 : barOf(pos).index;
+  const k = sections.findIndex((s) => bar >= s.start && bar <= s.end);
+  row.querySelectorAll('.sec-chip').forEach((b, j) => b.classList.toggle('looped', isLoopedSection(j)));
+  if (k === activeSection) return;
+  activeSection = k;
+  row.querySelectorAll('.sec-chip').forEach((b, j) => b.setAttribute('aria-current', String(j === k)));
+  const b = row.children[k];
+  if (b && row.scrollWidth > row.clientWidth) {
+    const left = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
+    row.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }
 }
 
 function showTempo(bpm) {
@@ -452,6 +596,7 @@ function updatePlayUI() {
     const pos = transport.position();
     renderer.highlight(pos.tick);
   }
+  markSections();
 }
 
 // ---------------- Playback UI loop ----------------
@@ -474,6 +619,7 @@ function frame() {
     if (m && m.index !== lastMeasure) {
       lastMeasure = m.index;
       autoScroll(m.index);
+      markSections();
     }
   }
 }

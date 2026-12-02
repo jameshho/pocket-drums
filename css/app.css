@@ -581,3 +581,42 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .mine-rm svg { width: 18px; height: 18px; }
 .mine-rm:hover { color: #d9534f; background: var(--surface-2); }
 .side-group.is-mine h3 span:last-child { text-transform: none; letter-spacing: 0; }
+
+/* ---------- Jump, select and sections ---------- */
+.score { -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; }
+.score.dragging, .score.dragging .hit { cursor: ew-resize; }
+.score .loopshade .shade { fill: var(--gold); opacity: .09; }
+.score .vf-measure.out { opacity: .22; }
+
+.loop-wrap { position: relative; display: inline-flex; }
+.loop-clear {
+  position: absolute; top: -5px; right: -6px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--on-gold); background: var(--gold); box-shadow: 0 0 0 2px var(--bg);
+}
+.loop-clear[hidden] { display: none; }
+.loop-clear::before { content: ''; position: absolute; inset: -8px; } /* larger touch target */
+.loop-clear svg { width: 12px; height: 12px; stroke-width: 3; }
+.loop-clear:hover { filter: brightness(1.1); }
+
+.loop-hint {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; max-width: calc(100% - 32px);
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--on-gold); background: var(--gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25); animation: hint-in .3s var(--ease);
+}
+.loop-hint[hidden] { display: none; }
+.loop-hint svg { width: 18px; height: 18px; flex: none; }
+@keyframes hint-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+
+.sections {
+  flex: none; margin: 0; padding: 8px 16px; gap: 6px; border-bottom: 1px solid var(--line);
+  scroll-padding: 0 32px; -webkit-overflow-scrolling: touch;
+}
+.sections[hidden] { display: none; }
+.sec-chip { height: 30px; padding: 0 12px; font-size: 12.5px; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.sec-chip:hover { color: var(--ink); border-color: var(--dim); }
+.sec-chip.looped { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
+.sec-chip[aria-current="true"] { color: var(--on-gold); background: var(--gold); border-color: var(--gold); }
+@media (max-width: 760px) {
+  .sections { padding: 6px 8px; max-width: none; }
+}

@@ -132,6 +132,8 @@
           </div>
         </div>
 
+        <div class="sections chips" id="sections" role="group" aria-label="Song sections" hidden></div>
+
         <div class="stage" id="stage" data-view="score">
           <div class="sheet-wrap" id="sheetWrap">
             <div class="p-info" id="pInfo" hidden>
@@ -147,6 +149,7 @@
           <div class="lanes-wrap" id="lanesWrap"><canvas id="lanes" aria-label="Falling notes"></canvas></div>
           <div class="kit-wrap" id="kitWrap"></div>
           <div class="countin" id="countin" aria-live="polite"></div>
+          <button class="loop-hint" id="loopHint" hidden><svg><use href="#i-loop"/></svg>Tap bars to choose what to loop</button>
         </div>
 
         <footer class="transport" id="transport">
@@ -156,7 +159,10 @@
               <svg class="ico"><use href="#i-play" id="playIcon"/></svg>
             </button>
             <button class="icon-btn" id="restartBtn" aria-label="Restart"><svg><use href="#i-restart"/></svg></button>
-            <button class="tog" id="loopBtn" aria-pressed="true" aria-label="Loop"><svg><use href="#i-loop"/></svg><span id="loopLabel">1–4</span></button>
+            <span class="loop-wrap">
+              <button class="tog" id="loopBtn" aria-pressed="true" aria-label="Loop"><svg><use href="#i-loop"/></svg><span id="loopLabel">1–4</span></button>
+              <button class="loop-clear" id="loopClear" aria-label="Clear the loop range (play all)" title="Play all bars" hidden><svg><use href="#i-close"/></svg></button>
+            </span>
           </div>
           <div class="t-tempo">
             <button class="icon-btn" id="tempoDown" aria-label="Slower"><svg><use href="#i-minus"/></svg></button>

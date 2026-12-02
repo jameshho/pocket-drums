@@ -128,6 +128,24 @@ export class Transport extends EventTarget {
     this._emit('state');
   }
 
+  /**
+   * Move the play position to `tick`. While playing, the queued notes are dropped
+   * and playback carries on from `tick` straight away (a count-in in progress is cut short);
+   * when stopped, `tick` becomes the start position.
+   */
+  seek(tick) {
+    if (!this.model) return;
+    if (!this.playing) { this.pausedPos = tick; this._emit('seek'); return; }
+    this.engine.stopAll(0.02);
+    const L = Math.max(0, this.LAt(this.engine.ctx.currentTime + 0.04));
+    this.baseL = L;
+    this.basePos = tick;
+    this.cursorL = L;
+    this.endL = null;
+    this._schedule();
+    this._emit('seek');
+  }
+
   pause() {
     if (!this.playing) return;
     const L = this.LAt(this.engine.audibleTime());
@@ -178,7 +196,8 @@ export class Transport extends EventTarget {
       m.groups.forEach((g, i) => { if (within >= g.start) beat = i; });
       return { playing: true, tick: null, countIn: { beat: beat + 1, bar: bar + 1, bars: this.countIn.bars, beats: m.groups.length } };
     }
-    return { playing: true, tick: this.posOf(L), countIn: null };
+    // Just after a jump or loop change the audible time can still be before the new base: show the base.
+    return { playing: true, tick: this.posOf(Math.max(L, this.baseL)), countIn: null };
   }
 
   /**
