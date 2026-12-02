@@ -22,10 +22,15 @@ function el(tag, attrs = {}, parent) {
 }
 
 export class NotationRenderer {
-  constructor(container, drumMap, { onMeasureTap } = {}) {
+  /**
+   * onMeasureTap(index, tick): a bar was tapped; tick is the nearest beat to the tap.
+   * onMeasureDrag(from, to, done): a press dragged across bars from `from` to `to`.
+   */
+  constructor(container, drumMap, { onMeasureTap, onMeasureDrag } = {}) {
     this.container = container;
     this.drumMap = drumMap;
     this.onMeasureTap = onMeasureTap;
+    this.onMeasureDrag = onMeasureDrag;
     this.model = null;
     this.opts = { counting: true, sticking: true };
     this.active = new Set();
@@ -303,13 +308,16 @@ export class NotationRenderer {
       for (let i = firstStop; i < this.stops.length; i++) Object.assign(this.stops[i], { top: phTop, bottom: sysBottom + 4 });
       // Hit areas for tapping measures
       for (const d of drawn) {
-        const r = el('rect', { x: d.x, y: numY - 12, width: d.width, height: sysBottom - numY + 14, class: 'hit', 'data-m': d.m.index }, overlay);
-        r.addEventListener('click', () => this.onMeasureTap?.(d.m.index));
-        this.measureBoxes[d.m.index] = { x: d.x, y: numY - 12, width: d.width, top: numY - 12, bottom: sysBottom };
+        el('rect', { x: d.x, y: numY - 12, width: d.width, height: sysBottom - numY + 14, class: 'hit', 'data-m': d.m.index }, overlay);
+        Object.assign(this.measureBoxes[d.m.index], { x: d.x, y: numY - 12, width: d.width, top: numY - 12, bottom: sysBottom });
       }
       y = sysBottom + 16;
     }
     svg.appendChild(overlay);
+    this._bindPointer(svg);
+    // Selected bars get a soft band behind the notes.
+    this.shade = el('g', { class: 'loopshade' });
+    svg.insertBefore(this.shade, svg.firstChild);
     // Playhead: a soft vertical band behind the notes at the current onset.
     this.playhead = el('rect', { class: 'playhead', rx: 6, x: 0, y: 0, width: 0, height: 0 });
     svg.insertBefore(this.playhead, svg.firstChild);
@@ -413,18 +421,20 @@ export class NotationRenderer {
       if (elx) this.timeline.push({ start: o.item.tick, end: o.item.tick + o.item.ticks, el: elx, id: o.item.id });
     }
     for (const [offset, s] of stopAt) this.stops.push({ tick: m.startTick + offset, x: s.x, measure: m.index });
+    const xAt = this._xAt(m, stave, stopAt);
+    this.measureBoxes[m.index] = { beats: xAt ? m.groups.map((g) => ({ tick: m.startTick + g.start, x: xAt(g.start) })) : [] };
 
     if (this.opts.counting) this._drawCounts(m, stave, stopAt, overlay, countY);
     if (this.opts.sticking) this._drawSticking(m, b, overlay, stickY);
     this._drawDynamics(m, stave, b, overlay, dynY);
   }
 
-  /** Count row: every beat number plus the subdivisions the beat uses, carried through rests. */
-  _drawCounts(m, stave, stopAt, overlay, countY) {
-    const known = [...stopAt.entries()].map(([off, s]) => ({ off, x: s.x, rest: s.rest })).sort((a, b) => a.off - b.off);
-    if (!known.length) return;
+  /** x of any offset in a measure, interpolated between the drawn note positions. */
+  _xAt(m, stave, stopAt) {
+    const known = [...stopAt.entries()].map(([off, s]) => ({ off, x: s.x })).sort((a, b) => a.off - b.off);
+    if (!known.length) return null;
     const endX = stave.getNoteEndX() - 8;
-    const xAt = (off) => {
+    return (off) => {
       let lo = { off: 0, x: known[0].x }, hi = { off: m.ticks, x: Math.max(endX, known[known.length - 1].x + 12) };
       for (const k of known) {
         if (k.off === off) return k.x;
@@ -432,6 +442,62 @@ export class NotationRenderer {
       }
       return lo.x + (hi.x - lo.x) * ((off - lo.off) / Math.max(1, hi.off - lo.off));
     };
+  }
+
+  // ---------- Tapping and dragging bars ----------
+
+  /** The bar under a client point, or -1. */
+  _measureAt(cx, cy) {
+    const e = document.elementFromPoint(cx, cy);
+    return e?.classList?.contains('hit') && this.svg?.contains(e) ? Number(e.dataset.m) : -1;
+  }
+
+  /** Nearest beat of bar `i` to a client x. */
+  _beatAt(i, cx) {
+    const b = this.measureBoxes[i];
+    const m = this.model.measures[i];
+    if (!b?.beats?.length) return m.startTick;
+    const x = (cx - this.svg.getBoundingClientRect().left) / this.scale;
+    return b.beats.reduce((a, c) => (Math.abs(c.x - x) < Math.abs(a.x - x) ? c : a)).tick;
+  }
+
+  // A press on a bar is a tap unless it moves across into other bars, which drags a range.
+  // On touch the sheet keeps vertical scrolling; a drag starts with a sideways move.
+  _bindPointer(svg) {
+    let press = null;
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !e.target.classList?.contains('hit')) return;
+      press = { id: e.pointerId, from: Number(e.target.dataset.m), to: null, x: e.clientX, y: e.clientY };
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!press || e.pointerId !== press.id) return;
+      if (press.to == null && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8) return;
+      const i = this._measureAt(e.clientX, e.clientY);
+      if (press.to == null) {
+        if (i === press.from || i < 0) return;
+        try { svg.setPointerCapture(e.pointerId); } catch {}
+        svg.classList.add('dragging');
+      }
+      if (i < 0 || i === press.to) return;
+      press.to = i;
+      this.onMeasureDrag?.(press.from, i, false);
+    });
+    const end = (e, cancel) => {
+      if (!press || e.pointerId !== press.id) return;
+      const p = press;
+      press = null;
+      svg.classList.remove('dragging');
+      if (p.to != null) this.onMeasureDrag?.(p.from, p.to, true);
+      else if (!cancel && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 12) this.onMeasureTap?.(p.from, this._beatAt(p.from, p.x));
+    };
+    svg.addEventListener('pointerup', (e) => end(e, false));
+    svg.addEventListener('pointercancel', (e) => end(e, true));
+  }
+
+  /** Count row: every beat number plus the subdivisions the beat uses, carried through rests. */
+  _drawCounts(m, stave, stopAt, overlay, countY) {
+    const xAt = this._xAt(m, stave, stopAt);
+    if (!xAt) return;
     const sounding = new Set();
     const counts = new Map();
     for (const v of ['feet', 'hands']) {
@@ -641,6 +707,7 @@ export class NotationRenderer {
     const { start, end, enabled } = this.loop;
     const all = start === 0 && end === this.model.measures.length - 1;
     this.svg.querySelectorAll('.loopbar').forEach((e) => e.remove());
+    this.shade?.replaceChildren();
     const overlay = this.svg.querySelector('.overlay');
     this.measureEls.forEach((g, i) => {
       const out = enabled && !all && (i < start || i > end);
@@ -650,7 +717,9 @@ export class NotationRenderer {
     if (enabled && !all) {
       for (let i = start; i <= end; i++) {
         const b = this.measureBoxes[i];
-        if (b) el('rect', { x: b.x + 1, y: b.top + 2, width: b.width - 2, height: 3, class: 'loopbar' }, overlay);
+        if (!b) continue;
+        el('rect', { x: b.x + 1, y: b.top + 2, width: b.width - 2, height: 3, class: 'loopbar' }, overlay);
+        el('rect', { x: b.x + 1, y: b.top + 2, width: b.width - 2, height: b.bottom - b.top + 2, class: 'shade' }, this.shade);
       }
     }
   }

@@ -15,6 +15,7 @@ const PLAYING = 1, BUFFERING = 3;
 const START_AHEAD = 0.15; // s: how far ahead the transport is started when joining mid-bar
 const ARM_AHEAD = 1.0; // s: the start is scheduled this early, so slow frames can't make it late
 const MAX_DRIFT = 0.09; // s: drift before the drums re-join the video
+const SEEK_LEAD = 0.9; // s: a jump while playing restarts the recording this far before the tapped beat
 const RATES = [0.5, 0.75, 1, 1.25]; // video speeds offered as tempos
 
 let apiPromise = null;
@@ -126,7 +127,7 @@ export class SongSync extends EventTarget {
     this.applyRate(1);
     this._seek(this._leadIn(this.armTick));
     this.player.pauseVideo();
-    this._note('Press play. The recording starts a bar before your first bar, and the score follows it. Tap bars to loop a part.');
+    this._note('Press play. The recording starts a bar before your first bar, and the score follows it. Tap the score to jump there; while stopped, tap bars to loop a part.');
   }
 
   disable() {
@@ -178,6 +179,25 @@ export class SongSync extends EventTarget {
     else this._seek(this._leadIn(this.armTick));
   }
 
+  /**
+   * Jump to `tick`. While the recording plays, it is seeked to just before that
+   * point and the drums re-join exactly on it; when stopped, it becomes the start.
+   */
+  seek(tick) {
+    if (!this.active) return;
+    const playing = this.isPlaying();
+    if (this.t.playing) this.t.pause();
+    this.t.pausedPos = tick;
+    this.armTick = tick;
+    this.done = false;
+    if (!this.ready) return;
+    if (playing) {
+      this._seek(Math.max(0, this.timeOf(tick) - SEEK_LEAD * this.rate));
+      this.player.playVideo();
+    } else this._seek(this._leadIn(tick));
+    this._emit();
+  }
+
   /** Tempo control in song mode: snaps to the video speeds. Returns the tempo used. */
   tempoFor(bpm, current) {
     const want = bpm / this.songBpm, now = current / this.songBpm;
@@ -218,7 +238,7 @@ export class SongSync extends EventTarget {
       if (Math.abs((tick - pos.tick) * this.spt) > MAX_DRIFT) this._rejoin();
       return;
     }
-    if (this.pending) return;
+    if (this.pending || this.vt.hold != null) return; // hold: the video hasn't moved since a seek yet
 
     // The drums are waiting for the video.
     const endOfRange = this.done || tick >= r.end;
@@ -257,6 +277,13 @@ export class SongSync extends EventTarget {
   _videoTime() {
     const raw = this.player.getCurrentTime();
     const now = performance.now();
+    if (this.vt.hold != null) {
+      // After a seek, wait until the video really plays just past the seek point: until then it
+      // may still be buffering, or still report the time from before the seek.
+      const moved = raw > this.vt.hold + 0.01 && raw < this.vt.hold + 2;
+      if (!moved && now < this.vt.holdUntil) { this.vt.at = now; return this.vt.value; }
+      this.vt = { raw, value: raw, at: now };
+    }
     if (raw !== this.vt.raw) {
       const guess = this.vt.value + ((now - this.vt.at) / 1000) * this.rate;
       // Small differences are update jitter: keep the smooth estimate.
@@ -267,7 +294,7 @@ export class SongSync extends EventTarget {
 
   _seek(t) {
     this.player.seekTo(t, true);
-    this.vt = { raw: -1, value: t, at: performance.now() };
+    this.vt = { raw: -1, value: t, at: performance.now(), hold: t, holdUntil: performance.now() + 3000 };
   }
 
   /** Where to start the video so one bar plays before `tick` (the intro, from the top). */

@@ -6,6 +6,12 @@ follows on from First Light. It also has engraved drum notation with synced
 highlighting, a sampled acoustic kit, tempo from 30 to 240 BPM, bar looping,
 count-in, a metronome and a mixer.
 
+While playing, tap anywhere in the score to jump to the nearest beat. While
+stopped, tap a first and last bar, or drag across bars, to choose what to loop;
+the × on the Loop button goes back to all bars. Full-song scores whose bars
+carry section labels show a row of section buttons above the score: tap one to
+jump there, long-press it (or tap the current one again) to loop that section.
+
 Three ways to read a pattern (header switcher, or press `V`):
 
 - **Score**: notation only.
@@ -121,8 +127,9 @@ A full-song lesson with `song.sync` (see
 embeds the YouTube recording and locks the score and the app's drums to it
 (`js/ui/song-sync.js`): the video leads and the transport follows, starting on
 the exact tick and picking the video up again after buffering, pausing or
-seeking. Tap bars to loop a section: the recording replays from one bar before
-it each time. The tempo control switches between the video's speeds (0.5×,
+seeking. Tapping the score or a section button while it plays seeks the
+recording too, and the drums re-join on the tapped beat. Loop a section and the
+recording replays from one bar before it each time. The tempo control switches between the video's speeds (0.5×,
 0.75×, 1×, 1.25×). **App drums** mutes the app's kit so you hear only the
 record, and **Sync** nudges the drums earlier or later in 0.02 s steps (saved
 per lesson). A score can set `song.sync.hideVideo` to play only the sound of
