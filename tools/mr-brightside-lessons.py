@@ -22,7 +22,7 @@ LESSONS = [
     dict(file='s28b-mr-brightside-pre-chorus.json', id='mr-brightside-pre-chorus',
          title='Mr. Brightside · Pre-Chorus into Chorus', difficulty=4,
          bars=[(29, 'Crash + floor-tom eighths'), (31, 'Floor-tom eighths'), (32, 'Crash and kick fill'), (33, 'Chorus: open sixteenths')],
-         focus=['Floor tom instead of hi-hat', 'Crash hits off the beat', 'Sixteenth-note open hi-hat'],
+         focus=['Floor tom instead of hi-hat', 'Crash hits between the kicks', 'Sixteenth-note open hi-hat'],
          part='Pre-chorus tom groove, the fill and the start of the chorus',
          description="The pre-chorus moves the right hand to the floor tom in eighth notes, with the snare on 2, the 'and' of 2 and 4, and the kick on 1, 3 and the 'and' of 4. Bar 3 is the fill: kick on 1, crash + snare on its 'and', kicks on 2 and its 'and', crash + snare on 3 and its 'and', kick on 4. Bar 4 is the chorus: sixteenth notes on a loose, open hi-hat, snare on 2 and 4."),
     dict(file='s28c-mr-brightside-stop-and-tom-fill.json', id='mr-brightside-stop-and-tom-fill',

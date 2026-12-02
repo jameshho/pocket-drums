@@ -4,8 +4,8 @@
   "title": "Lean Forward",
   "difficulty": 1,
   "style": "Pop Rock",
-  "description": "The kick moves to the 'and' of 2, right before the snare, which makes the groove lean forward. In the last bar the kick also anticipates the next bar on the 'and' of 4.",
-  "focus": ["Kick on the 'and' of 2", "Kick right before the snare", "Anticipating beat 1"],
+  "description": "The kick moves to the 'and' of 2, right after the snare, which makes the groove lean forward. In the last bar the kick also anticipates the next bar on the 'and' of 4.",
+  "focus": ["Kick on the 'and' of 2", "Kick right after the snare", "Anticipating beat 1"],
   "tempo": {
     "bpm": 84,
     "unit": "q"

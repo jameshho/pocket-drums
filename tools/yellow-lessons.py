@@ -24,7 +24,7 @@ LESSONS = [
          bars=[(9, 'Crash + verse groove'), (10, "Open hi-hat on the 'and' of 4"), (19, 'Closed again'), (20, 'Snare fill')],
          focus=["Kick on the 'and' of 1", "Open hi-hat on the 'and' of 4", 'Snare eighth + two sixteenths'],
          part='Verse groove, open hi-hats and the snare fill',
-         description="The verse closes the hi-hat and adds a kick on the 'and' of 1, so the kick plays 1, 'and', 3, 'and'. Every other bar opens the hi-hat on the 'and' of 4; close it again right on the next 1. Bar 4 ends with the snare on 4 and two sixteenths on the snare."),
+         description="The verse closes the hi-hat and adds a kick on the 'and' of 1, so the kick plays 1, 'and', 3, 'and'. Bar 2 opens the hi-hat on the 'and' of 4; close it again right on the next 1. Bar 4 ends with the snare on 4 and two sixteenths on the snare."),
     dict(file='s25c-yellow-chorus.json', id='yellow-chorus',
          title='Yellow · Chorus', difficulty=3,
          bars=[(29, 'Chorus groove'), (30, 'Chorus groove'), (34, 'Snare-tom fill'), (35, 'Stop')],
@@ -36,7 +36,7 @@ LESSONS = [
          bars=[(27, 'Open hi-hat'), (28, 'High tom + fill'), (79, 'Crash + groove'), (80, "Kick on the 'and' of 1 + fill")],
          focus=["High tom on the 'and' of 3", 'Snare, high tom, mid tom', "Switching the kick on the 'and' of 1"],
          part='The fill into the chorus, and the outro',
-         description="Bars 1 and 2 are the end of the verse: the hi-hat opens up, then bar 2 puts a high tom on the 'and' of 3 and plays snare, high tom, mid tom on beat 4 into the chorus. Bars 3 and 4 come from the outro: the crash bar has the kick on 1 only, the next adds the kick on the 'and' of 1 and ends with a snare fill."),
+         description="Bars 1 and 2 are the end of the verse: the hi-hat opens up, then bar 2 puts a high tom on the 'and' of 3 and plays snare, high tom, mid tom on beat 4 into the chorus. Bars 3 and 4 come from the outro: the crash bar leaves out the kick on the 'and' of 1, the next puts it back and ends with a snare fill."),
 ]
 
 

@@ -22,9 +22,9 @@ LESSONS = [
     dict(file='s23b-viva-la-vida-build.json', id='viva-la-vida-build',
          title='Viva la Vida · Build into the Chorus', difficulty=4,
          bars=[(31, 'Flam + offbeats'), (32, 'Floor-tom pickup'), (33, 'Chorus crash'), (34, 'Chorus toms')],
-         focus=['Flam on the snare', 'Snare + floor tom on the offbeats', 'Moving to the toms'],
+         focus=['Flam on the snare', 'Snare + floor tom around the kick', 'Moving to the toms'],
          part='The two-bar build and the start of the chorus',
-         description="The two bars before the chorus. The kick stays on every beat while the snare and floor tom play together off the beat, starting with a flam on 1. Bar 2 ends with two sixteenths on the floor tom. Then the chorus: a crash on 1, and from bar 4 the hands move to the floor tom with the high and mid tom on top."),
+         description="The two bars before the chorus. The kick stays on every beat while the snare and floor tom play together around it, starting with a flam on 1. Bar 2 ends with two sixteenths on the floor tom. Then the chorus: a crash on 1, then the hands move to the floor tom with the mid tom, and in bar 4 the high tom, on top."),
     dict(file='s23c-viva-la-vida-chorus.json', id='viva-la-vida-chorus',
          title='Viva la Vida · Chorus Toms', difficulty=4,
          bars=[(35, 'Mid tom on 2 and 3'), (36, "High and mid tom on the 'ands'"), (39, 'Mid tom on 2 and 3'), (40, 'Floor-tom run')],
@@ -36,7 +36,7 @@ LESSONS = [
          bars=[(94, 'Tom pickup'), (95, 'Crash hits'), (96, 'Snare run'), (97, 'Crash + ride groove')],
          focus=['Sixteenth-note tom pickup', 'Syncopated crash + kick', 'Half-open hi-hat and snare run'],
          part='The fill out of the break, and the bridge',
-         description="Bar 1 is the pickup after the break: rest for two and a half beats, then sixteenths down the toms from high to floor, with the kick on the last one. Bar 2 answers with off-beat crash and kick hits between snare notes. Bar 3 plays half-open hi-hat with the snare on 2 and 3, then a sixteenth-note snare run. Bar 4 is the ride groove that follows: crash on 1, snare on 2 and 4, kick on every beat."),
+         description="Bar 1 is the pickup after the break: rest for two and a half beats, then sixteenths down the toms from high to floor, with the kick on the last one. Bar 2 answers with crash and kick hits on the 'and' of 1, on 3 and on the 'and' of 4, between snare notes. Bar 3 plays half-open hi-hat with the snare on 2 and 3, then a sixteenth-note snare run. Bar 4 is the ride groove that follows: crash on 1, snare on 2 and 4, kick on every beat."),
 ]
 
 

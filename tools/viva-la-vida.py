@@ -174,7 +174,7 @@ score = {
             {'t': t(45), 'section': 'Post-chorus', 'play': "Crash + snare on 1, the 'and' of 2 and 4; snare run (bar 4)"},
             {'t': t(49), 'section': 'Interlude', 'play': 'Ride groove, crash every four bars; tom fill (bar 8)'},
             {'t': t(57), 'section': 'Verse 3', 'mark': 'D.S.', 'play': 'Verse 2 again with the snare instead of the cross-stick'},
-            {'t': t(71), 'section': 'Build', 'play': 'Snare + floor tom on the offbeats'},
+            {'t': t(71), 'section': 'Build', 'play': 'Snare + floor tom around the kick'},
             {'t': t(73), 'section': 'Chorus', 'play': 'Toms over four-on-the-floor kicks'},
             {'t': t(85), 'section': 'Post-chorus', 'mark': 'Coda', 'play': 'Half-open hi-hat hits, tom fill (bar 4)'},
             {'t': t(89), 'section': 'Break', 'play': 'Crash, then 4 bars out; tom pickup (bar 6)'},

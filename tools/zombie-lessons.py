@@ -39,8 +39,8 @@ LESSONS = [
          description="The instrumental plays the guitar riff. Beat 1 is two crashes with the kick. Then: snare, "
                      "kick and crash or hi-hat on 2, an open hi-hat + kick on its 'and' and a snare on its 'a'; on "
                      "3, a hi-hat + kick, a snare on the 'e' and a hi-hat + kick on the 'and'; crash + snare on 4. "
-                     "The kick plays with every hi-hat. Bar 4 ends in two beats of snare sixteenths with the kick "
-                     "on each beat and its 'and'."),
+                     "The kick plays with every hi-hat. Bar 4 ends with ten snare sixteenths from the 'and' of 2, "
+                     "with the kick on each beat and its 'and'."),
     dict(file='s27d-zombie-last-chorus.json', id='zombie-last-chorus',
          title='Zombie · Last Chorus', difficulty=4,
          bars=[(90, 'Riff on the hi-hat'), (91, 'Two crashes on 4'), (94, 'Crash and snare on every beat'), (97, 'Snare and tom fill')],

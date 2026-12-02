@@ -4,7 +4,7 @@
   "title": "Ember Ballad",
   "difficulty": 3,
   "style": "12/8 Ballad",
-  "description": "A slow, rolling 12/8 ballad with a pick-up kick into beat 3 and a sixteenth-note tom fill that climbs to a flammed accent.",
+  "description": "A slow, rolling 12/8 ballad with a pick-up kick into beat 3 and a sixteenth-note fill that runs down the toms to a flammed accent.",
   "focus": ["Compound meter feel", "Counting in 12/8", "Flam"],
   "tempo": { "bpm": 54, "unit": "q." },
   "timeSignature": "12/8",

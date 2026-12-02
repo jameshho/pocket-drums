@@ -18,7 +18,7 @@ LESSONS = [
          bars=[(2, 'Verse groove'), (9, 'Open hi-hat on 4'), (10, 'Eighth-note groove'), (11, "Held hi-hat on 4")],
          focus=["Snare on the 'e' and 'a' of 2", "Kick on the 'and' of 3", "Snare on the 'a' of 4"],
          part='Verse groove and the first ending',
-         description="The verse groove puts the snare in between the hi-hats: on beat 2 the snare plays 2, its 'e' and its 'a' with the hi-hat on the 'and'; beat 3 is hi-hat, snare on the 'e', then hi-hat + kick on the 'and'; beat 4 is snare, hi-hat, snare on the 'a'. Bar 2 opens the hi-hat on 4. Bars 3 and 4 are the first ending: the same idea in eighths, kick on 1 and 3, snare on 2 and 4 with a snare on each 'a'."),
+         description="The verse groove puts the snare in between the hi-hats: on beat 2 the snare plays 2, its 'e' and its 'a' with the hi-hat on the 'and'; beat 3 is hi-hat, snare on the 'e', then hi-hat + kick on the 'and'; beat 4 is snare, hi-hat, snare on the 'a'. Bar 2 opens the hi-hat on 4. Bars 3 and 4 are the first ending: the same idea in eighths, kick on 1 and 3, snare on 2 and 4 with a snare on the 'a' of 2 and of 4."),
     dict(file='s35b-californication-pre-chorus.json', id='californication-pre-chorus',
          title='Californication · Pre-Chorus Push & Snare Fill', difficulty=4,
          bars=[(29, "Crash push on the 'a' of 4"), (30, 'Crash + groove'), (32, "Kick on the 'and' of 4"), (33, 'Snare fill')],

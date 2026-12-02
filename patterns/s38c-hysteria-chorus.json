@@ -4,11 +4,11 @@
  "title": "Hysteria · Chorus",
  "difficulty": 6,
  "style": "Rock",
- "description": "The chorus follows the bass riff: kick on 1, the 'a' of 1, the 'a' of 2, the 'a' of 3 and the 'e' of 4. The hands play crash on 1, ride, snare on 2 and 4, an open hi-hat on the 'a' of 2 and an extra snare on the 'e' of 3. Bar 2 ends with high + floor tom on 4 and crash + snare on the 'and'. Bar 4 is the fill: crash, snare and kick in turn, then two flams on 4.",
+ "description": "The chorus follows the bass riff: kick on 1, the 'a' of 1, the 'a' of 2, the 'a' of 3 and the 'e' of 4. The hands play crash on 1, ride, snare on 2 and 4, an open hi-hat on the 'a' of 2 and an extra snare on the 'e' of 3. Bar 2 ends with high + floor tom on 4 and crash + snare on the 'and'. Bar 4 is the fill: the crash on every eighth over snare and kick, with single snares and kicks in between, then flams on 4 and its 'and'.",
  "focus": [
   "Kick on the 'a' of 1, 2 and 3",
   "Snare on the 'e' of 3",
-  "Crash, snare and kick in turn"
+  "Crash on every eighth in the fill"
  ],
  "tempo": {
   "bpm": 93,

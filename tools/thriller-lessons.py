@@ -24,7 +24,7 @@ LESSONS = [
          bars=[(19, 'Groove'), (20, 'Fill 1'), (28, 'Fill 2'), (44, 'Fill 3')],
          focus=['Groove for two beats, fill for two', 'Snare sixteenths into a tom', 'Getting back to the groove'],
          part='The fills at the end of the interlude, the verse and the first chorus',
-         description="The groove keeps the kick on 1 and 3 and the snare on 2 and 4. Each fill keeps the groove for beats 1 and 2 and fills beats 3 and 4: two snare sixteenths on 3 and a high tom on the 'and' of 4 (bar 2); the snare on the 'and' of 3, two sixteenths on 4 and the high tom again (bar 3); a high tom on the 'and' of 3, two snares, then the floor tom (bar 4)."),
+         description="The groove keeps the kick on 1 and 3 and the snare on 2 and 4. Each fill keeps the groove for beats 1 and 2 and fills beats 3 and 4: two snare sixteenths on the 'and' and 'a' of 3, a snare on 4 and a high tom on its 'and' (bar 2); the snare on the 'and' of 3, two sixteenths on 4 and the high tom again (bar 3); a high tom on the 'and' of 3, two snares, then the floor tom (bar 4)."),
     dict(file='s08d-thriller-bridge.json', id='thriller-bridge',
          title='Thriller · Bridge', difficulty=3,
          bars=[(73, 'Crash + snare on 4'), (74, 'Crash groove'), (82, 'Crash groove'), (83, 'Bridge build')],

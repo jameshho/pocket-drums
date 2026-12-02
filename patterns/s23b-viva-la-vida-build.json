@@ -4,10 +4,10 @@
  "title": "Viva la Vida · Build into the Chorus",
  "difficulty": 4,
  "style": "Pop Rock",
- "description": "The two bars before the chorus. The kick stays on every beat while the snare and floor tom play together off the beat, starting with a flam on 1. Bar 2 ends with two sixteenths on the floor tom. Then the chorus: a crash on 1, and from bar 4 the hands move to the floor tom with the high and mid tom on top.",
+ "description": "The two bars before the chorus. The kick stays on every beat while the snare and floor tom play together around it, starting with a flam on 1. Bar 2 ends with two sixteenths on the floor tom. Then the chorus: a crash on 1, then the hands move to the floor tom with the mid tom, and in bar 4 the high tom, on top.",
  "focus": [
   "Flam on the snare",
-  "Snare + floor tom on the offbeats",
+  "Snare + floor tom around the kick",
   "Moving to the toms"
  ],
  "tempo": {

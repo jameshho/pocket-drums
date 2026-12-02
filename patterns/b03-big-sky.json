@@ -4,7 +4,7 @@
   "title": "Big Sky",
   "difficulty": 1,
   "style": "Arena Rock",
-  "description": "A wide, slow arena-rock beat with quarter notes on the hi-hat, so you can focus on locking the kick and snare together. Bars 2 and 4 add kicks on the 'and' of 3 and 4.",
+  "description": "A wide, slow arena-rock beat with quarter notes on the hi-hat, so you can focus on locking the kick and snare together. Bars 2 and 4 add a kick on the 'and' of 3, and bar 4 also on the 'and' of 4.",
   "focus": ["Quarter-note hi-hat", "Locking kick and snare", "Big, even backbeat"],
   "tempo": {
     "bpm": 76,
