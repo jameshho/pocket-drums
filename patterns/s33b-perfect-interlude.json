@@ -1,0 +1,109 @@
+{
+ "format": 1,
+ "id": "perfect-interlude",
+ "title": "Perfect · Chorus Fills & Interlude",
+ "difficulty": 3,
+ "style": "12/8 Ballad",
+ "description": "Bar 1 opens the hi-hat on the second eighth of beat 3, closes it on the third, then plays a cross-stick, high tom and mid tom on beat 4. Bar 2 opens the hi-hat on beat 3 and plays the mid tom on its last eighth and the floor tom on 4, closing the hi-hat with the foot. Bars 3 and 4 are the interlude: no kick, only the ride on the beats, with one beat split into a quarter and an eighth, and a run down the toms on beat 4.",
+ "focus": [
+  "Short tom fills in triplet eighths",
+  "Open and closed hi-hat",
+  "Dotted quarters on the ride"
+ ],
+ "tempo": {
+  "bpm": 63,
+  "unit": "q."
+ },
+ "timeSignature": "12/8",
+ "grouping": [
+  3,
+  3,
+  3,
+  3
+ ],
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 ho",
+    "8 hh",
+    "8 hh sx",
+    "8 t1",
+    "8 t2"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. r"
+   ],
+   "label": "Open hi-hat, high and mid tom (bar 12)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 ho",
+    "8 r",
+    "8 t2",
+    "4. t3"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. hp"
+   ],
+   "label": "Mid and floor tom (bar 16)"
+  },
+  {
+   "hands": [
+    "4. rd",
+    "4. rd",
+    "4. rd",
+    "4 rd",
+    "8 rd"
+   ],
+   "feet": [
+    "1. r"
+   ],
+   "label": "Ride on the beats (bar 17)"
+  },
+  {
+   "hands": [
+    "4. rd",
+    "4 rd",
+    "8 rd",
+    "4. rd",
+    "8 t1",
+    "8 t2",
+    "8 t3"
+   ],
+   "feet": [
+    "1. r"
+   ],
+   "label": "Ride and tom run (bar 18)"
+  }
+ ],
+ "song": {
+  "title": "Perfect",
+  "artist": "Ed Sheeran",
+  "video": "https://www.youtube.com/watch?v=heFkdb974DI",
+  "part": "The fills at the end of the first chorus and the interlude"
+ }
+}

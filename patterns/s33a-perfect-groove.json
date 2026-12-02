@@ -1,0 +1,132 @@
+{
+ "format": 1,
+ "id": "perfect-groove",
+ "title": "Perfect · 12/8 Groove",
+ "difficulty": 3,
+ "style": "12/8 Ballad",
+ "description": "Count each bar as four beats of three eighths. The hi-hat plays every eighth, the cross-stick lands on beats 2 and 4, and the kick plays 1, the last eighth of beat 2, and 3, so the two kicks in the middle sit right next to each other. Bar 2 opens the hi-hat on the last eighth and closes it on the next 1. Bar 4 is the stop: open the hi-hat on beat 3, close it with the foot on the next eighth, then let the bar ring out.",
+ "focus": [
+  "Counting 1-2-3 4-5-6 in 12/8",
+  "Cross-stick on 2 and 4",
+  "Closing the hi-hat with the foot"
+ ],
+ "tempo": {
+  "bpm": 63,
+  "unit": "q."
+ },
+ "timeSignature": "12/8",
+ "grouping": [
+  3,
+  3,
+  3,
+  3
+ ],
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. r"
+   ],
+   "label": "Crash + groove (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. r"
+   ],
+   "label": "Open hi-hat on the last eighth (bar 4)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. r"
+   ],
+   "label": "Groove (bar 5)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 ho",
+    "8 r",
+    "8 r",
+    "4. r"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "4 hp",
+    "4. r"
+   ],
+   "label": "Stop (bar 8)"
+  }
+ ],
+ "song": {
+  "title": "Perfect",
+  "artist": "Ed Sheeran",
+  "video": "https://www.youtube.com/watch?v=heFkdb974DI",
+  "part": "Pre-chorus groove and its stop"
+ }
+}
