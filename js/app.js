@@ -23,7 +23,7 @@ const engine = new AudioEngine();
 const transport = new Transport(engine);
 const sync = new SongSync(transport, engine, {
   panel: $('songVideo'), host: $('songYT'), note: $('songNote'), drums: $('songDrums'),
-  offset: $('songOffset'), earlier: $('songEarlier'), later: $('songLater'),
+  offset: $('songOffset'), earlier: $('songEarlier'), later: $('songLater'), rate: $('songRate'),
 });
 let kitLoaded;
 const kitReady = new Promise((ok) => (kitLoaded = ok));
@@ -178,8 +178,7 @@ function renderSongBar(p) {
       setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
       trainer.begin();
     } else {
-      sync.enable();
-      sync.applyRate(1);
+      sync.enable(); // at this lesson's saved song speed
       showTempo(transport.bpm);
     }
     sb.setAttribute('aria-pressed', String(sync.active));
@@ -317,6 +316,7 @@ function bindUI() {
   transport.addEventListener('state', () => trainer.render());
   sync.addEventListener('state', updatePlayUI);
   sync.addEventListener('state', () => trainer.render());
+  sync.addEventListener('rate', () => showTempo(transport.bpm));
   transport.addEventListener('ended', () => renderer.highlight(null));
 
   new ResizeObserver(([e]) => {

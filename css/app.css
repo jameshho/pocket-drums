@@ -237,6 +237,8 @@ svg { display: block; }
 .sv-sync { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: var(--muted); }
 .sv-sync > span { margin-right: 4px; }
 .sv-sync output { min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+.sv-rate[hidden] { display: none; }
+.seg.sv-rate button { min-width: 48px; padding: 0 8px; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
   .song-video { flex-direction: column; gap: 8px; padding: 8px 10px; }
   .sv-frame { width: min(100%, calc(28vh * 16 / 9)); }

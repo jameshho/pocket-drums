@@ -7,6 +7,10 @@
 // the video, in seconds, where bar 1 begins, and optionally `song.sync.bpm`,
 // the recording's exact tempo when it differs slightly from the written one.
 // `song.sync.hideVideo` plays the recording without showing the picture.
+//
+// The recording can be slowed down (100% / 75% / 50%, as far as the player
+// supports them). The drums follow at `bpm × rate`; the chosen speed is kept
+// per lesson for the next time Play with song is turned on.
 
 import { store } from './store.js';
 
@@ -16,7 +20,7 @@ const START_AHEAD = 0.15; // s: how far ahead the transport is started when join
 const ARM_AHEAD = 1.0; // s: the start is scheduled this early, so slow frames can't make it late
 const MAX_DRIFT = 0.09; // s: drift before the drums re-join the video
 const SEEK_LEAD = 0.9; // s: a jump while playing restarts the recording this far before the tapped beat
-const RATES = [0.5, 0.75, 1, 1.25]; // video speeds offered as tempos
+const RATES = [1, 0.75, 0.5]; // video speeds offered, if the player supports them
 
 let apiPromise = null;
 function loadAPI() {
@@ -36,7 +40,7 @@ function loadAPI() {
 const videoId = (url) => (/[?&]v=([\w-]{11})/.exec(url || '') || [])[1];
 
 export class SongSync extends EventTarget {
-  /** els: { panel, host, note, drums, offset, earlier, later } */
+  /** els: { panel, host, note, drums, offset, earlier, later, rate } */
   constructor(transport, engine, els) {
     super();
     this.t = transport;
@@ -47,6 +51,8 @@ export class SongSync extends EventTarget {
     this.ready = false;
     this.active = false;
     this.rate = 1;
+    this.rateAt = 0;
+    this.rates = RATES; // narrowed to what the player supports once it is ready
     this.armTick = null; // tick to start from once the video gets there
     this.done = false; // the transport reached the end of the range
     this.pending = false; // transport.play() in flight
@@ -58,6 +64,11 @@ export class SongSync extends EventTarget {
     };
     els.earlier.onclick = () => this._nudge(-0.02);
     els.later.onclick = () => this._nudge(0.02);
+    els.rate.onclick = (e) => {
+      const b = e.target.closest('button[data-rate]');
+      if (b) this.setRate(Number(b.dataset.rate));
+    };
+    this._showRates();
   }
 
   available(p) { return !!(p?.song?.sync && p.model && videoId(p.song.video)); }
@@ -71,6 +82,11 @@ export class SongSync extends EventTarget {
   get songBpm() { return this.p.song.sync.bpm || this.p.model.tempo.bpm; }
   get offset() { return (store.get('songOffsets') || {})[this.p.id] || 0; }
   get drumsOn() { return store.get('songDrums') !== false; }
+  /** The speed last chosen for this lesson (1 if none, or if the player can't do it). */
+  get savedRate() {
+    const r = (store.get('songRates') || {})[this.p?.id] || 1;
+    return this.rates.includes(r) ? r : 1;
+  }
   get start() { return this.p.song.sync.start + this.offset; }
   get spt() { return 60 / (this.songBpm * this.p.model.unitTicks); } // video seconds per tick
   tickOf(vt) { return (vt - this.start) / this.spt; }
@@ -97,6 +113,7 @@ export class SongSync extends EventTarget {
     this.els.panel.classList.toggle('audio-only', !!this.p.song.sync.hideVideo);
     this._applyDrums();
     this._showOffset();
+    this.applyRate(this.savedRate);
     this._note(this.p.song.sync.hideVideo ? 'Loading the recording…' : 'Loading the video…');
     this._emit();
     let YT;
@@ -112,7 +129,8 @@ export class SongSync extends EventTarget {
         playerVars: { playsinline: 1, rel: 0, controls: 1, disablekb: 1 },
         events: {
           onReady: () => { this.ready = true; this._ready(); },
-          onStateChange: () => this._emit(),
+          onStateChange: () => { this._checkRates(); this._emit(); },
+          onPlaybackRateChange: (e) => this._rateChanged(e.data),
           onError: (e) => this._note(e.data === 101 || e.data === 150 ? 'This video cannot be played inside the app. Use Play along instead.' : 'The video could not be loaded.'),
         },
       });
@@ -124,7 +142,8 @@ export class SongSync extends EventTarget {
 
   _ready() {
     if (!this.active) return;
-    this.applyRate(1);
+    this._checkRates();
+    this.applyRate(this.savedRate);
     this._seek(this._leadIn(this.armTick));
     this.player.pauseVideo();
     this._note('Press play. The recording starts a bar before your first bar, and the score follows it. Tap the score to jump there; while stopped, tap bars to loop a part.');
@@ -133,8 +152,10 @@ export class SongSync extends EventTarget {
   disable() {
     if (!this.active) return;
     this.active = false;
-    if (this.ready) this.player.pauseVideo();
+    if (this.ready) { this.player.pauseVideo(); this.player.setPlaybackRate(1); }
     if (this.t.playing) this.t.pause();
+    this.rate = 1; // the caller puts the practice tempo back
+    this._showRate();
     this.t.stopAtEnd = false;
     this.engine.setDrumsOn(true);
     this.els.panel.hidden = true;
@@ -198,24 +219,57 @@ export class SongSync extends EventTarget {
     this._emit();
   }
 
-  /** Tempo control in song mode: snaps to the video speeds. Returns the tempo used. */
+  /** Tempo control in song mode: snaps to the song speeds. Returns the tempo used. */
   tempoFor(bpm, current) {
     const want = bpm / this.songBpm, now = current / this.songBpm;
+    const up = [...this.rates].sort((a, b) => a - b);
     let r;
     if (Math.abs(bpm - current) <= 2.5 && bpm !== current) {
       // Step buttons and keys move one speed at a time.
-      r = bpm < current ? [...RATES].reverse().find((x) => x < now - 1e-6) : RATES.find((x) => x > now + 1e-6);
-      r ??= now;
-    } else r = RATES.reduce((a, b) => (Math.abs(b - want) < Math.abs(a - want) ? b : a));
-    this.applyRate(r);
-    return this.songBpm * r;
+      r = bpm < current ? [...up].reverse().find((x) => x < now - 1e-6) : up.find((x) => x > now + 1e-6);
+      r ??= this.rate;
+    } else r = up.reduce((a, b) => (Math.abs(b - want) < Math.abs(a - want) ? b : a));
+    this.setRate(r);
+    return this.songBpm * this.rate;
   }
 
+  /** The user picked a speed: use it and remember it for this lesson. */
+  setRate(r) {
+    if (!this.rates.includes(r)) return;
+    const all = { ...(store.get('songRates') || {}) };
+    if (r === 1) delete all[this.p.id]; else all[this.p.id] = r;
+    store.set('songRates', all);
+    this.applyRate(r);
+  }
+
+  /** Plays the recording at speed `r` with the drums at `bpm × r`, staying on the beat. */
   applyRate(r) {
+    if (this.ready && this.player.getCurrentTime) this.vt = { raw: -1, value: this._videoTime(), at: performance.now() }; // rebase at the old speed
     this.rate = r;
+    this.rateAt = performance.now();
     if (this.ready) this.player.setPlaybackRate(r);
     this.t.setTempo(this.songBpm * r, true);
+    this._showRate();
     if (this.t.playing) this._rejoin();
+    this.dispatchEvent(new Event('rate'));
+  }
+
+  /** Offers only the speeds the player supports. It reports just [1] until a video is loaded. */
+  _checkRates() {
+    const avail = this.player.getAvailablePlaybackRates?.() || [];
+    if (avail.length < 2) return;
+    const rates = RATES.filter((r) => r === 1 || avail.includes(r));
+    if (rates.join() === this.rates.join()) return;
+    this.rates = rates;
+    this._showRates();
+    if (!rates.includes(this.rate)) this.applyRate(1);
+  }
+
+  /** The player reports a speed: follow it if it was changed in the player's own menu. */
+  _rateChanged(r) {
+    if (!this.active || r === this.rate || !(r > 0)) return;
+    if (performance.now() - this.rateAt < 1500) return; // an echo of a speed we asked for a moment ago
+    this.applyRate(r);
   }
 
   /** Called every animation frame. */
@@ -228,6 +282,11 @@ export class SongSync extends EventTarget {
       }
       return;
     }
+    const pr = this.player.getPlaybackRate?.();
+    if (pr > 0 && pr !== this.rate && performance.now() - this.rateAt > 1500) {
+      this.applyRate(pr); // the player didn't take our speed (or missed telling us it changed)
+      return;
+    }
     const vt = this._videoTime();
     const tick = this.tickOf(vt);
     const r = this.region();
@@ -235,7 +294,7 @@ export class SongSync extends EventTarget {
     if (this.t.playing) {
       const pos = this.t.position();
       if (pos.tick == null) return; // waiting for its first note
-      if (Math.abs((tick - pos.tick) * this.spt) > MAX_DRIFT) this._rejoin();
+      if (Math.abs((tick - pos.tick) * this.spt) / this.rate > MAX_DRIFT) this._rejoin(); // in real seconds
       return;
     }
     if (this.pending || this.vt.hold != null) return; // hold: the video hasn't moved since a seek yet
@@ -320,6 +379,18 @@ export class SongSync extends EventTarget {
   _showOffset() {
     const v = this.offset;
     this.els.offset.textContent = `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)} s`;
+  }
+
+  _showRates() {
+    this.els.rate.innerHTML = this.rates
+      .map((r) => `<button type="button" role="radio" data-rate="${r}" aria-label="${r * 100}% speed">${r * 100}%</button>`)
+      .join('');
+    this._showRate();
+  }
+
+  _showRate() {
+    for (const b of this.els.rate.querySelectorAll('button')) b.setAttribute('aria-checked', String(Number(b.dataset.rate) === this.rate));
+    this.els.rate.hidden = this.rates.length < 2;
   }
 
   _applyDrums() {
