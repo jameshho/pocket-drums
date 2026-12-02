@@ -1,0 +1,163 @@
+{
+ "format": 1,
+ "id": "fly-me-to-the-moon-triplet-build",
+ "title": "Fly Me to the Moon · Ride & Triplet Build",
+ "difficulty": 4,
+ "style": "Swing",
+ "description": "The ride takes over in quarter notes, with a cross-stick and the hi-hat foot together on 2 and 4. On beat 4 of bar 2 the snare and floor tom start playing triplets together, growing louder through bar 3. Bar 4 ends with snare + floor tom on 4 and a crash + kick on the swung 'and' of 4, a push that rings over the next downbeat.",
+ "focus": [
+  "Ride quarters",
+  "Hi-hat foot on 2 and 4",
+  "Triplet crescendo into a push"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 rd",
+    "4 rd sx",
+    "4 rd",
+    "4 rd sx"
+   ],
+   "feet": [
+    "4 r",
+    "4 hp",
+    "4 r",
+    "4 hp"
+   ],
+   "label": "Ride and hi-hat foot (bar 29)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 rd",
+    "4 rd sx",
+    "4 rd",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 s t3",
+      "8 s t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 r",
+    "4 hp",
+    "2 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 3,
+     "to": 5
+    }
+   ],
+   "label": "Triplets on 4 (bar 34)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 s t3",
+      "8 s t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 s t3",
+      "8 s t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 s t3",
+      "8 s t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 s t3",
+      "8 s t3"
+     ]
+    }
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 11
+    }
+   ],
+   "label": "Snare + floor tom triplets (bar 35)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 s t3",
+      "8 s t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 s t3",
+      "8 s t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s t3",
+      "8 s t3",
+      "8 s t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 s t3",
+      "8 cr"
+     ]
+    }
+   ],
+   "feet": [
+    "2. r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 r",
+      "8 k"
+     ]
+    }
+   ],
+   "label": "Crash on the 'and' of 4 (bar 36)"
+  }
+ ],
+ "song": {
+  "title": "Fly Me to the Moon",
+  "artist": "Frank Sinatra",
+  "video": "https://www.youtube.com/watch?v=yqEGaqdqbhI",
+  "part": "The ride section and the build into the instrumental"
+ }
+}
