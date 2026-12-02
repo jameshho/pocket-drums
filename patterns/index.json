@@ -77,7 +77,12 @@
         "s05-get-lucky-pickup.json",
         "s06-power-ballad.json",
         "s07-stop-hits.json",
-        "s08-thriller-chorus-hits.json"
+        "s08-thriller-chorus-hits.json",
+        "s25a-yellow-intro.json",
+        "s25b-yellow-verse.json",
+        "s25c-yellow-chorus.json",
+        "s25d-yellow-fills.json",
+        "s25e-yellow-full.json"
       ]
     },
     {

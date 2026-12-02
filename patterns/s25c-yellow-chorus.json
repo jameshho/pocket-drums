@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "yellow-chorus",
+ "title": "Yellow · Chorus",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The chorus rides the crash in eighth notes. The kick plays on 1, then on the 'and' of 2 and the 'and' of 3, between the snares on 2 and 4. Bar 3 ends with snare, snare, high tom, and bar 4 is a single crash + kick on 1, then the band stops: let it ring and count the rests.",
+ "focus": [
+  "Crash eighths",
+  "Kick on the 'and' of 2 and of 3",
+  "Crash + kick, then silence"
+ ],
+ "tempo": {
+  "bpm": 87,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 29)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 30)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare-tom fill (bar 34)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "2. r"
+   ],
+   "feet": [
+    "4 k",
+    "2. r"
+   ],
+   "label": "Stop (bar 35)"
+  }
+ ],
+ "song": {
+  "title": "Yellow",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=Ssz69tFTS7Y",
+  "part": "Chorus groove, fill and stop"
+ }
+}
