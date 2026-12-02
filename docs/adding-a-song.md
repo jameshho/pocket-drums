@@ -53,7 +53,7 @@ Recent examples: `tools/zombie.py` (with `points`), `tools/everlong.py`.
 
 ## 3. Add it to the app
 
-Write `tools/songs/<slug>.json` (`unit`: the id of the chapter the song closes, or a Songbook chapter; the genre, a one-line
+Write `tools/songs/<slug>.json` (`chapter`: the id of the chapter the song closes, or a Songbook chapter; the genre, a one-line
 lesson summary and the research-doc cells; see the top of
 `tools/add-song.py`), then run:
 

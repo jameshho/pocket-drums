@@ -105,7 +105,7 @@ data/lesson-notes.json  the teaching note for each pattern, with the lines it wa
 patterns/*.json         pattern data (single source of truth), listed in patterns/index.json
 samples/kit.json        sample map: instruments → velocity layers → round-robin files
 js/core/pattern.js      compiler: pattern JSON → shared timing model (measures, notes, events, beats)
-js/core/repo.js         loads drum map, catalog + patterns; builds categories, songs and paths
+js/core/repo.js         loads drum map, catalog + patterns; builds categories, songs and chapters
 js/audio/engine.js      Web Audio engine: layered/round-robin samples, hi-hat choke, mixer, room
 js/audio/transport.js   look-ahead scheduler: tempo, looping, count-in, metronome, position
 js/notation/renderer.js VexFlow engraving + counting/sticking/dynamics + highlight/loop display
@@ -201,7 +201,7 @@ independence, ghost notes, then odd meters.
 
 Difficulty rises by about one level per chapter, from level 1 in chapters 1 to
 4 up to levels 9 and 10 in chapter 17. Which chapter a song closes is set by
-`unit` in its `tools/songs/<slug>.json`.
+`chapter` in its `tools/songs/<slug>.json`.
 
 `patterns/c01-…` to `c26-…` are the core-skill lessons written for the course
 (counting, subdivisions, rudiments, accents, independence, triplets, swing,

@@ -6,7 +6,7 @@ the full score e, e.g. `patterns/s27a…s27e-zombie-*.json`) plus a short info
 file, `tools/songs/<slug>.json`:
 
     {
-      "unit": "styles",                  // id of the chapter in patterns/index.json the song closes
+      "chapter": "styles",               // id of the chapter in patterns/index.json the song closes
       "genre": "Rock",                   // data/catalog.json songs genre
       "lessons": "intro & crash pushes, cross-stick verse, riff, last chorus",
       "level": "—",                      // the video's level, if it shows one
@@ -54,22 +54,22 @@ def all_files(idx):
     return [f for c in idx['chapters'] for sec in c['sections'] for f in sec['patterns']]
 
 
-def place_in_index(text, unit, title, files):
+def place_in_index(text, chapter_id, title, files):
     """The song is one section of its chapter: {"song": title, "patterns": lessons + full score}."""
     idx = json.loads(text)
     chapters = {c['id']: c for c in idx['chapters']}
-    if unit not in chapters:
-        sys.exit(f'unknown chapter {unit!r}; chapters: {", ".join(chapters)}')
-    mine = [sec for sec in chapters[unit]['sections'] if sec.get('song') == title]
+    if chapter_id not in chapters:
+        sys.exit(f'unknown chapter {chapter_id!r}; chapters: {", ".join(chapters)}')
+    mine = [sec for sec in chapters[chapter_id]['sections'] if sec.get('song') == title]
     if not (mine and mine[0]['patterns'] == files):  # already in place: leave it alone
         keep = mine[0] if mine else {}
         for c in idx['chapters']:
             c['sections'] = [sec for sec in c['sections'] if sec.get('song') != title]
             for sec in c['sections']:
                 sec['patterns'] = [f for f in sec['patterns'] if f not in files]
-        chapters[unit]['sections'].append({'song': title, 'title': title, 'brief': keep.get('brief', {}),
+        chapters[chapter_id]['sections'].append({'song': title, 'title': title, 'brief': keep.get('brief', {}),
                                            'note': keep.get('note', ''), 'patterns': files})
-    return json.dumps(idx, indent=2, ensure_ascii=False) + '\n', chapters[unit]
+    return json.dumps(idx, indent=2, ensure_ascii=False) + '\n', chapters[chapter_id]
 
 
 def set_genre(text, title, genre):
@@ -144,13 +144,18 @@ def main():
         if not os.path.exists(P(info_path)):
             sys.exit(f'{slug}: missing {info_path} (see the top of this script)')
         info = json.loads(read(info_path))
+        if 'chapter' not in info and 'unit' in info:  # info files before 2026-12 called the chapter "unit"
+            print(f'{info_path}: "unit" is the old name of "chapter"; rename the key to "chapter"', file=sys.stderr)
+            info['chapter'] = info.pop('unit')
+        if 'chapter' not in info:
+            sys.exit(f'{info_path}: no "chapter" (the id of the chapter in patterns/index.json the song closes)')
         prefix, lessons, full = song_files(slug)
         score = json.loads(read(f'patterns/{full}'))
         song, title = score['song'], score['song']['title']
-        print(f'{title} ({prefix}): {len(lessons)} lessons + {full} → {info["unit"]}, {info["genre"]}')
+        print(f'{title} ({prefix}): {len(lessons)} lessons + {full} → {info["chapter"]}, {info["genre"]}')
 
-        files['patterns/index.json'], chapter = place_in_index(files['patterns/index.json'], info['unit'], title, lessons + [full])
-        intros[info['unit']] = chapter
+        files['patterns/index.json'], chapter = place_in_index(files['patterns/index.json'], info['chapter'], title, lessons + [full])
+        intros[info['chapter']] = chapter
         files['data/catalog.json'] = set_genre(files['data/catalog.json'], title, info['genre'])
 
         bars = len(score['measures'])
@@ -183,8 +188,8 @@ def main():
     print(sw.stdout.strip().splitlines()[-1] if sw.stdout.strip() else sw.stderr.strip())
     problems = check_songs()
     print('song rules:', 'all songs pass' if not problems else 'problems:\n  ' + '\n  '.join(problems))
-    for unit, c in intros.items():
-        print(f'\nChapter {unit} ("{c["title"]}"): its intro and note name its songs; update them by hand:\n  {c.get("intro", "")}')
+    for chapter_id, c in intros.items():
+        print(f'\nChapter {chapter_id} ("{c["title"]}"): its intro and note name its songs; update them by hand:\n  {c.get("intro", "")}')
     print('\nThen write the teaching notes (docs/course-notes.md says how): the song section\'s "brief" and "note"\n'
           'in patterns/index.json, and an entry for each new pattern in data/lesson-notes.json.\n'
           'Finish with: python3 tools/course-notes.py')

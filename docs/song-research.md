@@ -178,7 +178,7 @@ section letters.
 Each song is one section of a chapter in `patterns/index.json`: its four
 lessons, then its full score. A song closes the chapter that teaches its main
 skill; the rest are in the three Songbook chapters. The README's course table
-lists every chapter's songs, and `unit` in `tools/songs/<slug>.json` names the
+lists every chapter's songs, and `chapter` in `tools/songs/<slug>.json` names the
 chapter.
 
 ### Ideas for the next batch
