@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Full Hysteria score, transcribed from the video's scrolling score.
 
-Source: https://www.youtube.com/watch?v=Ngpri-GPGOI (written 93.3 BPM, 83 bars:
+Score source: https://www.youtube.com/watch?v=Ngpri-GPGOI (written 93.3 BPM, 83 bars:
 the drums play from the video's first bar to its "Fine").
 Writes patterns/s38e-hysteria-full.json; then run tools/hysteria-lessons.py
 for the four lessons.
@@ -16,9 +16,16 @@ Each bar is given as 16th-note slots (0-15): {slot: "instruments"} for the
 hands and for the feet. The rhythm of every bar was checked against the
 video's score cursor, which steps to each note in time.
 
-Sync: the cursor's jump to the first note of each page (bars 1, 5, ... 81,
-21 downbeats, timed from video frames by bisection) fits a straight line:
-bar 1 at 10.558 s, 2.57438 s a bar (93.226 BPM), largest residual 0.045 s.
+Sync: the score video can't be embedded, so Play with song uses the official
+music video (https://www.youtube.com/watch?v=3dm_5qWWDV8, the same studio
+recording). In the score video, the cursor's jump to the first note of each
+page (bars 1, 5, ... 81, 21 downbeats, timed from video frames by bisection)
+fits a straight line: bar 1 at 10.558 s, 2.57438 s a bar (93.226 BPM), largest
+residual 0.045 s. The two videos' audio was then lined up by cross-correlating
+their bass and cymbal onset envelopes in three 20 s windows (score video at
+20, 100 and 190 s): the official video is 2.34, 2.39 and 2.43 s later, a
+steady 0.05% speed difference. Mapping the score video's fit through that line
+gives bar 1 at 12.888 s and 2.57574 s a bar (93.177 BPM) in the official video.
 """
 import json, pathlib
 
@@ -165,7 +172,7 @@ measures[0]['dynamic'] = 'mf'
 measures[4]['dynamic'] = 'f'
 assert len(measures) == 83, len(measures)
 
-START, BAR = 10.558, 2.57438
+START, BAR = 12.888, 2.57574
 def at(n):
     return round(START + (n - 1) * BAR)
 
@@ -185,7 +192,7 @@ score = {
     'timeSignature': '4/4',
     'song': {
         'title': 'Hysteria', 'artist': 'Muse', 'part': 'Full song',
-        'video': 'https://www.youtube.com/watch?v=Ngpri-GPGOI',
+        'video': 'https://www.youtube.com/watch?v=3dm_5qWWDV8',
         'map': [
             {'t': at(1), 'section': 'Intro', 'play': 'Mid + floor tom on 1, snare flams on 2 and 4, hi-hat pedal eighths'},
             {'t': at(5), 'section': 'Intro riff', 'play': "Ride with open hi-hat on every 'and', kick on every beat; snare sixteenths every 4th bar"},
@@ -201,7 +208,7 @@ score = {
             {'t': at(77), 'section': 'Outro', 'mark': 'E', 'play': 'Crash eighths, snare 2 & 4'},
             {'t': at(81), 'section': 'Ending', 'play': 'Kick on every eighth, then snare + floor tom against the kick; crash'},
         ],
-        'sync': {'start': START, 'bpm': 93.23, 'hideVideo': True},
+        'sync': {'start': START, 'bpm': 93.18, 'hideVideo': True},
     },
     'measures': measures,
 }

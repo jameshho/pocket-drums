@@ -19,86 +19,86 @@
   "title": "Hysteria",
   "artist": "Muse",
   "part": "Full song",
-  "video": "https://www.youtube.com/watch?v=Ngpri-GPGOI",
+  "video": "https://www.youtube.com/watch?v=3dm_5qWWDV8",
   "map": [
    {
-    "t": 11,
+    "t": 13,
     "section": "Intro",
     "play": "Mid + floor tom on 1, snare flams on 2 and 4, hi-hat pedal eighths"
    },
    {
-    "t": 21,
+    "t": 23,
     "section": "Intro riff",
     "play": "Ride with open hi-hat on every 'and', kick on every beat; snare sixteenths every 4th bar"
    },
    {
-    "t": 41,
+    "t": 44,
     "section": "Verse 1",
     "mark": "A",
     "play": "Open hi-hat on the 'ands', kick 1, 'and' of 1, 'e' of 2; flam fill (bar 8)"
    },
    {
-    "t": 62,
+    "t": 64,
     "section": "Chorus",
     "mark": "B",
     "play": "Crash on 1, kick on the 'a' of each beat; linear crash-snare fill (bar 8)"
    },
    {
-    "t": 83,
+    "t": 85,
     "section": "Interlude",
     "mark": "I",
     "play": "Riff groove; snare and flam fill (bar 4)"
    },
    {
-    "t": 93,
+    "t": 95,
     "section": "Verse 2",
     "mark": "A",
     "play": "As verse 1"
    },
    {
-    "t": 114,
+    "t": 116,
     "section": "Chorus",
     "mark": "B",
     "play": "As chorus 1; snare build (bar 8)"
    },
    {
-    "t": 134,
+    "t": 137,
     "section": "Interlude",
     "mark": "I",
     "play": "Crash eighths, snare 2 & 4; flam and tom fill (bar 4)"
    },
    {
-    "t": 144,
+    "t": 147,
     "section": "Guitar solo",
     "play": "Riff groove; flam fill (bar 8)"
    },
    {
-    "t": 165,
+    "t": 167,
     "section": "Solo (chorus riff)",
     "mark": "I",
     "play": "Chorus groove; snare build with toms (bar 8)"
    },
    {
-    "t": 186,
+    "t": 188,
     "section": "Last chorus",
     "mark": "B",
     "play": "Chorus groove; snare build (bar 8)"
    },
    {
-    "t": 206,
+    "t": 209,
     "section": "Outro",
     "mark": "E",
     "play": "Crash eighths, snare 2 & 4"
    },
    {
-    "t": 217,
+    "t": 219,
     "section": "Ending",
     "play": "Kick on every eighth, then snare + floor tom against the kick; crash"
    }
   ],
   "sync": {
-   "start": 10.56,
-   "bpm": 93.23,
+   "start": 12.89,
+   "bpm": 93.18,
    "hideVideo": true
   }
  },
