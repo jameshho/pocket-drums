@@ -1,0 +1,104 @@
+{
+ "format": 1,
+ "id": "eye-of-the-tiger-verse-fills",
+ "title": "Eye of the Tiger · Verse Fills",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "Bar 2 ends the verse: snare and high tom on beat 3, two sixteenths on the snare on beat 4 with no kick, then an open hi-hat and kick together on the 'and' of 4. Bar 4 ends the pre-chorus with a flam on the snare on beat 4, and the hi-hat stops there.",
+ "focus": [
+  "Open hi-hat with the kick on the 'and' of 4",
+  "Snare and high tom on beat 3",
+  "Flam on beat 4"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Verse groove (bar 25)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 s",
+    "8 t1",
+    "16 s",
+    "16 s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare-tom fill, open hi-hat (bar 26)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Pre-chorus groove (bar 33)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 s:fl"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Flam on 4 (bar 34)"
+  }
+ ],
+ "song": {
+  "title": "Eye of the Tiger",
+  "artist": "Survivor",
+  "video": "https://www.youtube.com/watch?v=gpYDVEsuXio",
+  "part": "The fills at the end of the verse and the pre-chorus"
+ }
+}
