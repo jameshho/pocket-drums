@@ -206,7 +206,8 @@ h1, h2, h3 { margin: 0; }
 .seg button:hover { color: var(--ink); }
 
 /* Difficulty: five stars in half stars (level 1–10) */
-.stars { position: relative; display: inline-block; flex: none; font-size: 11px; line-height: 1; letter-spacing: 1px; white-space: nowrap; color: var(--line); }
+/* width/justify-self: as a grid item it must not stretch, because the gold overlay is a percentage of its width */
+.stars { position: relative; display: inline-block; flex: none; width: max-content; justify-self: start; font-size: 11px; line-height: 1; letter-spacing: 1px; white-space: nowrap; color: var(--line); }
 .stars::before { content: '★★★★★'; }
 .stars::after { content: '★★★★★'; position: absolute; left: 0; top: 0; width: var(--v); overflow: hidden; color: var(--gold); }
 
