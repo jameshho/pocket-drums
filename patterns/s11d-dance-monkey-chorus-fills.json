@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "id": "dance-monkey-chorus-fills",
+ "title": "Dance Monkey · Chorus Fills",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The second chorus. Bar 1 ends with the tom fill: hi-hat + kick on 3, then high tom, mid tom and floor tom on the 'and' of 3, 4 and the 'and' of 4. Bar 2 switches to the rock groove, kick on 1 and 3 and snare on 2 and 4. Bar 4 ends with a fill that hits snare and mid tom together on 4.",
+ "focus": [
+  "High → mid → floor tom fill",
+  "Switching from four on the floor to the backbeat",
+  "Snare + mid tom together"
+ ],
+ "tempo": {
+  "bpm": 98,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 t1",
+    "8 t2",
+    "8 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r"
+   ],
+   "label": "Tom fill (bar 48)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r"
+   ],
+   "label": "Crash + rock groove (bar 49)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r"
+   ],
+   "label": "Rock groove (bar 55)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 t1",
+    "8 s t2",
+    "8 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r"
+   ],
+   "label": "Snare + tom fill (bar 56)"
+  }
+ ],
+ "song": {
+  "title": "Dance Monkey",
+  "artist": "Tones And I",
+  "video": "https://www.youtube.com/watch?v=EAmgEaQ3fCk",
+  "part": "The second chorus: its tom fills and the switch to the rock groove"
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "dance-monkey-into-chorus",
+ "title": "Dance Monkey · Into the Chorus",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The end of the pre-chorus and the way into the chorus. Bar 1 is the rock groove. In bar 2 the drums stop: count it out loud. Come back in with crash + kick on bar 3, and from there the kick plays every beat with no snare.",
+ "focus": [
+  "Counting a silent bar",
+  "Coming back in on the crash",
+  "Switching to four on the floor"
+ ],
+ "tempo": {
+  "bpm": 98,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r"
+   ],
+   "label": "Pre-chorus (bar 39)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Silent bar (bar 40)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Crash + four on the floor (bar 41)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus (bar 42)"
+  }
+ ],
+ "song": {
+  "title": "Dance Monkey",
+  "artist": "Tones And I",
+  "video": "https://www.youtube.com/watch?v=EAmgEaQ3fCk",
+  "part": "End of the pre-chorus into the chorus"
+ }
+}
