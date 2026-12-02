@@ -1,0 +1,140 @@
+{
+ "format": 1,
+ "id": "californication-fills",
+ "title": "Californication · Tom Fills & Ending",
+ "difficulty": 5,
+ "style": "Rock",
+ "description": "Bar 1 ends the guitar solo: high tom on the 'and' of 3, snare + floor tom together on 4, kick on its 'and'. Bar 2 builds into the interlude with two snares on 3 and snare, snare, high tom, high tom on 4. Bar 3 hits snare + floor tom together in sixteenths from the 'e' of 3, getting louder. Bar 4 is the last bar of the song: a flam on 3, then crash + kick on the 'and' of 3, 4 and the 'and' of 4.",
+ "focus": [
+  "Snare and floor tom together",
+  "Sixteenth-note crescendo",
+  "Flam into the last hits"
+ ],
+ "tempo": {
+  "bpm": 97,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 t1",
+    "8 s t3",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "High tom, snare + floor tom (bar 93)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 5,
+     "to": 11,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare and high tom (bar 103)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "16 s t3",
+    "16 s t3",
+    "16 s t3",
+    "16 s t3",
+    "16 s t3",
+    "16 s t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 6,
+     "to": 11,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare + floor tom run (bar 115)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 s:fl",
+    "8 cr",
+    "8 cr",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Ending (bar 122)"
+  }
+ ],
+ "song": {
+  "title": "Californication",
+  "artist": "Red Hot Chili Peppers",
+  "video": "https://www.youtube.com/watch?v=PcpC2ZsRFBI",
+  "part": "The fills out of the solo, verse 3 and the last pre-chorus, and the ending"
+ }
+}

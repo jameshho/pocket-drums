@@ -1,0 +1,121 @@
+{
+ "format": 1,
+ "id": "californication-verse",
+ "title": "Californication · Verse Groove",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The verse groove puts the snare in between the hi-hats: on beat 2 the snare plays 2, its 'e' and its 'a' with the hi-hat on the 'and'; beat 3 is hi-hat, snare on the 'e', then hi-hat + kick on the 'and'; beat 4 is snare, hi-hat, snare on the 'a'. Bar 2 opens the hi-hat on 4. Bars 3 and 4 are the first ending: the same idea in eighths, kick on 1 and 3, snare on 2 and 4 with a snare on each 'a'.",
+ "focus": [
+  "Snare on the 'e' and 'a' of 2",
+  "Kick on the 'and' of 3",
+  "Snare on the 'a' of 4"
+ ],
+ "tempo": {
+  "bpm": 97,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "16 hh s",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 2)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "16 hh s",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8. ho s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat on 4 (bar 9)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Eighth-note groove (bar 10)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8. hh s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Held hi-hat on 4 (bar 11)"
+  }
+ ],
+ "song": {
+  "title": "Californication",
+  "artist": "Red Hot Chili Peppers",
+  "video": "https://www.youtube.com/watch?v=PcpC2ZsRFBI",
+  "part": "Verse groove and the first ending"
+ }
+}
