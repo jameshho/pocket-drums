@@ -1,0 +1,104 @@
+{
+ "format": 1,
+ "id": "eye-of-the-tiger-intro-fills",
+ "title": "Eye of the Tiger · Intro Groove & Fills",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The groove under the whole song: eighth notes on the hi-hat, kick on every beat, snare on 2 and 4. Bar 2 plays two sixteenths on the snare after 3 and lands on a crash on beat 4, a beat early. Bar 4 ends with two sixteenths on the snare and an eighth on the high tom on beat 4.",
+ "focus": [
+  "Kick on every beat",
+  "Two sixteenths on the snare",
+  "Crash on beat 4"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Four on the floor (bar 15)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "4 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare pair, crash on 4 (bar 16)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + groove (bar 17)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare-snare-tom (bar 18)"
+  }
+ ],
+ "song": {
+  "title": "Eye of the Tiger",
+  "artist": "Survivor",
+  "video": "https://www.youtube.com/watch?v=gpYDVEsuXio",
+  "part": "The intro groove and its two fills"
+ }
+}

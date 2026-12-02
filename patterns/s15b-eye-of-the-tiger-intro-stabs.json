@@ -1,0 +1,111 @@
+{
+ "format": 1,
+ "id": "eye-of-the-tiger-intro-stabs",
+ "title": "Eye of the Tiger · Intro Stabs",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The famous intro: crash and kick together, choked right away (grab the cymbal). The stabs come a dotted eighth apart: on 3, the 'a' of 3 and the 'and' of 4 in bars 1, 2 and 4 (bars 1 and 4 also start with one on beat 1), and on the 'and' of 3 and the 'e' of 4 in bar 3. Count the sixteenths through the rests. Let the last stab ring.",
+ "focus": [
+  "Choking the crash",
+  "Stabs on the 'a' of 3 and the 'and' of 4",
+  "Counting the rests"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr>",
+    "8 r",
+    "4 r",
+    "8 cr>",
+    "16 r",
+    "16 cr>",
+    "8 r",
+    "8 cr>"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Stabs on 1 and 3 (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "2 r",
+    "8 cr>",
+    "16 r",
+    "16 cr>",
+    "8 r",
+    "8 cr>"
+   ],
+   "feet": [
+    "2 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Stabs from 3 (bar 2)"
+  },
+  {
+   "hands": [
+    "2 r",
+    "8 r",
+    "8 cr>",
+    "16 r",
+    "16 cr>",
+    "8 r"
+   ],
+   "feet": [
+    "2 r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Stabs from the 'and' of 3 (bar 6)"
+  },
+  {
+   "hands": [
+    "8 cr>",
+    "8 r",
+    "4 r",
+    "8 cr>",
+    "16 r",
+    "16 cr>",
+    "8 r",
+    "8 cr>"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Stabs, held (bar 7)"
+  }
+ ],
+ "song": {
+  "title": "Eye of the Tiger",
+  "artist": "Survivor",
+  "video": "https://www.youtube.com/watch?v=gpYDVEsuXio",
+  "part": "The intro stabs"
+ }
+}
