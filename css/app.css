@@ -374,28 +374,11 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .sec-chip.now { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--dim); }
 .sec-chip[aria-pressed="true"] { color: var(--on-gold); background: var(--gold); box-shadow: none; }
 
-/* Play with song: the recording, with the score and drums following it */
-.song-video {
-  flex: none; display: flex; align-items: flex-start; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line);
-}
-/* Audio only: the player stays on the page (so it keeps playing) but can't be seen or tapped */
-.song-video.audio-only { position: relative; }
-.song-video.audio-only .sv-frame { position: absolute; left: 0; top: 0; width: 200px; opacity: 0; pointer-events: none; }
-.sv-frame { flex: none; width: min(360px, 45%); aspect-ratio: 16 / 9; border-radius: var(--r-sm); overflow: hidden; background: #000; }
-.sv-frame > * { display: block; width: 100%; height: 100%; border: 0; }
-.sv-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.sv-note { margin: 0; font-size: 13px; color: var(--muted); }
-.sv-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.sv-tog { height: var(--hit); padding: 0 12px; border-radius: 18px; background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; }
-.sv-tog[aria-pressed="true"] { color: var(--gold); background: var(--gold-soft); }
-.sv-sync { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: var(--muted); }
-.sv-sync > span { margin-right: 4px; }
-.sv-sync output { min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
-.seg.sv-rate button { min-width: 48px; padding: 0 8px; font-variant-numeric: tabular-nums; }
-@media (max-width: 760px) {
-  .song-video { flex-direction: column; gap: 8px; padding: 8px 10px; }
-  .sv-frame { width: min(100%, calc(28vh * 16 / 9)); }
-}
+/* Play with song: the recording's player is kept on the page but out of sight and out of the layout */
+.song-player { position: fixed; left: 0; top: 0; width: 200px; aspect-ratio: 16 / 9; opacity: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.song-player > * { display: block; width: 100%; height: 100%; border: 0; }
+.song-msg { white-space: normal; text-align: center; }
+.set-size output.ms-v { display: grid; place-items: center; width: 64px; font-variant-numeric: tabular-nums; }
 
 /* Stage: score / score + kit / lanes + kit */
 .stage { flex: 1; min-height: 0; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
@@ -611,7 +594,6 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 /* ---------- Focus mode ---------- */
 /* Notation (or lanes) and the essential transport only. */
 .app.focus .p-top, .app.focus .ctx, .app.focus .loop-hint, .app.focus .view-seg, .app.focus .bpm-ref { display: none !important; }
-.app.focus .song-video { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; border: 0; }
 .app.focus .sheet-wrap { padding-top: max(8px, env(safe-area-inset-top)); }
 .app.focus .transport { padding-top: 14px; }
 .app.focus #focusBtn { color: var(--ink); background: var(--surface); }

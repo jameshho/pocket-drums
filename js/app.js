@@ -20,7 +20,7 @@ const app = $('app');
 const engine = new AudioEngine();
 const transport = new Transport(engine);
 const sync = new SongSync(transport, engine, {
-  panel: $('songVideo'), host: $('songYT'), note: $('songNote'), drums: $('songDrums'),
+  host: $('songYT'), note: $('songNote'), drums: $('songDrums'),
   offset: $('songOffset'), earlier: $('songEarlier'), later: $('songLater'), rate: $('songRate'),
 });
 let kitLoaded;
@@ -475,6 +475,7 @@ function bindUI() {
   transport.addEventListener('seek', updatePlayUI);
   transport.addEventListener('state', () => { if (transport.playing && current) markPracticed(current.id); });
   sync.addEventListener('state', updatePlayUI);
+  sync.addEventListener('state', () => ($('setSong').hidden = !sync.active)); // song settings, under Audio
   sync.addEventListener('rate', () => showTempo(transport.bpm));
   transport.addEventListener('ended', () => renderer.highlight(null));
 
@@ -669,9 +670,9 @@ const isPlaying = () => (sync.active ? sync.isPlaying() : transport.playing);
 const barCount = () => current.model.measures.length;
 const barOf = (tick) => current.model.measures.find((m) => tick >= m.startTick && tick < m.startTick + m.ticks) || current.model.measures[0];
 
-// Tap a bar while playing: jump to the nearest beat. While stopped: choose bars to loop —
-// first tap selects it, a second tap on another bar extends the range,
-// tapping inside a multi-bar range narrows to that bar, tapping the only selected bar resets.
+// Tap a bar while playing: jump to the nearest beat. While stopped: choose bars to loop,
+// always forwards — the first tap picks the start, a tap on a later bar sets the end,
+// a tap on an earlier bar starts again from there, tapping the only selected bar resets.
 function onMeasureTap(i, tick) {
   hideLoopHint();
   if (isPlaying()) { jumpTo(tick); return; }
@@ -679,11 +680,9 @@ function onMeasureTap(i, tick) {
   const { start, end, enabled } = transport.loop;
   const all = start === 0 && end === n - 1;
   let next;
-  if (!enabled) next = { enabled: true, start: i, end: i };
-  else if (all) next = { start: i, end: i };
-  else if (start === end && i === start) next = { start: 0, end: n - 1 };
-  else if (start === end) next = { start: Math.min(start, i), end: Math.max(start, i) };
-  else next = { start: i, end: i };
+  if (!enabled || all || i < start) next = { enabled: true, start: i, end: i };
+  else if (i === start) next = start === end ? { start: 0, end: n - 1 } : { start: i, end: i };
+  else next = { start, end: i };
   if (next.enabled) store.set('loop', true);
   transport.setLoop(next);
   updateLoopUI();

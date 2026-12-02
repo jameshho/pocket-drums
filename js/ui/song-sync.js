@@ -13,6 +13,11 @@
 // `start` and `bpm` stay as the overall fit, shown as the song's tempo.
 // `song.sync.hideVideo` plays the recording without showing the picture.
 //
+// With a loop range selected the drums lead instead: the recording starts just
+// before the first selected bar with its sound off (under the count-in, if any),
+// is heard from that bar on, and the drums loop the range seamlessly while the
+// recording is sent back to the range's start for each pass.
+//
 // The recording can be slowed down (100% / 75% / 50%, as far as the player
 // supports them). The drums follow at `bpm × rate`; the chosen speed is kept
 // per lesson for the next time Play with song is turned on.
@@ -26,6 +31,10 @@ const ARM_AHEAD = 1.0; // s: the start is scheduled this early, so slow frames c
 const MAX_DRIFT = 0.09; // s: drift before the drums re-join the video
 const SEEK_LEAD = 0.9; // s: a jump while playing restarts the recording this far before the tapped beat
 const RATES = [1, 0.75, 0.5]; // video speeds offered, if the player supports them
+const PREROLL = 0.5; // s: a loop's recording starts (silent) this far before its first bar, plus the count-in
+const WRAP_AHEAD = 0.12; // s: a loop's recording is sent back this long before the drums wrap (seek time)
+const LOOP_DRIFT = 0.12; // s: drift before a loop's recording is moved to the drums
+const FIX_GAP = 1500; // ms: at least this long between those corrections
 
 let apiPromise = null;
 function loadAPI() {
@@ -45,7 +54,7 @@ function loadAPI() {
 const videoId = (url) => (/[?&]v=([\w-]{11})/.exec(url || '') || [])[1];
 
 export class SongSync extends EventTarget {
-  /** els: { panel, host, note, drums, offset, earlier, later, rate } */
+  /** els: { host, note, drums, offset, earlier, later, rate } — note shows problems only */
   constructor(transport, engine, els) {
     super();
     this.t = transport;
@@ -62,7 +71,11 @@ export class SongSync extends EventTarget {
     this.done = false; // the transport reached the end of the range
     this.pending = false; // transport.play() in flight
     this.vt = { raw: -1, value: 0, at: 0 };
+    this.muted = false; // the recording's sound is off until the first bar
+    this.wrapSent = false; // this pass's recording has been sent back to the loop start
+    this.fixAt = 0;
     transport.addEventListener('ended', () => { if (this.active) this.done = true; });
+    transport.addEventListener('loop', () => this._loopChanged());
     els.drums.onclick = () => {
       store.set('songDrums', !this.drumsOn);
       this._applyDrums();
@@ -144,6 +157,16 @@ export class SongSync extends EventTarget {
     return { ...r, whole: r.start === 0 && r.end === this.p.model.totalTicks };
   }
 
+  /** A loop range is selected: the drums lead and repeat it, the recording follows. */
+  get looping() { return this.t.loop.enabled && !this.region().whole; }
+
+  _loopChanged() {
+    if (!this.active) return;
+    this.t.stopAtEnd = !this.looping;
+    this.wrapSent = false;
+    if (!this.isPlaying()) { this.armTick = this.t.pausedPos; this.done = false; } // a new range starts at its first bar
+  }
+
   barTicksAt(tick) {
     const ms = this.p.model.measures;
     return (ms.find((m) => tick >= m.startTick && tick < m.startTick + m.ticks) || ms[0]).ticks;
@@ -155,13 +178,11 @@ export class SongSync extends EventTarget {
     if (this.t.playing) this.t.pause();
     this.armTick = this.t.pausedPos ?? this.region().start;
     this.done = false;
-    this.t.stopAtEnd = true;
-    this.els.panel.hidden = false;
-    this.els.panel.classList.toggle('audio-only', !!this.p.song.sync.hideVideo);
+    this.t.stopAtEnd = !this.looping;
     this._applyDrums();
     this._showOffset();
     this.applyRate(this.savedRate);
-    this._note(this.p.song.sync.hideVideo ? 'Loading the recording…' : 'Loading the video…');
+    this._note('');
     this._emit();
     let YT;
     try { YT = await loadAPI(); } catch {
@@ -191,28 +212,27 @@ export class SongSync extends EventTarget {
     if (!this.active) return;
     this._checkRates();
     this.applyRate(this.savedRate);
-    this._seek(this._leadIn(this.armTick));
+    this._cue(this.armTick);
     this.player.pauseVideo();
-    this._note('Press play. The recording starts a bar before your first bar, and the score follows it. Tap the score to jump there; while stopped, tap bars to loop a part.');
   }
 
   disable() {
     if (!this.active) return;
     this.active = false;
     if (this.ready) { this.player.pauseVideo(); this.player.setPlaybackRate(1); }
+    this._unmute();
     if (this.t.playing) this.t.pause();
     this.rate = 1; // the caller puts the practice tempo back
     this._showRate();
     this.t.stopAtEnd = false;
     this.engine.setDrumsOn(true);
-    this.els.panel.hidden = true;
     this._emit();
   }
 
   isPlaying() {
     if (!this.active) return false;
     const s = this.ready ? this.player.getPlayerState() : -1;
-    return s === PLAYING || s === BUFFERING || this.t.playing;
+    return s === PLAYING || s === BUFFERING || this.t.playing || this.pending;
   }
 
   toggle() { return this.isPlaying() ? this.pause() : this.play(); }
@@ -223,12 +243,15 @@ export class SongSync extends EventTarget {
     const r = this.region();
     if (this.armTick == null || this.armTick < r.start || this.armTick >= r.end) this.armTick = r.start;
     this.done = false;
-    this._seek(this._leadIn(this.armTick));
+    this.wrapSent = false;
+    this._cue(this.armTick);
+    if (this.looping) this._mute(); // silent until the first selected bar
     this.player.playVideo();
   }
 
   pause() {
     if (this.ready) this.player.pauseVideo();
+    this._unmute();
     if (this.t.playing) {
       this.t.pause();
       this.armTick = this.t.pausedPos ?? this.startedFrom;
@@ -244,7 +267,7 @@ export class SongSync extends EventTarget {
     this.done = false;
     if (!this.ready) return;
     if (was) this.play();
-    else this._seek(this._leadIn(this.armTick));
+    else this._cue(this.armTick);
   }
 
   /**
@@ -254,15 +277,29 @@ export class SongSync extends EventTarget {
   seek(tick) {
     if (!this.active) return;
     const playing = this.isPlaying();
+    this.done = false;
+    if (this.ready && playing && this.looping && this.t.playing && this.t.position().tick != null) {
+      // In a loop the drums carry on from the tapped beat and the recording is moved there.
+      this.t.seek(tick);
+      this._seek(this.timeOf(tick));
+      this.fixAt = performance.now();
+      this.wrapSent = false;
+      this._emit();
+      return;
+    }
     if (this.t.playing) this.t.pause();
     this.t.pausedPos = tick;
     this.armTick = tick;
-    this.done = false;
     if (!this.ready) return;
+    if (playing && this.looping) {
+      this._unmute();
+      this.play(); // straight from the tapped beat, as from the start of a loop
+      return;
+    }
     if (playing) {
       this._seek(Math.max(0, this.timeOf(tick) - SEEK_LEAD * this.rate));
       this.player.playVideo();
-    } else this._seek(this._leadIn(tick));
+    } else this._cue(tick);
     this._emit();
   }
 
@@ -297,7 +334,7 @@ export class SongSync extends EventTarget {
     if (this.ready) this.player.setPlaybackRate(r);
     this.t.setTempo(this.songBpm * r, true);
     this._showRate();
-    if (this.t.playing) this._rejoin();
+    if (this.t.playing && !this.looping) this._rejoin(); // in a loop the recording is moved to the drums instead
     this.dispatchEvent(new Event('rate'));
   }
 
@@ -322,6 +359,7 @@ export class SongSync extends EventTarget {
   /** Called every animation frame. */
   frame() {
     if (!this.active || !this.ready) return;
+    if (this.looping && this.t.playing) { this._followDrums(); return; }
     if (this.player.getPlayerState() !== PLAYING) {
       if (this.t.playing) {
         this.t.pause();
@@ -341,6 +379,7 @@ export class SongSync extends EventTarget {
     if (this.t.playing) {
       const pos = this.t.position();
       if (pos.tick == null) return; // waiting for its first note
+      this._unmute();
       if (Math.abs(vt - this.timeOf(pos.tick)) / this.rate > MAX_DRIFT) { this._rejoin(); return; } // in real seconds
       if (this.points) {
         const want = this.tempoAt(pos.tick); // follow the recording's tempo, segment by segment
@@ -353,33 +392,64 @@ export class SongSync extends EventTarget {
     // The drums are waiting for the video.
     const endOfRange = this.done || tick >= r.end;
     if (endOfRange && (this.done || this.armTick == null)) {
-      if (this.t.loop.enabled && !r.whole) {
-        this.armTick = r.start;
-        this.done = false;
-        this._seek(this._leadIn(r.start));
-      } else if (tick < r.end - this.barTicksAt(r.start)) this.done = false; // seeked back
+      if (tick < r.end - this.barTicksAt(r.start)) this.done = false; // seeked back
       return; // past the end of the song: let the recording play out
     }
-    if (this.armTick == null && tick < r.start - 2 * this.barTicksAt(r.start)) {
-      // Seeked well before the loop range: jump to just before it.
+    if (this.armTick == null && !this.looping && tick < r.start - 2 * this.barTicksAt(r.start)) {
+      // Seeked well before the range: jump to just before it.
       this.armTick = r.start;
-      this._seek(this._leadIn(r.start));
+      this._cue(r.start);
       return;
     }
     let from = this.armTick ?? Math.max(r.start, tick);
     if (from < r.start || from >= r.end) from = r.start;
+    if (this.points) {
+      const want = this.tempoAt(from);
+      if (Math.abs(want - this.t.bpm) > 0.005) this.t.setTempo(want, true);
+    }
+    // In a loop the count-in plays over the silent start of the recording.
+    let countIn = this.looping && this.armTick != null ? this.t.countInBars : 0; // not when re-joining
     let until = (this.timeOf(from) - vt) / this.rate; // real seconds until `from` sounds in the video
-    if (until > ARM_AHEAD) return; // still in the lead-in
+    if (until > ARM_AHEAD + this._countInSec(from, countIn)) return; // still in the lead-in
     if (until < START_AHEAD / 2) {
       from = this.tickOf(vt + START_AHEAD * this.rate);
       until = START_AHEAD;
+      countIn = 0;
       if (from >= r.end) return;
     }
     this.armTick = null;
     this.startedFrom = from;
     this.pending = true;
-    if (this.points) this.t.setTempo(this.tempoAt(from), true);
-    this.t.play({ from, at: this.engine.audibleTime() + until }).finally(() => { this.pending = false; this._emit(); });
+    this.t.play({ from, at: this.engine.audibleTime() + until, countIn }).finally(() => { this.pending = false; this._emit(); });
+  }
+
+  /** In a loop the drums lead: keep the recording with them, and send it back to the start for each pass. */
+  _followDrums() {
+    const pos = this.t.position();
+    if (pos.tick == null) return; // count-in
+    this._unmute();
+    if (this.points) {
+      const want = this.tempoAt(pos.tick);
+      if (Math.abs(want - this.t.bpm) > 0.005) this.t.setTempo(want, true);
+    }
+    const r = this.region();
+    const left = (r.end - pos.tick) * this.t.secPerTick; // real seconds to the end of this pass
+    if (left > 2 * WRAP_AHEAD) this.wrapSent = false;
+    else if (left <= WRAP_AHEAD && !this.wrapSent) {
+      this.wrapSent = true;
+      this._seek(this.timeOf(r.start));
+      this.player.playVideo();
+      this.fixAt = performance.now();
+      return;
+    }
+    if (this.player.getPlayerState() !== PLAYING) return; // buffering: the drums keep going
+    const vt = this._videoTime();
+    if (this.vt.hold != null || this.wrapSent || performance.now() - this.fixAt < FIX_GAP) return;
+    const want = this.timeOf(pos.tick);
+    if (Math.abs(vt - want) / this.rate > LOOP_DRIFT) {
+      this._seek(want + 0.05 * this.rate); // a little ahead: the seek takes a moment
+      this.fixAt = performance.now();
+    }
   }
 
   // ---- internals ----
@@ -408,6 +478,19 @@ export class SongSync extends EventTarget {
     this.vt = { raw: -1, value: t, at: performance.now(), hold: t, holdUntil: performance.now() + 3000 };
   }
 
+  /** Puts the recording where playing from `tick` starts: a bar early for the whole song, just before it for a loop. */
+  _cue(tick) {
+    if (!this.looping) { this._seek(this._leadIn(tick)); return; }
+    const lead = (PREROLL + this._countInSec(tick, this.t.countInBars)) * this.rate;
+    this._seek(Math.max(0, this.timeOf(tick) - lead));
+  }
+
+  /** Real seconds of `bars` count-in bars before `tick`. */
+  _countInSec(tick, bars) { return bars * this.barTicksAt(tick) * this.t.secPerTick; }
+
+  _mute() { if (!this.muted) { this.player.mute(); this.muted = true; } }
+  _unmute() { if (this.muted) { this.player?.unMute(); this.muted = false; } }
+
   /** Where to start the video so one bar plays before `tick` (the intro, from the top). */
   _leadIn(tick) {
     if (tick <= 0) return 0;
@@ -425,7 +508,7 @@ export class SongSync extends EventTarget {
     if (Math.abs(v) < 1e-9) delete all[this.p.id]; else all[this.p.id] = v;
     store.set('songOffsets', all);
     this._showOffset();
-    if (this.t.playing) this._rejoin();
+    if (this.t.playing && !this.looping) this._rejoin();
   }
 
   _showOffset() {
@@ -442,16 +525,22 @@ export class SongSync extends EventTarget {
 
   _showRate() {
     for (const b of this.els.rate.querySelectorAll('button')) b.setAttribute('aria-checked', String(Number(b.dataset.rate) === this.rate));
-    this.els.rate.hidden = this.rates.length < 2;
+    (this.els.rate.closest('.set-row') || this.els.rate).hidden = this.rates.length < 2;
   }
 
   _applyDrums() {
     const on = this.drumsOn;
     this.engine.setDrumsOn(on);
     this.els.drums.setAttribute('aria-pressed', String(on));
-    this.els.drums.textContent = on ? 'App drums on' : 'App drums off';
   }
 
-  _note(text) { this.els.note.textContent = text; }
+  /** Problems only (offline, video can't be played): a short message over the score. */
+  _note(text) {
+    const n = this.els.note;
+    clearTimeout(this._noteTimer);
+    n.textContent = text;
+    n.hidden = !text;
+    if (text) this._noteTimer = setTimeout(() => (n.hidden = true), 6000);
+  }
   _emit() { this.dispatchEvent(new Event('state')); }
 }

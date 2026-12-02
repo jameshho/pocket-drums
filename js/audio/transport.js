@@ -83,6 +83,7 @@ export class Transport extends EventTarget {
   setLoop(patch) {
     const ms = this.model.measures.length;
     const next = { ...this.loop, ...patch };
+    const moved = next.start !== this.loop.start || next.enabled !== this.loop.enabled;
     next.start = Math.max(0, Math.min(ms - 1, next.start));
     next.end = Math.max(next.start, Math.min(ms - 1, next.end));
     if (this.playing && this.cursorL >= 0 && Number.isFinite(this.cursorL)) {
@@ -95,8 +96,9 @@ export class Transport extends EventTarget {
     } else {
       this.loop = next;
       if (this.pausedPos != null) {
+        // A new range plays from its first bar.
         const r = this.region();
-        if (this.pausedPos < r.start || this.pausedPos >= r.end) this.pausedPos = null;
+        if (moved || this.pausedPos < r.start || this.pausedPos >= r.end) this.pausedPos = null;
       }
     }
     this._emit('loop');
@@ -104,7 +106,8 @@ export class Transport extends EventTarget {
 
   /**
    * opts.from: tick to start at (default: the paused position or the range start).
-   * opts.at: audio-context time at which `from` should be heard; skips the count-in.
+   * opts.at: audio-context time at which `from` should be heard; skips the count-in
+   * unless opts.countIn (bars) asks for one, which then ends exactly at `at`.
    */
   async play(opts = {}) {
     if (this.playing || !this.model || !this.engine.ready) return;
@@ -114,12 +117,14 @@ export class Transport extends EventTarget {
     const r = this.region();
     const startPos = opts.from ?? this.pausedPos ?? r.start;
     const m = this.model.measures.find((x) => startPos >= x.startTick && startPos < x.startTick + x.ticks) || this.model.measures[0];
-    const bars = opts.at != null ? 0 : this.countInBars;
+    const bars = opts.countIn ?? (opts.at != null ? 0 : this.countInBars);
     this.countIn = { ticks: m.ticks * bars, measure: m, bars };
     this._spt = this.secPerTick;
     this.anchorL = -this.countIn.ticks;
-    this.anchorTime = opts.at != null ? Math.max(opts.at, ctx.currentTime + 0.01) : ctx.currentTime + 0.08;
-    this.cursorL = this.anchorL;
+    if (opts.at == null) this.anchorTime = ctx.currentTime + 0.08;
+    else if (bars) this.anchorTime = opts.at - this.countIn.ticks * this._spt; // clicks already due are skipped
+    else this.anchorTime = Math.max(opts.at, ctx.currentTime + 0.01);
+    this.cursorL = Math.max(this.anchorL, this.LAt(ctx.currentTime));
     this.baseL = 0;
     this.basePos = startPos;
     this.endL = null;
