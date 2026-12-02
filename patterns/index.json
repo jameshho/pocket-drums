@@ -336,7 +336,7 @@
       "skills": [
         "Songs"
       ],
-      "intro": "Four songs that use Parts 1 and 2: Levitating, Yellow, Get Lucky and Thriller. Each has short lessons on its hardest parts, then a full score to play with the recording.",
+      "intro": "Five songs that use Parts 1 and 2: Levitating, Yellow, Get Lucky, Thriller and Circles. Each has short lessons on its hardest parts, then a full score to play with the recording.",
       "objective": "Play a whole song from the first bar to the last with the recording, following the form and keeping your place.",
       "concepts": [
         {
@@ -375,7 +375,12 @@
         "s08c-thriller-fills.json",
         "s08d-thriller-bridge.json",
         "s08e-thriller-coda.json",
-        "s08f-thriller-full.json"
+        "s08f-thriller-full.json",
+        "s37a-circles-verses.json",
+        "s37b-circles-groove.json",
+        "s37c-circles-chorus-fills.json",
+        "s37d-circles-bridge.json",
+        "s37e-circles-full.json"
       ]
     },
     {
@@ -626,7 +631,7 @@
       "skills": [
         "Songs"
       ],
-      "intro": "Rock songs that need everything so far: Livin' On A Prayer, with its pushes and quarter-note triplet fill, Dani California, with its sextuplet fill, then Mr. Brightside, Smells Like Teen Spirit, Californication, Fly Me to the Moon (swing) and Everlong.",
+      "intro": "Rock songs that need everything so far: Livin' On A Prayer, with its pushes and quarter-note triplet fill, Dani California, with its sextuplet fill, then Mr. Brightside, Smells Like Teen Spirit, Californication, Fly Me to the Moon (swing), Everlong and Hysteria.",
       "objective": "Play songs with pushed crashes, bars of 3/4 and fast fills, at the tempo of the recording.",
       "concepts": [
         {
@@ -678,7 +683,12 @@
         "s36b-everlong-chorus.json",
         "s36c-everlong-stabs.json",
         "s36d-everlong-build-outro.json",
-        "s36e-everlong-full.json"
+        "s36e-everlong-full.json",
+        "s38a-hysteria-intro.json",
+        "s38b-hysteria-verse.json",
+        "s38c-hysteria-chorus.json",
+        "s38d-hysteria-fills.json",
+        "s38e-hysteria-full.json"
       ]
     },
     {
