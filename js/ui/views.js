@@ -52,15 +52,18 @@ export function renderChips(el, active, onPick) {
 
 function cardHTML(p) {
   const full = !!p.song?.sync;
+  // The ▶ preview button sits beside the link (not inside it) so tapping it never opens the pattern.
+  const listen = p.model ? `<button class="card-listen" type="button" data-preview="${esc(p.id)}" data-title="${esc(p.title)}" aria-pressed="false" aria-label="Listen to ${esc(p.title)}" title="Listen to the first 2 bars"><svg><use href="#i-play"/></svg></button>` : '';
   const song = p.song ? `<div class="song-tag"><svg><use href="#i-note"/></svg><span>${esc(p.song.title)} · ${esc(p.song.artist)}</span></div>` : '';
   return `
+    <div class="card-wrap${full ? ' is-full' : ''}${listen ? ' has-listen' : ''}">
     <a class="card${p.song ? ' is-song' : ''}${full ? ' is-full' : ''}${p.mine ? ' is-mine' : ''}" href="#/p/${esc(p.id)}">
       <div class="row"><span class="num">${numText(p)}</span><span class="lvl">${p.mine ? 'Full score' : full ? 'Full song' : p.song ? 'Song' : levelOf(p.difficulty).name}</span></div>
       <h2>${esc(p.title)}</h2>
       ${song || `<div class="style">${esc(p.style)}</div>`}
       <p>${esc(p.description)}</p>
       <div class="foot">${starsHTML(p.difficulty)}<span>${full ? '<b class="pws"><svg><use href="#i-note"/></svg>Play with song</b>' : ''}${p.model ? `${p.model.measures.length} bars · ` : ''}${p.tempo?.bpm ?? ''} BPM</span></div>
-    </a>`;
+    </a>${listen}</div>`;
 }
 
 function mineCardHTML(p) {

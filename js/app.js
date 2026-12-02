@@ -9,6 +9,7 @@ import { NotationRenderer } from './notation/renderer.js';
 import { renderLegend } from './notation/legend.js';
 import { MixerPanel } from './ui/mixer.js';
 import { SongSync } from './ui/song-sync.js';
+import { CardPreview } from './ui/preview.js';
 import { renderSidebar, renderGrid, renderChips, starsHTML, starText, numText } from './ui/views.js';
 import { store } from './ui/store.js';
 import { KitView } from './visual/kit-view.js';
@@ -23,6 +24,9 @@ const sync = new SongSync(transport, engine, {
   panel: $('songVideo'), host: $('songYT'), note: $('songNote'), drums: $('songDrums'),
   offset: $('songOffset'), earlier: $('songEarlier'), later: $('songLater'),
 });
+let kitLoaded;
+const kitReady = new Promise((ok) => (kitLoaded = ok));
+const preview = new CardPreview(engine, kitReady);
 let repo = null;
 let current = null;
 let renderer = null;
@@ -31,7 +35,7 @@ let kit = null;
 let lanes = null;
 let visualsDirty = true;
 const VIEWS = ['score', 'score-kit', 'lanes-kit'];
-window.pocket = { engine, transport, sync }; // handy for debugging in the console
+window.pocket = { engine, transport, sync, preview }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
 async function boot() {
@@ -60,6 +64,7 @@ async function loadKit() {
   const ring = $('loadRing');
   try {
     await engine.loadKit('samples/kit.json', (p) => ring.style.strokeDasharray = `${Math.round(p * 100)} 100`);
+    kitLoaded();
     $('playBtn').disabled = false;
     $('playBtn').classList.add('ready');
   } catch (e) {
@@ -71,6 +76,7 @@ async function loadKit() {
 // ---------------- Routing ----------------
 function route() {
   const m = /^#\/p\/(.+)$/.exec(location.hash);
+  preview.stop(); // opening a pattern or re-showing the library ends any card preview
   closeDrawer();
   if (m) {
     const id = decodeURIComponent(m[1]);
@@ -81,6 +87,7 @@ function route() {
 }
 
 function showLibrary() {
+  preview.stop();
   sync.disable();
   transport.stop();
   mixer.toggle(false);
@@ -206,6 +213,15 @@ async function importScore(file) {
 }
 
 function onGridClick(e) {
+  const pv = e.target.closest('[data-preview]');
+  if (pv) {
+    e.preventDefault();
+    e.stopPropagation();
+    const id = pv.dataset.preview;
+    const p = repo.patterns.find((x) => x.id === id) || repo.mine.patterns.find((x) => x.id === id);
+    if (p) preview.toggle(p, pv);
+    return;
+  }
   if (e.target.closest('[data-import]')) { $('importFile').click(); return; }
   const rm = e.target.closest('[data-remove]');
   if (!rm) return;
@@ -229,6 +245,7 @@ function bindUI() {
   $('sideClose').onclick = closeDrawer;
   $('scrim').onclick = closeDrawer;
   $('grid').addEventListener('click', onGridClick);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) preview.stop(); });
   $('importFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importScore(f); };
   $('prevBtn').onclick = () => step(-1);
   $('nextBtn').onclick = () => step(1);
@@ -583,7 +600,7 @@ function showTempo(bpm) {
   $('bpm').textContent = bpm;
 }
 
-const togglePlay = () => (sync.active ? sync.toggle() : transport.toggle());
+const togglePlay = () => { preview.stop(); return sync.active ? sync.toggle() : transport.toggle(); };
 
 function escapeHTML(t) { return String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
