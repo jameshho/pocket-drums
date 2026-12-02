@@ -1,0 +1,510 @@
+// Score capture and downbeat timing for drum-score videos on a YouTube watch page.
+// Paste the whole file into the browser's JavaScript tool on the watch page; it
+// defines window.sc. Long calls run in the background: start one, then poll with
+// `await sc.wait()` (returns the result, or progress after 25 s).
+//
+//   await sc.setup()                      skip/wait out ads, 1080p (or best), pause
+//   await sc.findScore()                  score box + staves + barlines (sc.box = {...} overrides)
+//   sc.timeDownbeats({start, end, bar})   cursor-timed downbeats [[videoBar, s], ...] + pages
+//   sc.captureAll({start, end})           distinct score pages only (cheaper, no timing)
+//   sc.show(i, n)                         draw pages i..i+n-1 over the page for a screenshot
+//   sc.hide()                             remove the overlay
+//   await sc.frame(t) / sc.crop(c, box)   1080p frame canvas / region of it
+//   sc.load(id)                           open another video in the same page (keeps sc)
+(() => {
+  const W = 1920, H = 1080, CELL = 8, PAGE_DIFF = 0.4;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const r3 = x => Math.round(x * 1000) / 1000;
+  const player = () => document.getElementById('movie_player');
+  const vid = () => document.querySelector('#movie_player video') || document.querySelector('video');
+  const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const cv = mk(W, H), cx = cv.getContext('2d', { willReadFrequently: true });
+  const I = {};   // internals; sc._ exposes them so a session can replace one for an odd layout
+  const sc = window.sc = { box: null, staves: null, cursor: null, pages: [], events: [], downbeats: [], job: null };
+
+  // ---- player ---------------------------------------------------------------------------
+  const adShowing = () => /ad-(showing|interrupting)/.test(player()?.className || '');
+  sc.setup = async ({ quality } = {}) => {
+    const p = player();
+    let ad = false;
+    for (let i = 0; i < 70; i++) {           // up to 35 s of ads (the tool call times out at 45 s)
+      const v = vid();
+      if (v) v.muted = true;
+      if (adShowing()) {
+        ad = true;
+        document.querySelectorAll('.ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button,.ytp-ad-overlay-close-button,[id^=skip-button] button')
+          .forEach(b => b.click());
+        if (v?.paused) v.play().catch(() => {});
+      } else if (v && v.duration > 0 && v.readyState >= 1) break;
+      await sleep(500);
+    }
+    if (adShowing()) return { error: 'ad still showing: find("Skip") and click it, or run sc.setup() again to keep waiting' };
+    try { p.setAutonav?.(false); } catch {}
+    if (!document.getElementById('sc-style')) {
+      const st = Object.assign(document.createElement('style'), { id: 'sc-style' });
+      st.textContent = '.ytp-caption-window-container,.ytp-chrome-bottom,.ytp-gradient-bottom,.ytp-chrome-top,.ytp-pause-overlay,.ytp-ce-element{display:none!important}';
+      document.head.appendChild(st);
+    }
+    try { p.unloadModule?.('captions'); } catch {}
+    const levels = (p.getAvailableQualityLevels?.() || []).filter(l => l !== 'auto');
+    const q = quality || (levels.includes('hd1080') ? 'hd1080' : levels[0]);   // 1080p: 4K only slows seeking
+    try { p.setPlaybackQualityRange(q, q); p.setPlaybackQuality?.(q); } catch {}
+    const v = vid();
+    v.muted = true; v.pause();
+    const want = { hd2160: 2160, hd1440: 1440, hd1080: 1080, hd720: 720, large: 480 }[q] || 0;
+    const t0 = v.currentTime;
+    for (let i = 0; i < 20 && v.videoHeight < want; i++) {   // re-seek until the new quality is decoded
+      if (!v.paused) v.pause();
+      await I.seek(Math.min(v.duration - 1, t0 + 0.5 + i * 0.25));
+      await sleep(300);
+    }
+    return { duration: r3(v.duration), quality: q, size: [v.videoWidth, v.videoHeight], ad };
+  };
+  sc.load = async id => {
+    player().loadVideoById(id);
+    sc.box = sc.staves = sc.cursor = null; sc.pages = []; sc.events = []; sc.downbeats = [];
+    await sleep(1500);
+    return sc.setup();
+  };
+
+  I.seek = async function (t) {
+    for (let i = 0; adShowing() && i < 240; i++) {   // a mid-roll ad: wait it out (muted), clicking Skip
+      document.querySelectorAll('.ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button,[id^=skip-button] button').forEach(b => b.click());
+      const a = vid(); if (a) { a.muted = true; if (a.paused) a.play().catch(() => {}); }
+      if (sc.job) sc.job.progress = 'waiting for an ad; find("Skip") and click it to speed up';
+      await sleep(500);
+    }
+    for (let i = 0; !(vid()?.duration > 0) && i < 100; i++) await sleep(100);   // still loading
+    const v = vid();
+    t = Math.max(0, Math.min(t, v.duration - 0.05));
+    if (!v.paused) v.pause();
+    if (Math.abs(v.currentTime - t) > 1e-4 || v.readyState < 2) {
+      await new Promise(r => {
+        const done = () => { v.removeEventListener('seeked', done); clearTimeout(to); r(); };
+        const to = setTimeout(done, 10000);
+        v.addEventListener('seeked', done);
+        v.currentTime = t;
+      });
+    }
+    for (let i = 0; v.readyState < 2 && i < 200; i++) await sleep(50);
+  }
+  I.grab = async function (t, b) {
+    await I.seek(t);
+    cx.drawImage(vid(), 0, 0, W, H);
+    return b ? cx.getImageData(b.x, b.y, b.w, b.h) : cx.getImageData(0, 0, W, H);
+  }
+  sc.frame = async t => {
+    await I.seek(t);
+    const c = mk(W, H); c.getContext('2d').drawImage(vid(), 0, 0, W, H); return c;
+  };
+  sc.crop = (c, b = sc.box) => {
+    const o = mk(b.w, b.h); o.getContext('2d').drawImage(c, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h); return o;
+  };
+
+  // ---- pixels ---------------------------------------------------------------------------
+  // cls bits: 1 ink (dark, not coloured), 2 paper (light), 4 coloured (also pale highlights),
+  // 8 mark (any grey or black, including thin anti-aliased lines). hue only for coloured.
+  I.classify = function (d) {
+    const n = d.width * d.height, a = d.data, cls = new Uint8Array(n), hue = new Int16Array(n), lum = new Uint8Array(n);
+    // scale so the paper is white even when the video dims the frame (fades, intros)
+    const hist = new Uint32Array(256);
+    for (let j = 0; j < a.length; j += 64) hist[(a[j] * 299 + a[j + 1] * 587 + a[j + 2] * 114) / 1000 | 0]++;
+    let paper = 255; for (let acc = 0, tot = (a.length / 64) * 0.1; paper > 0 && (acc += hist[paper]) < tot; paper--);
+    const k = paper > 100 && paper < 235 ? 245 / paper : 1;
+    for (let i = 0, j = 0; i < n; i++, j += 4) {
+      const r = Math.min(255, a[j] * k), g = Math.min(255, a[j + 1] * k), b = Math.min(255, a[j + 2] * k);
+      const mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+      const s = mx - mn, l = (r * 299 + g * 587 + b * 114) / 1000;
+      let c = 0;
+      if ((l < 100 && s < 90) || (l < 150 && s < 50)) c = 1;
+      if (l > 170) c |= 2;
+      if (l < 200 && s < 70) c |= 8;
+      lum[i] = l;
+      if (s > 24 && mx > 70) {
+        c |= 4;
+        let h = mx === r ? (g - b) / s : mx === g ? 2 + (b - r) / s : 4 + (r - g) / s;
+        h *= 60; hue[i] = h < 0 ? h + 360 : h;
+      }
+      cls[i] = c;
+    }
+    return { w: d.width, h: d.height, cls, hue, lum };
+  }
+  // Page signature: ink on a grid of CELL px cells, leaving out rows that are mostly ink
+  // (staff lines), which every page shares.
+  I.sig = function (F) {
+    const cw = Math.ceil(F.w / CELL), ch = Math.ceil(F.h / CELL), cnt = new Uint16Array(cw * ch);
+    for (let y = 0; y < F.h; y++) {
+      const o = y * F.w, r = ((y / CELL) | 0) * cw;
+      let n = 0; for (let x = 0; x < F.w; x += 4) n += F.cls[o + x] & 1;
+      if (n > 0.3 * F.w / 4) continue;
+      for (let x = 0; x < F.w; x++) if (F.cls[o + x] & 1) cnt[r + ((x / CELL) | 0)]++;
+    }
+    return cnt.map(c => c >= 3 ? 1 : 0);
+  }
+  I.diff = function (a, b) {
+    let x = 0, o = 0;
+    for (let i = 0; i < a.length; i++) if (a[i] | b[i]) { o++; if (a[i] !== b[i]) x++; }
+    return o < 20 ? (o ? 1 : 0) : x / o;
+  }
+
+  // ---- staves and barlines --------------------------------------------------------------
+  I.staves = function (F) {
+    // staff-line rows: darker than the rows D px above and below, across much of the width
+    const { w, h, lum } = F, D = 4, rows = [];
+    for (let y = D; y < h - D; y++) {
+      let c = 0;
+      for (let x = 0, o = y * w; x < w; x++) { const l = lum[o + x] + 40; if (l < lum[o - D * w + x] && l < lum[o + D * w + x]) c++; }
+      rows[y] = c;
+    }
+    const lines = [], power = {};
+    for (let y = D; y < h - D; y++) {
+      if (rows[y] < 0.15 * w) continue;
+      let s = 0, m = 0, p = 0;
+      while (y < h - D && rows[y] >= 0.15 * w) { s += rows[y]; m += rows[y] * y; p = Math.max(p, rows[y]); y++; }
+      lines.push(m / s); power[m / s] = p;
+    }
+    // 5 evenly spaced lines make a staff. Beams can look like lines, so take even groups
+    // whose weakest line is strongest first (staff lines run the whole width), no overlaps.
+    const groups = [];
+    for (let i = 0; i < lines.length; i++) for (let a = i + 1; a < Math.min(i + 7, lines.length); a++) {
+      const g = lines[a] - lines[i];
+      if (g < 6) continue;
+      const L = [lines[i], lines[a]];
+      for (let k = 2; k < 5; k++) {
+        const gk = (L[k - 1] - L[0]) / (k - 1), want = L[k - 1] + gk;
+        const near = lines.reduce((b, y) => Math.abs(y - want) < Math.abs(b - want) ? y : b, -1e9);
+        if (Math.abs(near - want) > 0.15 * gk + 1) break;
+        L.push(near);
+      }
+      if (L.length < 5) continue;
+      const gg = (L[4] - L[0]) / 4, err = Math.max(...L.map((y, k) => Math.abs(y - L[0] - k * gg)));
+      groups.push({ L, g: gg, err, rank: (err > 0.1 * gg + 1 ? 1e6 : 0) - Math.min(...L.map(y => power[y])) });
+    }
+    groups.sort((a, b) => a.rank - b.rank);
+    const out = [];
+    for (const G of groups) {
+      if (out.some(s => G.L[0] <= s.bottom + G.g && G.L[4] >= s.top - G.g)) continue;
+      const s = I.staff(F, G.L, G.g);
+      if (s.right - s.left > 20 * s.gap) out.push(s);
+    }
+    return out.sort((a, b) => a.top - b.top);
+  }
+  I.staff = function (F, L, g) {
+    const { w, h, cls, lum } = F, top = Math.round(L[0]), bot = Math.round(L[4]);
+    // horizontal extent: longest run of ink on the top or bottom line, gaps up to one space
+    const onLine = x => [L[0], L[4]].some(y => [-1, 0, 1].some(d => cls[(Math.round(y) + d) * w + x] & 12));  // line or cursor
+    let best = [0, 0], st = -1, last = -1;
+    for (let x = 0; x <= w; x++) {
+      if (x < w && onLine(x)) { if (st < 0 || x - last > g) st = x; last = x; if (last - st > best[1] - best[0]) best = [st, last]; }
+    }
+    const [left, right] = best;
+    // barlines: ink on the whole staff height, nothing just above and below it
+    const reach = Math.max(3, Math.round(0.7 * g)), cand = [];
+    // a vertical line at x: grey/black in column x or x+1 (thin lines are split over two),
+    // and clearly darker than 2-3 px either side (so not the edge of a highlight), unless
+    // both sides are dark too (a staff line crossing it)
+    const mark = (x, y) => {
+      const o = y * w + x, side = Math.min(lum[o - 2], lum[o + 3]);
+      return ((cls[o] | cls[o + 1]) & 8) && (Math.min(lum[o], lum[o + 1]) + 30 < side || side < 185);
+    };
+    const inkFrac = (x, y0, y1) => { let c = 0; for (let y = y0; y <= y1; y++) if (mark(x, y)) c++; return c / (y1 - y0 + 1); };
+    const solid = x => {   // marked from the top line to the bottom one, no break over 2 px
+      let c = 0, run = 0;
+      for (let y = top; y <= bot; y++) { if (mark(x, y)) { c++; run = 0; } else if (++run > 2) return false; }
+      return c >= 0.95 * (bot - top + 1);
+    };
+    for (let x = Math.max(left, 2) + 2; x < Math.min(right, w - 4) - 1; x++) {
+      if (!solid(x)) continue;
+      const a0 = Math.max(0, top - 2 - reach), b1 = Math.min(h - 1, bot + 2 + reach);
+      if (inkFrac(x, a0, top - 3) < 0.5 && inkFrac(x, bot + 3, b1) < 0.5) cand.push(x);
+    }
+    const bars = [];
+    for (const x of cand) {
+      const p = bars[bars.length - 1];
+      if (p && x - p[1] <= 0.9 * g) p[1] = x; else bars.push([x, x]);
+    }
+    // no bar is narrower than 3 spaces: a line that close to the last one is a stem or an edge
+    const xs = [];
+    for (const x of bars.map(([a, b]) => Math.round((a + b) / 2)))
+      if (x - (xs.length ? xs[xs.length - 1] : left) >= 3 * g && right - x >= 3 * g) xs.push(x);
+    const bounds = [left, ...xs, right];
+    return { top, bottom: bot, gap: r3(g), left, right, barlines: xs, bounds };
+  }
+
+  // ---- score box ------------------------------------------------------------------------
+  sc.findScore = async ({ t, box } = {}) => {
+    const v = vid();
+    const times = t != null ? [t] : [v.currentTime, 30, 60, 15, 90, 120, 45].filter(x => x < v.duration);
+    for (const tt of times) {
+      const F = I.classify(await I.grab(tt));
+      let S = I.staves(F);
+      if (!S.length) continue;
+      let b = box;
+      if (!b) {
+        const g = Math.max(...S.map(s => s.gap));
+        const paperRow = y => { let c = 0; const x0 = Math.min(...S.map(s => s.left)), x1 = Math.max(...S.map(s => s.right));
+          for (let x = x0; x <= x1; x += 2) if (F.cls[y * W + x] & 2) c++; return c / ((x1 - x0) / 2 + 1) > 0.6; };
+        let y0 = Math.min(...S.map(s => s.top)) - g / 2, y1 = Math.max(...S.map(s => s.bottom)) + g / 2;
+        const lim0 = Math.max(0, y0 - 5 * g), lim1 = Math.min(H - 1, y1 + 4 * g);   // stop at the video above/below
+        while (y0 > lim0 && paperRow(Math.round(y0) - 1)) y0--;
+        while (y1 < lim1 && paperRow(Math.round(y1) + 1)) y1++;
+        y0 = Math.max(0, Math.min(y0, Math.min(...S.map(s => s.top)) - 1.5 * g));
+        y1 = Math.min(H - 1, Math.max(y1, Math.max(...S.map(s => s.bottom)) + 1.5 * g));
+        // sideways: as far as the paper goes (later pages can be wider than this one)
+        const paperCol = x => { let c = 0; for (let y = Math.round(y0); y <= y1; y += 2) if (F.cls[y * W + x] & 2) c++; return c / ((y1 - y0) / 2 + 1) > 0.6; };
+        let x0 = Math.min(...S.map(s => s.left)), x1 = Math.max(...S.map(s => s.right));
+        while (x0 > 0 && paperCol(x0 - 1)) x0--;
+        while (x1 < W - 1 && paperCol(x1 + 1)) x1++;
+        x0 = Math.max(0, Math.min(x0, Math.min(...S.map(s => s.left)) - Math.round(g)));
+        x1 = Math.min(W, Math.max(x1 + 1, Math.max(...S.map(s => s.right)) + Math.round(g)));
+        b = { x: x0, y: Math.round(y0), w: x1 - x0, h: Math.round(y1 - y0) + 1 };
+      }
+      sc.box = b;
+      sc.staves = I.staves(I.classify(await I.grab(tt, b)));
+      return { t: r3(tt), box: b, staves: sc.staves.map(sv) };
+    }
+    return { error: 'no 5-line staff found; set sc.box = {x, y, w, h} (1920x1080 frame coordinates) and retry with findScore({box})' };
+  };
+  const sv = s => ({ top: s.top, bottom: s.bottom, gap: s.gap, barlines: s.bounds });
+
+  // ---- cursor ---------------------------------------------------------------------------
+  const hueOk = (h, c) => Math.abs(((h - c.hue + 540) % 360) - 180) <= c.tol;
+  I.cursorIn = function (F, S, c) {
+    let best = null;
+    S.forEach((s, k) => {
+      const y0 = Math.max(0, Math.round(s.top - 2 * s.gap)), y1 = Math.min(F.h - 1, Math.round(s.bottom + 2 * s.gap));
+      const hist = new Uint32Array(F.w); let n = 0;
+      const xa = Math.max(0, Math.round(s.left - s.gap)), xb = Math.min(F.w, Math.round(s.right + s.gap));
+      for (let y = y0; y <= y1; y++) for (let x = xa, o = y * F.w; x < xb; x++)
+        if ((F.cls[o + x] & 4) && hueOk(F.hue[o + x], c)) { hist[x]++; n++; }
+      if (n < 3 * s.gap || (best && n <= best.n)) return;
+      let acc = 0, x = 0, x0 = -1;
+      for (; x < F.w; x++) { acc += hist[x]; if (x0 < 0 && acc > 0.05 * n) x0 = x; if (acc >= n / 2) break; }
+      best = { staff: k, x, x0, n };
+    });
+    return best;
+  }
+  // "page.staff.bar" of a cursor on page p (null when off the staff)
+  I.keyOf = function (p, c) {
+    if (!p || !c) return null;
+    const s = p.staves[c.staff], b = s.bounds;
+    if (c.x < b[0] || c.x > b[b.length - 1] + s.gap) return null;
+    let i = 0; while (i < b.length - 2 && c.x >= b[i + 1]) i++;
+    return `${p.i}.${c.staff}.${i}`;
+  }
+  // Same bar? A new page object that looks like the last one (a cursor or fade made the scan
+  // see a "new" page) with the cursor in the same staff and bar is not a new bar.
+  I.sameKey = function (a, b) {
+    if (a === b) return true;
+    if (!a || !b) return false;
+    const [pa, sa, ba] = a.split('.'), [pb, sb, bb] = b.split('.');
+    return sa === sb && ba === bb && I.diff(sc.pages[pa].sig, sc.pages[pb].sig) < PAGE_DIFF;
+  }
+  I.autoCursor = function (list) {   // list of {F, S}: most common moving hue among coloured staff pixels
+    const bins = Array.from({ length: 24 }, () => ({ n: 0, xs: [], ys: [] }));
+    for (const { F, S } of list) {
+      const per = Array.from({ length: 24 }, () => [0, 0, 0]);
+      for (const s of S) {
+        const y0 = Math.max(0, Math.round(s.top - 2 * s.gap)), y1 = Math.min(F.h - 1, Math.round(s.bottom + 2 * s.gap));
+        for (let y = y0; y <= y1; y++) for (let x = s.left, o = y * F.w; x < s.right; x += 2)
+          if (F.cls[o + x] & 4) { const p = per[(F.hue[o + x] / 15) | 0]; p[0]++; p[1] += x; p[2] += y; }
+      }
+      per.forEach((p, i) => { if (p[0] > 20) { bins[i].n += p[0]; bins[i].xs.push(p[1] / p[0]); bins[i].ys.push(p[2] / p[0]); } });
+    }
+    const sd = a => { const m = a.reduce((s, x) => s + x, 0) / a.length; return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / a.length); };
+    const score = i => { const b = bins[i]; return b.xs.length >= 2 && sd(b.xs) + sd(b.ys) > 15 ? b.n : 0; };
+    let bi = 0; for (let i = 1; i < 24; i++) if (score(i) + score((i + 23) % 24) + score((i + 1) % 24) > score(bi) + score((bi + 23) % 24) + score((bi + 1) % 24)) bi = i;
+    if (!score(bi)) return null;
+    return { hue: bi * 15 + 7.5, tol: 25 };
+  }
+
+  // ---- scanning -------------------------------------------------------------------------
+  I.bg = function (name, fn) {
+    if (sc.job && !sc.job.done) throw new Error(sc.job.name + ' is still running: await sc.wait(), or sc.stop()');
+    sc.stopping = false;
+    const j = sc.job = { name, done: false, progress: '' };
+    j.promise = fn(j).then(r => { j.result = r; j.done = true; return r; }, e => { j.error = String(e.stack || e); j.done = true; return { error: j.error }; });
+    return j.promise;
+  }
+  sc.stop = async () => { sc.stopping = true; await sc.job?.promise; sc.stopping = false; return 'stopped'; };
+  sc.wait = async (sec = 25) => {
+    const j = sc.job; if (!j) return 'no job';
+    await Promise.race([j.promise, sleep(sec * 1000)]);
+    return j.done ? (j.error ? { error: j.error } : j.result) : { running: j.name, progress: j.progress };
+  };
+
+  const SNAP_W = 1600;
+  I.snap = function (F0) { // keep a copy of the current frame's box, at most SNAP_W wide
+    const b = sc.box, k = Math.min(1, SNAP_W / b.w), c = mk(Math.round(b.w * k), Math.round(b.h * k));
+    c.getContext('2d').drawImage(cv, b.x, b.y, b.w, b.h, 0, 0, c.width, c.height); c.k = k; return c;
+  }
+  I.look = async function (t) {
+    if (sc.stopping) throw new Error('stopped by sc.stop()');
+    const F = I.classify(await I.grab(t, sc.box)); return { F, s: I.sig(F), S: I.staves(F) }; }
+  // Is frame (sig s, staves S) still page p? Same ink and staves, and barlines where p has them.
+  // A cursor can hide a barline: a frame that shows all of p's barlines plus one more per staff
+  // is the same page, and a barline seen like that twice is added to p.
+  I.onPage = function (s, S, p) {
+    if (!p || I.diff(s, p.sig) >= PAGE_DIFF || S.length !== p.staves.length) return false;
+    let more = false;
+    const ok = S.every((q, k) => {
+      const P = p.staves[k], has = (a, x) => a.some(y => Math.abs(x - y) < P.gap);
+      if (Math.abs(q.top - P.top) >= P.gap) return false;
+      const extra = q.barlines.filter(x => !has(P.bounds, x));
+      if (!extra.length) return true;
+      if (extra.length > 1 || !P.barlines.every(x => has(q.barlines, x))) return false;
+      return (more = true);
+    });
+    if (ok && more) p.staves.forEach((P, k) => {
+      for (const x of S[k].barlines) {
+        if (P.bounds.some(y => Math.abs(x - y) < 3 * P.gap)) continue;
+        P.seen = P.seen || [];
+        const e = P.seen.find(z => Math.abs(z[0] - x) < P.gap);
+        if (!e) { P.seen.push([x, 1]); continue; }
+        if (++e[1] === 2) { P.barlines = [...P.barlines, x].sort((a, b) => a - b); P.bounds = [P.left, ...P.barlines, P.right]; }
+      }
+    });
+    return ok;
+  }
+
+  // Step through [start, end]; a page is a score image that stays for 2+ samples.
+  I.pagesScan = async function (j, { start, end, step, onSample }) {
+    const pages = sc.pages = [], samples = [];
+    let cand = null, cur = null;
+    for (let t = start; t <= end + 1e-6; t += step) {
+      const { F, s, S } = await I.look(t);
+      j.progress = `t=${t.toFixed(1)}/${end} pages=${pages.length}`;
+      let pg = null;
+      if (I.onPage(s, S, cur)) { pg = cur; cand = null; }
+      else if (cand && I.onPage(s, S, cand)) {
+        // a new page: keep only barlines seen in both frames (drops one-frame artefacts)
+        S.forEach((q, k) => { q.barlines = q.barlines.filter(x => cand.staves[k].barlines.some(y => Math.abs(x - y) < q.gap)); q.bounds = [q.left, ...q.barlines, q.right]; });
+        cur = { i: pages.length, t: cand.t, sig: s, staves: S, img: I.snap() };
+        const same = pages.findIndex(p => I.diff(p.sig, s) < 0.2);
+        if (same >= 0) cur.same = same;
+        pages.push(cur); pg = cur;
+        samples.forEach(x => { if (x.cand === cand) x.page = cur; });
+        cand = null;
+      } else cand = S.length ? { t, sig: s, staves: S } : null;
+      const x = { t, page: pg, cand: pg ? null : cand, F: onSample ? F : null };
+      samples.push(x);
+      if (onSample) { await onSample(x); x.F = null; }
+    }
+    return samples;
+  }
+
+  sc.captureAll = (o = {}) => I.bg('captureAll', async j => {
+    if (!sc.box) await sc.findScore();
+    const v = vid(), start = o.start ?? 0, end = Math.min(o.end ?? v.duration - 0.5, v.duration - 0.1);
+    await I.pagesScan(j, { start, end, step: o.step ?? 1 });
+    sc.events = []; sc.downbeats = [];
+    return I.index();
+  });
+  I.index = function () {
+    return { box: sc.box, pages: sc.pages.map(p => ({ i: p.i, t: r3(p.t), ...(p.same != null ? { same: p.same } : {}),
+      staves: p.staves.map(sv) })), note: 'pages with "same" repeat an earlier page; sc.show(i, n) to view' };
+  }
+
+  sc.timeDownbeats = (o = {}) => I.bg('timeDownbeats', async j => {
+    if (!sc.box) await sc.findScore();
+    const v = vid(), start = o.start ?? 0, end = Math.min(o.end ?? v.duration - 0.5, v.duration - 0.1);
+    const step = o.step ?? 0.3, eps = o.eps ?? 1 / 60;
+    // 1. cursor colour: from a dozen frames spread over the range
+    if (o.cursor) sc.cursor = o.cursor;
+    if (!sc.cursor) {
+      const list = [];
+      for (let k = 0; k < 12; k++) { const { F, S } = await I.look(start + (end - start) * (k + 0.5) / 12); if (S.length) list.push({ F, S }); }
+      sc.cursor = I.autoCursor(list);
+      if (!sc.cursor) return { error: 'no moving coloured cursor found; pass cursor: {hue, tol}' };
+    }
+    const C = sc.cursor;
+    // 2. coarse scan: page + cursor position per sample
+    const samples = await I.pagesScan(j, { start, end, step, onSample: async x => {
+      x.c = x.page && I.cursorIn(x.F, x.page.staves, C);
+    } });
+    samples.forEach(x => x.key = I.keyOf(x.page, x.c));   // with each page's final barlines
+    // 3. bisect each change of (page, staff, bar) to ~1 frame
+    const pageOf = key => sc.pages[+key.split('.')[0]];
+    async function keyAt(t, pa, pb) {
+      const { F, s, S } = await I.look(t);
+      const p = I.onPage(s, S, pa) ? pa : I.onPage(s, S, pb) ? pb : null;
+      return p && I.keyOf(p, I.cursorIn(F, p.staves, C));
+    }
+    const ev = [];
+    let prev = null;
+    for (const x of samples) {
+      if (!x.key) continue;
+      if (prev && !I.sameKey(x.key, prev.key)) {
+        let ta = prev.t, ka = prev.key;
+        const pa = () => pageOf(ka), pb = x.page;
+        for (let guard = 0; guard < 8 && !I.sameKey(ka, x.key); guard++) {
+          let lo = ta, hi = x.t, khi = x.key;
+          while (hi - lo > eps) {
+            const m = (lo + hi) / 2, k = await keyAt(m, pa(), pb);
+            if (k && !I.sameKey(k, ka)) { hi = m; khi = k; } else lo = m;
+          }
+          ev.push({ t: r3(hi), key: khi });
+          ta = hi; ka = khi;
+          j.progress = `bisect: ${ev.length} downbeats, t=${hi.toFixed(1)}`;
+        }
+      }
+      prev = x;
+    }
+    // changes a few frames apart are one change seen through a transition: keep the first time
+    for (let i = ev.length - 1; i > 0; i--) if (ev[i].t - ev[i - 1].t < (o.merge ?? 0.12)) { ev[i - 1].key = ev[i].key; ev.splice(i, 1); }
+    // A stem taken for a barline splits a bar in two: drop a step to the next bar on the same
+    // staff when the bars either side of it add up to about one bar (fix: false keeps them).
+    const dropped = [];
+    if (o.fix !== false) for (let pass = 0; pass < 2; pass++) {
+      const gaps = ev.slice(1).map((e, i) => e.t - ev[i].t).sort((a, b) => a - b), med = gaps[gaps.length >> 1];
+      for (let i = 1; i < ev.length - 1; i++) {
+        const a = ev[i].t - ev[i - 1].t, b = ev[i + 1].t - ev[i].t, [, s0] = ev[i - 1].key.split('.'), [, s1] = ev[i].key.split('.');
+        if (s0 === s1 && Math.min(a, b) < 0.6 * med && Math.abs(a + b - med) < 0.15 * med) { dropped.push(ev[i].t); ev.splice(i, 1); }
+      }
+    }
+    const bar0 = o.bar ?? 1;
+    sc.events = ev.map((e, i) => ({ bar: bar0 + i + 1, ...e }));
+    sc.downbeats = sc.events.map(e => [e.bar, e.t]);
+    const first = samples.find(x => x.key);
+    if (first) sc.firstKey = { bar: bar0, key: first.key };
+    // 4. sanity: bar lengths far from the median usually mean a missed or extra bar
+    const d = sc.downbeats.slice(1).map((x, i) => x[1] - sc.downbeats[i][1]), med = [...d].sort((a, b) => a - b)[d.length >> 1];
+    const odd = d.map((x, i) => [sc.downbeats[i][0], r3(x)]).filter(([, x]) => x > 1.5 * med || x < 0.6 * med);
+    return { cursor: C, pages: sc.pages.length, bars: sc.downbeats.length, secPerBar: r3(med), odd, dropped, downbeats: JSON.stringify(sc.downbeats) };
+  });
+
+  // ---- viewing --------------------------------------------------------------------------
+  sc.hide = () => document.getElementById('sc-overlay')?.remove();
+  sc.show = (i = 0, n = 1, { all = false } = {}) => {
+    sc.hide();
+    const list = sc.pages.filter(p => all || p.same == null || p.i === i).filter(p => p.i >= i).slice(0, n);
+    if (!list.length) return 'no pages';
+    const vw = innerWidth, gap = 22;
+    const ov = Object.assign(document.createElement('div'), { id: 'sc-overlay' });
+    Object.assign(ov.style, { position: 'fixed', inset: 0, background: '#fff', zIndex: 2147483647, overflow: 'hidden' });
+    let y = 0;
+    for (const p of list) {
+      const k = vw / p.img.width, c = mk(vw, Math.round(p.img.height * k) + gap), g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(p.img, 0, gap, c.width, c.height - gap);
+      g.fillStyle = '#000'; g.font = 'bold 16px sans-serif';
+      g.fillText(`page ${p.i}  t=${p.t.toFixed(2)}s${p.same != null ? `  (= page ${p.same})` : ''}`, 4, 16);
+      g.fillStyle = '#d00'; g.font = 'bold 15px sans-serif';
+      const kk = k * p.img.k;
+      for (const e of sc.events) {   // video bar numbers above each bar the cursor reached
+        const [pi, si, bi] = e.key.split('.').map(Number);
+        if (pi !== p.i) continue;
+        const s = p.staves[si];
+        g.fillText(String(e.bar), s.bounds[bi] * kk + 3, gap + (s.top - 1.2 * s.gap) * kk);
+      }
+      Object.assign(c.style, { display: 'block', position: 'absolute', left: 0, top: y + 'px' });
+      ov.appendChild(c); y += c.height;
+      if (y > innerHeight) break;
+    }
+    document.body.appendChild(ov);
+    return { shown: list.map(p => p.i), fits: y <= innerHeight, next: list[list.length - 1].i + 1 < sc.pages.length ? list[list.length - 1].i + 1 : null };
+  };
+  sc.index = I.index;
+  sc._ = I;
+  return 'sc ready: await sc.setup()';
+})();
