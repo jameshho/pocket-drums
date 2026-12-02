@@ -1646,5 +1646,69 @@
    "ready": "You play all eight bars without stopping, and quiet and loud are clearly different."
   },
   "note": "You've met every technique in these eight bars. The joins are where it goes wrong, so practice the last beat of each section into the first beat of the next. Isolate bar 7: three crashes spread evenly over two beats, a kick with each, then sextuplets down the kit."
+ },
+ "over-to-you": {
+  "brief": {
+   "new": "Making up your own two-beat fill in the bars labelled \"Your fill\", while the kick keeps every beat.",
+   "tip": "Start with something simple, like four snare notes, then change one note at a time.",
+   "ready": "You play all eight bars with a different fill in each gap and the crash lands on 1 every time."
+  },
+  "note": "Bar 2 shows one way to fill beats 3 and 4. In bars 4, 6 and 8 the hands stop and it's up to you. Use eighth notes on any drums. Keep counting out loud, and don't stop to think: a plain fill on time is a good fill."
+ },
+ "your-turn": {
+  "brief": {
+   "new": "Improvised sixteenth-note fills: two beats in bar 4, a whole bar in bars 6 and 8.",
+   "tip": "Say \"1 e and a\" out loud through the empty bars; the kick on every beat is your guide.",
+   "ready": "Each fill is different and you land on the crash every time."
+  },
+  "note": "The example in bar 2 is sixteenths on the snare, then down the toms. After that the gaps grow: two beats in bar 4, then a whole bar in bars 6 and 8. Mix in eighths or rests to give your fills some shape."
+ },
+ "flam-taps": {
+  "brief": {
+   "new": "The flam tap: a flam and a tap with the same hand, (l)R R, (r)L L.",
+   "tip": "Let the accented stroke bounce back into a low tap; don't lift the stick high again.",
+   "ready": "The sixteenths are even, every flam is one thick note and the taps stay quiet."
+  },
+  "note": "You know the flam from Flams & Drags. Now each flam is followed by a quiet tap from the same hand. Bar 1 is eighths and bar 2 sixteenths. Bar 3 moves each beat to a new drum, and bar 4 turns two beats of it into a fill."
+ },
+ "drag-taps": {
+  "brief": {
+   "new": "The single drag tap: an accented drag, then a tap with the other hand, (ll)R L, (rr)L R.",
+   "tip": "Play the two grace notes as one relaxed double from low down, not two separate strokes.",
+   "ready": "The drags don't push the beat late and the taps are even."
+  },
+  "note": "The drag comes from Flams & Drags; now a tap from the other hand follows it. Bars 1 and 2 stay on the snare. In bar 3 the drags move to the high and floor toms with the taps on the snare, and bar 4 uses it as a fill."
+ },
+ "five-stroke": {
+  "brief": {
+   "new": "The five-stroke roll, R R L L R: two sixteenth-note doubles and an accent on the next beat.",
+   "tip": "Play the doubles low and even, and save your stick height for the accent.",
+   "ready": "You hear five clear notes in every roll, and bars 3 and 4 land on the backbeat and the crash."
+  },
+  "note": "You know doubles already; this rudiment puts an accent on the end. Bar 1 swaps the lead hand on the snare. Bar 2 puts the accents on the toms. Bar 3 rolls into the backbeat, and bar 4 ends the phrase with crash and kick together."
+ },
+ "buzz-roll": {
+  "brief": {
+   "new": "Buzz strokes, written with a z on the stem, joined into a closed roll.",
+   "tip": "Hold the sticks loosely and let them press into the head; squeezing chokes the buzz.",
+   "ready": "The sixteenths in bars 3 and 4 sound like one smooth sound and the roll ends on time."
+  },
+  "note": "Bar 1 has one buzz per beat, so you can listen to each one: a short \"bzzz\", not a single note. Bar 2 has eighths. In bars 3 and 4 the buzzes are sixteenths and join into a closed roll. Bar 4 grows louder into the accent."
+ },
+ "six-eight": {
+  "brief": {
+   "new": "A groove in 6/8: six eighth notes felt as two beats, with the snare on the second.",
+   "tip": "Count \"1 and a, 2 and a\" and feel two big beats in each bar.",
+   "ready": "The groove sways in two and the fill comes back to beat 1 without a gap."
+  },
+  "note": "This is half a bar of twelve-eight. The kick starts each bar and the snare lands on the fourth eighth note. Bar 2 adds a kick on 6, leading into the next bar, and bar 3 one on 3. Bar 4 fills the second big beat."
+ },
+ "flam-accents": {
+  "brief": {
+   "new": "The flam accent in triplets: (l)R L R, (r)L R L.",
+   "tip": "Practise it slowly on the snare until the flam and the two taps feel like one motion.",
+   "ready": "Every flam is on the beat and the triplets stay even, starting with either hand."
+  },
+  "note": "Flams from chapter 6 meet triplets from this chapter. Each flam starts a beat and the taps fill the rest, so the lead hand swaps every beat. Bar 3 puts the flams on the toms. In bar 4, two beats of it become a fill in a shuffle."
  }
 }

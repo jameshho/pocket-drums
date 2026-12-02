@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "id": "flam-accents",
+  "title": "Flam Accents",
+  "difficulty": 4,
+  "style": "Rudiment",
+  "description": "The flam accent: a flam and two taps in a triplet, (l)R L R, (r)L R L. The flam lands on the beat and the lead swaps every beat, as with any triplet in alternating sticking. Bars 1 and 2 are on the snare, bar 3 puts each flam on a tom, and bar 4 uses two beats of flam accents as a fill in a shuffle.",
+  "focus": ["Flam accent", "Flams in triplets", "A flam accent fill in a shuffle"],
+  "tempo": {
+    "bpm": 66,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s>:fl R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s>:fl L", "8 s R", "8 s L"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s>:fl R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s>:fl L", "8 s R", "8 s L"]
+        }
+      ],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "dynamic": "mf",
+      "label": "Snare"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s>:fl R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s>:fl L", "8 s R", "8 s L"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s>:fl R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s>:fl L", "8 s R", "8 s L"]
+        }
+      ],
+      "feet": ["4 k", "4 k", "4 k", "4 k"]
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t3>:fl R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t1>:fl L", "8 s R", "8 s L"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t3>:fl R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t1>:fl L", "8 s R", "8 s L"]
+        }
+      ],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Flams on toms"
+    },
+    {
+      "hands": [
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 hh s", "8 r", "8 hh@0.5"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 s>:fl R", "8 s L", "8 s R"]
+        },
+        {
+          "tuplet": "3:2",
+          "notes": ["8 t3>:fl L", "8 t3 R", "8 t3 L"]
+        }
+      ],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "label": "Fill"
+    }
+  ]
+}

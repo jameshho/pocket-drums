@@ -6,7 +6,7 @@ export const TPQ = 3360; // ticks per quarter (divisible by 3, 5, 7 and 32nds)
 const DUR_Q = { 1: 4, 2: 2, 4: 1, 8: 0.5, 16: 0.25, 32: 0.125 };
 const DYN = ['pp', 'p', 'mp', 'mf', 'f', 'ff'];
 const UNIT_TICKS = { h: TPQ * 2, q: TPQ, 'q.': TPQ * 1.5, 8: TPQ / 2 };
-const HIT_RE = /^(\()?([a-z][a-z0-9]*)(\))?(>)?(?::(fl|dr))?(?:@([0-9.]+))?$/;
+const HIT_RE = /^(\()?([a-z][a-z0-9]*)(\))?(>)?(?::(fl|dr|z))?(?:@([0-9.]+))?$/;
 
 export class PatternError extends Error {}
 
@@ -50,7 +50,7 @@ function parseEntry(str, drumMap, where) {
     const h = HIT_RE.exec(p);
     if (!h || !drumMap.instruments[h[2]]) throw new PatternError(`${where}: unknown token "${p}" in "${str}"`);
     if (!!h[1] !== !!h[3]) throw new PatternError(`${where}: unbalanced ghost parentheses "${p}"`);
-    entry.hits.push({ code: h[2], ghost: !!h[1], accent: !!h[4], grace: h[5] || null, velocity: h[6] ? Number(h[6]) : null });
+    entry.hits.push({ code: h[2], ghost: !!h[1], accent: !!h[4], grace: h[5] && h[5] !== 'z' ? h[5] : null, buzz: h[5] === 'z', velocity: h[6] ? Number(h[6]) : null });
   }
   if (entry.rest && entry.hits.length) throw new PatternError(`${where}: rest cannot contain hits "${str}"`);
   if (!entry.rest && !entry.hits.length) throw new PatternError(`${where}: empty note "${str}"`);
@@ -194,7 +194,7 @@ export function compilePattern(json, drumMap) {
           const inst = drumMap.instruments[h.code];
           events.push({
             tick: it.tick, sound: inst.sound, code: h.code, velocity: h.vel, noteId: it.id,
-            grace: h.grace, graceVelocity: drumMap.graceVelocity,
+            grace: h.grace, graceVelocity: drumMap.graceVelocity, buzz: h.buzz ? it.ticks : 0,
           });
         }
       });

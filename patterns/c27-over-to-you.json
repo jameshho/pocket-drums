@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "over-to-you",
+  "title": "Over to You",
+  "difficulty": 2,
+  "style": "Rock",
+  "description": "Your first fills of your own. Bar 2 is an example: two beats of eighth notes from the snare to the toms. In bars 4, 6 and 8 the hands stop on beat 3 and the kick plays every beat. That gap is yours: fill beats 3 and 4 with eighth notes on any drums, a different fill each time, and come back with the crash on beat 1.",
+  "focus": ["Making up your own fill", "Two-beat fills", "Coming back on beat 1"],
+  "tempo": {
+    "bpm": 84,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 s R", "8 s L", "8 t1 R", "8 t3 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Example fill"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "2 r"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Your fill"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "2 r"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Your fill"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "2 r"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Your fill"
+    }
+  ]
+}

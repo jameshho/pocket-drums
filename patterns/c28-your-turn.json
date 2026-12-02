@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "your-turn",
+  "title": "Your Turn",
+  "difficulty": 3,
+  "style": "Rock",
+  "description": "Make up your own sixteenth-note fills. Bar 2 is an example: two beats on the snare, then down the toms. Bar 4 leaves you beats 3 and 4, and bars 6 and 8 leave you the whole bar, with only the kick on every beat. Count \"1 e and a\" through each gap, play a new fill every time, and land on the crash.",
+  "focus": ["Improvising sixteenth-note fills", "Two-beat and one-bar fills", "Counting through a bar of rests"],
+  "tempo": {
+    "bpm": 80,
+    "unit": "q"
+  },
+  "timeSignature": "4/4",
+  "measures": [
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"],
+      "dynamic": "mf"
+    },
+    {
+      "hands": ["16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 s R", "16 s L", "16 t1 R", "16 t1 L", "16 t2 R", "16 t2 L", "16 t3 R", "16 t3 L", "16 t3 R", "16 t3 L"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Example fill"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "2 r"],
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Your fill"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Your fill"
+    },
+    {
+      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
+    },
+    {
+      "feet": ["4 k", "4 k", "4 k", "4 k"],
+      "label": "Your fill"
+    }
+  ]
+}

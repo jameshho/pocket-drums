@@ -176,6 +176,7 @@ export class LanesView {
       // Inner mark: articulation or sticking
       const note = this.notesById.get(e.noteId);
       let mark = inst.gem === 'o' ? 'o' : inst.gem === 'ø' ? 'ø' : inst.gem === 'x' ? '×' : inst.gem === 'bell' ? '◆' : '';
+      if (!mark && e.buzz) mark = 'z';
       if (!mark && this.opts.sticking && note?.sticking && !ghost) mark = note.sticking === 'B' ? '' : note.sticking;
       if (mark && gh >= 12) {
         ctx.font = `700 ${Math.round(gh * 0.7)}px Inter, sans-serif`;

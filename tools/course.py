@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the course's core-skill lessons (patterns/c01-*.json … c21-*.json).
+"""Generates the course's core-skill lessons (patterns/c01-*.json … c34-*.json).
 
 These fill the gaps between the grooves and songs: counting, subdivisions,
 rudiments, accents, independence, triplets and swing. Each bar is written on a
@@ -83,11 +83,11 @@ K13 = ['4 k', '4 r', '4 k', '4 r']
 P = []
 
 
-def lesson(n, slug, title, difficulty, style, bpm, focus, description, measures, ts='4/4', grouping=None):
+def lesson(n, slug, title, difficulty, style, bpm, focus, description, measures, ts='4/4', grouping=None, tempo_unit='q'):
     P.append((f'c{n:02d}-{slug}.json', {
         **({'grouping': grouping} if grouping else {}),
         'format': 1, 'id': slug, 'title': title, 'difficulty': difficulty, 'style': style,
-        'description': description, 'focus': focus, 'tempo': {'bpm': bpm, 'unit': 'q'},
+        'description': description, 'focus': focus, 'tempo': {'bpm': bpm, 'unit': tempo_unit},
         'timeSignature': ts, 'measures': measures,
     }))
 
@@ -375,6 +375,109 @@ lesson(26, 'slow-roller', 'Slow Roller', 7, 'Half-Time Shuffle', 80,
         bar([HT, HT, HTS, HT], HT_K),
         bar([HT, HTG, HTS, HTG], HT_K, label='Add two ghosts'),
         bar([HT, HTG, HTS, HTG], HT_K)])
+
+
+# ---------------------------------------------------------------- Added from the graded syllabi (RSL, Trinity)
+# Fills you make up: the hands rest in the bars labelled "Your fill" (as in
+# Thriller's full score) while the kick keeps every beat.
+FILL_K = PULSE
+lesson(27, 'over-to-you', 'Over to You', 2, 'Rock', 84,
+       ['Making up your own fill', 'Two-beat fills', 'Coming back on beat 1'],
+       "Your first fills of your own. Bar 2 is an example: two beats of eighth notes from the snare to the toms. "
+       "In bars 4, 6 and 8 the hands stop on beat 3 and the kick plays every beat. That gap is yours: fill beats 3 and 4 with eighth notes on any drums, "
+       "a different fill each time, and come back with the crash on beat 1.",
+       [bar(hats8(crash=True), k8(0, 4), dynamic='mf'),
+        bar(hats8(over={4: '8 s R', 5: '8 s L', 6: '8 t1 R', 7: '8 t3 L'}), FILL_K, label='Example fill'),
+        bar(hats8(crash=True), k8(0, 4)),
+        bar(hats8()[:4] + ['2 r'], FILL_K, label='Your fill'),
+        bar(hats8(crash=True), k8(0, 4)),
+        bar(hats8()[:4] + ['2 r'], FILL_K, label='Your fill'),
+        bar(hats8(crash=True), k8(0, 4)),
+        bar(hats8()[:4] + ['2 r'], FILL_K, label='Your fill')])
+
+lesson(28, 'your-turn', 'Your Turn', 3, 'Rock', 80,
+       ['Improvising sixteenth-note fills', 'Two-beat and one-bar fills', 'Counting through a bar of rests'],
+       "Make up your own sixteenth-note fills. Bar 2 is an example: two beats on the snare, then down the toms. "
+       "Bar 4 leaves you beats 3 and 4, and bars 6 and 8 leave you the whole bar, with only the kick on every beat. "
+       "Count \"1 e and a\" through each gap, play a new fill every time, and land on the crash.",
+       [bar(hats8(crash=True), k8(0, 4, 5), dynamic='mf'),
+        bar(seq('16', 's', 'RLRLRLRL') + seq('16', 't1', 'RL') + seq('16', 't2', 'RL') + seq('16', 't3', 'RLRL'), FILL_K, label='Example fill'),
+        bar(hats8(crash=True), k8(0, 4, 5)),
+        bar(hats8()[:4] + ['2 r'], FILL_K, label='Your fill'),
+        bar(hats8(crash=True), k8(0, 4, 5)),
+        {'feet': FILL_K, 'label': 'Your fill'},
+        bar(hats8(crash=True), k8(0, 4, 5)),
+        {'feet': FILL_K, 'label': 'Your fill'}])
+
+
+def ftap(a, b, ra='R'):
+    """One beat of flam taps in sixteenths: flam and tap with one hand on drum a, then the other hand on b."""
+    la = 'L' if ra == 'R' else 'R'
+    return [f'16 {a}>:fl {ra}', f'16 {a} {ra}', f'16 {b}>:fl {la}', f'16 {b} {la}']
+
+
+lesson(29, 'flam-taps', 'Flam Taps', 3, 'Rudiment', 70,
+       ['Flam tap', 'Flam and tap with the same hand', 'Flam taps around the kit'],
+       "The flam tap: a flam, then a quiet tap with the same hand, then the same from the other hand. Sticking: (l)R R, (r)L L. "
+       "The tap is a low rebound off the accented flam, so the hand that just played the main note stays near the drum. "
+       "Eighth notes first, then sixteenths. Bar 3 moves each beat to a new drum, and bar 4 uses them as a two-beat fill.",
+       [bar(['8 s>:fl R', '8 s R', '8 s>:fl L', '8 s L'] * 2, PULSE, dynamic='mf', label='Eighths'),
+        bar(ftap('s', 's') * 4, PULSE, label='Sixteenths'),
+        bar(ftap('s', 's') + ftap('t1', 't1') + ftap('t2', 't2') + ftap('t3', 't3'), PULSE, label='Around the kit'),
+        bar(hats8()[:4] + ftap('t1', 't2') + ftap('t3', 't3'), PULSE, label='Fill')])
+
+lesson(30, 'drag-taps', 'Drag Taps', 3, 'Rudiment', 72,
+       ['Single drag tap', 'Two grace notes, then a tap', 'Drag taps on the toms'],
+       "The single drag tap: an accented drag, then a tap from the other hand. Sticking: (ll)R L, (rr)L R. "
+       "The two grace notes are a quick, quiet double just before the main stroke; the tap after it stays low. "
+       "Bars 1 and 2 are on the snare. Bar 3 puts the drags on the toms, and bar 4 is a two-beat fill.",
+       [bar(['8 s>:dr R', '8 s L', '8 s>:dr L', '8 s R'] * 2, PULSE, dynamic='mf', label='Snare'),
+        bar(['8 s>:dr R', '8 s L', '8 s>:dr L', '8 s R'] * 2, PULSE),
+        bar(['8 t1>:dr R', '8 s L', '8 t3>:dr L', '8 s R'] * 2, PULSE, label='On the toms'),
+        bar(hats8()[:4] + ['8 s>:dr R', '8 s L', '8 t3>:dr L', '8 t3 R'], PULSE, label='Fill')])
+
+lesson(31, 'five-stroke', 'Five-Stroke Roll', 3, 'Rudiment', 72,
+       ['Five-stroke roll', 'Two doubles and an accent', 'A roll into the backbeat'],
+       "The five-stroke roll: two doubles and an accented single, R R L L R. Here the doubles are sixteenths on one beat and the accent lands on the next. "
+       "The next roll starts with the other hand. Bar 2 puts the accents on the toms. In bar 3 the roll leads into the backbeat on 4, "
+       "and in bar 4 it ends the groove on a crash with the kick.",
+       [bar(seq('16', 's', 'RRLL') + ['4 s> R'] + seq('16', 's', 'LLRR') + ['4 s> L'], PULSE, dynamic='mf', label='Snare'),
+        bar(seq('16', 's', 'RRLL') + ['4 t3> R'] + seq('16', 's', 'LLRR') + ['4 t1> L'], PULSE, label='Accents on toms'),
+        bar(hats8(crash=True)[:4] + seq('16', 's', 'RRLL') + ['4 s> R'], k8(0, 4), label='Into the backbeat'),
+        bar(hats8()[:4] + seq('16', 's', 'RRLL') + ['4 cr> R'], ['4 k', '4 r', '4 k', '4 k'], label='Ending')])
+
+lesson(32, 'buzz-roll', 'Buzz Roll', 3, 'Rudiment', 66,
+       ['Buzz strokes', 'Closed (buzz) roll', 'Pressing the stick into the head'],
+       "A buzz stroke presses the stick into the head so it bounces several times, a short \"bzzz\" instead of one note; it is written with a z on the stem. "
+       "Bar 1 is one buzz per beat. Bar 2 is eighths. In bars 3 and 4 the buzzes are sixteenths, close enough to join into a smooth closed roll, "
+       "which ends on an accented note. Keep the grip relaxed and the pressure even.",
+       [bar(['4 s:z R', '4 s:z L', '4 s:z R', '4 s:z L'], PULSE, dynamic='mp', label='One buzz a beat'),
+        bar(['8 s:z R', '8 s:z L'] * 4, PULSE, label='Eighths'),
+        bar(['16 s:z R', '16 s:z L'] * 6 + ['4 s> R'], PULSE, label='Closed roll'),
+        bar(['16 s:z R', '16 s:z L'] * 6 + ['4 s> R'], PULSE, hairpins=[{'type': '<', 'from': 0, 'to': 12}])])
+
+SIX = ['8 hh', '8 hh' + OFF, '8 hh' + OFF, '8 hh s', '8 hh' + OFF, '8 hh' + OFF]
+lesson(33, 'six-eight', 'Six-Eight', 3, 'Rock Ballad', 60,
+       ['6/8 time', 'Two beats of three', 'Backbeat on 4'],
+       "A 6/8 bar has six eighth notes in two groups of three, so it is felt in two big beats. Count \"1 and a, 2 and a\", "
+       "or all six: \"1 2 3 4 5 6\". The kick starts the bar and the snare marks the second big beat, eighth note 4. "
+       "Bar 2 adds a kick on 6 and bar 3 one on 3. Bar 4 fills the second half.",
+       [bar(['8 cr'] + SIX[1:], ['4. k', '4. r'], dynamic='mf'),
+        bar(SIX, ['4. k', '4 r', '8 k']),
+        bar(SIX, ['4 k', '8 k', '4. r']),
+        bar(SIX[:3] + ['8 s> R', '8 t1 L', '8 t3 R'], ['4. k', '4. r'], label='Fill')],
+       ts='6/8', tempo_unit='q.')
+
+FA_R, FA_L = T('s>:fl R', 's L', 's R'), T('s>:fl L', 's R', 's L')
+lesson(34, 'flam-accents', 'Flam Accents', 4, 'Rudiment', 66,
+       ['Flam accent', 'Flams in triplets', 'A flam accent fill in a shuffle'],
+       "The flam accent: a flam and two taps in a triplet, (l)R L R, (r)L R L. The flam lands on the beat and the lead swaps every beat, "
+       "as with any triplet in alternating sticking. Bars 1 and 2 are on the snare, bar 3 puts each flam on a tom, "
+       "and bar 4 uses two beats of flam accents as a fill in a shuffle.",
+       [bar([FA_R, FA_L] * 2, PULSE, dynamic='mf', label='Snare'),
+        bar([FA_R, FA_L] * 2, PULSE),
+        bar([T('t3>:fl R', 's L', 's R'), T('t1>:fl L', 's R', 's L')] * 2, PULSE, label='Flams on toms'),
+        bar([SH, SHS, FA_R, T('t3>:fl L', 't3 R', 't3 L')], K13, label='Fill')])
 
 
 def dump(obj):
