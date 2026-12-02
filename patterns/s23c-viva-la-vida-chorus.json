@@ -1,0 +1,115 @@
+{
+ "format": 1,
+ "id": "viva-la-vida-chorus",
+ "title": "Viva la Vida · Chorus Toms",
+ "difficulty": 4,
+ "style": "Pop Rock",
+ "description": "The chorus is played on the toms over four-on-the-floor kicks. The floor tom plays eighth notes. In bar 1 the mid tom joins on 2 and 3 and the snare on the 'and' of 4. In bar 2 the high tom is on the 'and' of 1 and the mid tom on the 'and' of 2, with two sixteenths on the floor tom at the end. Bar 4 is the run at the end of the first half: sixteenths on the floor tom from the 'and' of 3.",
+ "focus": [
+  "Floor-tom eighths",
+  "High and mid tom on top",
+  "Sixteenth-note floor-tom run"
+ ],
+ "tempo": {
+  "bpm": 138,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 t3",
+    "8 t3",
+    "8 t2 t3",
+    "8 t3",
+    "8 t2 t3",
+    "8 t3",
+    "8 t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Mid tom on 2 and 3 (bar 35)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 t3",
+    "8 t1 t3",
+    "8 t3",
+    "8 t2 t3",
+    "8 t3",
+    "8 t3",
+    "8 t3",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "High and mid tom on the 'ands' (bar 36)"
+  },
+  {
+   "hands": [
+    "8 t3",
+    "8 t3",
+    "8 t2 t3",
+    "8 t3",
+    "8 t2 t3",
+    "8 t3",
+    "8 t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Mid tom on 2 and 3 (bar 39)"
+  },
+  {
+   "hands": [
+    "8 t3",
+    "8 t1 t3",
+    "8 t3",
+    "8 t2 t3",
+    "8 t3",
+    "16 t3",
+    "16 t3",
+    "16 t3",
+    "16 t3",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 4,
+     "to": 10,
+     "voice": "hands"
+    }
+   ],
+   "label": "Floor-tom run (bar 40)"
+  }
+ ],
+ "song": {
+  "title": "Viva la Vida",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=cZod6H42XIk",
+  "part": "Chorus tom pattern and its run"
+ }
+}

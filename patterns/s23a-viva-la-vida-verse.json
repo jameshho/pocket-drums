@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "viva-la-vida-verse",
+ "title": "Viva la Vida · Verse Groove",
+ "difficulty": 3,
+ "style": "Pop Rock",
+ "description": "The verse keeps the kick on every beat under hi-hat eighths. The cross-stick makes a two-bar pattern: on 3 and the 'and' of 4 in bar 1, then on the 'and' of 1, on 3 and on 4 in bar 2. Bar 4 ends the phrase with an open hi-hat on 4. In the third verse the same pattern is played on the snare.",
+ "focus": [
+  "Kick on every beat",
+  "Cross-stick on the offbeats",
+  "Two-bar pattern"
+ ],
+ "tempo": {
+  "bpm": 138,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh sx"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + groove (bar 17)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh sx",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Cross-stick on the 'and' of 1 (bar 18)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh sx"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Groove (bar 23)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "4 ho sx"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Open hi-hat on 4 (bar 24)"
+  }
+ ],
+ "song": {
+  "title": "Viva la Vida",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=cZod6H42XIk",
+  "part": "Verse groove with syncopated cross-sticks"
+ }
+}
