@@ -4,7 +4,7 @@
   "title": "Count the Silence",
   "difficulty": 3,
   "style": "Pop",
-  "description": "A soft cross-stick groove (lay the stick across the snare and click the rim), then a stop: one crash and kick on beat 1 and a whole bar of silence. Keep counting through the rests so you come back in on time.",
+  "description": "A soft cross-stick groove (lay the stick across the snare and click the rim), then a stop: one crash on beat 1 and a whole bar of silence. Keep counting through the rests so you come back in on time.",
   "focus": ["Cross-stick", "Counting through rests", "Coming back in on time"],
   "tempo": {
     "bpm": 96,
@@ -22,8 +22,8 @@
       "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"]
     },
     {
-      "hands": ["4 cr>", "4 r", "4 r", "4 r"],
-      "feet": ["4 k", "4 r", "4 r", "4 r"],
+      "hands": ["4 cr", "4 r", "4 r", "4 r"],
+      "feet": ["1 r"],
       "label": "Stop",
       "dynamic": "f"
     },

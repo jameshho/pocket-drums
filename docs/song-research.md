@@ -154,9 +154,11 @@ python3 tools/song-path.py && node tools/validate-patterns.mjs && node tools/bui
 ### Song maps
 
 Every full score has a map. The full scores' maps are worked out from the
-sync, so they are more accurate than the older drills' maps, which can be a
-few seconds off. Section names (verse, pre-chorus…) are our reading of the
-video's section letters.
+sync, so they are more accurate than maps read by eye. When a song has a full
+score, its drill in `tools/song-path.py` uses the same times and sections, and
+its bars are copied from the full score (the comment above each drill names
+the bars). Section names (verse, pre-chorus…) are our reading of the video's
+section letters.
 
 ### Current song chapters
 

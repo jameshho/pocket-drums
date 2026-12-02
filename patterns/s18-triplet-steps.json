@@ -4,8 +4,8 @@
   "title": "Triplet Steps",
   "difficulty": 4,
   "style": "Rock",
-  "description": "Quarter-note triplets: three even notes across two beats. They feel like they're pulling against the beat. Count \"1 trip-let 2 trip-let\" and play on 1, \"let\", and the \"trip\" of 2. Keep the kick steady underneath.",
-  "focus": ["Quarter-note triplets", "Three over two", "Triplet fill on the toms"],
+  "description": "Quarter-note triplets: three even notes across two beats. They feel like they're pulling against the beat. Count \"1 trip-let 2 trip-let\" and play on 1, \"let\", and the \"trip\" of 2. Keep the kick steady underneath. In bar 4 the triplets move to the mid and floor tom, hit together.",
+  "focus": ["Quarter-note triplets", "Three over two", "Triplets on two toms at once"],
   "tempo": {
     "bpm": 88,
     "unit": "q"
@@ -39,12 +39,10 @@
       "hands": [
         {
           "tuplet": "3:2",
-          "notes": ["4 s R", "4 t1 L", "4 t2 R"]
+          "notes": ["4 t2 t3 R", "4 t2 t3 L", "4 t2 t3 R"]
         },
-        {
-          "tuplet": "3:2",
-          "notes": ["4 t2 R", "4 t3 L", "4 t3 R"]
-        }
+        "4 t2 t3 R",
+        "4 s L"
       ],
       "feet": ["4 k", "4 r", "4 k", "4 r"],
       "label": "Fill"

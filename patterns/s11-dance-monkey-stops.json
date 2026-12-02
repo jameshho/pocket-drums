@@ -4,7 +4,7 @@
   "title": "Dance Monkey · Stops & Chorus",
   "difficulty": 3,
   "style": "Pop",
-  "description": "From Dance Monkey: the cross-stick verse, a stop where the band hits beat 1 and drops out, and the chorus with four kicks per bar and no snare. The chorus ends with a fill from the high tom to the mid tom.",
+  "description": "From Dance Monkey: the end of verse 1 is hi-hat eighths with a cross-stick on 2 and 4 and no kick, then a stop where the crash plays beat 1 and the band drops out. The chorus has four kicks per bar and no snare. It ends with a tom fill: hi-hat and kick through beat 3, then high, mid and floor tom on the 'and' of 3, 4 and the 'and' of 4.",
   "focus": ["Cross-stick verse", "Stop and re-entry", "Four-on-the-floor chorus", "Tom fill"],
   "tempo": {
     "bpm": 98,
@@ -13,25 +13,26 @@
   "timeSignature": "4/4",
   "measures": [
     {
-      "hands": ["8 hh", "8 hh@0.5", "8 hh sx", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh sx", "8 hh@0.5"],
-      "feet": ["4 k", "8 r", "8 k", "4 r", "4 r"],
+      "hands": ["8 hh", "8 hh", "8 hh sx", "8 hh", "8 hh", "8 hh", "8 hh sx", "8 hh"],
+      "feet": ["1 r"],
       "dynamic": "mp",
       "label": "Verse"
     },
     {
-      "hands": ["4 cr>", "4 r", "4 r", "4 r"],
-      "feet": ["4 k", "4 r", "4 r", "4 r"],
+      "hands": ["4 cr", "4 r", "4 r", "4 r"],
+      "feet": ["1 r"],
       "label": "Stop",
-      "dynamic": "f"
+      "dynamic": "mf"
     },
     {
-      "hands": ["8 cr", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5"],
+      "hands": ["8 cr", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh"],
       "feet": ["4 k", "4 k", "4 k", "4 k"],
       "label": "Chorus"
     },
     {
-      "hands": ["8 hh", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 t1 R", "8 t1 L", "8 t2 R", "8 t2 L"],
-      "feet": ["4 k", "4 k", "4 k", "4 k"]
+      "hands": ["8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 t1 R", "8 t2 L", "8 t3 R"],
+      "feet": ["4 k", "4 k", "4 k", "4 r"],
+      "label": "Tom fill"
     }
   ],
   "song": {
@@ -44,19 +45,19 @@
         "t": 0,
         "section": "Intro",
         "mark": "I",
-        "play": "Rest"
+        "play": "Rest (4 bars)"
       },
       {
-        "t": 13,
+        "t": 14,
         "section": "Verse",
         "mark": "A",
-        "play": "Hi-hat and kick, then the stops (bar 2)"
+        "play": "Hi-hat on 1, the 'and' of 2 and 4; then cross-stick (bar 1) and two stops (bar 2)"
       },
       {
         "t": 33,
-        "section": "Verse",
+        "section": "Pre-chorus",
         "mark": "A",
-        "play": "Groove with backbeat (bar 1); silent last bar"
+        "play": "Rock groove; silent last bar"
       },
       {
         "t": 53,
@@ -68,31 +69,31 @@
         "t": 72,
         "section": "Verse 2",
         "mark": "A",
-        "play": "Groove with the stops"
+        "play": "Kick on 1 and the 'and' of 2, snare on 4; two stops"
       },
       {
         "t": 92,
-        "section": "Verse 2",
+        "section": "Pre-chorus",
         "mark": "A",
-        "play": "Groove; silent last bar"
+        "play": "Rock groove; silent last bar"
       },
       {
-        "t": 111,
+        "t": 112,
         "section": "Chorus",
         "mark": "B",
-        "play": "Four on the floor (16 bars) with tom fills"
+        "play": "Four on the floor, then the rock groove (16 bars) with tom fills"
       },
       {
-        "t": 150,
+        "t": 151,
         "section": "Bridge",
         "mark": "I",
-        "play": "Quarter-note kick and snare, no hi-hat; silent last bar"
+        "play": "Hi-hat on 2 and 4, then quarter-note kick and snare; silent last bar"
       },
       {
-        "t": 169,
+        "t": 170,
         "section": "Last chorus",
         "mark": "B",
-        "play": "Four on the floor; stop at the end"
+        "play": "Crash eighths with the backbeat; snare + floor tom hits to end"
       }
     ]
   }

@@ -1,42 +1,42 @@
 {
   "format": 1,
   "id": "livin-on-a-prayer-triplets",
-  "title": "Livin' On A Prayer · Triplet Fill & Push",
+  "title": "Livin' On A Prayer · Triplet Fill & Chorus",
   "difficulty": 4,
   "style": "Arena Rock",
-  "description": "From Livin' On A Prayer: the verse groove with its bar-four kick variation, the quarter-note triplet fill on snare and toms at the end of the pre-chorus, a flam into the chorus, and the chorus crash pushed onto the 'and' of 4.",
-  "focus": ["Quarter-note triplet fill", "Flam into the chorus", "Crash push"],
+  "description": "From Livin' On A Prayer: the verse groove and the bar that ends its phrase (kick on the 'and' of 3, a quarter-note open hi-hat with the snare on 4), the quarter-note triplet fill on the mid and floor tom together at the end of the pre-chorus with a flam on 4, and the chorus groove on a loose hi-hat with the kick on 1, the 'and' of 2 and 3.",
+  "focus": ["Quarter-note triplet fill", "Flam into the chorus", "Chorus kick on the 'and' of 2"],
   "tempo": {
-    "bpm": 123,
+    "bpm": 122,
     "unit": "q"
   },
   "timeSignature": "4/4",
   "measures": [
     {
-      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "hands": ["8 cr", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
       "feet": ["4 k", "4 r", "4 k", "4 r"],
       "dynamic": "mf",
       "label": "Verse"
     },
     {
-      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 ho s", "8 hh@0.5"],
+      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "4 ho s"],
       "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
     },
     {
       "hands": [
         {
           "tuplet": "3:2",
-          "notes": ["4 s t1 R", "4 s t1 L", "4 s t1 R"]
+          "notes": ["4 t2 t3 R", "4 t2 t3 L", "4 t2 t3 R"]
         },
-        "4 s R",
-        "4 s>:fl R"
+        "4 t2 t3 L",
+        "4 s:fl R"
       ],
-      "feet": ["4 k", "4 r", "4 k", "4 r"],
+      "feet": ["1 r"],
       "label": "Pre-chorus fill"
     },
     {
-      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 cr>"],
-      "feet": ["4 k", "8 r", "8 k", "4 k", "8 r", "8 k"],
+      "hands": ["8 cr", "8 hf", "8 hf s", "8 hf", "8 hf", "8 hf", "8 hf s", "8 hf"],
+      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"],
       "label": "Chorus",
       "dynamic": "f"
     }
@@ -44,42 +44,47 @@
   "song": {
     "title": "Livin' On A Prayer",
     "artist": "Bon Jovi",
-    "part": "Pre-chorus triplet fill, flam and chorus push",
+    "part": "Verse, pre-chorus triplet fill and flam, chorus groove",
     "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
     "map": [
       {
         "t": 0,
         "section": "Intro",
-        "play": "Rest, then a snare fill"
+        "play": "Rests, then a snare fill"
       },
       {
-        "t": 15,
+        "t": 10,
         "section": "Intro groove",
-        "play": "Groove with a loose hi-hat"
+        "play": "Loose hi-hat; crash every two bars; fill into the verse"
       },
       {
         "t": 33,
         "section": "Verse",
-        "play": "Closed hi-hat groove (bars 1–2)"
+        "play": "Closed hi-hat groove (bar 1); open hi-hat on 4 to end the phrase (bar 2)"
       },
       {
-        "t": 64,
+        "t": 65,
         "section": "Pre-chorus",
         "play": "Loose hi-hat; triplet fill and flam at the end (bar 3)"
       },
       {
-        "t": 81,
+        "t": 80,
         "section": "Chorus",
         "mark": "C",
-        "play": "Chorus groove with the push (bar 4)"
+        "play": "Kick on the 'and' of 2 (bar 4)"
       },
       {
-        "t": 98,
+        "t": 96,
+        "section": "Interlude",
+        "play": "Closed hi-hat; snare pickup into verse 2"
+      },
+      {
+        "t": 100,
         "section": "Verse 2",
         "play": "Closed hi-hat groove"
       },
       {
-        "t": 132,
+        "t": 131,
         "section": "Pre-chorus",
         "play": "Triplet fill and flam at the end"
       },
@@ -87,24 +92,29 @@
         "t": 147,
         "section": "Chorus",
         "mark": "C",
-        "play": "Chorus groove"
+        "play": "Kick on the 'and' of 2"
       },
       {
-        "t": 167,
+        "t": 162,
+        "section": "Hits",
+        "play": "Crash hits with a push, then a tom pickup"
+      },
+      {
+        "t": 166,
         "section": "Guitar solo",
         "mark": "I",
-        "play": "Groove; sixteenth snare fill at the end"
+        "play": "Crash pushes on the 'and' of 2; build fill at the end"
       },
       {
         "t": 184,
         "section": "Pre-chorus",
-        "play": "Has one 3/4 bar, then the triplet fill"
+        "play": "Three bars, then a 3/4 bar of triplets"
       },
       {
-        "t": 192,
+        "t": 191,
         "section": "Last chorus",
         "mark": "C",
-        "play": "Chorus groove to the end"
+        "play": "Crash every two bars to the end"
       }
     ]
   }

@@ -4,8 +4,8 @@
   "title": "Get Lucky · Phrase Pickup",
   "difficulty": 2,
   "style": "Disco Funk",
-  "description": "From Get Lucky: a steady eighth-note groove with a crash at the start of each four-bar phrase, and the pickup fill that closes every phrase. It's the same fill as Pickup, but faster. Keep the groove relaxed and even.",
-  "focus": ["Song groove at 116 BPM", "Phrase pickup fill", "Four-bar phrases"],
+  "description": "From Get Lucky: the pre-chorus. A steady eighth-note groove with a crash every four bars, and the pickup fill that closes the eight-bar phrase. It's the same fill as Pickup, but faster. Keep the groove relaxed and even, and count the eight bars so the pickup lands at the end of the phrase.",
+  "focus": ["Song groove at 116 BPM", "Phrase pickup fill", "Eight-bar phrases"],
   "tempo": {
     "bpm": 116,
     "unit": "q"
@@ -13,20 +13,33 @@
   "timeSignature": "4/4",
   "measures": [
     {
-      "hands": ["8 cr", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "hands": ["8 cr", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
       "feet": ["4 k", "4 r", "4 k", "4 r"],
       "dynamic": "mf",
-      "label": "Groove"
+      "label": "Pre-chorus"
     },
     {
-      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5"],
+      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
       "feet": ["4 k", "4 r", "4 k", "4 r"]
     },
     {
       "copy": 1
     },
     {
-      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 hh", "8 s L", "8 s R", "16 s L", "16 s R"],
+      "copy": 1
+    },
+    {
+      "hands": ["8 cr", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
+      "feet": ["4 k", "4 r", "4 k", "4 r"]
+    },
+    {
+      "copy": 1
+    },
+    {
+      "copy": 1
+    },
+    {
+      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 s L", "8 s R", "16 s L", "16 s R"],
       "feet": ["4 k", "4 r", "4 k", "4 r"],
       "label": "Pickup"
     }
@@ -34,85 +47,86 @@
   "song": {
     "title": "Get Lucky",
     "artist": "Daft Punk",
-    "part": "Groove and the pickup at the end of each phrase",
+    "part": "Pre-chorus groove and the pickup that ends the phrase",
     "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",
     "map": [
       {
         "t": 6,
         "section": "Intro",
         "mark": "I",
-        "play": "Groove; pickup every 4 bars"
+        "play": "Ride groove; snare-tom pickup at the end"
       },
       {
         "t": 22,
         "section": "Verse",
         "mark": "A",
-        "play": "Groove + pickup"
+        "play": "Hi-hat groove; four-snare pickup at the end"
       },
       {
         "t": 39,
         "section": "Pre-chorus",
         "mark": "B",
-        "play": "Groove + pickup"
+        "play": "This drill: crash every 4 bars, pickup in bar 8"
       },
       {
         "t": 55,
         "section": "Chorus",
         "mark": "C",
-        "play": "Groove + pickup (12 bars)"
+        "play": "Groove, 12 bars; snare-tom pickup in bar 8"
       },
       {
         "t": 80,
         "section": "Interlude",
         "mark": "I",
-        "play": "Groove"
+        "play": "Groove; tom pickup in bar 4"
       },
       {
         "t": 89,
         "section": "Verse 2",
         "mark": "A",
-        "play": "Groove + pickup"
+        "play": "Hi-hat groove; four-snare pickup at the end"
       },
       {
         "t": 105,
         "section": "Pre-chorus",
         "mark": "B",
-        "play": "Groove + pickup"
+        "play": "This drill: crash every 4 bars, pickup in bar 8"
       },
       {
         "t": 122,
         "section": "Chorus",
         "mark": "C",
-        "play": "Groove; stop at the end"
+        "play": "Groove, 4 bars"
       },
       {
         "t": 130,
         "section": "Breakdown",
-        "play": "Light hi-hat only, then a fill back in"
+        "mark": "C",
+        "play": "Hi-hat on 2 and 4; fill back in"
       },
       {
-        "t": 147,
+        "t": 146,
         "section": "Interlude",
         "mark": "I",
-        "play": "Groove (16 bars)"
+        "play": "Ride groove, 8 bars twice"
       },
       {
         "t": 180,
         "section": "Pre-chorus",
         "mark": "B",
-        "play": "Groove + pickup"
+        "play": "This drill: crash every 4 bars, pickup in bar 8"
       },
       {
         "t": 196,
-        "section": "Chorus",
+        "section": "Last chorus",
         "mark": "C",
-        "play": "Groove + pickup"
+        "play": "Groove, 16 bars; tom pickup to end"
       },
       {
         "t": 229,
         "section": "Outro",
         "mark": "O",
-        "play": "Groove to the end"
+        "play": "Ride groove until the fade"
       }
     ]
   }

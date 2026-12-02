@@ -4,8 +4,8 @@
   "title": "Stop Hits",
   "difficulty": 2,
   "style": "Pop Rock",
-  "description": "Band hits: in bar 3 every beat is a hit, with crash and kick on 1 and 3 and crash and snare on 2, then a plain snare on 4. Bar 4 is a fill of eighth notes on snare and tom. Let the crashes ring.",
-  "focus": ["Crash hits with the band", "Snare-and-tom eighths", "Reading hits"],
+  "description": "Band hits: in bar 3 the crash plays on 1, 2 and 3, with the kick on 1 and 3 and the snare on 2, then the hi-hat comes back with the snare on 4. Bar 4 is a fill of eighth notes on the snare and floor tom together. Let the crashes ring.",
+  "focus": ["Crash hits with the band", "Snare + floor-tom eighths", "Reading hits"],
   "tempo": {
     "bpm": 108,
     "unit": "q"
@@ -22,12 +22,12 @@
       "feet": ["4 k", "4 r", "4 k", "4 r"]
     },
     {
-      "hands": ["4 cr>", "4 cr> s", "4 cr>", "4 s"],
+      "hands": ["4 cr", "4 cr s", "4 cr", "8 hh s", "8 hh"],
       "feet": ["4 k", "4 r", "4 k", "4 r"],
       "label": "Hits"
     },
     {
-      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 s t1 R", "8 s t1 L", "8 s t1 R", "8 s t1 L"],
+      "hands": ["8 hh", "8 hh@0.5", "8 hh s", "8 hh@0.5", "8 s t3 R", "8 s t3 L", "8 s t3 R", "8 s t3 L"],
       "feet": ["4 k", "4 r", "4 k", "4 r"]
     }
   ]
