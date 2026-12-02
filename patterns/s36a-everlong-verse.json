@@ -1,0 +1,135 @@
+{
+ "format": 1,
+ "id": "everlong-verse",
+ "title": "Everlong · Verse Groove",
+ "difficulty": 5,
+ "style": "Rock",
+ "description": "The verse plays sixteenth notes on the hi-hat with both hands, and the snare takes the hi-hat's place on 2 and 4. The kick plays 3 and the 'and' of 3 in every bar; bars 1 and 3 add the 'and' of 4, which pushes into bar 2 and 4, where the kick moves from 1 to the 'and' of 1. Bar 4 ends the phrase with snares on the 'and' and 'a' of 4. At 158 BPM, start slow and keep the hands even.",
+ "focus": [
+  "Two-handed sixteenth hi-hat",
+  "Kick on the 'and' of 4 and of 1",
+  "Snare on the 'and' and 'a' of 4"
+ ],
+ "tempo": {
+  "bpm": 158,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 cr",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "2 k",
+    "8 k",
+    "4 k",
+    "8 k"
+   ],
+   "label": "Crash + groove (bar 15)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 r",
+    "4. k",
+    "8 k",
+    "4. k"
+   ],
+   "label": "Kick on the 'and' of 1 (bar 16)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "2 k",
+    "8 k",
+    "4 k",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 17)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "4. k",
+    "8 k",
+    "4. k"
+   ],
+   "label": "Snare fill (bar 21)"
+  }
+ ],
+ "song": {
+  "title": "Everlong",
+  "artist": "Foo Fighters",
+  "video": "https://www.youtube.com/watch?v=4AggxesLc1k",
+  "part": "Verse groove"
+ }
+}
