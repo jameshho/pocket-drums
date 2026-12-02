@@ -22,12 +22,12 @@
   "video": "https://www.youtube.com/watch?v=RGI-Qd88KR4",
   "map": [
    {
-    "t": 13,
+    "t": 12,
     "section": "Intro",
     "play": "Hi-hat and snare pickup, then open hi-hat eighths with crash pushes; snare and tom fill (bar 9)"
    },
    {
-    "t": 39,
+    "t": 38,
     "section": "Verse 1",
     "play": "Sixteenth hi-hats, cross-stick on 2 and 4; small fills every four bars; snare fill (bar 29)"
    },
@@ -42,17 +42,17 @@
     "play": "Verse groove; open hi-hats and snare fill (bars 60-61)"
    },
    {
-    "t": 188,
+    "t": 189,
     "section": "Chorus",
     "play": "Chorus groove; snare run into the instrumental (bar 69)"
    },
    {
-    "t": 211,
+    "t": 212,
     "section": "Instrumental",
     "play": "The riff in sixteenths with crashes; snare sixteenths (bar 73)"
    },
    {
-    "t": 233,
+    "t": 234,
     "section": "Bridge",
     "play": "Sixteenth hi-hats accented on 2 and 4, no snare; snare build (bar 85)"
    },
@@ -62,7 +62,7 @@
     "play": "Kick on every eighth; the riff; crash and snare on every beat (bars 94-96)"
    },
    {
-    "t": 291,
+    "t": 289,
     "section": "Outro",
     "play": "Bridge groove; snare fill and last hit (bars 103-104)"
    }
@@ -70,6 +70,100 @@
   "sync": {
    "start": 13.29,
    "bpm": 83.93,
+   "points": [
+    [
+     2,
+     14.586
+    ],
+    [
+     6,
+     26.433
+    ],
+    [
+     10,
+     38.174
+    ],
+    [
+     14,
+     49.85
+    ],
+    [
+     20,
+     67.403
+    ],
+    [
+     26,
+     84.787
+    ],
+    [
+     30,
+     96.434
+    ],
+    [
+     38,
+     119.488
+    ],
+    [
+     42,
+     131.1
+    ],
+    [
+     48,
+     148.482
+    ],
+    [
+     54,
+     165.737
+    ],
+    [
+     62,
+     188.691
+    ],
+    [
+     66,
+     200.067
+    ],
+    [
+     70,
+     211.546
+    ],
+    [
+     74,
+     222.793
+    ],
+    [
+     78,
+     234.037
+    ],
+    [
+     82,
+     245.115
+    ],
+    [
+     86,
+     256.026
+    ],
+    [
+     90,
+     267.073
+    ],
+    [
+     94,
+     278.014
+    ],
+    [
+     98,
+     288.96
+    ],
+    [
+     100,
+     294.397
+    ],
+    [
+     102,
+     300.837
+    ]
+   ],
    "hideVideo": true
   }
  },

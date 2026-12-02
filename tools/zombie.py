@@ -190,7 +190,8 @@ assert len(measures) == 107 - FIRST + 1, len(measures)
 # timed from the score cursor in the 1080p frames (it jumps to each note as it
 # sounds; checked against the camera). The recording speeds up from about 81.5
 # to 87 BPM and slows for the last bars, so a straight line through all of them
-# is off by up to 2 s at the ends; the app's sync only takes a start and a tempo.
+# is off by up to 2 s at the ends. So the sync also lists `points` (every 4-8
+# bars), which the app interpolates between; start and bpm are the overall fit.
 DOWNBEATS = [(5, 14.586), (9, 26.433), (13, 38.174), (15, 44.017), (17, 49.85), (19, 55.726),
              (21, 61.565), (23, 67.403), (25, 73.176), (27, 78.883), (29, 84.787), (31, 90.597),
              (33, 96.434), (37, 107.979), (41, 119.488), (45, 131.1), (47, 136.877), (49, 142.68),
@@ -212,8 +213,19 @@ def fit(points):
 _start, _bar = fit(DOWNBEATS)
 START = round(_start, 2)     # video time of our bar 1 (the video's bar 4)
 BPM = round(240 / _bar, 2)
-BAR = 240 / BPM
-t = lambda bar: round(START + (bar - 1) * BAR)
+
+POINT_BARS = [5, 9, 13, 17, 23, 29, 33, 41, 45, 51, 57, 65, 69, 73, 77, 81, 85, 89, 93, 97, 101, 103, 105]
+POINTS = [[v - FIRST + 1, t_] for v, t_ in DOWNBEATS if v in POINT_BARS]
+assert len(POINTS) == len(POINT_BARS)
+
+
+def t(bar):
+    """Video time of our bar's downbeat, interpolated through POINTS like the app does."""
+    i = 0
+    while i < len(POINTS) - 2 and bar >= POINTS[i + 1][0]:
+        i += 1
+    (b0, t0), (b1, t1) = POINTS[i], POINTS[i + 1]
+    return round(t0 + (bar - b0) * (t1 - t0) / (b1 - b0))
 
 score = {
     'format': 1,
@@ -233,7 +245,7 @@ score = {
         'title': 'Zombie', 'artist': 'The Cranberries', 'part': 'Full song, from where the drums come in',
         'video': 'https://www.youtube.com/watch?v=RGI-Qd88KR4',
         'map': [],
-        'sync': {'start': START, 'bpm': BPM, 'hideVideo': True},
+        'sync': {'start': START, 'bpm': BPM, 'points': POINTS, 'hideVideo': True},
     },
     'measures': measures,
 }

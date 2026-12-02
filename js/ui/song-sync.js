@@ -6,6 +6,11 @@
 // and pick it up again. A lesson opts in with `song.sync.start`: the time in
 // the video, in seconds, where bar 1 begins, and optionally `song.sync.bpm`,
 // the recording's exact tempo when it differs slightly from the written one.
+// For a recording whose tempo drifts, `song.sync.points` lists measured
+// downbeats as [bar, seconds] pairs (1-based bars, sorted): positions are then
+// interpolated between neighbouring points (and extrapolated past the ends with
+// the first and last segment), and the drums follow each segment's tempo.
+// `start` and `bpm` stay as the overall fit, shown as the song's tempo.
 // `song.sync.hideVideo` plays the recording without showing the picture.
 //
 // The recording can be slowed down (100% / 75% / 50%, as far as the player
@@ -88,9 +93,51 @@ export class SongSync extends EventTarget {
     return this.rates.includes(r) ? r : 1;
   }
   get start() { return this.p.song.sync.start + this.offset; }
-  get spt() { return 60 / (this.songBpm * this.p.model.unitTicks); } // video seconds per tick
-  tickOf(vt) { return (vt - this.start) / this.spt; }
-  timeOf(tick) { return this.start + tick * this.spt; }
+  get spt() { return 60 / (this.songBpm * this.p.model.unitTicks); } // video seconds per tick (overall)
+
+  /** The measured downbeats as [{ tick, t }], or null for a straight-line sync. */
+  get points() {
+    const pts = this.p.song.sync.points;
+    if (!Array.isArray(pts) || pts.length < 2) return null;
+    if (this._pts?.p !== this.p) {
+      const ms = this.p.model.measures;
+      const tickOfBar = (n) => (n <= ms.length ? ms[n - 1].startTick : this.p.model.totalTicks + (n - ms.length - 1) * ms[ms.length - 1].ticks);
+      this._pts = { p: this.p, list: pts.map(([bar, t]) => ({ tick: tickOfBar(bar), t })) };
+    }
+    return this._pts.list;
+  }
+
+  /** Index of the segment [i, i + 1] of `pts` that holds `x` (by `key`), using the end segments beyond the ends. */
+  _seg(pts, key, x) {
+    let i = 0;
+    while (i < pts.length - 2 && x >= pts[i + 1][key]) i++;
+    return i;
+  }
+
+  /** Video seconds per tick at `tick`. */
+  sptAt(tick) {
+    const P = this.points;
+    if (!P) return this.spt;
+    const i = this._seg(P, 'tick', tick);
+    return (P[i + 1].t - P[i].t) / (P[i + 1].tick - P[i].tick);
+  }
+
+  tickOf(vt) {
+    const P = this.points;
+    if (!P) return (vt - this.start) / this.spt;
+    const v = vt - this.offset, i = this._seg(P, 't', v);
+    return P[i].tick + ((v - P[i].t) * (P[i + 1].tick - P[i].tick)) / (P[i + 1].t - P[i].t);
+  }
+
+  timeOf(tick) {
+    const P = this.points;
+    if (!P) return this.start + tick * this.spt;
+    const i = this._seg(P, 'tick', tick);
+    return this.offset + P[i].t + (tick - P[i].tick) * this.sptAt(tick);
+  }
+
+  /** The drum tempo that matches the recording at `tick` and the current speed. */
+  tempoAt(tick) { return (60 / (this.sptAt(tick) * this.p.model.unitTicks)) * this.rate; }
 
   region() {
     const r = this.t.region();
@@ -221,7 +268,7 @@ export class SongSync extends EventTarget {
 
   /** Tempo control in song mode: snaps to the song speeds. Returns the tempo used. */
   tempoFor(bpm, current) {
-    const want = bpm / this.songBpm, now = current / this.songBpm;
+    const want = bpm / this.songBpm, now = this.points ? this.rate : current / this.songBpm;
     const up = [...this.rates].sort((a, b) => a - b);
     let r;
     if (Math.abs(bpm - current) <= 2.5 && bpm !== current) {
@@ -294,7 +341,11 @@ export class SongSync extends EventTarget {
     if (this.t.playing) {
       const pos = this.t.position();
       if (pos.tick == null) return; // waiting for its first note
-      if (Math.abs((tick - pos.tick) * this.spt) / this.rate > MAX_DRIFT) this._rejoin(); // in real seconds
+      if (Math.abs(vt - this.timeOf(pos.tick)) / this.rate > MAX_DRIFT) { this._rejoin(); return; } // in real seconds
+      if (this.points) {
+        const want = this.tempoAt(pos.tick); // follow the recording's tempo, segment by segment
+        if (Math.abs(want - this.t.bpm) > 0.005) this.t.setTempo(want, true);
+      }
       return;
     }
     if (this.pending || this.vt.hold != null) return; // hold: the video hasn't moved since a seek yet
@@ -327,6 +378,7 @@ export class SongSync extends EventTarget {
     this.armTick = null;
     this.startedFrom = from;
     this.pending = true;
+    if (this.points) this.t.setTempo(this.tempoAt(from), true);
     this.t.play({ from, at: this.engine.audibleTime() + until }).finally(() => { this.pending = false; this._emit(); });
   }
 
@@ -359,7 +411,7 @@ export class SongSync extends EventTarget {
   /** Where to start the video so one bar plays before `tick` (the intro, from the top). */
   _leadIn(tick) {
     if (tick <= 0) return 0;
-    return Math.max(0, this.timeOf(tick) - this.barTicksAt(tick) * this.spt);
+    return Math.max(0, this.timeOf(tick - this.barTicksAt(tick)));
   }
 
   _rejoin() {

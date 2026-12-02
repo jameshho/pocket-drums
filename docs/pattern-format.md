@@ -57,6 +57,21 @@ the player stays on the page but is invisible. To measure both, pause the video 
 and a late bar (the video's score cursor shows it), then fit a straight line
 through the two.
 
+When the recording's tempo drifts (a band playing without a click), one
+straight line can be a beat or more off somewhere in the song. Then add
+`points`, the measured downbeats as `[bar, seconds]` pairs (bar numbers are
+1-based; sorted by bar and time; at least two):
+
+```json
+"sync": { "start": 13.29, "bpm": 83.93, "points": [[2, 14.59], [6, 26.43], [10, 38.17], …] }
+```
+
+The app interpolates between neighbouring points, uses the first and last
+segment beyond the ends, and plays the drums at each segment's tempo. Keep
+`start` and `bpm` as the overall straight-line fit: the app shows that tempo
+for the song, and uses it when there are no points. One point every 4–8 bars
+is plenty; time them from the score cursor (see `tools/zombie.py`).
+
 ### Index (`patterns/index.json`, format 2)
 
 ```json

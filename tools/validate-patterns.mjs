@@ -29,6 +29,15 @@ for (const { file, chapter } of flattenIndex(index)) {
     if (json.song?.sync && !(Number.isFinite(json.song.sync.start) && json.song.sync.start >= 0)) throw new Error('song.sync.start must be the video time (seconds) where bar 1 begins');
     if (json.song?.sync?.bpm != null && !(json.song.sync.bpm > 0)) throw new Error('song.sync.bpm must be a tempo');
     if (json.song?.sync?.hideVideo != null && typeof json.song.sync.hideVideo !== 'boolean') throw new Error('song.sync.hideVideo must be true or false');
+    const pts = json.song?.sync?.points;
+    if (pts != null) {
+      if (!Array.isArray(pts) || pts.length < 2) throw new Error('song.sync.points must list at least two [bar, seconds] downbeats');
+      pts.forEach((pt, i) => {
+        if (!Array.isArray(pt) || pt.length !== 2 || !Number.isInteger(pt[0]) || pt[0] < 1 || pt[0] > m.measures.length + 1 || !Number.isFinite(pt[1]) || pt[1] < 0)
+          throw new Error(`song.sync.points[${i}] must be [bar (1–${m.measures.length + 1}), seconds]`);
+        if (i && !(pt[0] > pts[i - 1][0] && pt[1] > pts[i - 1][1])) throw new Error(`song.sync.points[${i}] must come after the previous point (bar and time)`);
+      });
+    }
     (json.song?.map || []).forEach((row, i, all) => {
       if (!Number.isFinite(row.t) || row.t < 0 || !row.section || !row.play) throw new Error(`song.map[${i}] needs t (seconds), section and play`);
       if (i && row.t <= all[i - 1].t) throw new Error(`song.map[${i}] must come after the previous section`);
