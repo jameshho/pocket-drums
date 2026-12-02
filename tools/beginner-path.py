@@ -215,7 +215,7 @@ pattern('sixteen-slow', 'Sixteen Slow', 2, 'Pop', 66,
 K = kick16(0, 6, 8)
 pattern('city-lights', 'City Lights', 2, 'Funk Pop', 72,
   "One-hand sixteenth hi-hats over a kick on the 'and' of 2, with your first sixteenth-note fill: four quick snare strokes leading back to the crash.",
-  ['Kick between hi-hat notes', 'Sixteenth-note fill', 'Return to the groove'],
+  ['Kick on the \'and\' of 2', 'Sixteenth-note fill', 'Return to the groove'],
   [bar(hats16(over={0: '16 cr'}), K, dynamic='mf'), bar(hats16(), K), bar(hats16(), kick16(0, 6, 8, 10)),
    bar(hats16(over={12: '16 s> R', 13: '16 s L', 14: '16 s R', 15: '16 s L'}), K)])
 
@@ -263,7 +263,7 @@ pattern('easy-shuffle', 'Easy Shuffle', 2, 'Blues Shuffle', 88,
 KV = kick8(0, 3, 4)
 KC = kick8(0, 3, 4, 5)
 pattern('encore', 'Encore', 2, 'Song Form', 100,
-  "An eight-bar song with a hi-hat verse, a fill into a ride chorus with open hi-hat lifts, and a sixteenth-note snare fill back to the top. It uses most of what you've learned so far.",
+  "An eight-bar song with a hi-hat verse, an open hi-hat at the end of bar 3, a fill into a ride chorus, and a sixteenth-note snare fill back to the top. It uses most of what you've learned so far.",
   ['Song form', 'Fills as transitions', 'Hi-hat to ride'],
   [bar(hats8(crash=True), KV, dynamic='mf', label='Verse'), bar(hats8(), KV), bar(hats8(opens=(7,)), KV),
    bar(hats8()[:4] + ['8 s R', '8 s L', '8 t1 R', '8 t3 L'], kick8(0, 3, 4, 6)),

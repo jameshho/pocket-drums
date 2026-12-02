@@ -5,7 +5,7 @@
   "difficulty": 2,
   "style": "Funk Pop",
   "description": "One-hand sixteenth hi-hats over a kick on the 'and' of 2, with your first sixteenth-note fill: four quick snare strokes leading back to the crash.",
-  "focus": ["Kick between hi-hat notes", "Sixteenth-note fill", "Return to the groove"],
+  "focus": ["Kick on the 'and' of 2", "Sixteenth-note fill", "Return to the groove"],
   "tempo": {
     "bpm": 72,
     "unit": "q"

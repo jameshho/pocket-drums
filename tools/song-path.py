@@ -83,7 +83,7 @@ pattern('boom-bap', 'Boom Bap', 2, 'Hip-Hop', 88,
 # 4 — 8th + two 16ths pickup
 pick = hats8()[:5] + ['8 s L', '8 s R', '16 s L', '16 s R']
 pattern('pickup', 'Pickup', 2, 'Rock', 104,
-  "A small fill that leads into the next phrase: snare on the 'and' of 3, then on beat 4 an eighth note and two sixteenths, landing on the crash. Count \"3 and 4 e and\" out loud.",
+  "A small fill that leads into the next phrase: snare on the 'and' of 3, then on beat 4 an eighth note and two sixteenths, landing on the crash. Count \"3 and 4 and a\" out loud.",
   ['Snare on the "and" of 3', 'Eighth + two sixteenths', 'Short pickup fills'],
   [bar(hats8(crash=True), ROCK, dynamic='mf'), bar(hats8(), ROCK), {'copy': 1},
    bar(pick, ROCK, label='Pickup')])
@@ -172,7 +172,7 @@ pattern('train-beat', 'Train Beat', 3, 'Country', 100,
 sx = hats8(snare=())
 sx[2] += ' sx'; sx[6] += ' sx'
 pattern('count-the-silence', 'Count the Silence', 3, 'Pop', 96,
-  "A soft cross-stick groove (lay the stick across the snare and click the rim), then a stop: one crash on beat 1 and a whole bar of silence. Keep counting through the rests so you come back in on time.",
+  "A soft cross-stick groove (lay the stick across the snare and click the rim), then a stop: one crash on beat 1, six beats of silence, and two snare eighths on beat 4 of the last bar. Keep counting through the rests so you come back in on time.",
   ['Cross-stick', 'Counting through rests', 'Coming back in on time'],
   [bar(sx, kick8(0, 3, 4), dynamic='mp'), bar(sx, kick8(0, 3, 4)),
    bar(['4 cr', '4 r', '4 r', '4 r'], ['1 r'], label='Stop', dynamic='f'),

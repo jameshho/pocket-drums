@@ -4,7 +4,7 @@
   "title": "Linear Motion",
   "difficulty": 6,
   "style": "Linear Funk",
-  "description": "No two limbs strike together: kick, hi-hat, snare and ghost notes interlock into one continuous sixteenth-note line. The fill groups hand-hand-foot in threes across the beat.",
+  "description": "Almost no two limbs strike together (only on the downbeats of bars 1 and 3): kick, hi-hat, snare and ghost notes interlock into one continuous sixteenth-note line. The fill groups hand-hand-foot in threes across the beat.",
   "focus": ["Linear drumming", "Interlocking limbs", "Groupings of three"],
   "tempo": { "bpm": 90, "unit": "q" },
   "timeSignature": "4/4",

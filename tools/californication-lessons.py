@@ -36,7 +36,7 @@ LESSONS = [
          bars=[(93, 'High tom, snare + floor tom'), (103, 'Snare and high tom'), (115, 'Snare + floor tom run'), (122, 'Ending')],
          focus=['Snare and floor tom together', 'Sixteenth-note crescendo', 'Flam into the last hits'],
          part='The fills out of the solo, verse 3 and the last pre-chorus, and the ending',
-         description="Bar 1 ends the guitar solo: high tom on the 'and' of 3, snare + floor tom together on 4, kick on its 'and'. Bar 2 builds into the interlude with two snares on 3 and snare, snare, high tom, high tom on 4. Bar 3 hits snare + floor tom together in sixteenths from the 'e' of 3, getting louder. Bar 4 is the last bar of the song: a flam on 3, then crash + kick on the 'and' of 3, 4 and the 'and' of 4."),
+         description="Bar 1 ends the guitar solo: high tom on the 'and' of 3, snare + floor tom together on 4, kick on its 'and'. Bar 2 builds into the interlude with snares on the 'and' and 'a' of 3, then snare, snare, high tom, high tom on 4. Bar 3 hits snare + floor tom together in sixteenths from the 'and' of 3, getting louder. Bar 4 is the last bar of the song: a flam on 3, then crash + kick on the 'and' of 3, 4 and the 'and' of 4."),
 ]
 
 

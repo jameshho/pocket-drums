@@ -30,7 +30,7 @@ LESSONS = [
          bars=[(35, 'Crash + loose hi-hat'), (36, 'Snare sixteenths'), (43, 'Closed hi-hat'), (44, 'Hey, hey, hey')],
          focus=["Snare sixteenths from the 'and' of 3", 'Loose hi-hat', 'Flams with the kick in between'],
          part="The \"Don't believe me just watch\" chorus",
-         description="The chorus plays the groove on a loose hi-hat. Every fourth bar the hands leave the hi-hat after the 'and' of 3 and play six sixteenth notes on the snare, kick on the beat. Bar 3 is the same with a closed hi-hat. Bar 4 is the \"hey, hey, hey\": snare on 1, flams on 2, 3 and 4, and the kick on every 'and' and on the 'e' of 4."),
+         description="The chorus plays the groove on a loose hi-hat. Every fourth bar the hands leave the hi-hat on the 'and' of 3 and play six sixteenth notes on the snare, with the kick on 4. Bar 3 is the same with a closed hi-hat. Bar 4 is the \"hey, hey, hey\": snare on 1, flams on 2, 3 and 4, and the kick on every 'and' and on the 'e' of 4."),
     dict(file='s29d-uptown-funk-outro.json', id='uptown-funk-outro',
          title='Uptown Funk · Outro Fills', difficulty=4,
          bars=[(115, 'Ride groove'), (116, 'Snare run'), (120, 'Flams'), (128, 'Ending')],
