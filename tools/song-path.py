@@ -3,7 +3,7 @@
 
 Each song gets a "prep" pattern that teaches the hard part on its own, then a
 short drill of that part as it appears in the song (with a `song` block that
-links the Drummate video). Only short excerpts, never the whole score; see
+links the play-along video). Only short excerpts, never the whole score; see
 docs/song-research.md for how the songs were researched.
 
     python3 tools/song-path.py && node tools/validate-patterns.mjs
@@ -18,15 +18,15 @@ feet, kick8, kick16, hats8, hats16, bar, pattern, OFF = bp.feet, bp.kick8, bp.ki
 
 SONGS = {}
 
-def song(title, artist, part, vid, level, sections=()):
+def song(title, artist, part, vid, sections=()):
     """Attach a song block to the pattern just defined.
 
-    sections: the song map, as (seconds into the video, section name, Drummate's
+    sections: the song map, as (seconds into the video, section name, the video's
     section letter or '', what to play). Times are approximate (a few seconds),
     read from the video's own section markers.
     """
     s = {'title': title, 'artist': artist, 'part': part,
-         'video': f'https://www.youtube.com/watch?v={vid}', 'source': 'Drummate', 'level': level}
+         'video': f'https://www.youtube.com/watch?v={vid}'}
     if sections:
         s['map'] = [dict(t=t, section=name, **({'mark': mark} if mark else {}), play=play)
                     for t, name, mark, play in sections]
@@ -58,7 +58,7 @@ pattern('levitating-build-up', 'Levitating · Build-Up', 2, 'Disco Pop', 103,
    bar(hats8(crash=True), ROCK),
    bar(['8 cr'] + [f'8 s@{x} t3@{x}' for x in v] + ['8 cr> s>', '4 cr> s>'],
        kick8(0), label='Build', hairpins=[{'type': '<', 'from': 0, 'to': 5}])])
-song('Levitating', 'Dua Lipa', 'The pre-chorus and the build into the chorus', 'KvWTOEVOeno', 'Lv.01', [
+song('Levitating', 'Dua Lipa', 'The pre-chorus and the build into the chorus', 'KvWTOEVOeno', [
   (0, 'Intro', '', 'Rest, then the snare + floor-tom pickup'),
   (10, 'Verse', 'A', "Groove; extra snare on the 'and' of 3 in every other bar"),
   (28, 'Pre-chorus', 'B', 'Groove, then the build (bar 4)'),
@@ -95,7 +95,7 @@ pattern('get-lucky-pickup', 'Get Lucky · Phrase Pickup', 2, 'Disco Funk', 116,
   ['Song groove at 116 BPM', 'Phrase pickup fill', 'Four-bar phrases'],
   [bar(hats8(crash=True), ROCK, dynamic='mf', label='Groove'), bar(hats8(), ROCK), {'copy': 1},
    bar(pick, ROCK, label='Pickup')])
-song('Get Lucky', 'Daft Punk', 'Groove and the pickup at the end of each phrase', 't1NiwohhJsw', 'Lv.02', [
+song('Get Lucky', 'Daft Punk', 'Groove and the pickup at the end of each phrase', 't1NiwohhJsw', [
   (6, 'Intro', 'I', 'Groove; pickup every 4 bars'),
   (22, 'Verse', 'A', 'Groove + pickup'),
   (39, 'Pre-chorus', 'B', 'Groove + pickup'),
@@ -137,7 +137,7 @@ pattern('thriller-chorus-hits', 'Thriller · Chorus Hits', 3, 'Funk Pop', 118,
    bar(['8 s t1 R', '8 s t1 L'] * 3 + [f'16 s@{x} ' + 'RLRL'[i] for i, x in enumerate(v)], kick8(0, 4), label='Fill',
        hairpins=[{'type': '<', 'from': 6, 'to': 9}]),
    bar(['4 cr>', '4 cr> s', '4 cr>', '4 s'], ['4 k', '4 r', '4 k', '4 r'], label='Hits', dynamic='f')])
-song('Thriller', 'Michael Jackson', 'The build fill and the chorus hits', 'SPAd-4dzFu0', 'Lv.02', [
+song('Thriller', 'Michael Jackson', 'The build fill and the chorus hits', 'SPAd-4dzFu0', [
   (0, 'Intro', 'I', 'Hi-hat count-in, then the groove'),
   (38, 'Band hits', 'I', 'Crash hits, then the groove again'),
   (57, 'Verse', 'A', 'Groove (bars 1–2)'),
@@ -184,7 +184,7 @@ pattern('dance-monkey-stops', 'Dance Monkey · Stops & Chorus', 3, 'Pop', 98,
    bar(['4 cr>', '4 r', '4 r', '4 r'], ['4 k', '4 r', '4 r', '4 r'], label='Stop', dynamic='f'),
    bar(hats8(snare=(), crash=True), four, label='Chorus'),
    bar(hats8(snare=())[:4] + ['8 t1 R', '8 t1 L', '8 t2 R', '8 t2 L'], four)])
-song('Dance Monkey', 'Tones And I', 'Verse, stop, and the chorus with its tom fill', 'EAmgEaQ3fCk', 'Lv.03', [
+song('Dance Monkey', 'Tones And I', 'Verse, stop, and the chorus with its tom fill', 'EAmgEaQ3fCk', [
   (0, 'Intro', 'I', 'Rest'),
   (13, 'Verse', 'A', 'Hi-hat and kick, then the stops (bar 2)'),
   (33, 'Verse', 'A', 'Groove with backbeat (bar 1); silent last bar'),
@@ -236,7 +236,7 @@ pattern('eye-of-the-tiger-stabs', 'Eye of the Tiger · Stabs & Fill', 4, 'Rock',
    bar(hats8(opens=(7,)), four, label='Verse', dynamic='mf'),
    bar(['16 s R', '16 s L', '16 s R', '16 s L', '16 s R', '16 t1 L', '8 t1 R', '4 s>:fl R', '4 r'],
        ['4 k', '4 r', '4 k', '4 r'], label='Fill')])
-song('Eye of the Tiger', 'Survivor', 'Intro stabs, verse groove and the chorus-end fill', 'gpYDVEsuXio', 'Lv.04', [
+song('Eye of the Tiger', 'Survivor', 'Intro stabs, verse groove and the chorus-end fill', 'gpYDVEsuXio', [
   (13, 'Intro', 'I', 'Stabs (bars 1–2)'),
   (36, 'Intro groove', 'I', 'Four on the floor'),
   (57, 'Verse', 'A', 'Verse groove (bar 3)'),
@@ -297,7 +297,7 @@ pattern('livin-on-a-prayer-triplets', "Livin' On A Prayer · Triplet Fill & Push
    bar(hats8(over={6: '8 ho s'}), kick8(0, 4, 5)),
    bar([qt('s t1', 's t1', 's t1'), '4 s R', '4 s>:fl R'], ['4 k', '4 r', '4 k', '4 r'], label='Pre-chorus fill'),
    bar(hats8(crash=True, over={7: '8 cr>'}), kick8(0, 3, 4, 7), label='Chorus', dynamic='f')])
-song("Livin' On A Prayer", 'Bon Jovi', 'Pre-chorus triplet fill, flam and chorus push', 'aMqfqDeUo0Q', 'Lv.04', [
+song("Livin' On A Prayer", 'Bon Jovi', 'Pre-chorus triplet fill, flam and chorus push', 'aMqfqDeUo0Q', [
   (0, 'Intro', '', 'Rest, then a snare fill'),
   (15, 'Intro groove', '', 'Groove with a loose hi-hat'),
   (33, 'Verse', '', 'Closed hi-hat groove (bars 1–2)'),

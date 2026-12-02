@@ -1,26 +1,24 @@
 # Song research: how the song chapters are made
 
-This explains how the song chapters were researched from Drummate's YouTube
-videos, so the process can be repeated for more songs.
+This explains how the song chapters were researched from drum-cover videos on
+YouTube, so the process can be repeated for more songs.
 
 ## Ground rules
 
 - **Only short excerpts.** Each song gets a 2–4 bar practice drill of its
-  hardest pattern, written in our own pattern format. We never copy a complete
-  score: Drummate sells its full interactive sheet music (drummate.net), and
-  this repo and site are public. The full song is played along with the linked
+  hardest pattern, written in our own pattern format. We don't copy complete
+  scores, since this repo and site are public (the one exception is the
+  Levitating full score). The full song is played along with the linked
   video.
 - **Link the exact video.** Every song drill carries a `song.video` link to the
-  specific Drummate video it was taken from.
-- **Beginner first.** Use Drummate's own level in the video title
-  (`[Lv.01]`…`[Lv.20]`). Lv.01–Lv.04 suits our beginner and novice
+  specific video it was taken from.
+- **Beginner first.** Use the level in the video title
+  (`[Lv.01]`…`[Lv.20]`) where the channel gives one. Lv.01–Lv.04 suits our beginner and novice
   chapters.
 
 ## Step 1: list the channel's videos
 
-Channel: https://www.youtube.com/@Drummate/videos
-
-In the in-app browser, open that page, then run this in the page console. It
+In the in-app browser, open the channel's `/videos` page, then run this in the page console. It
 scrolls to load everything, then prints `id | title` for every video:
 
 ```js
@@ -36,7 +34,7 @@ Filter the output for `[Lv.01]` to `[Lv.04]`.
 
 ## Step 2: read the score in a video
 
-Drummate videos show a scrolling drum score along the bottom of the frame.
+The videos used show a scrolling drum score along the bottom of the frame.
 The embed player is blocked (error 153), so use the normal watch page:
 
 1. Set the browser viewport to **1200 × 420**.
@@ -71,7 +69,7 @@ window.__at = async t => { v.currentTime = t; await sleep(1500); return t; };
    capture shows about 5–6 bars. Sample the intro, verse, pre-chorus, chorus
    and the bars before each chorus, since that is where the fills are.
 
-### Reading Drummate's score
+### Reading the video's score
 
 | Symbol | Meaning |
 |---|---|
@@ -96,9 +94,7 @@ groove), rewrite them in our pattern format (see
   "title": "Livin' On A Prayer",
   "artist": "Bon Jovi",
   "part": "Pre-chorus triplet fill into the chorus",
-  "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
-  "source": "Drummate",
-  "level": "Lv.04"
+  "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q"
 }
 ```
 
@@ -106,7 +102,7 @@ Then run `node tools/validate-patterns.mjs` and `node tools/build-sw.mjs`.
 
 ## Findings so far
 
-| Song | Drummate video | Level | Tempo | Main groove | Hardest part (drill) |
+| Song | Video | Level | Tempo | Main groove | Hardest part (drill) |
 |---|---|---|---|---|---|
 | Levitating – Dua Lipa | [KvWTOEVOeno](https://www.youtube.com/watch?v=KvWTOEVOeno) | Lv.01 | ~103 | 8th hi-hat, kick 1 & 3, snare 2 & 4, crash every 2 bars; later sections (E) the same with a tom walk-down at the end | One-bar **build-up** at the end of the pre-chorus: 8th notes on snare + floor tom with a crescendo, ending in crash + snare on the "and" of 3 and on 4 |
 | Get Lucky – Daft Punk | [t1NiwohhJsw](https://www.youtube.com/watch?v=t1NiwohhJsw) | Lv.02 | ~116 | 8th hi-hat, kick 1 & 3, snare 2 & 4, crash at each 4-bar phrase | The **pickup fill** at the end of each 4-bar phrase: snare on the "and" of 3, then 8th + two 16ths on beat 4, back to the crash |
@@ -122,7 +118,7 @@ drill covers only the hard part. It records structure only (section, time,
 what to play), never the notes.
 
 1. Keep the capture setup from Step 2, and move the video so the line above
-   the score strip is visible too (`v.style.top = '-465px'`). Drummate prints
+   the score strip is visible too (`v.style.top = '-465px'`). The video prints
    the current section letter (I, A, B, C, D, O …) in a box there.
 2. Step through the video one score line at a time. A line is usually 4–5
    bars, about 9–10 seconds at 100–120 BPM:
@@ -159,8 +155,8 @@ python3 tools/song-path.py && node tools/validate-patterns.mjs && node tools/bui
 ### Song maps
 
 All six song drills have a full map. Times are approximate (a few seconds),
-and the section names (verse, pre-chorus…) are our reading of Drummate's
-letters.
+and the section names (verse, pre-chorus…) are our reading of the video's
+section letters.
 
 ### Current song chapters
 
@@ -172,6 +168,6 @@ letters.
 
 ### Ideas for the next batch
 
-Drummate has many more Lv.01–Lv.06 videos. Good next candidates: songs with a
+Good next candidates: songs with a
 half-time chorus, a shuffle, or a 16th-note hi-hat groove. These would bridge
 into the Ghost Notes & Funk chapter.

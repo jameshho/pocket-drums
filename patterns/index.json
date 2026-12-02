@@ -63,7 +63,7 @@
     {
       "id": "first-songs",
       "title": "First Songs",
-      "intro": "Each song comes with a prep pattern first. Learn the hard part on its own, then play it as it appears in the song, then play along with the Drummate video.",
+      "intro": "Each song comes with a prep pattern first. Learn the hard part on its own, then play it as it appears in the song, then play along with the video.",
       "patterns": [
         "s01-build-up.json",
         "s02-levitating-build-up.json",

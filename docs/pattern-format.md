@@ -32,8 +32,6 @@ shows a "Part of …" banner with a Play along link:
   "artist": "Daft Punk",
   "part": "Groove and the pickup at the end of each phrase",   // which part of the song this is
   "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",       // must be a YouTube watch URL
-  "source": "Drummate",
-  "level": "Lv.02",
   "map": [                                                       // optional song map
     { "t": 22, "section": "Verse", "mark": "A", "play": "Groove + pickup" }
   ]

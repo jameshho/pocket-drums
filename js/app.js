@@ -134,9 +134,9 @@ function renderSongBar(p) {
   if (!p.song) return;
   const s = p.song;
   $('songTitle').innerHTML = `Part of <b>${escapeHTML(s.title)}</b> · ${escapeHTML(s.artist)}`;
-  $('songPart').textContent = [s.part, s.source && s.level ? `${s.source} ${s.level}` : s.source].filter(Boolean).join(' · ');
+  $('songPart').textContent = s.part || '';
   $('songLink').href = s.video;
-  $('songLink').title = `Watch ${s.title} on YouTube${s.source ? ` (${s.source})` : ''}`;
+  $('songLink').title = `Watch ${s.title} on YouTube`;
   renderSongMap(s);
 }
 
@@ -148,7 +148,7 @@ function renderSongMap(s) {
   btn.hidden = !rows.length;
   if (!rows.length) { panel.hidden = true; return; }
   panel.innerHTML = `
-    <p class="sm-head">Play through the whole song with the video. Times jump to that part of the video. Section letters match the boxes in Drummate's score.</p>
+    <p class="sm-head">Play through the whole song with the video. Times jump to that part of the video. Section letters match the boxes in the video's score.</p>
     <ol>${rows.map((r) => `
       <li><a class="sm-t" href="${escapeHTML(s.video)}&amp;t=${Math.max(0, Math.floor(r.t) - 2)}s" target="_blank" rel="noopener">${clock(r.t)}</a>
         <span class="sm-s">${escapeHTML(r.section)}${r.mark ? ` <i>${escapeHTML(r.mark)}</i>` : ''}</span>
