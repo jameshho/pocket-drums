@@ -51,14 +51,15 @@ export function renderChips(el, active, onPick) {
 }
 
 function cardHTML(p) {
+  const full = !!p.song?.sync;
   const song = p.song ? `<div class="song-tag"><svg><use href="#i-note"/></svg><span>${esc(p.song.title)} · ${esc(p.song.artist)}</span></div>` : '';
   return `
-    <a class="card${p.song ? ' is-song' : ''}${p.mine ? ' is-mine' : ''}" href="#/p/${esc(p.id)}">
-      <div class="row"><span class="num">${numText(p)}</span><span class="lvl">${p.mine ? 'Full score' : p.song ? 'Song' : levelOf(p.difficulty).name}</span></div>
+    <a class="card${p.song ? ' is-song' : ''}${full ? ' is-full' : ''}${p.mine ? ' is-mine' : ''}" href="#/p/${esc(p.id)}">
+      <div class="row"><span class="num">${numText(p)}</span><span class="lvl">${p.mine ? 'Full score' : full ? 'Full song' : p.song ? 'Song' : levelOf(p.difficulty).name}</span></div>
       <h2>${esc(p.title)}</h2>
       ${song || `<div class="style">${esc(p.style)}</div>`}
       <p>${esc(p.description)}</p>
-      <div class="foot">${starsHTML(p.difficulty)}<span>${p.model ? `${p.model.measures.length} bars · ` : ''}${p.tempo?.bpm ?? ''} BPM</span></div>
+      <div class="foot">${starsHTML(p.difficulty)}<span>${full ? '<b class="pws"><svg><use href="#i-note"/></svg>Play with song</b>' : ''}${p.model ? `${p.model.measures.length} bars · ` : ''}${p.tempo?.bpm ?? ''} BPM</span></div>
     </a>`;
 }
 
@@ -77,6 +78,33 @@ function mineSection(mine, alwaysShow) {
       </section>`;
 }
 
+/** The Songs tab: one section per song with a full score (the full score first,
+ *  then its lessons), then the songs that only have a drill. */
+function songsHTML(list) {
+  const bySong = new Map();
+  for (const p of list) {
+    const key = p.song.title;
+    if (!bySong.has(key)) bySong.set(key, []);
+    bySong.get(key).push(p);
+  }
+  const groups = [...bySong.values()];
+  const full = groups.filter((g) => g.some((p) => p.song.sync));
+  const rest = groups.filter((g) => !g.some((p) => p.song.sync)).flat();
+  const count = (n) => `${n} lesson${n === 1 ? '' : 's'}`;
+  return full.map((g) => {
+    const fs = g.filter((p) => p.song.sync), parts = g.filter((p) => !p.song.sync);
+    return `
+      <section class="chapter song-group">
+        <header class="ch-head"><span class="ch-num">${esc(g[0].song.artist)}</span><h2>${esc(g[0].song.title)}</h2><p>Full score${parts.length ? ` and ${count(parts.length)}` : ''}</p></header>
+        <div class="cards">${[...fs, ...parts].map(cardHTML).join('')}</div>
+      </section>`;
+  }).join('') + (rest.length ? `
+      <section class="chapter song-group">
+        <header class="ch-head"><span class="ch-num">Song drills</span><h2>More songs</h2><p>The hardest part of each song, to play along with the video.</p></header>
+        <div class="cards">${rest.map(cardHTML).join('')}</div>
+      </section>` : '');
+}
+
 /** filter: 'all' (chapters), 'mine', 'songs', or a level name. */
 export function renderGrid(el, chapters, filter, mine) {
   const all = chapters.flatMap((c) => c.patterns);
@@ -92,6 +120,10 @@ export function renderGrid(el, chapters, filter, mine) {
       </section>`).join('');
     return;
   }
-  const list = filter === 'songs' ? all.filter((p) => p.song) : all.filter((p) => levelOf(p.difficulty).name === filter);
+  if (filter === 'songs') {
+    el.innerHTML = songsHTML(all.filter((p) => p.song));
+    return;
+  }
+  const list = all.filter((p) => levelOf(p.difficulty).name === filter);
   el.innerHTML = `<div class="cards">${list.map(cardHTML).join('')}</div>`;
 }

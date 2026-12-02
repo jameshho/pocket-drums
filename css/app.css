@@ -178,6 +178,11 @@ svg { display: block; }
 .song-tag { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; font-weight: 500; color: var(--gold); }
 .song-tag svg { width: 15px; height: 15px; flex: none; }
 .song-tag span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card.is-full { border-color: var(--gold); }
+.song-group .card.is-full { grid-column: 1 / -1; min-height: 0; }
+.card.is-full .pws { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; font-weight: 600; color: var(--gold); }
+.card.is-full .pws svg { width: 13px; height: 13px; }
+.card.is-full .foot { flex-wrap: wrap; gap: 6px 12px; }
 .card.is-song .lvl { color: var(--on-gold); background: var(--gold); padding: 1px 7px; border-radius: 6px; }
 .side-item .t .note { display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; color: var(--gold); }
 .side-group h3 .ch-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
