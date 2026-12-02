@@ -40,8 +40,8 @@ shows a "Part of …" banner with a Play along link:
 
 `map` lists the song's sections in order. `t` is the time in seconds into the
 video (approximate), `mark` is the section letter shown in the video's score
-(optional), and `play` says what to play, in your own words. In the app each
-time links to that point in the video.
+(optional), and `play` says what to play, in your own words. The app doesn't
+show it; it is kept as a record of the song's structure.
 
 A score of the whole song can add `sync` to its `song` block to get **Play
 with song**, which plays the score locked to the embedded video:

@@ -151,38 +151,11 @@ function renderSongBar(p) {
       sync.disable();
       setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
     } else {
-      if (!$('songMap').hidden) $('songMapBtn').click(); // make room for the video
       sync.enable();
       sync.applyRate(1);
       showTempo(transport.bpm);
     }
     sb.setAttribute('aria-pressed', String(sync.active));
-    requestAnimationFrame(drawScore);
-  };
-  renderSongMap(s);
-}
-
-// Song map: the song's sections in order, each linking to that point in the video.
-const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-function renderSongMap(s) {
-  const btn = $('songMapBtn'), panel = $('songMap');
-  const rows = s.map || [];
-  btn.hidden = !rows.length;
-  if (!rows.length) { panel.hidden = true; return; }
-  panel.innerHTML = `
-    <p class="sm-head">Play through the whole song with the video. Times jump to that part of the video. Section letters match the boxes in the video's score.</p>
-    <ol>${rows.map((r) => `
-      <li><a class="sm-t" href="${escapeHTML(s.video)}&amp;t=${Math.max(0, Math.floor(r.t) - 2)}s" target="_blank" rel="noopener">${clock(r.t)}</a>
-        <span class="sm-s">${escapeHTML(r.section)}${r.mark ? ` <i>${escapeHTML(r.mark)}</i>` : ''}</span>
-        <span class="sm-p">${escapeHTML(r.play)}</span></li>`).join('')}</ol>`;
-  const open = !!store.get('songMap');
-  panel.hidden = !open;
-  btn.setAttribute('aria-expanded', String(open));
-  btn.onclick = () => {
-    const next = panel.hidden;
-    panel.hidden = !next;
-    btn.setAttribute('aria-expanded', String(next));
-    store.set('songMap', next);
     requestAnimationFrame(drawScore);
   };
 }

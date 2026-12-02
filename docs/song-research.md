@@ -110,8 +110,8 @@ Then run `node tools/validate-patterns.mjs` and `node tools/build-sw.mjs`.
 
 ## Step 4: map the whole song
 
-The song map lets the user play the whole song with the video while the
-drill covers only the hard part.
+The song map (`song.map`) records the song's sections and what the drums do
+in each. The app doesn't show it; it guides the full score's section labels.
 
 1. Keep the capture setup from Step 2, and move the video so the line above
    the score strip is visible too (`v.style.top = '-465px'`). The video prints

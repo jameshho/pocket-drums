@@ -15,7 +15,6 @@ const defaults = {
   notationSize: 1,
   sideCollapsed: false,
   showInfo: false,
-  songMap: false,
   songDrums: true,
   songOffsets: {},
 };
