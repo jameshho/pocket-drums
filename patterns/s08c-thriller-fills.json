@@ -1,0 +1,106 @@
+{
+ "format": 1,
+ "id": "thriller-fills",
+ "title": "Thriller · Groove Fills",
+ "difficulty": 3,
+ "style": "Funk Pop",
+ "description": "The groove keeps the kick on 1 and 3 and the snare on 2 and 4. Each fill keeps the groove for beats 1 and 2 and fills beats 3 and 4: two snare sixteenths on 3 and a high tom on the 'and' of 4 (bar 2); the snare on the 'and' of 3, two sixteenths on 4 and the high tom again (bar 3); a high tom on the 'and' of 3, two snares, then the floor tom (bar 4).",
+ "focus": [
+  "Groove for two beats, fill for two",
+  "Snare sixteenths into a tom",
+  "Getting back to the groove"
+ ],
+ "tempo": {
+  "bpm": 118,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 19)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 s",
+    "8 t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Fill 1 (bar 20)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Fill 2 (bar 28)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 t1",
+    "16 s",
+    "16 s",
+    "8 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Fill 3 (bar 44)"
+  }
+ ],
+ "song": {
+  "title": "Thriller",
+  "artist": "Michael Jackson",
+  "video": "https://www.youtube.com/watch?v=SPAd-4dzFu0",
+  "part": "The fills at the end of the interlude, the verse and the first chorus"
+ }
+}
