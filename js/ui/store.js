@@ -18,6 +18,7 @@ const defaults = {
   songMap: false,
   songDrums: true,
   songOffsets: {},
+  songRates: {},
 };
 
 let state = { ...defaults };
