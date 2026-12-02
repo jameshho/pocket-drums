@@ -4,6 +4,6 @@ node_modules/
 .claude/settings.local.json
 .claude/worktrees/
 
-# Private, personal-use scores (never commit or publish)
+# Local score files (not committed)
 levitating/
 private/
