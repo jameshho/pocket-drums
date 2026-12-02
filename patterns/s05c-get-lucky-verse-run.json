@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "get-lucky-verse-run",
+ "title": "Get Lucky · Verse Snare Run",
+ "difficulty": 3,
+ "style": "Disco Funk",
+ "description": "The verse groove on the hi-hat, with a crash on bar 1. Bar 4 ends the verse with a longer run: after the kick on 3, four sixteenth notes on the snare from the 'and' of 3, then the high tom on the 'and' of 4. Land on the crash when the lesson starts again.",
+ "focus": [
+  "Four sixteenths on the snare",
+  "High tom to finish",
+  "Back to the crash on 1"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 9)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 10)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 15)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare run (bar 16)"
+  }
+ ],
+ "song": {
+  "title": "Get Lucky",
+  "artist": "Daft Punk",
+  "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",
+  "part": "Verse groove and the snare run at the end of the verse"
+ }
+}
