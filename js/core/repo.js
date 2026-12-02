@@ -1,14 +1,19 @@
-// Loads the drum map and every pattern listed in patterns/index.json.
+// Loads the drum map, the catalog and every pattern listed in patterns/index.json.
 // Adding a pattern = drop a JSON file in /patterns and list it in a chapter of
 // index.json. The order of chapters (and of patterns inside them) is the order
-// of the learning path: numbering and previous/next follow it.
+// of the learning paths: numbering follows it.
+//
+// The same pattern objects are then organised three ways, never copied:
+//   patterns: lessons without a song, grouped by data/catalog.json categories
+//   songs:    one entry per song (its full score plus its lessons)
+//   chapters: the learning paths, in index.json order
 
 import { compilePattern } from './pattern.js';
 import { readMyScores } from './my-scores.js';
 
 export const LEVELS = [
   { name: 'Beginner', min: 1, max: 2 },
-  { name: 'Novice', min: 3, max: 4 },
+  { name: 'Elementary', min: 3, max: 4 },
   { name: 'Intermediate', min: 5, max: 6 },
   { name: 'Advanced', min: 7, max: 8 },
   { name: 'Expert', min: 9, max: 10 },
@@ -27,9 +32,10 @@ export function flattenIndex(index) {
 }
 
 export async function loadRepository() {
-  const [drumMap, index] = await Promise.all([
+  const [drumMap, index, catalog] = await Promise.all([
     fetch('data/drum-map.json', NC).then((r) => r.json()),
     fetch('patterns/index.json', NC).then((r) => r.json()),
+    fetch('data/catalog.json', NC).then((r) => r.json()),
   ]);
   const patterns = await Promise.all(flattenIndex(index).map(async ({ file, chapter }, i) => {
     const json = await fetch(`patterns/${file}`, NC).then((r) => r.json());
@@ -41,7 +47,43 @@ export async function loadRepository() {
     if (!chapters[p.chapter.index]) chapters[p.chapter.index] = { ...p.chapter, number: p.chapter.index + 1, patterns: [] };
     chapters[p.chapter.index].patterns.push(p);
   }
-  return { drumMap, patterns, chapters: chapters.filter(Boolean), mine: myScoresChapter(drumMap) };
+  const fallback = catalog.categories[0].id;
+  for (const p of patterns) {
+    p.kind = p.song ? 'song' : 'pattern';
+    if (!p.song) p.category = catalog.patterns[p.id] || fallback;
+  }
+  return {
+    drumMap, catalog, patterns,
+    chapters: chapters.filter(Boolean),
+    categories: catalog.categories,
+    songs: songsOf(patterns, catalog),
+    mine: myScoresChapter(drumMap),
+  };
+}
+
+const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^\w\u3400-\u9fff]+/g, '-').replace(/^-|-$/g, '');
+
+/** One entry per song: its full score (if any) first, then its lessons in path order. */
+function songsOf(patterns, catalog) {
+  const by = new Map();
+  for (const p of patterns) {
+    if (!p.song) continue;
+    const key = p.song.title;
+    if (!by.has(key)) by.set(key, []);
+    by.get(key).push(p);
+  }
+  return [...by.entries()].map(([title, list]) => {
+    const full = list.find((p) => p.song.sync) || null;
+    const lessons = list.filter((p) => p !== full);
+    const main = full || lessons[0];
+    const bpm = Math.round(full?.song.sync.bpm || main.tempo?.bpm || 0);
+    const song = {
+      id: slug(title), title, artist: main.song.artist, genre: catalog.songs[title]?.genre || main.style,
+      difficulty: main.difficulty, bpm, full, lessons, main, items: full ? [full, ...lessons] : lessons,
+    };
+    list.forEach((p) => (p.songRef = song));
+    return song;
+  });
 }
 
 function toEntry(json, drumMap, extra) {

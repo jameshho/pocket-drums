@@ -8,6 +8,7 @@ const defaults = {
   countIn: 1,
   loop: true,
   mixer: null,
+  muteAll: false,
   tempos: {},
   lastPattern: null,
   levelFilter: 'all',
@@ -19,6 +20,9 @@ const defaults = {
   songOffsets: {},
   loopHintSeen: false,
   songRates: {},
+  favorites: [],
+  practiced: {},
+  lib: {},
 };
 
 let state = { ...defaults };

@@ -12,6 +12,8 @@ export const CHANNELS = [
   { id: 'click', name: 'Click', utility: true },
 ];
 
+const MASTER_GAIN = 0.9;
+
 export class AudioEngine {
   constructor() {
     this.ctx = null;
@@ -24,6 +26,7 @@ export class AudioEngine {
     this.chokeVoices = {};
     this.clickBuffers = null;
     this.ready = false;
+    this.allMuted = false;
   }
 
   ensureContext() {
@@ -33,7 +36,7 @@ export class AudioEngine {
     const ctx = this.ctx;
 
     this.master = ctx.createGain();
-    this.master.gain.value = 0.9;
+    this.master.gain.value = this.allMuted ? 0 : MASTER_GAIN;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -8; comp.knee.value = 6; comp.ratio.value = 3;
     comp.attack.value = 0.003; comp.release.value = 0.12;
@@ -59,13 +62,19 @@ export class AudioEngine {
     return ctx;
   }
 
-  /** Must be called from a user gesture (iOS). */
+  /** Mute or unmute everything the app plays: drums and the metronome click. */
+  setAllMuted(on) {
+    this.allMuted = on;
+    if (this.master) this.master.gain.setTargetAtTime(on ? 0 : MASTER_GAIN, this.ctx.currentTime, 0.015);
+  }
+
   /** Mute or unmute every drum (the metronome click stays on). */
   setDrumsOn(on) {
     this.drumsOn = on;
     if (this.bus) this.bus.gain.setTargetAtTime(on ? 1 : 0, this.ctx.currentTime, 0.02);
   }
 
+  /** Must be called from a user gesture (iOS). */
   async unlock() {
     const ctx = this.ensureContext();
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}

@@ -1,132 +1,244 @@
-// Library grid and sidebar rendering.
+// Library rendering: navigation, the Home / Patterns / Songs / Paths / My Scores
+// pages, and the shared pieces they are built from (cards, rows, the difficulty
+// indicator). Every page shows the same pattern objects; nothing is copied.
 
 import { LEVELS, levelOf } from '../core/repo.js';
 
-// Difficulty is 1–10, shown as 10 stars.
-export const starText = (d) => String(d);
-
-export function starsHTML(d) {
-  let s = '';
-  for (let i = 1; i <= 10; i++) s += `<svg class="${i <= d ? 'on' : ''}"><use href="#i-star"/></svg>`;
-  return `<span class="stars" role="img" aria-label="${d} of 10 stars">${s}</span>`;
-}
-
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
-/** Number shown for a pattern: its place in the path, or "My" for a private score. */
+/** Number shown for a pattern: its place in the paths, or "My" for a private score. */
 export const numText = (p) => (p.mine ? 'My' : pad(p.number));
 
-export function renderSidebar(listEl, chapters, currentId, mine) {
-  const groups = mine?.patterns.length ? [mine, ...chapters] : chapters;
-  listEl.innerHTML = groups.map((c) => `<div class="side-group${c.mine ? ' is-mine' : ''}"><h3><span class="ch-t">${esc(c.title)}</span><span>${c.mine ? 'This device' : `Ch ${c.number}`}</span></h3>${c.patterns.map((p) => `
-      <a class="side-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}>
-        <span class="n">${numText(p)}</span><span class="t">${p.song ? '<svg class="note"><use href="#i-note"/></svg>' : ''}${esc(p.title)}</span>
-        <span class="lv"><svg><use href="#i-star"/></svg>${starText(p.difficulty)}</span>
-      </a>`).join('')}</div>`).join('');
+// ---------------- Difficulty ----------------
+// One indicator everywhere: five segments for the tier, then the 1–10 level.
+const tierIndex = (d) => LEVELS.indexOf(levelOf(d)) + 1;
+
+export function diffHTML(d, { name = true } = {}) {
+  if (!d) return '';
+  const t = tierIndex(d), lvl = levelOf(d).name;
+  let bars = '';
+  for (let i = 1; i <= 5; i++) bars += `<i${i <= t ? ' class="on"' : ''}></i>`;
+  return `<span class="diff" data-tier="${t}" title="Level ${d} of 10 · ${lvl}" aria-label="Level ${d} of 10, ${lvl}"><span class="diff-bars" aria-hidden="true">${bars}</span><b aria-hidden="true">${d}</b>${name ? `<span class="diff-n" aria-hidden="true">${lvl}</span>` : ''}</span>`;
 }
 
-export function renderChips(el, active, onPick) {
-  const opts = [{ id: 'all', label: 'All' }, { id: 'mine', label: 'My Scores' }, { id: 'songs', label: 'Songs' }, ...LEVELS.map((l) => ({ id: l.name, label: l.name }))];
-  el.innerHTML = opts.map((o) => `<button class="chip" role="tab" data-id="${o.id}" aria-selected="${o.id === active}">${o.label}</button>`).join('');
-  el.onclick = (e) => {
-    const b = e.target.closest('.chip');
-    if (b) onPick(b.dataset.id);
-  };
-  // Fade the edges that have more chips past them, and keep the active chip visible.
-  const fade = () => {
-    el.classList.toggle('fade-l', el.scrollLeft > 2);
-    el.classList.toggle('fade-r', el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
-  };
-  el.onscroll = fade;
-  requestAnimationFrame(() => {
-    const sel = el.querySelector('[aria-selected="true"]');
-    if (sel && el.scrollWidth > el.clientWidth) {
-      const target = sel.offsetLeft - (el.clientWidth - sel.offsetWidth) / 2;
-      el.scrollLeft = Math.max(0, target - el.offsetLeft);
+// ---------------- Navigation ----------------
+export const SECTIONS = [
+  { id: 'home', title: 'Home', icon: 'i-home' },
+  { id: 'patterns', title: 'Patterns', icon: 'i-score' },
+  { id: 'songs', title: 'Songs', icon: 'i-note' },
+  { id: 'paths', title: 'Learning Paths', short: 'Paths', icon: 'i-path' },
+  { id: 'mine', title: 'My Scores', icon: 'i-folder' },
+];
+
+export function renderNav(el, active, counts) {
+  el.innerHTML = SECTIONS.map((s) => `
+    <a class="nav-item" href="#/${s.id === 'home' ? '' : s.id}" ${s.id === active ? 'aria-current="page"' : ''}>
+      <svg><use href="#${s.icon}"/></svg><span>${s.title}</span>${counts[s.id] != null ? `<small>${counts[s.id]}</small>` : ''}
+    </a>`).join('');
+}
+
+/** The list beside the practice screen: the lessons around the open one. */
+export function renderSideList(el, title, items, currentId, practiced) {
+  el.innerHTML = !items.length ? '' : `<h3>${esc(title)}</h3>` + items.map((p) => sideItem(p, currentId, practiced)).join('');
+}
+
+function sideItem(p, currentId, practiced) {
+  return `<a class="side-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}>
+    <span class="n">${numText(p)}</span><span class="t">${esc(p.title)}</span>
+    ${practiced[p.id] ? '<svg class="done" aria-label="Practiced"><use href="#i-check"/></svg>' : ''}<span class="lv">${p.difficulty ?? ''}</span>
+  </a>`;
+}
+
+// ---------------- Cards and rows ----------------
+const favBtn = (id, favs, title) => `<button class="fav" type="button" data-fav="${esc(id)}" aria-pressed="${favs.has(id)}" aria-label="${favs.has(id) ? 'Remove from' : 'Add to'} favorites: ${esc(title)}" title="${favs.has(id) ? 'Remove from favorites' : 'Add to favorites'}"><svg><use href="#i-heart"/></svg></button>`;
+const listenBtn = (p) => (p.model ? `<button class="listen" type="button" data-preview="${esc(p.id)}" data-title="${esc(p.title)}" aria-pressed="false" aria-label="Listen to ${esc(p.title)}" title="Listen to the first 2 bars"><svg><use href="#i-play"/></svg></button>` : '');
+
+export function patternCard(p, ctx) {
+  const tech = (p.json?.focus || [])[0] || p.style;
+  const cat = p.mine ? 'My score' : p.song ? `${p.song.title} · Lesson` : ctx.inCategory ? p.style : ctx.catTitle(p.category);
+  return `<div class="card-wrap">
+    <a class="card" href="#/p/${esc(p.id)}" data-open="${esc(p.id)}" title="${esc(p.description || '')}">
+      <span class="c-kicker">${esc(cat)}</span>
+      <h3>${esc(p.title)}</h3>
+      <span class="c-sub">${esc(tech)}</span>
+      <span class="c-foot">${diffHTML(p.difficulty)}<span class="c-facts">${p.model ? plural(p.model.measures.length, 'bar') : ''}</span></span>
+    </a>${favBtn(p.id, ctx.favs, p.title)}${listenBtn(p)}${p.mine ? `<button class="mine-rm" data-remove="${esc(p.id)}" aria-label="Remove ${esc(p.title)} from this device" title="Remove from this device"><svg><use href="#i-trash"/></svg></button>` : ''}
+  </div>`;
+}
+
+export function songCard(s, ctx) {
+  const lessons = s.lessons.length ? ` · ${plural(s.lessons.length, 'lesson')}` : '';
+  return `<div class="card-wrap">
+    <a class="card is-song" href="#/p/${esc(s.main.id)}" data-open="${esc(s.main.id)}">
+      <span class="c-kicker">${esc(ctx.byGenre ? (s.full ? 'Full score' : 'Song lessons') : s.genre)}</span>
+      <h3>${esc(s.title)}</h3>
+      <span class="c-sub">${esc(s.artist)}</span>
+      <span class="c-foot">${diffHTML(s.difficulty)}<span class="c-facts">${s.bpm} BPM${lessons}</span></span>
+    </a>${favBtn(s.main.id, ctx.favs, s.title)}${listenBtn(s.main)}
+  </div>`;
+}
+
+/** A compact row, for paths and recent lists. */
+export function rowHTML(p, ctx, { num = true } = {}) {
+  const sub = p.song ? `${p.song.title} · ${p.song.artist}` : p.mine ? 'My score' : ctx.catTitle(p.category);
+  return `<a class="row-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" data-open="${esc(p.id)}">
+    ${num ? `<span class="r-n">${numText(p)}</span>` : ''}
+    <span class="r-t"><b>${p.song ? '<svg class="note"><use href="#i-note"/></svg>' : ''}${esc(p.title)}</b><small>${esc(sub)}</small></span>
+    ${ctx.practiced[p.id] ? '<svg class="done" aria-label="Practiced"><use href="#i-check"/></svg>' : '<span></span>'}
+    ${diffHTML(p.difficulty, { name: false })}
+  </a>`;
+}
+
+// ---------------- Search, filter, sort ----------------
+const hay = (p, ctx) => [p.title, p.style, p.description, ...(p.json?.focus || []), p.song?.title, p.song?.artist, p.category && ctx.catTitle(p.category)].join(' ').toLowerCase();
+const matches = (text, q) => !q || q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => text.includes(w));
+const inLevel = (d, level) => !level || level === 'all' || levelOf(d).name === level;
+const byName = (a, b) => a.title.localeCompare(b.title);
+
+const PATTERN_SORTS = [
+  ['path', 'Path order'], ['level-asc', 'Easiest first'], ['level-desc', 'Hardest first'], ['tempo', 'Tempo'], ['name', 'Name'],
+];
+const SONG_GROUPS = [['genre', 'Genre'], ['artist', 'Artist'], ['level', 'Difficulty'], ['tempo', 'Tempo'], ['name', 'A–Z']];
+const PATH_SORTS = [['path', 'Path order'], ['level-asc', 'Easiest first'], ['name', 'Name']];
+const SORTERS = {
+  path: (a, b) => a.number - b.number,
+  'level-asc': (a, b) => a.difficulty - b.difficulty || a.number - b.number,
+  'level-desc': (a, b) => b.difficulty - a.difficulty || a.number - b.number,
+  tempo: (a, b) => (a.tempo?.bpm ?? 0) - (b.tempo?.bpm ?? 0) || byName(a, b),
+  name: byName,
+};
+
+const select = (k, label, opts, val) => `<label class="sel"><span>${label}</span><select data-k="${k}">${opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+const levelSelect = (val) => select('level', 'Level', [['all', 'All levels'], ...LEVELS.map((l) => [l.name, `${l.name} (${l.min}–${l.max})`])], val || 'all');
+const chips = (k, opts, val) => `<div class="chips" role="group" data-k="${k}">${opts.map(([v, t]) => `<button class="chip" data-v="${esc(v)}" aria-pressed="${v === val}">${esc(t)}</button>`).join('')}</div>`;
+
+/** The search / filter / sort bar of a library page. */
+export function toolsHTML(section, st, repo) {
+  const search = (ph) => `<label class="search"><svg><use href="#i-search"/></svg><input type="search" id="libSearch" placeholder="${ph}" value="${esc(st.q || '')}" autocomplete="off" enterkeyhint="search"></label>`;
+  if (section === 'patterns') {
+    return search('Search patterns, techniques, styles')
+      + chips('cat', [['all', 'All'], ...repo.categories.map((c) => [c.id, c.title])], st.cat || 'all')
+      + `<div class="selects">${levelSelect(st.level)}${select('sort', 'Sort', PATTERN_SORTS, st.sort || 'path')}</div>`;
+  }
+  if (section === 'songs') {
+    const genres = [...new Set(repo.songs.map((s) => s.genre))].sort();
+    return search('Search songs, artists, lessons')
+      + chips('genre', [['all', 'All genres'], ...genres.map((g) => [g, g])], st.genre || 'all')
+      + `<div class="selects">${levelSelect(st.level)}${select('group', 'Group by', SONG_GROUPS, st.group || 'genre')}</div>`;
+  }
+  if (section === 'paths') {
+    return search('Search the learning paths')
+      + chips('type', [['all', 'Everything'], ['pattern', 'Patterns'], ['song', 'Songs']], st.type || 'all')
+      + `<div class="selects">${levelSelect(st.level)}${select('sort', 'Sort', PATH_SORTS, st.sort || 'path')}</div>`;
+  }
+  if (section === 'mine') return search('Search my scores');
+  return '';
+}
+
+const empty = (text) => `<p class="empty">${text}</p>`;
+const cards = (html) => `<div class="cards">${html}</div>`;
+const group = (title, intro, body, extra = '') => `<section class="group"><header class="g-head"><h2>${esc(title)}</h2>${intro ? `<p>${esc(intro)}</p>` : ''}${extra}</header>${body}</section>`;
+
+/**
+ * Renders one library page into el. Returns the ids shown, in order, so
+ * previous / next on the practice screen can follow what the user was browsing.
+ */
+export function renderPage(el, section, st, repo, ctx) {
+  const ids = [];
+  const take = (list) => { list.forEach((p) => ids.push(p.id)); return list; };
+  let html = '';
+
+  if (section === 'home') {
+    html = homeHTML(repo, ctx, take);
+  } else if (section === 'patterns') {
+    let list = repo.patterns.filter((p) => !p.song && inLevel(p.difficulty, st.level) && matches(hay(p, ctx), st.q));
+    if (st.cat && st.cat !== 'all') list = list.filter((p) => p.category === st.cat);
+    list.sort(SORTERS[st.sort] || SORTERS.path);
+    if (!list.length) html = empty('No patterns match. Try another search or level.');
+    else if ((st.cat || 'all') === 'all' && (st.sort || 'path') === 'path') {
+      html = repo.categories.map((c) => {
+        const inCat = list.filter((p) => p.category === c.id);
+        const inGroup = { ...ctx, inCategory: true };
+        return inCat.length ? group(c.title, c.intro, cards(take(inCat).map((p) => patternCard(p, inGroup)).join(''))) : '';
+      }).join('');
+    } else {
+      const c = repo.categories.find((x) => x.id === st.cat);
+      html = (c ? `<p class="lead">${esc(c.intro)}</p>` : '') + cards(take(list).map((p) => patternCard(p, ctx)).join(''));
     }
-    fade();
-  });
-  if (!el._fadeObs && 'ResizeObserver' in window) { el._fadeObs = new ResizeObserver(fade); el._fadeObs.observe(el); }
-}
-
-function cardHTML(p) {
-  const full = !!p.song?.sync;
-  // The ▶ preview button sits beside the link (not inside it) so tapping it never opens the pattern.
-  const listen = p.model ? `<button class="card-listen" type="button" data-preview="${esc(p.id)}" data-title="${esc(p.title)}" aria-pressed="false" aria-label="Listen to ${esc(p.title)}" title="Listen to the first 2 bars"><svg><use href="#i-play"/></svg></button>` : '';
-  const song = p.song ? `<div class="song-tag"><svg><use href="#i-note"/></svg><span>${esc(p.song.title)} · ${esc(p.song.artist)}</span></div>` : '';
-  return `
-    <div class="card-wrap${full ? ' is-full' : ''}${listen ? ' has-listen' : ''}">
-    <a class="card${p.song ? ' is-song' : ''}${full ? ' is-full' : ''}${p.mine ? ' is-mine' : ''}" href="#/p/${esc(p.id)}">
-      <div class="row"><span class="num">${numText(p)}</span><span class="lvl">${p.mine ? 'Full score' : full ? 'Full song' : p.song ? 'Song' : levelOf(p.difficulty).name}</span></div>
-      <h2>${esc(p.title)}</h2>
-      ${song || `<div class="style">${esc(p.style)}</div>`}
-      <p>${esc(p.description)}</p>
-      <div class="foot">${starsHTML(p.difficulty)}<span>${full ? '<b class="pws"><svg><use href="#i-note"/></svg>Play with song</b>' : ''}${p.model ? `${p.model.measures.length} bars · ` : ''}${p.tempo?.bpm ?? ''} BPM</span></div>
-    </a>${listen}</div>`;
-}
-
-function mineCardHTML(p) {
-  return `<div class="mine-card">${cardHTML(p)}<button class="mine-rm" data-remove="${esc(p.id)}" aria-label="Remove ${esc(p.title)} from this device" title="Remove from this device"><svg><use href="#i-trash"/></svg></button></div>`;
-}
-
-function mineSection(mine, alwaysShow) {
-  if (!mine || (!mine.patterns.length && !alwaysShow)) return '';
-  const empty = mine.patterns.length ? '' : '<p class="mine-empty">No scores yet. Import a score file (.json) to keep it here.</p>';
-  return `
-      <section class="chapter mine">
-        <header class="ch-head"><span class="ch-num">Private · on this device</span><h2>${esc(mine.title)}</h2><p>${esc(mine.intro)}</p>
-          <button class="mine-import" data-import><svg><use href="#i-plus"/></svg><span>Import score</span></button></header>
-        ${empty}<div class="cards">${mine.patterns.map(mineCardHTML).join('')}</div>
-      </section>`;
-}
-
-/** The Songs tab: one section per song with a full score (the full score first,
- *  then its lessons), then the songs that only have a drill. */
-function songsHTML(list) {
-  const bySong = new Map();
-  for (const p of list) {
-    const key = p.song.title;
-    if (!bySong.has(key)) bySong.set(key, []);
-    bySong.get(key).push(p);
+  } else if (section === 'songs') {
+    let list = repo.songs.filter((s) => inLevel(s.difficulty, st.level)
+      && (!st.genre || st.genre === 'all' || s.genre === st.genre)
+      && s.items.some((p) => matches(hay(p, ctx) + ' ' + s.genre.toLowerCase(), st.q)));
+    const g = st.group || 'genre';
+    const groups = new Map();
+    const keyOf = {
+      genre: (s) => s.genre,
+      artist: (s) => s.artist,
+      level: (s) => levelOf(s.difficulty).name,
+      tempo: (s) => (s.bpm < 90 ? 'Slow · under 90 BPM' : s.bpm < 110 ? 'Medium · 90–109 BPM' : 'Fast · 110 BPM and up'),
+      name: () => '',
+    }[g] || ((s) => s.genre);
+    const within = { level: (a, b) => a.difficulty - b.difficulty || a.title.localeCompare(b.title), tempo: (a, b) => a.bpm - b.bpm }[g] || ((a, b) => a.title.localeCompare(b.title));
+    list.sort(within);
+    for (const s of list) {
+      const k = keyOf(s);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(s);
+    }
+    const order = g === 'level' ? LEVELS.map((l) => l.name) : g === 'tempo' ? [...groups.keys()].sort((a, b) => ['S', 'M', 'F'].indexOf(a[0]) - ['S', 'M', 'F'].indexOf(b[0])) : [...groups.keys()].sort();
+    html = !list.length ? empty('No songs match. Try another search, genre or level.')
+      : order.filter((k) => groups.has(k)).map((k) => {
+        const songs = groups.get(k);
+        songs.forEach((s) => take(s.items));
+        const body = cards(songs.map((s) => songCard(s, { ...ctx, byGenre: g === 'genre' })).join(''));
+        return k ? group(k, '', body) : body;
+      }).join('');
+  } else if (section === 'paths') {
+    const sort = SORTERS[st.sort] || SORTERS.path;
+    html = repo.chapters.map((c) => {
+      const list = c.patterns.filter((p) => inLevel(p.difficulty, st.level) && matches(hay(p, ctx), st.q)
+        && (!st.type || st.type === 'all' || p.kind === st.type)).sort(sort);
+      if (!list.length) return '';
+      const done = c.patterns.filter((p) => ctx.practiced[p.id]).length;
+      const prog = `<div class="prog" title="${done} of ${c.patterns.length} practiced"><span style="width:${(done / c.patterns.length) * 100}%"></span></div><span class="prog-t">${done}/${c.patterns.length}</span>`;
+      return `<section class="group path" id="path-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Path ${c.number}</span><h2>${esc(c.title)}</h2><p>${esc(c.intro)}</p><div class="g-prog">${prog}</div></header><div class="rows">${take(list).map((p) => rowHTML(p, ctx)).join('')}</div></section>`;
+    }).join('') || empty('Nothing in the learning paths matches.');
+  } else if (section === 'mine') {
+    const list = repo.mine.patterns.filter((p) => matches(hay(p, ctx), st.q));
+    html = `<p class="lead">${esc(repo.mine.intro)}</p><button class="btn-soft" data-import><svg><use href="#i-plus"/></svg><span>Import score</span></button>`
+      + (list.length ? cards(take(list).map((p) => patternCard(p, ctx)).join('')) : empty(repo.mine.patterns.length ? 'No scores match.' : 'No scores yet. Import a score file (.json) to keep it here.'));
   }
-  const groups = [...bySong.values()];
-  const full = groups.filter((g) => g.some((p) => p.song.sync));
-  const rest = groups.filter((g) => !g.some((p) => p.song.sync)).flat();
-  const count = (n) => `${n} lesson${n === 1 ? '' : 's'}`;
-  return full.map((g) => {
-    const fs = g.filter((p) => p.song.sync), parts = g.filter((p) => !p.song.sync);
-    return `
-      <section class="chapter song-group">
-        <header class="ch-head"><span class="ch-num">${esc(g[0].song.artist)}</span><h2>${esc(g[0].song.title)}</h2><p>Full score${parts.length ? ` and ${count(parts.length)}` : ''}</p></header>
-        <div class="cards">${[...fs, ...parts].map(cardHTML).join('')}</div>
-      </section>`;
-  }).join('') + (rest.length ? `
-      <section class="chapter song-group">
-        <header class="ch-head"><span class="ch-num">Song drills</span><h2>More songs</h2><p>The hardest part of each song, to play along with the video.</p></header>
-        <div class="cards">${rest.map(cardHTML).join('')}</div>
-      </section>` : '');
+  el.innerHTML = html;
+  return ids;
 }
 
-/** filter: 'all' (chapters), 'mine', 'songs', or a level name. */
-export function renderGrid(el, chapters, filter, mine) {
-  const all = chapters.flatMap((c) => c.patterns);
-  if (filter === 'mine') {
-    el.innerHTML = mineSection(mine, true);
-    return;
+function homeHTML(repo, ctx, take) {
+  const all = [...repo.patterns, ...repo.mine.patterns];
+  const find = (id) => all.find((p) => p.id === id);
+  const recent = Object.entries(ctx.practiced).sort((a, b) => b[1] - a[1]).map(([id]) => find(id)).filter(Boolean);
+  const favs = [...ctx.favs].map(find).filter(Boolean);
+  let html = '';
+
+  const last = recent[0];
+  if (last) {
+    const nextUp = !last.mine && repo.patterns.find((p) => p.number === last.number + 1 && !ctx.practiced[p.id]);
+    html += `<section class="group"><header class="g-head"><h2>Continue</h2></header><div class="cards">${
+      [last, nextUp].filter(Boolean).map((p) => (p.song?.sync && p.songRef ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join('')}</div></section>`;
+  } else {
+    const first = repo.patterns[0];
+    html += `<section class="group welcome"><header class="g-head"><h2>Start practicing</h2><p>Pick a pattern, a song, or follow a learning path from the first groove.</p></header><div class="cards">${patternCard(first, ctx)}</div></section>`;
   }
-  if (filter === 'all' || !filter) {
-    el.innerHTML = mineSection(mine, false) + chapters.map((c) => `
-      <section class="chapter">
-        <header class="ch-head"><span class="ch-num">Chapter ${c.number}</span><h2>${esc(c.title)}</h2>${c.intro ? `<p>${esc(c.intro)}</p>` : ''}</header>
-        <div class="cards">${c.patterns.map(cardHTML).join('')}</div>
-      </section>`).join('');
-    return;
-  }
-  if (filter === 'songs') {
-    el.innerHTML = songsHTML(all.filter((p) => p.song));
-    return;
-  }
-  const list = all.filter((p) => levelOf(p.difficulty).name === filter);
-  el.innerHTML = `<div class="cards">${list.map(cardHTML).join('')}</div>`;
+
+  html += group('Favorites', '', favs.length ? cards(take(favs).map((p) => (p.song?.sync && p.songRef ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join(''))
+    : empty('Tap the heart on any pattern or song to keep it here.'));
+  if (recent.length) html += group('Recently practiced', '', `<div class="rows">${take(recent.slice(0, 8)).map((p) => rowHTML(p, ctx, { num: false })).join('')}</div>`);
+
+  html += `<section class="group"><header class="g-head"><h2>Browse</h2></header><div class="tiles">
+    <a class="tile" href="#/patterns"><svg><use href="#i-score"/></svg><b>Patterns</b><small>${repo.patterns.filter((p) => !p.song).length} grooves, fills, rudiments and techniques</small></a>
+    <a class="tile" href="#/songs"><svg><use href="#i-note"/></svg><b>Songs</b><small>${repo.songs.length} songs with full scores and section lessons</small></a>
+    <a class="tile" href="#/paths"><svg><use href="#i-path"/></svg><b>Learning Paths</b><small>${repo.chapters.length} step-by-step paths from first groove to expert</small></a>
+  </div></section>`;
+  return html;
 }

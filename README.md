@@ -1,30 +1,82 @@
 # Pocket — drum practice
 
-An offline-first drum practice PWA for phones and iPads. It has 115 lessons
-rated from 1 to 10 stars, including a 20-step beginner path that
-follows on from First Light. It also has engraved drum notation with synced
-highlighting, a sampled acoustic kit, tempo from 30 to 240 BPM, bar looping,
-count-in, a metronome, a mixer and a speed trainer. In the library, the ▶ on
-each card plays the first two bars, so you can hear a pattern before opening it.
+An offline-first drum practice PWA for phones, iPads and desktops. It has 115
+lessons rated on one 10-level difficulty scale, engraved drum notation with
+synced highlighting, a sampled acoustic kit, tempo from 30 to 240 BPM, bar
+looping, count-in, a metronome, a mixer and a speed trainer.
+
+## Library
+
+The sidebar (collapsible on desktop, a drawer on phones) has five sections:
+
+- **Home**: Continue (the last lesson practiced and the next one in its path),
+  **Favorites** (tap the heart on any card or in a lesson's header) and
+  **Recently practiced** (a lesson counts once playback starts).
+- **Patterns**: every lesson without a song, in five categories: Fundamentals,
+  Grooves, Fills, Rudiments, and Coordination & Techniques. Cards show the
+  difficulty, the main technique and the number of bars.
+- **Songs**: one card per song (its full score, plus its section lessons in the
+  sidebar once opened), grouped by genre, artist, difficulty or tempo. Cards
+  show the artist, difficulty, genre and original BPM.
+- **Learning Paths**: the 11 step-by-step paths, with progress. They list the
+  same patterns and songs as the other pages; nothing is copied.
+- **My Scores**: scores you import (see below).
+
+Each page has search (press `/`), filters (category, genre, level) and a sort or
+group-by menu. Categories and genres live in `data/catalog.json`. The ▶ on each
+card plays the first two bars, so you can hear a pattern before opening it.
+Previous / next and the sidebar list in a lesson follow the page it was opened
+from.
+
+Difficulty is 1–10 everywhere, in five tiers: Beginner (1–2), Elementary (3–4),
+Intermediate (5–6), Advanced (7–8) and Expert (9–10). The indicator shows the
+tier as five bars, then the level.
+
+## Practice
+
+The header holds the title, artist or category, difficulty, a favorite button,
+the view selector, the settings menu (about this lesson, counting, sticking,
+symbol legend and notation size) and previous / next. Under it, a slim strip
+shows a pattern's techniques and the **Speed trainer**, a song lesson's song
+and a link to its full score, or a full song's sections and **Play with song**.
+
+The toolbar at the bottom keeps play / pause, restart, loop and metronome, and
+the tempo in large numbers (type a value, use − / +, or the slider on wide
+screens). Under the tempo is the pattern's written tempo, or the song's original
+BPM; tap it to go back to it. **⋯** opens count-in, the speed trainer and the
+mixer (with Mute all). A thin bar along the top of the toolbar shows progress
+through the whole piece and the loop range; tap or drag it to move. In the score
+a gold line marks the note playing, the bar playing is shaded, and bars outside
+the loop range fade.
 
 While playing, tap anywhere in the score to jump to the nearest beat. While
 stopped, tap a first and last bar, or drag across bars, to choose what to loop;
-the × on the Loop button goes back to all bars. Full-song scores whose bars
-carry section labels show a row of section buttons above the score: tap one to
-jump there, long-press it (or tap the current one again) to loop that section.
+the × on the Loop button goes back to all bars. On a full song, **Full song**
+plays everything and each section button (Intro, Verse, Chorus…) loops that
+section from its first bar; tap it again to go back to the full song.
 
-The **Trainer** starts a loop slower than written (70% by default) and adds a
-few BPM every couple of passes until it reaches the target tempo
+The **Speed trainer** starts a loop slower than written (70% by default) and
+adds a few BPM every couple of passes until it reaches the target tempo
 (`js/ui/trainer.js`). It is off while Play with song sets the tempo.
 
-Three ways to read a pattern (header switcher, or press `V`):
+**Focus mode** (the corners button, or `F`; `Esc` leaves) hides the sidebar,
+header, lesson details and secondary settings, keeps only play, restart, loop,
+metronome and tempo, keeps the line playing at the top of the screen, and keeps
+the screen awake where the browser supports it (the Screen Wake Lock API). The
+screen is also kept awake while playing.
+
+Three ways to read a pattern (header selector, or press `V`):
 
 - **Score**: notation only.
-- **Score + Kit**: notation above a top-down kit whose pads light up per hit
-  (head, rim, bell, open/half-open hi-hat, pedals) with a ring before the next hit.
+- **Score + Kit**: notation beside or above a top-down kit whose pads light up
+  per hit (head, rim, bell, open/half-open hi-hat, pedals) with a ring before
+  the next hit.
 - **Lanes + Kit**: notes fall toward a gold hit line, one lane per drum, with the
   kick as a full-width bar. Accents are gold, ghosts are small and faded, and
   open/half hi-hat, cross-stick and bell are marked inside the note.
+
+Keys: Space play / pause, R restart, L loop, M metronome, + / − tempo, ← / →
+previous / next, V view, F focus mode.
 
 Plain HTML, CSS and JavaScript (ES modules), with no build step. The only runtime
 dependency is VexFlow, bundled locally.
@@ -42,16 +94,18 @@ edits show up immediately. Add `?sw` to the URL to test offline mode locally.
 
 ```
 data/drum-map.json      instrument codes → kit sound + staff position/notehead, velocity rules
+data/catalog.json       pattern categories and song genres for the library
 patterns/*.json         pattern data (single source of truth), listed in patterns/index.json
 samples/kit.json        sample map: instruments → velocity layers → round-robin files
 js/core/pattern.js      compiler: pattern JSON → shared timing model (measures, notes, events, beats)
-js/core/repo.js         loads drum map + patterns
+js/core/repo.js         loads drum map, catalog + patterns; builds categories, songs and paths
 js/audio/engine.js      Web Audio engine: layered/round-robin samples, hi-hat choke, mixer, room
 js/audio/transport.js   look-ahead scheduler: tempo, looping, count-in, metronome, position
 js/notation/renderer.js VexFlow engraving + counting/sticking/dynamics + highlight/loop display
 js/visual/kit-view.js   top-down kit with per-zone hit glows
 js/visual/lanes-view.js falling-note lanes (canvas)
-js/ui/*.js, js/app.js   interface: library, sidebar, practice screen, mixer, settings
+js/ui/views.js          library pages, cards, rows and the difficulty indicator
+js/ui/*.js, js/app.js   interface: routing, practice screen, toolbar, focus mode, mixer, settings
 js/ui/song-sync.js      Play with song: YouTube recording drives the transport
 sw.js                   precaches everything for offline use
 ```
@@ -91,18 +145,18 @@ writes each groove on a beat grid. In order:
 
 Open Road, Downtown and Lantern Waltz sit at matching points in the order.
 
-## Chapters and songs
+## Learning paths and songs
 
-The library is a single path split into 11 chapters, set in
-`patterns/index.json`. Each step in the path is a lesson; lessons are numbered
-in path order, not by difficulty.
+The learning paths are one route split into 11 paths (chapters), set in
+`patterns/index.json`. Each step is a lesson; lessons are numbered in path
+order, not by difficulty.
 
 The song chapters (`patterns/s01-…` to `s20-…`, generated by
 `tools/song-path.py`) teach real songs:
 
 1. A **prep pattern** teaches the hard part on its own.
 2. A **song drill** (marked ♪) shows that part as it appears in the song.
-3. The drill's **Play along** button opens the matching play-along video on
+3. The drill's **Video** button opens the matching play-along video on
    YouTube.
 
 Levitating goes further. After its build-up drill come four 4-bar lessons on
@@ -128,6 +182,7 @@ numbers in a lesson's labels are the full score's.
 | Dance Monkey | 78 bars | verse grooves, into the chorus, chorus fills, last chorus |
 | Eye of the Tiger | 99 bars | intro stabs, intro fills, verse fills, last-chorus fill |
 | 海闊天空 | 68 bars | verse to pre-chorus, build, chorus and open hi-hats, last-chorus fills |
+| 红色高跟鞋 | 71 bars | verse grooves, pre-chorus 'a'-of-2 snare, last-chorus 16th hi-hat and stop, flam/drag and double-tom fills |
 | Boulevard of Broken Dreams | 84 bars | verse groove, chorus, bridge stabs, chorus endings |
 | Viva la Vida | 117 bars | verse cross-stick, build, chorus toms, bridge fills |
 | Livin' On A Prayer | 110 bars | intro and verse, chorus, hits and pushes, build with 3/4 triplets |
@@ -150,10 +205,10 @@ record, and **Sync** nudges the drums earlier or later in 0.02 s steps (saved
 per lesson). A score can set `song.sync.hideVideo` to play only the sound of
 the recording (every full score does). The video needs an internet connection.
 
-| Chapter | Songs |
+| Path | Songs |
 |---|---|
 | First Songs | Levitating, Get Lucky, Thriller, Yellow |
-| Rock & Pop Songs | Dance Monkey, Eye of the Tiger, 海闊天空, Boulevard of Broken Dreams, Viva la Vida |
+| Rock & Pop Songs | Dance Monkey, Eye of the Tiger, 海闊天空, 红色高跟鞋, Boulevard of Broken Dreams, Viva la Vida |
 | Pushes & Triplets | Livin' On A Prayer, Dani California |
 
 [docs/song-research.md](docs/song-research.md) describes how the songs were
@@ -170,7 +225,8 @@ scores are stored only in that browser's localStorage, on that device
 
 1. Write `patterns/my-pattern.json` (see [docs/pattern-format.md](docs/pattern-format.md)).
 2. Add the filename to a chapter in `patterns/index.json`, in the place it belongs in the path.
-3. Run `node tools/validate-patterns.mjs`, then `node tools/build-sw.mjs`.
+3. Give it a category in `data/catalog.json` (or, for a new song, a genre).
+4. Run `node tools/validate-patterns.mjs`, then `node tools/build-sw.mjs`.
 
 ## Replacing or upgrading samples
 

@@ -1,25 +1,46 @@
-// Mixer panel: per-channel volume, mute and solo.
+// Mixer panel: per-channel volume, mute and solo, plus a master "Mute all".
 
 import { CHANNELS } from '../audio/engine.js';
 import { store } from './store.js';
 
 export class MixerPanel {
-  constructor(engine, { panel, rows, resetBtn }) {
+  constructor(engine, { panel, rows, resetBtn, muteAllBtn, openBtn }) {
     this.engine = engine;
     this.panel = panel;
     this.rows = rows;
+    this.muteAllBtn = muteAllBtn;
+    this.openBtn = openBtn;
+    engine.setAllMuted(!!store.get('muteAll'));
+    muteAllBtn.onclick = () => this.setAllMuted(!engine.allMuted);
     this.defaults = JSON.parse(JSON.stringify(engine.mix));
     const saved = store.get('mixer');
     if (saved) for (const c of CHANNELS) if (saved[c.id]) Object.assign(engine.mix[c.id], saved[c.id]);
     resetBtn.onclick = () => {
       for (const c of CHANNELS) engine.setChannel(c.id, { ...this.defaults[c.id] });
+      this.setAllMuted(false);
       this.save();
       this.render();
     };
     this.render();
   }
 
+  setAllMuted(on) {
+    this.engine.setAllMuted(on);
+    store.set('muteAll', on);
+    this._showMuteAll();
+  }
+
+  _showMuteAll() {
+    const on = this.engine.allMuted;
+    this.muteAllBtn.setAttribute('aria-pressed', String(on));
+    this.muteAllBtn.textContent = on ? 'Unmute all' : 'Mute all';
+    this.panel.classList.toggle('all-muted', on);
+    this.openBtn?.classList.toggle('muted', on);
+    this.openBtn?.setAttribute('aria-label', on ? 'Mixer (everything muted)' : 'Mixer');
+  }
+
   render() {
+    this._showMuteAll();
     const mix = this.engine.mix;
     const anySolo = CHANNELS.some((c) => !c.utility && mix[c.id].solo);
     this.rows.innerHTML = CHANNELS.map((c) => {

@@ -1,0 +1,131 @@
+{
+ "format": 1,
+ "id": "hong-se-gao-gen-xie-last-chorus",
+ "title": "红色高跟鞋 · Last Chorus",
+ "difficulty": 3,
+ "style": "Mandopop",
+ "description": "The last chorus moves the hi-hat to sixteenth notes. On the 'a' of 2 the hand leaves the hi-hat to play the snare. Bar 2 adds snares on the 'and' of 3 and of 4, bar 3 on the 'e' of 3. Bar 4 is the stop: crash and kick on 1, kick + hi-hat on the 'and' and the 'a', snares on 2 and its 'and', an open hi-hat + snare on 3, then silence on 4.",
+ "focus": [
+  "Sixteenth-note hi-hat",
+  "Snare on the 'a' of 2 without the hi-hat",
+  "Stopping on beat 4"
+ ],
+ "tempo": {
+  "bpm": 88,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + sixteenths (bar 56)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh s",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare on the 'and' of 3 (bar 57)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare on the 'e' of 3 (bar 62)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 ho s",
+    "16 hh",
+    "8 hh",
+    "4 r"
+   ],
+   "feet": [
+    "8 k",
+    "16 k",
+    "16 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Stop (bar 63)"
+  }
+ ],
+ "song": {
+  "title": "红色高跟鞋",
+  "artist": "蔡健雅",
+  "video": "https://www.youtube.com/watch?v=Jthqi1P7UUo",
+  "part": "Last-chorus groove and its stop"
+ }
+}

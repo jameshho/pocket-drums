@@ -318,9 +318,15 @@ export class NotationRenderer {
     // Selected bars get a soft band behind the notes.
     this.shade = el('g', { class: 'loopshade' });
     svg.insertBefore(this.shade, svg.firstChild);
-    // Playhead: a soft vertical band behind the notes at the current onset.
+    // Playhead: a soft vertical band behind the notes at the current onset,
+    // a firm line through its centre, and a faint wash over the bar playing.
     this.playhead = el('rect', { class: 'playhead', rx: 6, x: 0, y: 0, width: 0, height: 0 });
     svg.insertBefore(this.playhead, svg.firstChild);
+    this.barNow = el('rect', { class: 'barnow', rx: 4, x: 0, y: 0, width: 0, height: 0 });
+    svg.insertBefore(this.barNow, svg.firstChild);
+    this.playline = el('rect', { class: 'playline', rx: 1, x: 0, y: 0, width: 0, height: 0 });
+    svg.appendChild(this.playline);
+    this.barIdx = -1;
     this.stops.sort((a, b) => a.tick - b.tick);
     this.stops.forEach((st, i) => {
       const prev = this.stops[i - 1], next = this.stops[i + 1];
@@ -689,12 +695,32 @@ export class NotationRenderer {
     if (idx === this.stopIdx) return;
     this.stopIdx = idx;
     const st = this.stops[idx];
-    if (!st) { ph.classList.remove('show'); return; }
+    if (!st) {
+      ph.classList.remove('show');
+      this.playline?.classList.remove('show');
+      this.barNow?.classList.remove('show');
+      this.barIdx = -1;
+      return;
+    }
     ph.setAttribute('x', st.x - st.w / 2);
     ph.setAttribute('width', st.w);
     ph.setAttribute('y', st.top);
     ph.setAttribute('height', st.bottom - st.top);
     ph.classList.add('show');
+    const pl = this.playline;
+    pl.setAttribute('x', st.x - 1.25);
+    pl.setAttribute('width', 2.5);
+    pl.setAttribute('y', st.top);
+    pl.setAttribute('height', st.bottom - st.top);
+    pl.classList.add('show');
+    if (st.measure !== this.barIdx) {
+      this.barIdx = st.measure;
+      const b = this.measureBoxes[st.measure];
+      if (b) {
+        Object.entries({ x: b.x + 1, y: b.top, width: Math.max(0, b.width - 2), height: b.bottom - b.top + 4 }).forEach(([k, v]) => this.barNow.setAttribute(k, v));
+        this.barNow.classList.add('show');
+      }
+    }
   }
 
   setLoop(loop) {

@@ -98,7 +98,7 @@
     {
       "id": "rock-pop-songs",
       "title": "Rock & Pop Songs",
-      "intro": "Cross-stick, stops, four on the floor, stabs and flams, then five songs with lessons and a full score: Dance Monkey, Eye of the Tiger, 海闊天空, Boulevard of Broken Dreams and Viva la Vida.",
+      "intro": "Cross-stick, stops, four on the floor, stabs and flams, then six songs with lessons and a full score: Dance Monkey, Eye of the Tiger, 海闊天空, 红色高跟鞋, Boulevard of Broken Dreams and Viva la Vida.",
       "patterns": [
         "s09-train-beat.json",
         "s10-count-the-silence.json",
@@ -123,6 +123,11 @@
         "s22c-hai-kuo-tian-kong-chorus.json",
         "s22d-hai-kuo-tian-kong-fills.json",
         "s22e-hai-kuo-tian-kong-full.json",
+        "s26a-hong-se-gao-gen-xie-verse.json",
+        "s26b-hong-se-gao-gen-xie-pre-chorus.json",
+        "s26c-hong-se-gao-gen-xie-last-chorus.json",
+        "s26d-hong-se-gao-gen-xie-fills.json",
+        "s26e-hong-se-gao-gen-xie-full.json",
         "s24a-boulevard-of-broken-dreams-verse.json",
         "s24b-boulevard-of-broken-dreams-chorus.json",
         "s24c-boulevard-of-broken-dreams-bridge.json",
