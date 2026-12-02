@@ -1,0 +1,113 @@
+{
+ "format": 1,
+ "id": "uptown-funk-outro",
+ "title": "Uptown Funk · Outro Fills",
+ "difficulty": 4,
+ "style": "Funk",
+ "description": "The outro moves the groove to the ride. Every fourth bar ends in a fill. Bar 2: sixteenth notes on the snare on 3, then the 'e', 'and' and 'a' of 4. Bar 3: crash on 1, snare eighths, flams on 3 and 4 with the kick on the 'and' of 3 and the 'e' of 4. Bar 4 is the last bar: snare sixteenths, then the 'e' and 'a' of 2, 3 and its 'e', and crash + snare + kick on 4.",
+ "focus": [
+  "Ride groove",
+  "Sixteenth-note snare run",
+  "Ending on the crash"
+ ],
+ "tempo": {
+  "bpm": 115,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Ride groove (bar 115)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 r",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "2 r"
+   ],
+   "label": "Snare run (bar 116)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s:fl",
+    "8 r",
+    "16 s:fl",
+    "16 r",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Flams (bar 120)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 r",
+    "16 s",
+    "16 r",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 r",
+    "4 cr s"
+   ],
+   "feet": [
+    "2. r",
+    "4 k"
+   ],
+   "label": "Ending (bar 128)"
+  }
+ ],
+ "song": {
+  "title": "Uptown Funk",
+  "artist": "Mark Ronson ft. Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=SSQg-jrD3yA",
+  "part": "The outro on the ride and its fills"
+ }
+}

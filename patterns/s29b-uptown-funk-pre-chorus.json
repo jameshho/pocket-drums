@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "id": "uptown-funk-pre-chorus",
+ "title": "Uptown Funk · Pre-Chorus Build",
+ "difficulty": 3,
+ "style": "Funk",
+ "description": "The pre-chorus starts with the kick alone on every beat. Then both hands play eighth notes, snare and floor tom together, getting louder; then sixteenth notes on the snare, still getting louder, with the kick on the beat. Bar 4 stops: snare + kick on 1, then a flam on 4 and a kick on its 'e' to lead into the chorus.",
+ "focus": [
+  "Snare and floor tom together",
+  "Crescendo",
+  "Flam"
+ ],
+ "tempo": {
+  "bpm": 115,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Kick alone (bar 28)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 7,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare + floor tom (bar 29)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 15,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare sixteenths (bar 31)"
+  },
+  {
+   "hands": [
+    "4 s",
+    "4 r",
+    "4 r",
+    "16 s:fl",
+    "16 r",
+    "8 r"
+   ],
+   "feet": [
+    "4 k",
+    "2 r",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Flam pickup (bar 32)"
+  }
+ ],
+ "song": {
+  "title": "Uptown Funk",
+  "artist": "Mark Ronson ft. Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=SSQg-jrD3yA",
+  "part": "Pre-chorus build into the chorus"
+ }
+}
