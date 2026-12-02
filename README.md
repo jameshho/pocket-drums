@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 193
+scaling up to iPads and desktops. It works as an interactive reference book: 203
 patterns organised into 16 chapters, each split into sections, with engraved
 drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
 240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
@@ -176,13 +176,13 @@ independence, ghost notes, then odd meters. Every part ends in songs.
 | | 6 Sticking & Rudiments | singles, doubles, paradiddle, flams and drags, each as a fill |
 | | 7 Dynamics & Accents | p and f, crescendo, moving accents, the train beat |
 | | 8 Stops, Hits & Song Form | cross-stick, counting rests, hits, stabs, pushes, an eight-bar song |
-| | 9 Repertoire I | Levitating, Yellow, Get Lucky, Thriller |
+| | 9 Repertoire I | Levitating, Yellow, Get Lucky, Thriller, Circles |
 | 3 · Styles & Coordination | 10 A Tour of Styles | hip-hop, house, reggae, waltz (3/4), tom groove, punk |
 | | 11 Triplets & Shuffle | triplets, shuffle, triplet fills, 12/8, quarter-note triplets |
 | | 12 Four-Limb Independence | hi-hat foot, moving the kick or snare over an ostinato, swing, bossa nova |
 | | 13 Repertoire II | Dance Monkey, 海闊天空, 红色高跟鞋, Boulevard of Broken Dreams, Eye of the Tiger, Viva la Vida, Perfect, Don't Stop Believin', Uptown Funk, Zombie, Basket Case |
 | 4 · Intermediate & Beyond | 14 Ghost Notes & Funk | ghost-note control, paradiddle funk, linear playing |
-| | 15 Repertoire III | Livin' On A Prayer, Dani California, Mr. Brightside, Smells Like Teen Spirit, Californication, Fly Me to the Moon, Everlong |
+| | 15 Repertoire III | Livin' On A Prayer, Dani California, Mr. Brightside, Smells Like Teen Spirit, Californication, Fly Me to the Moon, Everlong, Hysteria |
 | | 16 Odd Meters & Advanced Studies | tom melodies, 7/8, 5/4, 3 against 4, half-time shuffle |
 
 `patterns/c01-…` to `c23-…` are the core-skill lessons written for the course
@@ -238,6 +238,8 @@ numbers in a lesson's labels are the full score's.
 | Fly Me to the Moon | 72 bars | hi-hat swing, ride and triplet build, instrumental kicks and hits, snare doubles and crash triplets |
 | Californication | 122 bars | verse groove, pre-chorus push & snare fill, chorus pushes & stop, tom fills & ending |
 | Everlong | 151 bars | verse groove, chorus crashes every three eighths, stabs & pushes, snare build & outro |
+| Circles | 89 bars | verse openings, groove & snare fill, chorus fills, bridge & pickup |
+| Hysteria | 83 bars | intro & riff groove, verse groove & flam fill, syncopated chorus, builds & ending |
 
 ### Play with song
 

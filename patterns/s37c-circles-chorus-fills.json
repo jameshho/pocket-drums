@@ -1,0 +1,103 @@
+{
+ "format": 1,
+ "id": "circles-chorus-fills",
+ "title": "Circles · Chorus Fills",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The chorus has two fills, both on the 'and' of 3, 4 and the 'and' of 4. Bar 2: snare, snare, then the high tom. Bar 4: snare and floor tom together, both hands, three times. Keep the kick on 3 under the first note of each fill, and come back in on the crash.",
+ "focus": [
+  "Moving from snare to high tom",
+  "Snare and floor tom together",
+  "Landing on the crash"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 31)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "8 s",
+    "8 t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare, snare, high tom (bar 32)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 39)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare + floor tom (bar 40)"
+  }
+ ],
+ "song": {
+  "title": "Circles",
+  "artist": "Post Malone",
+  "video": "https://www.youtube.com/watch?v=P69ooyukIKs",
+  "part": "The fills in the middle and at the end of the chorus"
+ }
+}

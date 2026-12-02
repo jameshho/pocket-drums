@@ -1,0 +1,131 @@
+{
+ "format": 1,
+ "id": "hysteria-chorus",
+ "title": "Hysteria · Chorus",
+ "difficulty": 6,
+ "style": "Rock",
+ "description": "The chorus follows the bass riff: kick on 1, the 'a' of 1, the 'a' of 2, the 'a' of 3 and the 'e' of 4. The hands play crash on 1, ride, snare on 2 and 4, an open hi-hat on the 'a' of 2 and an extra snare on the 'e' of 3. Bar 2 ends with high + floor tom on 4 and crash + snare on the 'and'. Bar 4 is the fill: crash, snare and kick in turn, then two flams on 4.",
+ "focus": [
+  "Kick on the 'a' of 1, 2 and 3",
+  "Snare on the 'e' of 3",
+  "Crash, snare and kick in turn"
+ ],
+ "tempo": {
+  "bpm": 93,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 ho",
+    "16 r",
+    "16 s",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "16 r",
+    "8. k"
+   ],
+   "label": "Chorus groove (bar 21)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 ho",
+    "16 r",
+    "16 s",
+    "8 rd",
+    "8 t1 t3",
+    "8 cr s"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "16 r",
+    "8. k"
+   ],
+   "label": "Tom + crash ending (bar 24)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 ho",
+    "16 r",
+    "16 s",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8 r",
+    "16 k",
+    "16 k"
+   ],
+   "label": "Two kicks at the end (bar 27)"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "16 cr",
+    "16 s",
+    "8 cr",
+    "8 cr s",
+    "16 cr",
+    "16 s",
+    "8 cr",
+    "8 s:fl",
+    "8 s:fl"
+   ],
+   "feet": [
+    "16 r",
+    "16 k",
+    "8 k",
+    "16 k",
+    "8 k",
+    "16 k",
+    "8 k",
+    "16 k",
+    "16 k",
+    "16 r",
+    "8. k"
+   ],
+   "label": "Linear crash fill (bar 28)"
+  }
+ ],
+ "song": {
+  "title": "Hysteria",
+  "artist": "Muse",
+  "video": "https://www.youtube.com/watch?v=3dm_5qWWDV8",
+  "part": "Chorus groove and the fill out of the chorus"
+ }
+}

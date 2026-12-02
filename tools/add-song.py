@@ -178,7 +178,7 @@ def main():
                                                          r'^\| ' + re.escape(unit_name) + r' \(`' + re.escape(info['unit']) + r'`\) \|.*$', title)
 
     count = sum(len(c['patterns']) for c in json.loads(files['patterns/index.json'])['chapters'])
-    files['README.md'] = re.sub(r'(It has )\d+(\s)', rf'\g<1>{count}\2', files['README.md'], count=1)
+    files['README.md'] = re.sub(r'((?:It has|reference book:) )\d+(\s)', rf'\g<1>{count}\2', files['README.md'], count=1)
 
     changed = [k for k, v in files.items() if v != read(k)]
     print('changes:', ', '.join(changed) or 'none', f'({count} lessons)')
