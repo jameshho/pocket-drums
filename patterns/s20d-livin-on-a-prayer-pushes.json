@@ -1,0 +1,94 @@
+{
+ "format": 1,
+ "id": "livin-on-a-prayer-pushes",
+ "title": "Livin' On A Prayer · Hits & Pushes",
+ "difficulty": 5,
+ "style": "Arena Rock",
+ "description": "Bar 1 is the hits: crash + kick on 1, snare on 2, crash + kick on the 'and' of 2 held through 3, and crash + kick on 4. Bar 2 rests, then floor tom and high tom as sixteenths on the 'and' of 3, and the snare on 4. Bars 3 and 4 come from the guitar solo: the crash + kick push on the 'and' of 2, with nothing on 3. Bar 4 adds a kick on the 'and' of 3 and an open hi-hat with the snare on 4.",
+ "focus": [
+  "Crash push on the 'and' of 2",
+  "Holding over beat 3",
+  "Sixteenth-note tom pickup"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 s",
+    "4. cr",
+    "4 cr"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "4. k",
+    "4 k"
+   ],
+   "label": "Hits (bar 80)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 r",
+    "8 r",
+    "16 t3",
+    "16 t1",
+    "4 s"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Tom pickup (bar 81)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "4 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "4 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash push (bar 84)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "4 cr",
+    "8 r",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "4 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Push + open hi-hat (bar 88)"
+  }
+ ],
+ "song": {
+  "title": "Livin' On A Prayer",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
+  "part": "The hits after the second chorus and the guitar solo pushes"
+ }
+}
