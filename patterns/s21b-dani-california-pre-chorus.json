@@ -1,0 +1,120 @@
+{
+ "format": 1,
+ "id": "dani-california-pre-chorus",
+ "title": "Dani California · Pre-Chorus Run",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The four-bar pre-chorus before the last chorus. Keep the hi-hat loose and open on every eighth note, with the kick on the 'and' of 3. Bar 3 adds the snare on the 'a' of 2 and of 4. Bar 4 ends with six sixteenth notes on the snare from the 'and' of 3, getting louder into the chorus.",
+ "focus": [
+  "Open hi-hat eighths",
+  "Kick on the 'and' of 3",
+  "Six-note snare run"
+ ],
+ "tempo": {
+  "bpm": 96,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + open hi-hat (bar 72)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat (bar 73)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "16 ho",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare on the 'a' (bar 74)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 5,
+     "to": 10,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare run (bar 75)"
+  }
+ ],
+ "song": {
+  "title": "Dani California",
+  "artist": "Red Hot Chili Peppers",
+  "video": "https://www.youtube.com/watch?v=lQZswHBsaN8",
+  "part": "The long pre-chorus before the last chorus"
+ }
+}

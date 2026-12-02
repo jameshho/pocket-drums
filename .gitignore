@@ -3,7 +3,3 @@
 node_modules/
 .claude/settings.local.json
 .claude/worktrees/
-
-# Local score files (not committed)
-levitating/
-private/

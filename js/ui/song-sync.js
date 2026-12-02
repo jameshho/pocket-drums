@@ -6,6 +6,7 @@
 // and pick it up again. A lesson opts in with `song.sync.start`: the time in
 // the video, in seconds, where bar 1 begins, and optionally `song.sync.bpm`,
 // the recording's exact tempo when it differs slightly from the written one.
+// `song.sync.hideVideo` plays the recording without showing the picture.
 
 import { store } from './store.js';
 
@@ -92,13 +93,14 @@ export class SongSync extends EventTarget {
     this.done = false;
     this.t.stopAtEnd = true;
     this.els.panel.hidden = false;
+    this.els.panel.classList.toggle('audio-only', !!this.p.song.sync.hideVideo);
     this._applyDrums();
     this._showOffset();
-    this._note('Loading the video…');
+    this._note(this.p.song.sync.hideVideo ? 'Loading the recording…' : 'Loading the video…');
     this._emit();
     let YT;
     try { YT = await loadAPI(); } catch {
-      this._note('The song video needs an internet connection.');
+      this._note('The song recording needs an internet connection.');
       return;
     }
     if (!this.active) return;

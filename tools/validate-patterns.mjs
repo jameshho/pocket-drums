@@ -23,6 +23,7 @@ for (const { file, chapter } of flattenIndex(index)) {
     if (json.song && !/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(json.song.video || '')) throw new Error('song.video must be a YouTube watch URL');
     if (json.song?.sync && !(Number.isFinite(json.song.sync.start) && json.song.sync.start >= 0)) throw new Error('song.sync.start must be the video time (seconds) where bar 1 begins');
     if (json.song?.sync?.bpm != null && !(json.song.sync.bpm > 0)) throw new Error('song.sync.bpm must be a tempo');
+    if (json.song?.sync?.hideVideo != null && typeof json.song.sync.hideVideo !== 'boolean') throw new Error('song.sync.hideVideo must be true or false');
     (json.song?.map || []).forEach((row, i, all) => {
       if (!Number.isFinite(row.t) || row.t < 0 || !row.section || !row.play) throw new Error(`song.map[${i}] needs t (seconds), section and play`);
       if (i && row.t <= all[i - 1].t) throw new Error(`song.map[${i}] must come after the previous section`);

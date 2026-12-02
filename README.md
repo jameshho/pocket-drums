@@ -1,6 +1,6 @@
 # Pocket — drum practice
 
-An offline-first drum practice PWA for phones and iPads. It has 65 lessons
+An offline-first drum practice PWA for phones and iPads. It has 75 lessons
 rated from 1 to 10 stars, including a 20-step beginner path that
 follows on from First Light. It also has engraved drum notation with synced
 highlighting, a sampled acoustic kit, tempo from 30 to 240 BPM, bar looping,
@@ -103,6 +103,17 @@ and tom walk-down, the bridge build, half time and the drums-out chorus),
 taken from the full score by `tools/levitating-lessons.py`. Then the whole song
 is a lesson of its own, **Levitating · Full Score**.
 
+Dani California works the same way: four lessons on its hardest parts (the
+verse groove with open hi-hats, the pre-chorus snare run, the chorus with its
+linear figure, the sextuplet fill and outro fills), taken from the full score
+by `tools/dani-california-lessons.py`, then **Dani California · Full Score**.
+海闊天空 (Beyond) follows the same pattern, from `tools/hai-kuo-tian-kong-lessons.py`.
+Its full score starts where the drums come in (the video's bar 33).
+
+Each full score is written by its own script, which the lessons script then
+reads: `tools/levitating.py`, `tools/dani-california.py` and
+`tools/hai-kuo-tian-kong.py`.
+
 ### Play with song
 
 A full-song lesson with `song.sync` (see
@@ -114,13 +125,14 @@ seeking. Tap bars to loop a section: the recording replays from one bar before
 it each time. The tempo control switches between the video's speeds (0.5×,
 0.75×, 1×, 1.25×). **App drums** mutes the app's kit so you hear only the
 record, and **Sync** nudges the drums earlier or later in 0.02 s steps (saved
-per lesson). The video needs an internet connection.
+per lesson). A score can set `song.sync.hideVideo` to play only the sound of
+the recording (Dani California and 海闊天空 do). The video needs an internet connection.
 
 | Chapter | Songs |
 |---|---|
 | First Songs | Levitating, Get Lucky, Thriller |
-| Rock & Pop Songs | Dance Monkey, Eye of the Tiger |
-| Pushes & Triplets | Livin' On A Prayer |
+| Rock & Pop Songs | Dance Monkey, Eye of the Tiger, 海闊天空 |
+| Pushes & Triplets | Livin' On A Prayer, Dani California |
 
 [docs/song-research.md](docs/song-research.md) describes how the songs were
 researched and how to add more.
@@ -130,8 +142,7 @@ researched and how to add more.
 **My Scores** in the library holds full scores you import for your own
 practice: tap **Import score** and pick a pattern `.json` file. Imported
 scores are stored only in that browser's localStorage, on that device
-(`js/core/my-scores.js`), and are never part of the published app. Keep
-source files for them in `private/`, which git ignores.
+(`js/core/my-scores.js`), and are never part of the published app.
 
 ## Adding patterns
 

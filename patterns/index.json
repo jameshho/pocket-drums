@@ -83,7 +83,7 @@
     {
       "id": "rock-pop-songs",
       "title": "Rock & Pop Songs",
-      "intro": "Cross-stick, stops, four on the floor, stabs and flams, with two more songs to play along with.",
+      "intro": "Cross-stick, stops, four on the floor, stabs and flams, with two songs to play along with, then 海闊天空: four lessons and its full score.",
       "patterns": [
         "s09-train-beat.json",
         "s10-count-the-silence.json",
@@ -92,7 +92,12 @@
         "s13-house-party.json",
         "s14-stabs-and-flams.json",
         "s15-eye-of-the-tiger-stabs.json",
-        "s16-jungle-toms.json"
+        "s16-jungle-toms.json",
+        "s22a-hai-kuo-tian-kong-verse.json",
+        "s22b-hai-kuo-tian-kong-build.json",
+        "s22c-hai-kuo-tian-kong-chorus.json",
+        "s22d-hai-kuo-tian-kong-fills.json",
+        "s22e-hai-kuo-tian-kong-full.json"
       ]
     },
     {
@@ -107,12 +112,17 @@
     {
       "id": "pushes-triplets",
       "title": "Pushes & Triplets",
-      "intro": "Speed, quarter-note triplets and crash pushes, then a big arena-rock song.",
+      "intro": "Speed, quarter-note triplets and crash pushes, then two songs: a big arena-rock song and Dani California, with four lessons before its full score.",
       "patterns": [
         "s17-punk-skank.json",
         "s18-triplet-steps.json",
         "s19-push-and-pull.json",
-        "s20-livin-on-a-prayer-triplets.json"
+        "s20-livin-on-a-prayer-triplets.json",
+        "s21a-dani-california-verse.json",
+        "s21b-dani-california-pre-chorus.json",
+        "s21c-dani-california-chorus.json",
+        "s21d-dani-california-fills.json",
+        "s21e-dani-california-full.json"
       ]
     },
     {

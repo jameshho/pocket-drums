@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "hai-kuo-tian-kong-build",
+ "title": "海闊天空 · Pre-Chorus Build",
+ "difficulty": 3,
+ "style": "Cantopop Rock",
+ "description": "The last four bars of the pre-chorus. Bar 2 adds a kick on the 'a' of 3. Bars 3 and 4 put the crash on 1 and on the 'and' of 2: bar 3 ends with snare + floor tom on the 'and' of 3 and on 4, and bar 4 ends with two sixteenth kicks, the snare on 4 and an open hi-hat into the chorus.",
+ "focus": [
+  "Kick on 3 and the 'a' of 3",
+  "Crash on the off-beat",
+  "Snare + floor-tom stabs"
+ ],
+ "tempo": {
+  "bpm": 77,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus (bar 15)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8. k",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Kick pair (bar 16)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 cr",
+    "8 hh",
+    "8 s t3",
+    "4 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Snare + floor-tom stabs (bar 17)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 cr",
+    "8 hh",
+    "8 r",
+    "8 s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Into the chorus (bar 18)"
+  }
+ ],
+ "song": {
+  "title": "海闊天空",
+  "artist": "Beyond",
+  "video": "https://www.youtube.com/watch?v=O6_NyhVGsQA",
+  "part": "The build at the end of the pre-chorus"
+ }
+}

@@ -105,6 +105,8 @@ Then run `node tools/validate-patterns.mjs` and `node tools/build-sw.mjs`.
 | Dance Monkey – Tones And I | [EAmgEaQ3fCk](https://www.youtube.com/watch?v=EAmgEaQ3fCk) | Lv.03 | ~98 | Verse: 8th hi-hat with cross-stick on 2 & 4. Chorus: four-on-the-floor kick, 8th hi-hat, no snare. Bridge: quarter-note kick and snare | **Stops** (choked crash on 1, then a silent bar) and the chorus-end **tom fill** (high tom → mid tom on beats 3–4) |
 | Eye of the Tiger – Survivor | [gpYDVEsuXio](https://www.youtube.com/watch?v=gpYDVEsuXio) (tutorial: [m7jDlmqbTIQ](https://www.youtube.com/watch?v=m7jDlmqbTIQ)) | Lv.04 | ~109 | Four-on-the-floor kick, snare 2 & 4, open hi-hat on the 'and' of 4 at phrase ends | **Intro stabs**: choked crash + kick on 1, 3, the 'and' of 3 and the 'and' of 4. **Chorus-end fill**: 16ths on snare, snare-tom, then a flam on 3 and silence on 4 |
 | Livin' On A Prayer – Bon Jovi | [aMqfqDeUo0Q](https://www.youtube.com/watch?v=aMqfqDeUo0Q) | Lv.04 | ~123 | 8th hi-hat (loose in the pre-chorus), kick 1 & 3, snare 2 & 4; chorus adds extra kicks and crash on 1 | **Quarter-note triplet** fill on snare and toms, a flam into the chorus, and the chorus crash **push** tied over the bar line |
+| Dani California – Red Hot Chili Peppers | [lQZswHBsaN8](https://www.youtube.com/watch?v=lQZswHBsaN8) | — | 96 | 8th hi-hat; kick 1, 'and' of 1, 'a' of 2, 3, 'and' of 3; snare 2, 4 and the 'a' of 4; open hi-hats at phrase ends. Chorus: crash eighths with a linear crash-snare-crash/kick figure on 3 | Full score (113 bars) and four lessons: verse groove, pre-chorus **snare run**, chorus, **sextuplet** snare-tom fill and outro fills. The video shows a full-page score, one bar per line: circled x = open hi-hat, diamond on the hi-hat line read as half-open hi-hat |
+| 海闊天空 – Beyond | [O6_NyhVGsQA](https://www.youtube.com/watch?v=O6_NyhVGsQA) | ★★ | ~77 | Verse: half time, 8th hi-hat, kick 1, cross-stick 3. Pre-chorus: kick 1, 'and' of 2, 3, backbeat on 4. Chorus: 16th hi-hat, snare 2 & 4 | Full score (68 bars, from where the drums enter at the video's bar 33) and four lessons: verse to pre-chorus, pre-chorus **build**, chorus and open hi-hats, and the last-chorus **fills** (linear, tom + kick, 16th-note triplets). The video shows one line of score that turns pages; the score cursor moves per note, so the sync was measured from where it lands on two downbeats |
 
 ## Step 4: map the whole song
 
@@ -157,8 +159,8 @@ section letters.
 | Chapter | Path (prep → song) |
 |---|---|
 | 6 First Songs | Build-Up → **Levitating** → four Levitating lessons → **Levitating · Full Score** · Boom Bap · Pickup → **Get Lucky** · Power Ballad · Stop Hits → **Thriller** |
-| 7 Rock & Pop Songs | Train Beat · Count the Silence → **Dance Monkey** · One Drop · House Party · Stabs & Flams → **Eye of the Tiger** · Jungle Toms |
-| 9 Pushes & Triplets | Punk Skank · Triplet Steps · Push & Pull → **Livin' On A Prayer** |
+| 7 Rock & Pop Songs | Train Beat · Count the Silence → **Dance Monkey** · One Drop · House Party · Stabs & Flams → **Eye of the Tiger** · Jungle Toms → four 海闊天空 lessons → **海闊天空 · Full Score** |
+| 9 Pushes & Triplets | Punk Skank · Triplet Steps · Push & Pull → **Livin' On A Prayer** → four Dani California lessons → **Dani California · Full Score** |
 
 ### Ideas for the next batch
 
