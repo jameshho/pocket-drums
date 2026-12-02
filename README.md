@@ -1,6 +1,6 @@
 # Pocket — drum practice
 
-An offline-first drum practice PWA for phones, iPads and desktops. It has 138
+An offline-first drum practice PWA for phones, iPads and desktops. It has 193
 lessons organised into a 16-unit course and rated on one 10-level difficulty scale, engraved drum notation with
 synced highlighting, a sampled acoustic kit, tempo from 30 to 240 BPM, bar
 looping, count-in, a metronome, a mixer and a speed trainer.
@@ -177,9 +177,9 @@ independence, ghost notes, then odd meters. Every part ends in songs.
 | 3 · Styles & Coordination | 10 A Tour of Styles | hip-hop, house, reggae, waltz (3/4), tom groove, punk |
 | | 11 Triplets & Shuffle | triplets, shuffle, triplet fills, 12/8, quarter-note triplets |
 | | 12 Four-Limb Independence | hi-hat foot, moving the kick or snare over an ostinato, swing, bossa nova |
-| | 13 Repertoire II | Dance Monkey, 海闊天空, 红色高跟鞋, Boulevard of Broken Dreams, Eye of the Tiger, Viva la Vida |
+| | 13 Repertoire II | Dance Monkey, 海闊天空, 红色高跟鞋, Boulevard of Broken Dreams, Eye of the Tiger, Viva la Vida, Perfect, Don't Stop Believin', Uptown Funk, Zombie, Basket Case |
 | 4 · Intermediate & Beyond | 14 Ghost Notes & Funk | ghost-note control, paradiddle funk, linear playing |
-| | 15 Repertoire III | Livin' On A Prayer, Dani California |
+| | 15 Repertoire III | Livin' On A Prayer, Dani California, Mr. Brightside, Smells Like Teen Spirit, Californication, Fly Me to the Moon, Everlong |
 | | 16 Odd Meters & Advanced Studies | tom melodies, 7/8, 5/4, 3 against 4, half-time shuffle |
 
 `patterns/c01-…` to `c23-…` are the core-skill lessons written for the course
@@ -225,6 +225,16 @@ numbers in a lesson's labels are the full score's.
 | Viva la Vida | 117 bars | verse cross-stick, build, chorus toms, bridge fills |
 | Livin' On A Prayer | 110 bars | intro and verse, chorus, hits and pushes, build with 3/4 triplets |
 | Dani California | 113 bars | verse groove, pre-chorus run, chorus, sextuplet fill and outro |
+| Zombie | 104 bars | intro & crash pushes, cross-stick verse, instrumental riff, last chorus |
+| Mr. Brightside | 128 bars | verse groove, pre-chorus toms into the chorus, stop & snare-tom fill, bridge build |
+| Uptown Funk | 128 bars | verse groove and endings, pre-chorus build, chorus sixteenths and flams, outro fills |
+| Smells Like Teen Spirit | 139 bars | intro flam fill and groove, verse and pre-chorus, fill into the chorus, triplet break |
+| Don't Stop Believin' | 88 bars | pre-chorus groove and toms, stop hits, ride-bell groove and build, chorus |
+| Basket Case | 108 bars | verse groove and crash push, band-entrance snare fill, open hi-hat and flams, snare and tom fills |
+| Perfect | 55 bars | 12/8 groove and stop, chorus fills and interlude, snare and flam fills, ride last chorus |
+| Fly Me to the Moon | 72 bars | hi-hat swing, ride and triplet build, instrumental kicks and hits, snare doubles and crash triplets |
+| Californication | 122 bars | verse groove, pre-chorus push & snare fill, chorus pushes & stop, tom fills & ending |
+| Everlong | 151 bars | verse groove, chorus crashes every three eighths, stabs & pushes, snare build & outro |
 
 ### Play with song
 

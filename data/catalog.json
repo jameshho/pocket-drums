@@ -101,6 +101,16 @@
     "Viva la Vida": { "genre": "Pop" },
     "Livin' On A Prayer": { "genre": "Rock" },
     "Dani California": { "genre": "Rock" },
-    "红色高跟鞋": { "genre": "Mandopop" }
+    "红色高跟鞋": { "genre": "Mandopop" },
+    "Zombie": { "genre": "Rock" },
+    "Mr. Brightside": { "genre": "Rock" },
+    "Uptown Funk": { "genre": "Funk & Disco" },
+    "Smells Like Teen Spirit": { "genre": "Rock" },
+    "Don't Stop Believin'": { "genre": "Rock" },
+    "Basket Case": { "genre": "Rock" },
+    "Perfect": { "genre": "Pop" },
+    "Fly Me to the Moon": { "genre": "Jazz" },
+    "Californication": { "genre": "Rock" },
+    "Everlong": { "genre": "Rock" }
   }
 }

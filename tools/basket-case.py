@@ -185,6 +185,15 @@ assert len(measures) == 123 - FIRST + 1, len(measures)
 BPM = 175.71
 BAR = 240 / BPM
 START = 22.03  # video time of our bar 1 (the video's bar 16)
+# The recording speeds up (~168 to ~180 BPM), so the sync also lists `points`:
+# downbeats timed from the score cursor's page turns, as (video bar, seconds).
+# Our bar = video bar - 15.
+DOWNBEATS = [(17, 22.589), (21, 28.396), (27, 36.703), (31, 42.443), (35, 48.115), (39, 53.720),
+             (43, 59.193), (47, 64.699), (51, 70.070), (55, 75.609), (59, 81.048), (63, 86.386),
+             (65, 89.255), (69, 94.628), (73, 100.134), (77, 105.605), (81, 111.044), (85, 116.517),
+             (89, 122.089), (93, 127.460), (97, 132.933), (101, 138.238), (105, 143.578), (107, 146.246),
+             (111, 151.685), (115, 157.023), (119, 162.363)]
+POINTS = [[v - 15, t_] for v, t_ in DOWNBEATS]
 t = lambda bar: round(START + (bar - 1) * BAR)
 v = lambda video_bar: video_bar - FIRST + 1  # our bar number of a video bar
 
@@ -220,7 +229,7 @@ score = {
             {'t': t(v(107)), 'section': 'Outro', 'play': f'Flams on 2, 3 and 4; tom run (bar {v(114)})'},
             {'t': t(v(119)), 'section': 'Ending', 'play': 'Crash hits, open hi-hats, final push'},
         ],
-        'sync': {'start': START, 'bpm': BPM, 'hideVideo': True},
+        'sync': {'start': START, 'bpm': BPM, 'points': POINTS, 'hideVideo': True},
     },
     'measures': measures,
 }
