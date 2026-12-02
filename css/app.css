@@ -488,6 +488,29 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .mix-row.silent .name, .mix-row.silent input { opacity: .35; }
 .mix-sep { height: 1px; background: var(--line); margin: 4px 8px; }
 
+/* Speed trainer */
+.trainer { width: 340px; }
+.trainer-tag {
+  flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 3px 8px; border-radius: 8px;
+  background: var(--gold-soft); color: var(--gold); line-height: 1.1; white-space: nowrap;
+}
+.trainer-tag[hidden] { display: none; }
+.trainer-tag span { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.trainer-tag b { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tog.blocked { opacity: .45; }
+.tr-rows { padding: 2px 4px 0; }
+.tr-row { display: grid; grid-template-columns: 64px 40px minmax(72px, auto) 40px 1fr; align-items: center; gap: 2px; padding: 0 8px; }
+.tr-row .icon-btn { width: 40px; height: 40px; }
+.tr-row .icon-btn svg { width: 18px; height: 18px; }
+.tr-row .icon-btn:disabled { opacity: .35; }
+.tr-l { font-size: 13px; font-weight: 500; }
+.tr-v { text-align: center; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.tr-v b { font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tr-x { justify-self: end; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tr-note { margin: 6px 12px 2px; font-size: 12px; color: var(--muted); min-height: 1.5em; }
+.trainer.blocked .tr-rows { opacity: .45; }
+.trainer.blocked .tr-note { color: var(--gold); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 959px) {
   .app { grid-template-columns: 1fr; }
@@ -574,6 +597,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .tog { min-width: 40px; padding: 0 6px; gap: 4px; }
   .tempo-val { min-width: 64px; }
   .tog .unit { display: none; }
+  .tempo-core { gap: 8px; }
 }
 
 /* ---------- My Scores ---------- */

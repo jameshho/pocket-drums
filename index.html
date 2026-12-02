@@ -28,6 +28,7 @@
       <symbol id="i-loop" viewBox="0 0 24 24"><path d="M5 11V9.5A2.5 2.5 0 0 1 7.5 7H18m-3-3 3 3-3 3M19 13v1.5a2.5 2.5 0 0 1-2.5 2.5H6m3 3-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-metro" viewBox="0 0 24 24"><path d="M9.2 4h5.6l3.7 16h-13zM12 15l5-9M7.6 15.5h8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
       <symbol id="i-countin" viewBox="0 0 24 24"><path d="M4 18V9M9 18v-5M14 18V9M19 18v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-trainer" viewBox="0 0 24 24"><path d="M4 19.5h4.5v-4h4.5v-4h4.5V7H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 4.5H20V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-mixer" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="3.5" y="13" width="5" height="3" rx="1" fill="currentColor"/><rect x="9.5" y="7" width="5" height="3" rx="1" fill="currentColor"/><rect x="15.5" y="11" width="5" height="3" rx="1" fill="currentColor"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
@@ -170,12 +171,14 @@
             <div class="tempo-core">
               <input type="range" id="tempo" min="30" max="240" step="1" value="90" aria-label="Tempo">
               <button class="tempo-val" id="tempoVal" title="Tap to reset to the suggested tempo"><b id="bpm">90</b><span id="bpmUnit">BPM</span></button>
+              <button class="trainer-tag" id="trainerTag" hidden><span>Trainer</span><b></b></button>
             </div>
             <button class="icon-btn" id="tempoUp" aria-label="Faster"><svg><use href="#i-plus"/></svg></button>
           </div>
           <div class="t-tools">
             <button class="tog" id="metroBtn" aria-pressed="false" aria-label="Metronome"><svg><use href="#i-metro"/></svg></button>
             <button class="tog" id="countBtn" aria-pressed="false" aria-label="Count-in"><svg><use href="#i-countin"/></svg><span id="countLabel">Off</span></button>
+            <button class="tog" id="trainerBtn" aria-pressed="false" aria-expanded="false" aria-controls="trainer" aria-label="Speed trainer" title="Speed trainer"><svg><use href="#i-trainer"/></svg></button>
             <button class="tog" id="mixBtn" aria-pressed="false" aria-label="Mixer"><svg><use href="#i-mixer"/></svg></button>
           </div>
         </footer>
@@ -189,6 +192,45 @@
         <button class="icon-btn" id="mixClose" aria-label="Close mixer"><svg><use href="#i-close"/></svg></button>
       </div>
       <div class="mixer-rows" id="mixRows"></div>
+    </div>
+
+    <div class="mixer trainer" id="trainer" role="dialog" aria-label="Speed trainer" hidden>
+      <div class="mixer-head">
+        <h2>Speed trainer</h2>
+        <button class="text-btn" id="trainerPower" aria-pressed="false">Off</button>
+        <button class="icon-btn" id="trainerClose" aria-label="Close speed trainer"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="tr-rows">
+        <div class="tr-row">
+          <span class="tr-l">Start at</span>
+          <button class="icon-btn" data-tr="startPct:-1" aria-label="Start at: less"><svg><use href="#i-minus"/></svg></button>
+          <output class="tr-v"><b id="tr_startPct"></b></output>
+          <button class="icon-btn" data-tr="startPct:1" aria-label="Start at: more"><svg><use href="#i-plus"/></svg></button>
+          <span class="tr-x" id="tr_startBpm"></span>
+        </div>
+        <div class="tr-row">
+          <span class="tr-l">Add</span>
+          <button class="icon-btn" data-tr="step:-1" aria-label="Add: less"><svg><use href="#i-minus"/></svg></button>
+          <output class="tr-v"><b id="tr_step"></b> <span>BPM</span></output>
+          <button class="icon-btn" data-tr="step:1" aria-label="Add: more"><svg><use href="#i-plus"/></svg></button>
+          <span class="tr-x"></span>
+        </div>
+        <div class="tr-row">
+          <span class="tr-l">Every</span>
+          <button class="icon-btn" data-tr="every:-1" aria-label="Every: less"><svg><use href="#i-minus"/></svg></button>
+          <output class="tr-v"><b id="tr_every"></b> <span id="tr_everyUnit">loops</span></output>
+          <button class="icon-btn" data-tr="every:1" aria-label="Every: more"><svg><use href="#i-plus"/></svg></button>
+          <span class="tr-x"></span>
+        </div>
+        <div class="tr-row">
+          <span class="tr-l">Up to</span>
+          <button class="icon-btn" data-tr="targetPct:-1" aria-label="Up to: less"><svg><use href="#i-minus"/></svg></button>
+          <output class="tr-v"><b id="tr_targetPct"></b></output>
+          <button class="icon-btn" data-tr="targetPct:1" aria-label="Up to: more"><svg><use href="#i-plus"/></svg></button>
+          <span class="tr-x" id="tr_targetBpm"></span>
+        </div>
+      </div>
+      <p class="tr-note" id="trainerNote"></p>
     </div>
   </div>
 
