@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "boulevard-of-broken-dreams-bridge",
+ "title": "Boulevard of Broken Dreams · Bridge Stabs",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The bridge hits with the band. Bars 1 and 3 are stabs: mid tom, floor tom and kick together on 1 and its 'and', and on 3 and its 'and', with rests in between. Bar 2 is the ride groove with a snare on the 'a' of 2 and a flam on 4. Bar 3 ends with a crash and snare on the 'and' of 4, and bar 4 rides the crash in eighth notes.",
+ "focus": [
+  "Stabs on mid tom, floor tom and kick",
+  "Flam on 4",
+  "Counting the rests"
+ ],
+ "tempo": {
+  "bpm": 84,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 t2 t3",
+    "8 t2 t3",
+    "4 r",
+    "8 t2 t3",
+    "8 t2 t3",
+    "4 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Tom stabs (bar 55)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 s",
+    "8 rd",
+    "8 rd",
+    "8 s:fl",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Flam on 4 (bar 56)"
+  },
+  {
+   "hands": [
+    "8 t2 t3",
+    "8 t2 t3",
+    "4 r",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 r",
+    "8 cr s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Stabs + crash (bar 57)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash eighths (bar 58)"
+  }
+ ],
+ "song": {
+  "title": "Boulevard of Broken Dreams",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=78Rnh_yKE3I",
+  "part": "The stabs and flams in the bridge"
+ }
+}
