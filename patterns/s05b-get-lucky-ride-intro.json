@@ -1,0 +1,104 @@
+{
+ "format": 1,
+ "id": "get-lucky-ride-intro",
+ "title": "Get Lucky · Ride Intro",
+ "difficulty": 2,
+ "style": "Disco Funk",
+ "description": "The intro plays the groove on the ride: kick on 1 and 3, snare on 2 and 4. Bar 4 ends the phrase with a pickup: after the kick on 3, two sixteenth notes on the snare, the snare on 4 and the high tom on the 'and' of 4. Keep the ride steady right up to the fill.",
+ "focus": [
+  "Eighth notes on the ride",
+  "Two sixteenths on the 'and' of 3",
+  "High tom on the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + ride groove (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Ride groove (bar 2)"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Ride groove (bar 7)"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "16 s",
+    "16 s",
+    "8 s",
+    "8 t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare-tom pickup (bar 8)"
+  }
+ ],
+ "song": {
+  "title": "Get Lucky",
+  "artist": "Daft Punk",
+  "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",
+  "part": "Intro on the ride and its pickup"
+ }
+}

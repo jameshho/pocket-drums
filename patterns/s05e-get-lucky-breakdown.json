@@ -1,0 +1,85 @@
+{
+ "format": 1,
+ "id": "get-lucky-breakdown",
+ "title": "Get Lucky · Breakdown",
+ "difficulty": 3,
+ "style": "Disco Funk",
+ "description": "In the breakdown the drums almost stop: only the hi-hat on 2 and 4, and nothing on the kick. Count every beat. Bar 3 brings the band back with a fill: snare on 3 and its 'and', two sixteenths on 4 and the high tom on the 'and'. Bar 4 lands on the crash and moves to the ride groove.",
+ "focus": [
+  "Counting the rests",
+  "Fill from silence",
+  "Moving to the ride"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on 2 and 4 (bar 66)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on 2 and 4 (bar 67)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "8 s",
+    "8 s",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Fill back in (bar 68)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + ride (bar 69)"
+  }
+ ],
+ "song": {
+  "title": "Get Lucky",
+  "artist": "Daft Punk",
+  "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",
+  "part": "The breakdown and the fill back into the groove"
+ }
+}

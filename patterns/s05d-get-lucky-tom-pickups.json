@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "get-lucky-tom-pickups",
+ "title": "Get Lucky · Tom Pickups",
+ "difficulty": 3,
+ "style": "Disco Funk",
+ "description": "Two of the song's pickups. Bar 1 is the chorus pickup: two sixteenths on the snare, the snare on 4 and the high tom on the 'and'. Bar 2 lands on the crash. Bar 4 goes the other way round the kit: the high tom on the 'and' of 3, two sixteenths on the snare on 4, then the floor tom on the 'and'.",
+ "focus": [
+  "High tom on the 'and' of 3",
+  "Snare to floor tom",
+  "Two different pickups"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 s",
+    "8 t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare-tom pickup (bar 32)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 33)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 39)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 t1",
+    "16 s",
+    "16 s",
+    "8 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Tom pickup (bar 40)"
+  }
+ ],
+ "song": {
+  "title": "Get Lucky",
+  "artist": "Daft Punk",
+  "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",
+  "part": "The pickups in the chorus and into the second verse"
+ }
+}
