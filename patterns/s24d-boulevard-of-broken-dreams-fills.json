@@ -1,0 +1,129 @@
+{
+ "format": 1,
+ "id": "boulevard-of-broken-dreams-fills",
+ "title": "Boulevard of Broken Dreams · Chorus Endings",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The first two choruses end in different ways. Bars 1 and 3 lead in with a kick on the 'and' of 4. Bar 2 plays crash, snare and kick together in eighth notes, getting louder, then a drag on the snare and a sixteenth on the high tom into the mid tom on 4. Bar 4 builds the same way but stops on 3: grab the crash to choke it and stay silent for the rest of the bar.",
+ "focus": [
+  "Crash + snare eighths getting louder",
+  "Drag into snare, high tom, mid tom",
+  "Choking the crash"
+ ],
+ "tempo": {
+  "bpm": 84,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 19)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "8 cr s",
+    "8 cr s",
+    "8 cr s",
+    "4 cr s",
+    "16 s:dr",
+    "16 t1",
+    "8 t2"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 4,
+     "voice": "hands"
+    }
+   ],
+   "label": "Drag fill (bar 20)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 45)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr s",
+    "8 cr s",
+    "8 cr s",
+    "8 cr s",
+    "8 r",
+    "4 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 4,
+     "voice": "hands"
+    }
+   ],
+   "label": "Choked stop (bar 46)"
+  }
+ ],
+ "song": {
+  "title": "Boulevard of Broken Dreams",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=78Rnh_yKE3I",
+  "part": "How the first two choruses end"
+ }
+}

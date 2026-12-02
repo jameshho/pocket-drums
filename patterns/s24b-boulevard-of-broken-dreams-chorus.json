@@ -1,0 +1,114 @@
+{
+ "format": 1,
+ "id": "boulevard-of-broken-dreams-chorus",
+ "title": "Boulevard of Broken Dreams · Chorus",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The chorus moves to the ride. The kick doubles up: 1, the 'and' of 1, 3 and the 'and' of 3, with the snare on 2 and 4. Bar 3 adds a sixteenth on the snare on the 'a' of 2 and a kick on the 'and' of 4. Bar 4 keeps the kick on the 'and' of 4, which pushes into the next bar.",
+ "focus": [
+  "Kick on 1 and the 'and' of 1",
+  "Snare on the 'a' of 2",
+  "Kick on the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 84,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + chorus (bar 13)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 14)"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 s",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare on the 'a' of 2 (bar 16)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 19)"
+  }
+ ],
+ "song": {
+  "title": "Boulevard of Broken Dreams",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=78Rnh_yKE3I",
+  "part": "Chorus groove on the ride"
+ }
+}
