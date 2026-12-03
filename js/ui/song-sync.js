@@ -18,6 +18,11 @@
 // is heard from that bar on, and the drums loop the range seamlessly while the
 // recording is sent back to the range's start for each pass.
 //
+// A lesson that is a passage of its song (`song.sync.fromFull`, see repo.js)
+// is treated like a range selected in the full score, since the recording goes
+// on past its last bar: with loop on the drums repeat it and the recording is
+// sent back each pass; with loop off the recording stops with the drums.
+//
 // The recording can be slowed down (100% / 75% / 50%, as far as the player
 // supports them). The drums follow at `bpm × rate`; the chosen speed is kept
 // per lesson for the next time Play with song is turned on.
@@ -157,8 +162,14 @@ export class SongSync extends EventTarget {
     return { ...r, whole: r.start === 0 && r.end === this.p.model.totalTicks };
   }
 
-  /** A loop range is selected: the drums lead and repeat it, the recording follows. */
-  get looping() { return this.t.loop.enabled && !this.region().whole; }
+  /** A lesson that is a passage of its song: the recording goes on past its last bar. */
+  get passage() { return !!this.p.song.sync.fromFull; }
+
+  /** A loop range is selected (or a passage loops): the drums lead and repeat it, the recording follows. */
+  get looping() { return this.t.loop.enabled && (!this.region().whole || this.passage); }
+
+  /** A whole passage without a count-in starts with its bar's lead-in heard, not silent. */
+  get _hearLeadIn() { return this.passage && this.region().whole && !this.t.countInBars; }
 
   _loopChanged() {
     if (!this.active) return;
@@ -245,7 +256,7 @@ export class SongSync extends EventTarget {
     this.done = false;
     this.wrapSent = false;
     this._cue(this.armTick);
-    if (this.looping) this._mute(); // silent until the first selected bar
+    if (this.looping && !this._hearLeadIn) this._mute(); // silent until the first selected bar
     this.player.playVideo();
   }
 
@@ -393,6 +404,7 @@ export class SongSync extends EventTarget {
     const endOfRange = this.done || tick >= r.end;
     if (endOfRange && (this.done || this.armTick == null)) {
       if (tick < r.end - this.barTicksAt(r.start)) this.done = false; // seeked back
+      else if (this.done && this.passage) { this.player.pauseVideo(); this._emit(); } // the passage is over: stop with the drums
       return; // past the end of the song: let the recording play out
     }
     if (this.armTick == null && !this.looping && tick < r.start - 2 * this.barTicksAt(r.start)) {
@@ -480,7 +492,7 @@ export class SongSync extends EventTarget {
 
   /** Puts the recording where playing from `tick` starts: a bar early for the whole song, just before it for a loop. */
   _cue(tick) {
-    if (!this.looping) { this._seek(this._leadIn(tick)); return; }
+    if (!this.looping || this._hearLeadIn) { this._seek(this._leadIn(tick)); return; }
     const lead = (PREROLL + this._countInSec(tick, this.t.countInBars)) * this.rate;
     this._seek(Math.max(0, this.timeOf(tick) - lead));
   }
