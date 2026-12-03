@@ -6,7 +6,7 @@ The video's score has two repeats: the second interlude (8 bars, played twice)
 and the outro (the video fades out early in its second time through). Both
 are written out here, so the bar numbers follow the recording.
 Writes patterns/s05f-get-lucky-full.json; then run
-tools/get-lucky-lessons.py for the four lessons.
+tools/get-lucky-lessons.py for the lessons.
 
 Reading of the video's notation: x above the staff = closed hi-hat, x on the
 ledger line above the staff = ride (the drummer moves to the ride there),

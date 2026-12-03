@@ -3,8 +3,8 @@
 
 Source: https://www.youtube.com/watch?v=SSQg-jrD3yA (115 BPM, 128 bars). The
 drums play from the video's bar 1: seven bars of hi-hat on 2 and 4, then a
-flam pickup. Writes patterns/s29e-uptown-funk-full.json; then run
-tools/uptown-funk-lessons.py for the four lessons.
+flam pickup. Writes patterns/s29g-uptown-funk-full.json; then run
+tools/uptown-funk-lessons.py for the lessons.
 
 The video shows one line of four bars at a time and writes the verses with a
 repeat and first/second endings; both verses are written out as played (the
@@ -155,6 +155,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's29e-uptown-funk-full.json'
+out = ROOT / 'patterns' / 's29g-uptown-funk-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

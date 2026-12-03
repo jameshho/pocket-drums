@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Adds a transcribed song to the app in one step.
 
-A song session leaves its scripts and five pattern files (four lessons a–d and
-the full score e, e.g. `patterns/s27a…s27e-zombie-*.json`) plus a short info
+A song session leaves its scripts and pattern files (lessons of four bars in a
+row from the score, as many as the song needs, then the full score on the last letter, e.g.
+`patterns/s27a…s27e-zombie-*.json`) plus a short info
 file, `tools/songs/<slug>.json`:
 
     {
@@ -40,14 +41,22 @@ def read(path):
 
 
 def song_files(slug):
-    full = glob.glob(P('patterns', f's[0-9][0-9][a-f]-{slug}-full.json'))
+    full = glob.glob(P('patterns', f's[0-9][0-9][a-z]-{slug}-full.json'))
     if len(full) != 1:
         sys.exit(f'{slug}: expected one patterns/sNN?-{slug}-full.json, found {len(full)}')
     full = os.path.basename(full[0])
     prefix = re.match(r's\d+', full).group(0)
-    lessons = sorted(os.path.basename(f) for f in glob.glob(P('patterns', f'{prefix}[a-f]-{slug}-*.json')))
-    lessons = [f for f in lessons if f != full]
-    return prefix, lessons, full
+    # Lessons: sNN<letter>-<slug>-*.json, plus a few older songs' sNN-<slug>-*.json; in song order
+    # (by their first bar), so working through them walks through the song.
+    found = glob.glob(P('patterns', f'{prefix}[a-z]-{slug}-*.json')) + glob.glob(P('patterns', f'{prefix}-{slug}-*.json'))
+    lessons = [os.path.basename(f) for f in found if os.path.basename(f) != full]
+    return prefix, sorted(lessons, key=lambda f: (first_bar(f), f)), full
+
+
+def first_bar(fn):
+    m = json.loads(read(f'patterns/{fn}'))['measures'][0]
+    n = re.search(r'\(bar (\d+)\)$', m.get('label', ''))
+    return int(n.group(1)) if n else 0
 
 
 def all_files(idx):
@@ -61,14 +70,16 @@ def place_in_index(text, chapter_id, title, files):
     if chapter_id not in chapters:
         sys.exit(f'unknown chapter {chapter_id!r}; chapters: {", ".join(chapters)}')
     mine = [sec for sec in chapters[chapter_id]['sections'] if sec.get('song') == title]
-    if not (mine and mine[0]['patterns'] == files):  # already in place: leave it alone
-        keep = mine[0] if mine else {}
+    if mine and mine[0]['patterns'] == files:  # already in place: leave it alone
+        pass
+    elif mine:  # lessons changed: update the section where it is
+        mine[0]['patterns'] = files
+    else:
         for c in idx['chapters']:
             c['sections'] = [sec for sec in c['sections'] if sec.get('song') != title]
             for sec in c['sections']:
                 sec['patterns'] = [f for f in sec['patterns'] if f not in files]
-        chapters[chapter_id]['sections'].append({'song': title, 'title': title, 'brief': keep.get('brief', {}),
-                                           'note': keep.get('note', ''), 'patterns': files})
+        chapters[chapter_id]['sections'].append({'song': title, 'title': title, 'brief': {}, 'note': '', 'patterns': files})
     return json.dumps(idx, indent=2, ensure_ascii=False) + '\n', chapters[chapter_id]
 
 
@@ -119,16 +130,21 @@ def check_songs():
             bad.append('not in patterns/index.json')
         else:
             prefix = re.match(r's\d+', fn).group(0)
-            lessons = [x for x in order if re.match(prefix + r'[a-f]-', x) and x != fn]
-            if len(lessons) < 4: bad.append(f'{len(lessons)} lessons listed, expected at least 4')
+            lessons = [x for x in order if re.match(prefix + r'[a-z]?-', x) and x != fn]
+            if not lessons: bad.append('no lessons listed')
             if any(order.index(x) > order.index(fn) for x in lessons): bad.append('a lesson comes after the full score')
+            if [x for x in order if x in lessons] != sorted(lessons, key=lambda x: (first_bar(x), x)):
+                bad.append('lessons are not in song order (by their first bar)')
             for x in lessons:
                 l = json.loads(read(f'patterns/{x}'))
                 if l.get('song', {}).get('video') != s.get('video'): bad.append(f'{x}: different video')
-                if len(l['measures']) != 4 and l.get('song', {}).get('part') and x[len(prefix)] in 'abcd':
+                if len(l['measures']) != 4:
                     bad.append(f'{x}: {len(l["measures"])} bars, expected 4')
-                if x[len(prefix)] in 'abcd' and not all(re.search(r'\(bar \d+\)$', m.get('label', '')) for m in l['measures']):
+                if not all(re.search(r'\(bar \d+\)$', m.get('label', '')) for m in l['measures']):
                     bad.append(f'{x}: bar labels should end "(bar N)"')
+                nums = [int(m.group(1)) for m in (re.search(r'\(bar (\d+)\)$', b.get('label', '')) for b in l['measures']) if m]
+                if any(b - a != 1 for a, b in zip(nums, nums[1:])):
+                    bad.append(f'{x}: bars {nums} are not a passage of the song (bars in a row), so it cannot play with the song')
         problems += [f'{fn}: {b}' for b in bad]
     return problems
 

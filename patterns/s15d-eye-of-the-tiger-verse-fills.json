@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "eye-of-the-tiger-verse-fills",
- "title": "Eye of the Tiger · Verse Fills",
- "difficulty": 4,
+ "title": "Eye of the Tiger · Verse Fill",
+ "difficulty": 3,
  "style": "Rock",
- "description": "Bar 2 ends the verse: snare on beat 3, high tom on its 'and', two sixteenths on the snare on beat 4 with no kick, then an open hi-hat and kick together on the 'and' of 4. Bar 4 ends the pre-chorus with a flam on the snare on beat 4, and the hi-hat stops there.",
+ "description": "The end of verse 1 into the pre-chorus. Bar 2 is the verse fill: snare and kick on beat 3, high tom on its 'and', two sixteenths on the snare on beat 4 with no kick, then an open hi-hat and kick together on the 'and' of 4. Bar 3 starts the pre-chorus with a crash on 1, and the hi-hat is closed again.",
  "focus": [
   "Open hi-hat with the kick on the 'and' of 4",
   "Snare on 3, high tom on its 'and'",
-  "Flam on beat 4"
+  "Closing the hi-hat on the crash"
  ],
  "tempo": {
   "bpm": 109,
@@ -59,6 +59,25 @@
   },
   {
    "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Pre-chorus crash (bar 27)"
+  },
+  {
+   "hands": [
     "8 hh",
     "8 hh",
     "8 hh s",
@@ -74,31 +93,13 @@
     "4 k",
     "4 k"
    ],
-   "label": "Pre-chorus groove (bar 33)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "4 s:fl"
-   ],
-   "feet": [
-    "4 k",
-    "4 k",
-    "4 k",
-    "4 k"
-   ],
-   "label": "Flam on 4 (bar 34)"
+   "label": "Groove (bar 28)"
   }
  ],
  "song": {
   "title": "Eye of the Tiger",
   "artist": "Survivor",
   "video": "https://www.youtube.com/watch?v=gpYDVEsuXio",
-  "part": "The fills at the end of the verse and the pre-chorus"
+  "part": "The fill at the end of verse 1, into the pre-chorus"
  }
 }

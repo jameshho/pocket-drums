@@ -290,17 +290,19 @@
           "title": "Circles",
           "brief": {
             "why": "Your first whole song: the eighth-note groove from Part 1 with short three-note fills that land on a crash, exactly what this chapter taught.",
-            "how": "Play the four short lessons in order, then the full score with Play with song at 75%.",
+            "how": "Play the six short lessons in order, then the full score with Play with song at 75%.",
             "watch": "The bridge, where the drums drop out and you come back with three snares from the 'and' of 3.",
             "ready": "You get from the intro to the last crash with the recording at 75% without losing your place."
           },
-          "note": "Here is your first complete song. Circles is built from the groove you already own, plus a three-note fill at the end of each phrase that lands on a crash. Start with the four short lessons, then open the full score and use Play with song at 75%. The bridge is the place people get lost, because the drums drop out. Keep counting through it and you'll be fine.",
+          "note": "Here is your first complete song. Circles is built from the groove you already own, plus a three-note fill at the end of each phrase that lands on a crash. Start with the six short lessons, then open the full score and use Play with song at 75%. The bridge is the place people get lost, because the drums drop out. Keep counting through it and you'll be fine.",
           "patterns": [
-            "s37a-circles-verses.json",
-            "s37b-circles-groove.json",
+            "s37a-circles-groove.json",
+            "s37b-circles-verses.json",
             "s37c-circles-chorus-fills.json",
-            "s37d-circles-bridge.json",
-            "s37e-circles-full.json"
+            "s37d-circles-verse-2.json",
+            "s37e-circles-rest-fill.json",
+            "s37f-circles-bridge.json",
+            "s37g-circles-full.json"
           ]
         }
       ]
@@ -387,17 +389,18 @@
           "title": "Yellow",
           "brief": {
             "why": "It uses the chapter's open and closed hi-hat throughout: a loose open intro, a closed verse with the hi-hat opening on the 'and' of 4, and off-beat kicks.",
-            "how": "Work through the four short lessons, then play the full score with Play with song at 75%.",
+            "how": "Work through the five short lessons, then play the full score with Play with song at 75%.",
             "watch": "The chorus ending: one crash and kick on beat 1, then silence while you keep counting.",
             "ready": "You can switch between the loose intro sound and the tight verse sound with the recording at 75%."
           },
-          "note": "Yellow is a slow song that depends on how your hi-hat sounds. The intro is loose and open, the verse is tight and closed with one open note on the \"and\" of 4, and the chorus moves to the crash. Take the four lessons first, then the full score at 75%. Each chorus ends with a sudden stop, so count through the silence and wait for the next section.",
+          "note": "Yellow is a slow song that depends on how your hi-hat sounds. The intro is loose and open, the verse is tight and closed with one open note on the \"and\" of 4, and the chorus moves to the crash. Take the five lessons first, then the full score at 75%. Each chorus ends with a sudden stop, so count through the silence and wait for the next section.",
           "patterns": [
             "s25a-yellow-intro.json",
             "s25b-yellow-verse.json",
-            "s25c-yellow-chorus.json",
-            "s25d-yellow-fills.json",
-            "s25e-yellow-full.json"
+            "s25c-yellow-fills.json",
+            "s25d-yellow-chorus.json",
+            "s25e-yellow-outro.json",
+            "s25f-yellow-full.json"
           ]
         },
         {
@@ -547,9 +550,9 @@
           },
           "note": "Get Lucky is one steady groove for four minutes, and the interest is in the pickups. Each eight-bar phrase ends with a small fill that uses the sixteenth notes you've just learned, and no two sections use quite the same one. Learn them in the five short lessons, then try the full score at 75%. Count the phrases as you play so every pickup arrives in the right bar.",
           "patterns": [
-            "s05-get-lucky-pickup.json",
             "s05b-get-lucky-ride-intro.json",
             "s05c-get-lucky-verse-run.json",
+            "s05-get-lucky-pickup.json",
             "s05d-get-lucky-tom-pickups.json",
             "s05e-get-lucky-breakdown.json",
             "s05f-get-lucky-full.json"
@@ -667,17 +670,18 @@
           "title": "红色高跟鞋",
           "brief": {
             "why": "It puts the chapter's flam and drag into a real fill, and its snare notes on the 'a' of 2 and sixteenth-note hi-hat need the even hands that rudiments build.",
-            "how": "Go through the four short lessons, then play the full score with Play with song at 50% before trying 75%.",
+            "how": "Go through the five short lessons, then play the full score with Play with song at 50% before trying 75%.",
             "watch": "The fill out of the first chorus: a sixteenth-note tom run, a flam on 3 and a drag on 4.",
             "ready": "The flam and drag fill comes out clean and you land on the next verse with the recording at 75%."
           },
-          "note": "红色高跟鞋 is where your rudiments turn into music. The groove moves the snare around, including a quiet note on the \"a\" of 2, and the fill after the first chorus uses a flam and a drag together. Work through the four short lessons, then start the full score at 50%, because that fill needs time. The last chorus switches to sixteenth-note hi-hats, so save some energy for it.",
+          "note": "红色高跟鞋 is where your rudiments turn into music. The groove moves the snare around, including a quiet note on the \"a\" of 2, and the fill after the first chorus uses a flam and a drag together. Work through the five short lessons, then start the full score at 50%, because that fill needs time. The last chorus switches to sixteenth-note hi-hats, so save some energy for it.",
           "patterns": [
             "s26a-hong-se-gao-gen-xie-verse.json",
             "s26b-hong-se-gao-gen-xie-pre-chorus.json",
-            "s26c-hong-se-gao-gen-xie-last-chorus.json",
-            "s26d-hong-se-gao-gen-xie-fills.json",
-            "s26e-hong-se-gao-gen-xie-full.json"
+            "s26c-hong-se-gao-gen-xie-fills.json",
+            "s26d-hong-se-gao-gen-xie-double-toms.json",
+            "s26e-hong-se-gao-gen-xie-last-chorus.json",
+            "s26f-hong-se-gao-gen-xie-full.json"
           ]
         }
       ]
@@ -762,17 +766,19 @@
           "title": "海闊天空",
           "brief": {
             "why": "The song grows from a soft half-time cross-stick verse to a full chorus on sixteenth-note hi-hats, so it uses the chapter's control of loud and soft and fills that get louder.",
-            "how": "Do the four short lessons, then play the full score with Play with song at 75%.",
+            "how": "Do the six short lessons, then play the full score with Play with song at 75%.",
             "watch": "The last chorus, with a different fill every four bars including sixteenth-note triplets.",
             "ready": "The verse sounds clearly gentler than the chorus and you keep the tempo with the recording at 75%."
           },
-          "note": "海闊天空 is a slow song that keeps building. The verse is a light cross-stick in half time, the pre-chorus adds kick and snare, and the chorus opens up on sixteenth-note hi-hats. Make each step sound bigger, without speeding up. Learn the four short lessons, then play the full score at 75%. The last chorus has a new fill every four bars, so give that lesson extra time.",
+          "note": "海闊天空 is a slow song that keeps building. The verse is a light cross-stick in half time, the pre-chorus adds kick and snare, and the chorus opens up on sixteenth-note hi-hats. Make each step sound bigger, without speeding up. Learn the six short lessons, then play the full score at 75%. The last chorus has a new fill every four bars, so give its two lessons extra time.",
           "patterns": [
             "s22a-hai-kuo-tian-kong-verse.json",
             "s22b-hai-kuo-tian-kong-build.json",
             "s22c-hai-kuo-tian-kong-chorus.json",
-            "s22d-hai-kuo-tian-kong-fills.json",
-            "s22e-hai-kuo-tian-kong-full.json"
+            "s22d-hai-kuo-tian-kong-bridge.json",
+            "s22e-hai-kuo-tian-kong-fills.json",
+            "s22f-hai-kuo-tian-kong-triplets.json",
+            "s22g-hai-kuo-tian-kong-full.json"
           ]
         },
         {
@@ -780,17 +786,18 @@
           "title": "Zombie",
           "brief": {
             "why": "It's the chapter's loud and soft in one song: a light cross-stick verse on sixteenth hi-hats against a heavy open hi-hat chorus, plus a bridge built on hi-hat accents.",
-            "how": "Learn the four short lessons, then play the full score with Play with song at 50% and move to 75%.",
+            "how": "Learn the five short lessons, then play the full score with Play with song at 50% and move to 75%.",
             "watch": "The crash and snare on the 'and' of 4 that pushes into the next bar, and the busy kick underneath.",
             "ready": "Your verse is clearly quieter than your chorus and the crash pushes land with the recording at 75%."
           },
-          "note": "Zombie is all about contrast. The verse is light, with sixteenth-note hi-hats and a cross-stick, and the chorus is heavy, with open hi-hats and crashes that push in on the \"and\" of 4. The kick is busier than anything so far, so start the full score at 50% after the four short lessons. It's a long song. Play the verses softly and you'll have energy left for the last chorus.",
+          "note": "Zombie is all about contrast. The verse is light, with sixteenth-note hi-hats and a cross-stick, and the chorus is heavy, with open hi-hats and crashes that push in on the \"and\" of 4. The kick is busier than anything so far, so start the full score at 50% after the five short lessons. It's a long song. Play the verses softly and you'll have energy left for the last chorus.",
           "patterns": [
             "s27a-zombie-intro.json",
             "s27b-zombie-verse.json",
             "s27c-zombie-riff.json",
             "s27d-zombie-last-chorus.json",
-            "s27e-zombie-full.json"
+            "s27e-zombie-last-chorus-crashes.json",
+            "s27f-zombie-full.json"
           ]
         }
       ]
@@ -868,16 +875,17 @@
           "title": "Dance Monkey",
           "brief": {
             "why": "It's full of the chapter's stops: a crash on beat 1 and silence in the verse, and a whole silent bar before each chorus.",
-            "how": "Take the five short lessons first, then play the full score with Play with song at 75%.",
+            "how": "Take the six short lessons first, in song order, then play the full score with Play with song at 75%.",
             "watch": "The silent bar before each chorus, where it's easy to come back in early.",
             "ready": "You come in on the crash after every stop and silent bar with the recording at 75%."
           },
-          "note": "Dance Monkey is the first of three songs built around stops. The verse is sparse, with a crash on beat 1 and then nothing, and every pre-chorus ends with a full bar of silence before the chorus. The grooves are simple, so the five short lessons are mostly about counting. Then play the full score at 75%. Count the silent bars out loud until coming back in feels safe.",
+          "note": "Dance Monkey is the first of three songs built around stops. The verse is sparse, with a crash on beat 1 and then nothing, and every pre-chorus ends with a full bar of silence before the chorus. The grooves are simple, so the six short lessons, which walk through the song in order, are mostly about counting. Then play the full score at 75%. Count the silent bars out loud until coming back in feels safe.",
           "patterns": [
-            "s11-dance-monkey-stops.json",
             "s11b-dance-monkey-verses.json",
+            "s11-dance-monkey-stops.json",
             "s11c-dance-monkey-into-chorus.json",
             "s11d-dance-monkey-chorus-fills.json",
+            "s11a-dance-monkey-bridge.json",
             "s11e-dance-monkey-last-chorus.json",
             "s11f-dance-monkey-full.json"
           ]
@@ -887,15 +895,16 @@
           "title": "Thriller",
           "brief": {
             "why": "Uses the chapter's band hits, crash stabs and a stop, set around a groove you already know.",
-            "how": "The five short lessons first, then the full score with Play with song at 75%.",
+            "how": "The six short lessons first, in song order, then the full score with Play with song at 75%.",
             "watch": "The coda, bars 107 to 109: hits with a silent beat 3, a tom fill with no kick, then the build.",
             "ready": "You land every chorus crash on beat 1 and get through the coda without losing the count."
           },
-          "note": "Thriller puts this chapter to work. The groove is the plain eighth-note beat, so your attention can go to the crash stabs in the intro, the build fill before each chorus and the chorus hits. Do the five short lessons first, then play the full score with Play with song at 75%. The coda is the hard part: three different bars in a row. Keep counting through it.",
+          "note": "Thriller puts this chapter to work. The groove is the plain eighth-note beat, so your attention can go to the crash stabs in the intro, the build fill before each chorus and the chorus hits. The six short lessons walk through the song in order; do them first, then play the full score with Play with song at 75%. The coda is the hard part: three different bars in a row. Keep counting through it.",
           "patterns": [
-            "s08-thriller-chorus-hits.json",
+            "s08a-thriller-drums-in.json",
             "s08b-thriller-intro.json",
             "s08c-thriller-fills.json",
+            "s08-thriller-chorus-hits.json",
             "s08d-thriller-bridge.json",
             "s08e-thriller-coda.json",
             "s08f-thriller-full.json"
@@ -958,17 +967,18 @@
           "title": "Boulevard of Broken Dreams",
           "brief": {
             "why": "A slow song that uses Part 2: sixteenth fills, stabs, flams, a choked crash and builds that get louder.",
-            "how": "The four short lessons first, then the full score with Play with song at 75%.",
+            "how": "The five short lessons first, then the full score with Play with song at 75%.",
             "watch": "The two chorus endings: the drag fill in bar 20 and the choked stop in bar 46.",
             "ready": "You play the whole song with the recording and every section change arrives on time."
           },
-          "note": "Boulevard of Broken Dreams is slow, 84 BPM, which gives you room to think. It draws on most of Part 2: a sixteenth fill out of the verse, tom stabs and flams in the bridge, and crash builds that get louder. The first two choruses end in different ways, so give the fourth lesson extra care. After the lessons, play the full score with Play with song at 75%.",
+          "note": "Boulevard of Broken Dreams is slow, 84 BPM, which gives you room to think. It draws on most of Part 2: a sixteenth fill out of the verse, tom stabs and flams in the bridge, and crash builds that get louder. The first two choruses end in different ways, so give those two lessons extra care. After the five lessons, play the full score with Play with song at 75%.",
           "patterns": [
             "s24a-boulevard-of-broken-dreams-verse.json",
             "s24b-boulevard-of-broken-dreams-chorus.json",
-            "s24c-boulevard-of-broken-dreams-bridge.json",
-            "s24d-boulevard-of-broken-dreams-fills.json",
-            "s24e-boulevard-of-broken-dreams-full.json"
+            "s24c-boulevard-of-broken-dreams-fills.json",
+            "s24d-boulevard-of-broken-dreams-choke.json",
+            "s24e-boulevard-of-broken-dreams-bridge.json",
+            "s24f-boulevard-of-broken-dreams-full.json"
           ]
         },
         {
@@ -976,18 +986,19 @@
           "title": "Eye of the Tiger",
           "brief": {
             "why": "Choked crash stabs open it, flams end its sections, and every fill has to land back on a steady groove.",
-            "how": "The five short lessons first, then the full score with Play with song at 75%.",
+            "how": "The six short lessons first, then the full score with Play with song at 75%.",
             "watch": "The intro stabs, which fall on the \"a\" of 3 and the \"and\" of 4 with long rests around them.",
             "ready": "Your intro stabs line up with the recording, and the kick stays even on every beat after that."
           },
-          "note": "You know this intro even if you've never played it: eight bars of choked crash and kick stabs, placed between the beats with long rests around them. After that it's one steady groove, kick on every beat, with a short fill ending each section. Work through the five lessons, then try the full score with Play with song at 75%. Count sixteenths all through the intro.",
+          "note": "You know this intro even if you've never played it: eight bars of choked crash and kick stabs, placed between the beats with long rests around them. After that it's one steady groove, kick on every beat, with a short fill ending each section. Work through the six lessons, then try the full score with Play with song at 75%. Count sixteenths all through the intro.",
           "patterns": [
-            "s15-eye-of-the-tiger-stabs.json",
             "s15b-eye-of-the-tiger-intro-stabs.json",
             "s15c-eye-of-the-tiger-intro-fills.json",
             "s15d-eye-of-the-tiger-verse-fills.json",
-            "s15e-eye-of-the-tiger-last-chorus.json",
-            "s15f-eye-of-the-tiger-full.json"
+            "s15e-eye-of-the-tiger-pre-chorus.json",
+            "s15f-eye-of-the-tiger-last-chorus.json",
+            "s15g-eye-of-the-tiger-outro.json",
+            "s15h-eye-of-the-tiger-full.json"
           ]
         }
       ]
@@ -1073,17 +1084,19 @@
           "title": "Uptown Funk",
           "brief": {
             "why": "A funk-pop song with the kick on every beat, as in the house groove, and a feel of its own on top.",
-            "how": "The four short lessons first, then the full score with Play with song at 75%.",
+            "how": "The six short lessons first, then the full score with Play with song at 75%.",
             "watch": "The \"hey, hey, hey\" bar that ends the chorus: flams on 2, 3 and 4 with the kick in between.",
             "ready": "The groove stays even for the whole song and the flam bars land with the recording."
           },
-          "note": "Uptown Funk shows how much feel changes a familiar beat. The kick is on every beat, as in the house groove, but the open hi-hats, builds and flams make it funk. Work through the four lessons first; the chorus lesson has the hardest bar, flams with the kick between them. Then play the full score with Play with song at 75%, aiming for a steady, relaxed groove.",
+          "note": "Uptown Funk shows how much feel changes a familiar beat. The kick is on every beat, as in the house groove, but the open hi-hats, builds and flams make it funk. Work through the six lessons first; \"Hey, Hey, Hey\" has the hardest bar, flams with the kick between them. Then play the full score with Play with song at 75%, aiming for a steady, relaxed groove.",
           "patterns": [
             "s29a-uptown-funk-verse.json",
             "s29b-uptown-funk-pre-chorus.json",
             "s29c-uptown-funk-chorus.json",
-            "s29d-uptown-funk-outro.json",
-            "s29e-uptown-funk-full.json"
+            "s29d-uptown-funk-hey-hey-hey.json",
+            "s29e-uptown-funk-outro.json",
+            "s29f-uptown-funk-ending.json",
+            "s29g-uptown-funk-full.json"
           ]
         },
         {
@@ -1091,17 +1104,19 @@
           "title": "Basket Case",
           "brief": {
             "why": "Punk at full speed: 175 BPM, faster than the punk groove in this chapter, with crash pushes and quick fills.",
-            "how": "The four short lessons well under tempo, then the full score with Play with song at 50%, then 75%.",
+            "how": "The six short lessons well under tempo, then the full score with Play with song at 50%, then 75%.",
             "watch": "The crash pushed onto the \"and\" of 4, and leaving the next beat 1 empty.",
             "ready": "You get through the song at full speed with loose arms and the pushes in the right place."
           },
-          "note": "Basket Case is the speed test of this chapter: 175 BPM, faster than the punk groove you just learned. The hi-hat and snare are familiar, but the kick sits on the \"and\"s and the crash keeps arriving early, on the \"and\" of 4. Learn the four lessons well under tempo. Then play the full score with Play with song at 50%, and move to 75% when your arms stay loose.",
+          "note": "Basket Case is the speed test of this chapter: 175 BPM, faster than the punk groove you just learned. The hi-hat and snare are familiar, but the kick sits on the \"and\"s and the crash keeps arriving early, on the \"and\" of 4. Learn the six lessons well under tempo. Then play the full score with Play with song at 50%, and move to 75% when your arms stay loose.",
           "patterns": [
-            "s32a-basket-case-verse.json",
-            "s32b-basket-case-entrance.json",
-            "s32c-basket-case-bridge.json",
-            "s32d-basket-case-fills.json",
-            "s32e-basket-case-full.json"
+            "s32a-basket-case-entrance.json",
+            "s32b-basket-case-fills.json",
+            "s32c-basket-case-verse.json",
+            "s32d-basket-case-open-hi-hat.json",
+            "s32e-basket-case-bridge.json",
+            "s32f-basket-case-tom-run.json",
+            "s32g-basket-case-full.json"
           ]
         }
       ]
@@ -1234,17 +1249,18 @@
           "title": "Perfect",
           "brief": {
             "why": "A slow 12/8 ballad that uses the twelve-eight groove and the triplet-feel fills from this chapter.",
-            "how": "The four short lessons first, then the full score with Play with song at 75%.",
+            "how": "The five short lessons first, then the full score with Play with song at 75%.",
             "watch": "The flam fills in the second half, and rushing the slow tempo.",
             "ready": "You play the whole song with the recording, counting all twelve eighths, without speeding up."
           },
-          "note": "Perfect is the twelve-eight groove from this chapter turned into a whole song. It starts gently, with a cross-stick on 2 and 4, then moves to the snare and finally the ride, and the fills grow as it goes. Take the four lessons first, then the full score with Play with song at 75%. Slow songs are easy to rush, so keep counting.",
+          "note": "Perfect is the twelve-eight groove from this chapter turned into a whole song. It starts gently, with a cross-stick on 2 and 4, then moves to the snare and finally the ride, and the fills grow as it goes. Take the five lessons first, then the full score with Play with song at 75%. Slow songs are easy to rush, so keep counting.",
           "patterns": [
             "s33a-perfect-groove.json",
             "s33b-perfect-interlude.json",
             "s33c-perfect-fills.json",
-            "s33d-perfect-last-chorus.json",
-            "s33e-perfect-full.json"
+            "s33d-perfect-chorus-fills.json",
+            "s33e-perfect-last-chorus.json",
+            "s33f-perfect-full.json"
           ]
         },
         {
@@ -1252,18 +1268,20 @@
           "title": "Livin' On A Prayer",
           "brief": {
             "why": "The quarter-note triplets from this chapter are its big fill, at the end of each pre-chorus and in a 3/4 bar before the last chorus.",
-            "how": "The five short lessons first, then the full score with Play with song at 75%.",
+            "how": "The seven short lessons first, then the full score with Play with song at 75%.",
             "watch": "The 3/4 bar of triplets at bar 94, which is one beat shorter than every other bar.",
             "ready": "Your triplet fills are even, and you hit the last-chorus crash on beat 1 after the 3/4 bar."
           },
-          "note": "This is where the quarter-note triplets pay off. The fill at the end of each pre-chorus is three even notes across two beats, on the toms, with no kick to lean on. Later come crash pushes in the guitar solo and one bar with only three beats. Take the five lessons in order, then play the full score with Play with song at 75%.",
+          "note": "This is where the quarter-note triplets pay off. The fill at the end of each pre-chorus is three even notes across two beats, on the toms, with no kick to lean on. Later come crash pushes in the guitar solo and one bar with only three beats. Take the seven lessons in order, then play the full score with Play with song at 75%.",
           "patterns": [
-            "s20-livin-on-a-prayer-triplets.json",
             "s20b-livin-on-a-prayer-verse.json",
-            "s20c-livin-on-a-prayer-chorus.json",
-            "s20d-livin-on-a-prayer-pushes.json",
-            "s20e-livin-on-a-prayer-build.json",
-            "s20f-livin-on-a-prayer-full.json"
+            "s20c-livin-on-a-prayer-pickup.json",
+            "s20-livin-on-a-prayer-triplets.json",
+            "s20d-livin-on-a-prayer-chorus.json",
+            "s20e-livin-on-a-prayer-pushes.json",
+            "s20f-livin-on-a-prayer-build.json",
+            "s20g-livin-on-a-prayer-three-four.json",
+            "s20h-livin-on-a-prayer-full.json"
           ]
         }
       ]
@@ -1365,17 +1383,19 @@
           "title": "Fly Me to the Moon",
           "brief": {
             "why": "A swing tune that uses the chapter's swing time, the ride, and the hi-hat foot on 2 and 4.",
-            "how": "Short lessons first, then the full score with Play with song at 75%.",
+            "how": "The six short lessons first, then the full score with Play with song at 75%.",
             "watch": "The crash quarter-note triplets in the last chorus (bars 63 and 64).",
             "ready": "You keep the swing going softly from start to finish, fills included."
           },
-          "note": "Here's your reward for all that patient work. Fly Me to the Moon is a swing tune, so it uses what you just learned: the swing rhythm, the ride, and your left foot on 2 and 4. Work through the four short lessons, then play the full score at 75%. Keep the verses soft. The crash triplets in the last chorus are the tricky spot, so count them.",
+          "note": "Here's your reward for all that patient work. Fly Me to the Moon is a swing tune, so it uses what you just learned: the swing rhythm, the ride, and your left foot on 2 and 4. Work through the six short lessons, then play the full score at 75%. Keep the verses soft. The crash triplets in the last chorus are the tricky spot, so count them.",
           "patterns": [
             "s34a-fly-me-to-the-moon-hi-hat-swing.json",
-            "s34b-fly-me-to-the-moon-triplet-build.json",
-            "s34c-fly-me-to-the-moon-instrumental.json",
-            "s34d-fly-me-to-the-moon-last-chorus.json",
-            "s34e-fly-me-to-the-moon-full.json"
+            "s34b-fly-me-to-the-moon-cross-stick.json",
+            "s34c-fly-me-to-the-moon-triplet-build.json",
+            "s34d-fly-me-to-the-moon-instrumental.json",
+            "s34e-fly-me-to-the-moon-last-chorus.json",
+            "s34f-fly-me-to-the-moon-triplet-fill.json",
+            "s34g-fly-me-to-the-moon-full.json"
           ]
         }
       ]
@@ -1439,13 +1459,14 @@
             "watch": "The snare and tom fill grouped 6 + 6 + 4 in verse 2.",
             "ready": "Your hands are still even and relaxed in the last chorus."
           },
-          "note": "This one is about keeping going. The two-handed sixteenth hi-hat you learned earlier now runs at 148 BPM for most of the song. Learn the four short lessons, then open the full score at 50% and only move up when your arms stay loose. The fill in verse 2 crosses the beat, so give it extra time. Breathe in the bridge.",
+          "note": "This one is about keeping going. The two-handed sixteenth hi-hat you learned earlier now runs at 148 BPM for most of the song. Learn the five short lessons, then open the full score at 50% and only move up when your arms stay loose. The fill in verse 2 crosses the beat, so give it extra time. Breathe in the bridge.",
           "patterns": [
             "s28a-mr-brightside-verse.json",
             "s28b-mr-brightside-pre-chorus.json",
             "s28c-mr-brightside-stop-and-tom-fill.json",
-            "s28d-mr-brightside-bridge.json",
-            "s28e-mr-brightside-full.json"
+            "s28d-mr-brightside-tom-fill.json",
+            "s28e-mr-brightside-bridge.json",
+            "s28f-mr-brightside-full.json"
           ]
         },
         {
@@ -1565,13 +1586,15 @@
             "watch": "The crash push held over the bar line in the chorus.",
             "ready": "The verse groove stays light and even, and the pushes don't move your beat 1."
           },
-          "note": "Californication puts this chapter's touch into a real song. Its verse groove places the snare on the 'e' and 'a' between the hi-hats, right where you've been playing ghost notes, so the same light left hand applies. Do the four short lessons, then the full score at 75%. In the chorus a crash arrives early and rings over beat 1. Keep counting through it.",
+          "note": "Californication puts this chapter's touch into a real song. Its verse groove places the snare on the 'e' and 'a' between the hi-hats, right where you've been playing ghost notes, so the same light left hand applies. Do the six short lessons, then the full score at 75%. In the chorus a crash arrives early and rings over beat 1. Keep counting through it.",
           "patterns": [
             "s35a-californication-verse.json",
             "s35b-californication-pre-chorus.json",
             "s35c-californication-chorus.json",
-            "s35d-californication-fills.json",
-            "s35e-californication-full.json"
+            "s35d-californication-chorus-push.json",
+            "s35e-californication-fills.json",
+            "s35f-californication-floor-tom-fill.json",
+            "s35g-californication-full.json"
           ]
         }
       ]
@@ -1617,13 +1640,14 @@
             "watch": "The sextuplet fill out of the last chorus.",
             "ready": "The verse groove feels easy and the big fill lands on the next bar."
           },
-          "note": "Start with this one; it's the most approachable of the three. Its verse is a funk groove with a kick on the 'a' of 2, and the chorus uses a small linear figure like the ones from the last chapter. Go through the four short lessons, then the full score at 75%. One fill near the end packs twelve notes into two beats. It's meant to take time.",
+          "note": "Start with this one; it's the most approachable of the three. Its verse is a funk groove with a kick on the 'a' of 2, and the chorus uses a small linear figure like the ones from the last chapter. Go through the five short lessons, then the full score at 75%. One fill near the end packs twelve notes into two beats. It's meant to take time.",
           "patterns": [
             "s21a-dani-california-verse.json",
-            "s21b-dani-california-pre-chorus.json",
-            "s21c-dani-california-chorus.json",
+            "s21b-dani-california-chorus.json",
+            "s21c-dani-california-pre-chorus.json",
             "s21d-dani-california-fills.json",
-            "s21e-dani-california-full.json"
+            "s21e-dani-california-outro.json",
+            "s21f-dani-california-full.json"
           ]
         },
         {
@@ -1641,7 +1665,8 @@
             "s36b-everlong-chorus.json",
             "s36c-everlong-stabs.json",
             "s36d-everlong-build-outro.json",
-            "s36e-everlong-full.json"
+            "s36e-everlong-outro.json",
+            "s36f-everlong-full.json"
           ]
         },
         {
@@ -1659,7 +1684,8 @@
             "s38b-hysteria-verse.json",
             "s38c-hysteria-chorus.json",
             "s38d-hysteria-fills.json",
-            "s38e-hysteria-full.json"
+            "s38e-hysteria-ending.json",
+            "s38f-hysteria-full.json"
           ]
         }
       ]

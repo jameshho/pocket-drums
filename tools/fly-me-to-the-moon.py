@@ -4,8 +4,8 @@
 Source: https://www.youtube.com/watch?v=yqEGaqdqbhI (about 119 BPM; the
 recording drifts between about 118 and 120). The drums play from the video's bar 1 (0:02) to its
 last bar (72), so our bar numbers are the video's.
-Writes patterns/s34e-fly-me-to-the-moon-full.json; then run
-tools/fly-me-to-the-moon-lessons.py for the four lessons.
+Writes patterns/s34g-fly-me-to-the-moon-full.json; then run
+tools/fly-me-to-the-moon-lessons.py for the six lessons.
 
 Swing: the video writes straight eighths under a "two eighths = triplet
 quarter + eighth" marking. The pattern format has no swing flag, so every
@@ -152,6 +152,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's34e-fly-me-to-the-moon-full.json'
+out = ROOT / 'patterns' / 's34g-fly-me-to-the-moon-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

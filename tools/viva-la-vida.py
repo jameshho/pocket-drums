@@ -8,7 +8,7 @@ the second interlude it goes back to the verse ("2nd: rimshot -> snare"),
 through the chorus, then to the Coda. This file writes it out as played
 (117 bars), with the second verse on the snare.
 Writes patterns/s23e-viva-la-vida-full.json; then run
-tools/viva-la-vida-lessons.py for the four lessons.
+tools/viva-la-vida-lessons.py for the lessons.
 
 Reading of the video's notation: x on the top line = ride, x above it =
 hi-hat, x in the snare space = cross-stick ("rimshot" in the video), circled x

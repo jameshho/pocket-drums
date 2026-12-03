@@ -1,0 +1,84 @@
+{
+ "format": 1,
+ "id": "circles-bridge",
+ "title": "Circles · Bridge & Pickup",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The end of the bridge, where the drums have been out: bars 1 and 2 play only the hi-hat, on 2 and 4. Bar 3 rests until the 'and' of 3, then plays three snares on the 'and' of 3, 4 and the 'and' of 4. Bar 4 is the start of the last chorus: a crash on 1 and the groove.",
+ "focus": [
+  "Hi-hat on 2 and 4 alone",
+  "Snare pickup after a rest",
+  "Crash on the 1"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on 2 and 4 (bar 78)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on 2 and 4 (bar 79)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 r",
+    "8 r",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare pickup (bar 80)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 81)"
+  }
+ ],
+ "song": {
+  "title": "Circles",
+  "artist": "Post Malone",
+  "video": "https://www.youtube.com/watch?v=P69ooyukIKs",
+  "part": "The end of the bridge and the pickup into the last chorus"
+ }
+}

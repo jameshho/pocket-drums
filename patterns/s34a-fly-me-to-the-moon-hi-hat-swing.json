@@ -4,11 +4,11 @@
  "title": "Fly Me to the Moon · Hi-Hat Swing",
  "difficulty": 3,
  "style": "Swing",
- "description": "The song swings: each beat is split into three, and the 'and' falls on the last third, so the eighths are written as triplets. The stick plays the hi-hat on its own, open on 1 and 3 and closed on 2, the 'and' of 2, 4 and the 'and' of 4. Bar 2 is the intro's push: open hi-hat on the 'and' of 1, held over beat 2. Bars 3 and 4 add a cross-stick with the hi-hat on 2 and 4, as in the second verse.",
+ "description": "The song swings: each beat is split into three, and the 'and' falls on the last third, so the eighths are written as triplets. The stick plays the hi-hat on its own, open on 1 and 3 and closed on 2, the 'and' of 2, 4 and the 'and' of 4. Bar 4 is the intro's push: closed on 1, then an open hi-hat on the 'and' of 1, held over beat 2, before the pattern picks up again on the 'and' of 2.",
  "focus": [
   "Swung eighths",
   "Open hi-hat on 1 and 3",
-  "Cross-stick on 2 and 4"
+  "A push on the 'and' of 1"
  ],
  "tempo": {
   "bpm": 119,
@@ -43,6 +43,54 @@
   },
   {
    "hands": [
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh",
+      "8 hh"
+     ]
+    },
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat swing (bar 2)"
+  },
+  {
+   "hands": [
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh",
+      "8 hh"
+     ]
+    },
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat swing (bar 3)"
+  },
+  {
+   "hands": [
     {
      "tuplet": "3:2",
      "notes": [
@@ -70,54 +118,12 @@
     "1 r"
    ],
    "label": "Push on the 'and' of 1 (bar 4)"
-  },
-  {
-   "hands": [
-    "4 ho",
-    {
-     "tuplet": "3:2",
-     "notes": [
-      "4 hh sx",
-      "8 hh"
-     ]
-    },
-    "4 ho",
-    {
-     "tuplet": "3:2",
-     "notes": [
-      "4 hh sx",
-      "8 hh"
-     ]
-    }
-   ],
-   "feet": [
-    "1 r"
-   ],
-   "label": "Cross-stick on 2 and 4 (bar 21)"
-  },
-  {
-   "hands": [
-    "4 ho",
-    {
-     "tuplet": "3:2",
-     "notes": [
-      "4 hh sx",
-      "8 hh"
-     ]
-    },
-    "4 ho",
-    "4 hh sx"
-   ],
-   "feet": [
-    "1 r"
-   ],
-   "label": "Cross-stick on 4 (bar 28)"
   }
  ],
  "song": {
   "title": "Fly Me to the Moon",
   "artist": "Frank Sinatra",
   "video": "https://www.youtube.com/watch?v=yqEGaqdqbhI",
-  "part": "Intro and verse: hi-hat swing"
+  "part": "Intro: hi-hat swing"
  }
 }

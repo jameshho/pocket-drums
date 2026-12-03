@@ -1,100 +1,98 @@
 {
-  "format": 1,
-  "id": "dance-monkey-stops",
-  "title": "Dance Monkey · Stops & Chorus",
-  "difficulty": 3,
-  "style": "Pop",
-  "description": "From Dance Monkey: the end of verse 1 is hi-hat eighths with a cross-stick on 2 and 4 and no kick, then a stop where the crash plays beat 1 and the band drops out. The chorus has four kicks per bar and no snare. It ends with a tom fill: hi-hat and kick through beat 3, then high, mid and floor tom on the 'and' of 3, 4 and the 'and' of 4.",
-  "focus": ["Cross-stick verse", "Stop and re-entry", "Four-on-the-floor chorus", "Tom fill"],
-  "tempo": {
-    "bpm": 98,
-    "unit": "q"
+ "format": 1,
+ "id": "dance-monkey-stops",
+ "title": "Dance Monkey · Verse 2 & Stops",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The end of verse 2. Bars 1 and 2 are the verse groove: hi-hat eighths, kick on 1 and the 'and' of 2, snare on 2 and 4. Then two stops: crash + kick on beat 1 of bar 3, and the crash alone on beat 1 of bar 4, each followed by three beats of silence.",
+ "focus": [
+  "Kick on the 'and' of 2",
+  "Stops on beat 1",
+  "Counting the silence after the crash"
+ ],
+ "tempo": {
+  "bpm": 98,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r",
+    "8 r"
+   ],
+   "label": "Verse 2 groove (bar 29)",
+   "dynamic": "mf"
   },
-  "timeSignature": "4/4",
-  "measures": [
-    {
-      "hands": ["8 hh", "8 hh", "8 hh sx", "8 hh", "8 hh", "8 hh", "8 hh sx", "8 hh"],
-      "feet": ["1 r"],
-      "dynamic": "mp",
-      "label": "Verse"
-    },
-    {
-      "hands": ["4 cr", "4 r", "4 r", "4 r"],
-      "feet": ["1 r"],
-      "label": "Stop",
-      "dynamic": "mf"
-    },
-    {
-      "hands": ["8 cr", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 hh"],
-      "feet": ["4 k", "4 k", "4 k", "4 k"],
-      "label": "Chorus"
-    },
-    {
-      "hands": ["8 hh", "8 hh", "8 hh", "8 hh", "8 hh", "8 t1 R", "8 t2 L", "8 t3 R"],
-      "feet": ["4 k", "4 k", "4 k", "4 r"],
-      "label": "Tom fill"
-    }
-  ],
-  "song": {
-    "title": "Dance Monkey",
-    "artist": "Tones And I",
-    "part": "Verse, stop, and the chorus with its tom fill",
-    "video": "https://www.youtube.com/watch?v=EAmgEaQ3fCk",
-    "map": [
-      {
-        "t": 0,
-        "section": "Intro",
-        "mark": "I",
-        "play": "Rest (4 bars)"
-      },
-      {
-        "t": 14,
-        "section": "Verse",
-        "mark": "A",
-        "play": "Hi-hat on 1, the 'and' of 2 and 4; then cross-stick (bar 1) and two stops (bar 2)"
-      },
-      {
-        "t": 33,
-        "section": "Pre-chorus",
-        "mark": "A",
-        "play": "Rock groove; silent last bar"
-      },
-      {
-        "t": 53,
-        "section": "Chorus",
-        "mark": "B",
-        "play": "Four on the floor (bar 3); tom fill at the end (bar 4)"
-      },
-      {
-        "t": 72,
-        "section": "Verse 2",
-        "mark": "A",
-        "play": "Kick on 1 and the 'and' of 2, snare on 4; two stops"
-      },
-      {
-        "t": 92,
-        "section": "Pre-chorus",
-        "mark": "A",
-        "play": "Rock groove; silent last bar"
-      },
-      {
-        "t": 112,
-        "section": "Chorus",
-        "mark": "B",
-        "play": "Four on the floor, then the rock groove (16 bars) with tom fills"
-      },
-      {
-        "t": 151,
-        "section": "Bridge",
-        "mark": "I",
-        "play": "Hi-hat on 2 and 4, then quarter-note kick and snare; silent last bar"
-      },
-      {
-        "t": 170,
-        "section": "Last chorus",
-        "mark": "B",
-        "play": "Crash eighths with the backbeat; snare + floor tom hits to end"
-      }
-    ]
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 r",
+    "8 r"
+   ],
+   "label": "Verse 2 groove (bar 30)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "feet": [
+    "4 k",
+    "2. r"
+   ],
+   "label": "Stop (bar 31)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Stop (bar 32)"
   }
+ ],
+ "song": {
+  "title": "Dance Monkey",
+  "artist": "Tones And I",
+  "video": "https://www.youtube.com/watch?v=EAmgEaQ3fCk",
+  "part": "The end of verse 2 and its two stops"
+ }
 }

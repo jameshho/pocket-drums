@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "eye-of-the-tiger-outro",
+ "title": "Eye of the Tiger · Outro Figure",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "Four bars of the outro, which repeats as the song fades. Bars 1 to 3 are the groove, with a crash on 1 of bar 1. Bar 4 is the outro figure: the hi-hat stops after beat 3, the kick plays 3 and its 'and', then a flam on the snare on 4 and one more kick on the 'and' of 4.",
+ "focus": [
+  "Kick on 3 and its 'and'",
+  "Flam on 4 with no kick",
+  "Kick on the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Outro crash (bar 88)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Groove (bar 89)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Groove (bar 90)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 r",
+    "8 s:fl",
+    "8 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick-flam-kick (bar 91)"
+  }
+ ],
+ "song": {
+  "title": "Eye of the Tiger",
+  "artist": "Survivor",
+  "video": "https://www.youtube.com/watch?v=gpYDVEsuXio",
+  "part": "The outro figure"
+ }
+}

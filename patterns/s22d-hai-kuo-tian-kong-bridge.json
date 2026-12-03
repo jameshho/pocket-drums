@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "id": "hai-kuo-tian-kong-bridge",
+ "title": "海闊天空 · Bridge",
+ "difficulty": 3,
+ "style": "Cantopop Rock",
+ "description": "The whole bridge. The hi-hat goes back to eighth notes, with the kick on 1 and 3 and the snare on 2 and 4. Each bar opens the hi-hat with the snare on 4 and closes it on the 'and'. Bar 2 adds a kick on the 'and' of 4. Bar 4 opens it half a beat early, with the snare on the 'and' of 3, then plays four sixteenths on the snare into the chorus.",
+ "focus": [
+  "Open hi-hat with the snare on 4",
+  "Closing the hi-hat on the next note",
+  "Four snare sixteenths"
+ ],
+ "tempo": {
+  "bpm": 77,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 ho s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat on 4 (bar 29)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 ho s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 30)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 ho s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat on 4 (bar 31)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 ho s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare sixteenths (bar 32)"
+  }
+ ],
+ "song": {
+  "title": "海闊天空",
+  "artist": "Beyond",
+  "video": "https://www.youtube.com/watch?v=O6_NyhVGsQA",
+  "part": "The bridge"
+ }
+}

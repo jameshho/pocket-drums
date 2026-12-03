@@ -1,9 +1,9 @@
 {
   "chapter": "independence",
   "genre": "Jazz",
-  "lessons": "hi-hat swing, ride and triplet build, instrumental kicks and hits, snare doubles and crash triplets",
+  "lessons": "intro hi-hat swing, verse 2 cross-stick, ride and triplet build, instrumental kicks, snare doubles and crash triplets, triplet fill",
   "level": "—",
   "tempo": "~119",
   "groove": "Swing, written as triplets. Verse: hi-hat with the stick, open on 1 and 3, cross-stick on 2 & 4 in verse 2. Then ride quarters with cross-stick and hi-hat foot on 2 & 4; instrumental: snare on 2 & 4 with kick pushes",
-  "hardest": "Full score (72 bars, the video's bars 1–72) and four lessons: hi-hat swing, the snare + floor-tom **triplet build** into a crash push, the instrumental's kicks and hits, and the last chorus's **snare doubles** (triplet sixteenths) and crash **quarter-note triplets**. The video writes straight eighths under a swing marking; the score writes them as 3:2 triplets. The cursor jumps over each barline on the downbeat, so the sync is a fit through 69 downbeats (the band drifts, max residual 0.22 s)"
+  "hardest": "Full score (72 bars, the video's bars 1–72) and six lessons, each four bars in a row: the intro hi-hat swing, verse 2 with the cross-stick, the snare + floor-tom **triplet build** into a crash push, the instrumental's kicks and snare double, the last chorus's **snare doubles** (triplet sixteenths) and crash **quarter-note triplets**, and the **triplet fill** with the kick inside. The video writes straight eighths under a swing marking; the score writes them as 3:2 triplets. The cursor jumps over each barline on the downbeat, so the sync is a fit through 69 downbeats (the band drifts, max residual 0.22 s)"
 }

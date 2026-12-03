@@ -4,7 +4,7 @@
  "title": "Uptown Funk · Pre-Chorus Build",
  "difficulty": 3,
  "style": "Funk",
- "description": "The pre-chorus starts with the kick alone on every beat. Then both hands play eighth notes, snare and floor tom together, getting louder; then sixteenth notes on the snare, still getting louder, with the kick on the beat. Bar 4 stops: snare + kick on 1, then a flam on 4 and a kick on its 'e' to lead into the chorus.",
+ "description": "The second half of the pre-chorus build. Both hands play eighth notes, snare and floor tom together, with the kick on every beat, getting louder over two bars; then sixteenth notes on the snare, still getting louder. Bar 4 stops: snare + kick on 1, then a flam on 4 and a kick on its 'e' to lead into the chorus.",
  "focus": [
   "Snare and floor tom together",
   "Crescendo",
@@ -18,7 +18,14 @@
  "measures": [
   {
    "hands": [
-    "1 r"
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
    ],
    "feet": [
     "4 k",
@@ -26,7 +33,15 @@
     "4 k",
     "4 k"
    ],
-   "label": "Kick alone (bar 28)",
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 7,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare + floor tom (bar 29)",
    "dynamic": "mf"
   },
   {
@@ -54,7 +69,7 @@
      "voice": "hands"
     }
    ],
-   "label": "Snare + floor tom (bar 29)"
+   "label": "Louder (bar 30)"
   },
   {
    "hands": [

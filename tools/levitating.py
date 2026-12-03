@@ -3,7 +3,7 @@
 
 Source: https://www.youtube.com/watch?v=KvWTOEVOeno (103 BPM, 86 bars).
 Writes patterns/s02f-levitating-full.json; then run
-tools/levitating-lessons.py for the four lessons.
+tools/levitating-lessons.py for the lessons.
 """
 import json, pathlib
 

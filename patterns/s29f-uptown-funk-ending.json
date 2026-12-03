@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "uptown-funk-ending",
+ "title": "Uptown Funk · Ending",
+ "difficulty": 4,
+ "style": "Funk",
+ "description": "The last four bars of the song: three bars of the ride groove, with a crash on 1 of bar 1, then the last bar with no kick until the end. Snare sixteenths on beat 1, then the 'e' and 'a' of 2, 3 and its 'e', and crash + snare + kick together on 4.",
+ "focus": [
+  "Ride groove",
+  "Snare run with rests",
+  "Ending on the crash"
+ ],
+ "tempo": {
+  "bpm": 115,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + ride groove (bar 125)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Ride groove (bar 126)"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Ride groove (bar 127)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 r",
+    "16 s",
+    "16 r",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 r",
+    "4 cr s"
+   ],
+   "feet": [
+    "2. r",
+    "4 k"
+   ],
+   "label": "Last bar (bar 128)"
+  }
+ ],
+ "song": {
+  "title": "Uptown Funk",
+  "artist": "Mark Ronson ft. Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=SSQg-jrD3yA",
+  "part": "The last four bars of the song"
+ }
+}

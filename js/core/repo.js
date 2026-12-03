@@ -121,8 +121,41 @@ function songsOf(patterns, catalog) {
       difficulty: main.difficulty, bpm, full, lessons, main, items: full ? [full, ...lessons] : lessons,
     };
     list.forEach((p) => (p.songRef = song));
+    if (full) for (const p of lessons) if (!p.song.sync) p.song.sync = lessonSync(p, full);
     return song;
   });
+}
+
+/**
+ * Play with song for a lesson that is a real passage of its song: its bars are labelled
+ * "(bar N)", N counting up one at a time through the full score. The lesson's timing is
+ * read off the full score's sync (each bar's time, so a drifting recording stays right).
+ * Lessons whose bars come from different places in the song get none (null).
+ */
+function lessonSync(p, full) {
+  const fs = full.song.sync, fm = full.model, lm = p.model;
+  if (!fm || !lm) return null;
+  const bars = (p.json.measures || []).map((m) => Number(/\(bar (\d+)\)\s*$/.exec(m.label || '')?.[1]));
+  if (!bars.length || bars.some((n, i) => !(n >= 1) || (i && n !== bars[i - 1] + 1))) return null;
+  const first = bars[0], last = bars[bars.length - 1];
+  if (last > fm.measures.length) return null;
+  const tickOfBar = (n) => (n <= fm.measures.length ? fm.measures[n - 1].startTick : fm.totalTicks);
+  const spt = 60 / ((fs.bpm || fm.tempo.bpm) * fm.unitTicks);
+  // The full score's downbeat times as [{ tick, t }] (as song-sync.js reads them), or a straight line.
+  const pts = Array.isArray(fs.points) && fs.points.length >= 2
+    ? fs.points.map(([bar, t]) => ({ tick: bar <= fm.measures.length ? fm.measures[bar - 1].startTick
+      : fm.totalTicks + (bar - fm.measures.length - 1) * fm.measures[fm.measures.length - 1].ticks, t })) : null;
+  const timeAt = (tick) => {
+    if (!pts) return fs.start + tick * spt;
+    let i = 0;
+    while (i < pts.length - 2 && tick >= pts[i + 1].tick) i++;
+    return pts[i].t + ((tick - pts[i].tick) * (pts[i + 1].t - pts[i].t)) / (pts[i + 1].tick - pts[i].tick);
+  };
+  const t0 = timeAt(tickOfBar(first)), t1 = timeAt(tickOfBar(last + 1));
+  const ticks = tickOfBar(last + 1) - tickOfBar(first);
+  const sync = { start: +t0.toFixed(3), bpm: +((60 * ticks) / ((t1 - t0) * lm.unitTicks)).toFixed(2), hideVideo: fs.hideVideo ?? true };
+  if (pts) sync.points = bars.map((n, i) => [i + 1, +timeAt(tickOfBar(n)).toFixed(3)]).concat([[bars.length + 1, +t1.toFixed(3)]]);
+  return sync;
 }
 
 function toEntry(json, drumMap, extra) {

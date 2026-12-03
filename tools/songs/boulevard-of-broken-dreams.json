@@ -1,9 +1,9 @@
 {
   "chapter": "songbook-1",
   "genre": "Rock",
-  "lessons": "verse groove, chorus, bridge stabs, chorus endings",
+  "lessons": "verse groove and fill, chorus, drag-fill chorus ending, choked chorus ending, bridge stabs",
   "level": "Lv.04",
   "tempo": "~84",
   "groove": "Verse: 8th hi-hat, kick 1, 3 and the 'and' of 3, snare 2 & 4. Chorus: ride, kick 1, 'and' of 1, 3, 'and' of 3, snare on the 'a' of 2 every other bar",
-  "hardest": "Full score (84 bars, from where the drums enter at the video's bar 7) and four lessons: verse groove and open hi-hat fill, chorus, bridge **stabs** (mid tom + floor tom + kick) with flams, and the chorus endings (crescendo into a **drag** fill, a **choked** crash stop). The video shows one line of score that turns pages, with a cursor that steps by bar; the sync was measured from where it lands on five downbeats"
+  "hardest": "Full score (84 bars, from where the drums enter at the video's bar 7) and five lessons, each four bars in a row: verse groove and open hi-hat fill, chorus, the two chorus endings (crescendo into a **drag** fill; a **choked** crash stop), and bridge **stabs** (mid tom + floor tom + kick) with flams. The video shows one line of score that turns pages, with a cursor that steps by bar; the sync was measured from where it lands on five downbeats"
 }

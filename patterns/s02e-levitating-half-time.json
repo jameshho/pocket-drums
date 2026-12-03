@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "levitating-half-time",
- "title": "Levitating · Half-Time & Drums Out",
- "difficulty": 3,
+ "title": "Levitating · Half-Time Pre-Chorus",
+ "difficulty": 2,
  "style": "Disco Pop",
- "description": "The last pre-chorus is in half time: kick on 1, snare on 3. Bar 2 ends with hi-hat + snare on 4. The drums then stop for the chorus (bar 3 is silent: keep counting), and come back on bar 4 with a crash and the ride groove.",
+ "description": "The last pre-chorus is in half time: kick on 1 and snare on 3, with the hi-hat eighths at the same speed as before. Bar 1 starts with a crash. Bar 4 adds hi-hat + snare on 4, the last hit before the drums stop for the chorus.",
  "focus": [
   "Half-time feel (snare on 3)",
-  "Counting a silent bar",
-  "Crash + ride re-entry"
+  "Kick on 1 only",
+  "Hi-hat + snare on 4 to finish"
  ],
  "tempo": {
   "bpm": 103,
@@ -16,6 +16,24 @@
  },
  "timeSignature": "4/4",
  "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "2 k",
+    "2 r"
+   ],
+   "label": "Half-time (bar 67)",
+   "dynamic": "mf"
+  },
   {
    "hands": [
     "8 hh",
@@ -31,8 +49,24 @@
     "2 k",
     "2 r"
    ],
-   "label": "Half-time (bar 69)",
-   "dynamic": "mf"
+   "label": "Half-time (bar 68)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "2 k",
+    "2 r"
+   ],
+   "label": "Half-time (bar 69)"
   },
   {
    "hands": [
@@ -49,40 +83,12 @@
     "2 r"
    ],
    "label": "Half-time end (bar 70)"
-  },
-  {
-   "hands": [
-    "1 r"
-   ],
-   "feet": [
-    "1 r"
-   ],
-   "label": "Drums out (bar 74)"
-  },
-  {
-   "hands": [
-    "8 cr",
-    "8 rd",
-    "8 rd s",
-    "8 rd",
-    "8 rd",
-    "8 rd",
-    "8 rd s",
-    "8 rd"
-   ],
-   "feet": [
-    "4 k",
-    "4 r",
-    "4 k",
-    "4 r"
-   ],
-   "label": "Back in on the ride (bar 75)"
   }
  ],
  "song": {
   "title": "Levitating",
   "artist": "Dua Lipa",
   "video": "https://www.youtube.com/watch?v=KvWTOEVOeno",
-  "part": "Half-time pre-chorus, drums out, then the ride"
+  "part": "The half-time pre-chorus, before the drums drop out"
  }
 }

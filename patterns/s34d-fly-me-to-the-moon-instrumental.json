@@ -1,0 +1,124 @@
+{
+ "format": 1,
+ "id": "fly-me-to-the-moon-instrumental",
+ "title": "Fly Me to the Moon · Instrumental",
+ "difficulty": 4,
+ "style": "Swing",
+ "description": "Under the band's instrumental the ride keeps quarter notes and the snare plays 2 and 4 with the hi-hat foot. Bar 1 starts with the ride silent (the crash from the push is still ringing) and puts a kick on the swung 'and' of 2 and on 3. Bar 2 adds two quick snares on the last third of beat 1, a double into the snare on 2, and a kick on 3. Bar 3 adds a ride on the 'and' of 4. Bar 4 adds one on the 'and' of 2 and puts the kick with the ride on the 'and' of 4.",
+ "focus": [
+  "Snare on 2 and 4 under the ride",
+  "Kicks on the swung \"and\"",
+  "A snare double"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 rd s",
+    "4 rd",
+    "4 rd s"
+   ],
+   "feet": [
+    "4 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hp",
+      "8 k"
+     ]
+    },
+    "4 k",
+    "4 hp"
+   ],
+   "label": "Kick on the 'and' of 2 (bar 37)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd",
+      "16 s",
+      "16 s"
+     ]
+    },
+    "4 s",
+    "4 rd",
+    "4 rd s"
+   ],
+   "feet": [
+    "4 r",
+    "4 hp",
+    "4 k",
+    "4 hp"
+   ],
+   "label": "Snare double (bar 38)"
+  },
+  {
+   "hands": [
+    "4 rd",
+    "4 rd s",
+    "4 rd",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd s",
+      "8 rd"
+     ]
+    }
+   ],
+   "feet": [
+    "4 r",
+    "4 hp",
+    "4 r",
+    "4 hp"
+   ],
+   "label": "Ride on the 'and' of 4 (bar 39)"
+  },
+  {
+   "hands": [
+    "4 rd",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd s",
+      "8 rd"
+     ]
+    },
+    "4 rd",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 rd s",
+      "8 rd"
+     ]
+    }
+   ],
+   "feet": [
+    "4 r",
+    "4 hp",
+    "4 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hp",
+      "8 k"
+     ]
+    }
+   ],
+   "label": "Kick on the 'and' of 4 (bar 40)"
+  }
+ ],
+ "song": {
+  "title": "Fly Me to the Moon",
+  "artist": "Frank Sinatra",
+  "video": "https://www.youtube.com/watch?v=yqEGaqdqbhI",
+  "part": "The start of the band's instrumental"
+ }
+}

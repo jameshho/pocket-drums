@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "id": "fly-me-to-the-moon-cross-stick",
+ "title": "Fly Me to the Moon · Verse 2 Cross-Stick",
+ "difficulty": 3,
+ "style": "Swing",
+ "description": "Verse 2 keeps the hi-hat swing, open on 1 and 3 and closed on 2, the 'and' of 2, 4 and the 'and' of 4, and adds a cross-stick with the other hand on 2 and 4, landing with the hi-hat. Bar 4 ends the verse: cross-stick + hi-hat on 4 and nothing on its 'and', a gap before the ride comes in.",
+ "focus": [
+  "Swung hi-hat with the stick",
+  "Cross-stick on 2 and 4",
+  "Ending the verse on beat 4"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh sx",
+      "8 hh"
+     ]
+    },
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh sx",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Cross-stick on 2 and 4 (bar 25)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh sx",
+      "8 hh"
+     ]
+    },
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh sx",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Cross-stick on 2 and 4 (bar 26)"
+  },
+  {
+   "hands": [
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh sx",
+      "8 hh"
+     ]
+    },
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh sx",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Cross-stick on 2 and 4 (bar 27)"
+  },
+  {
+   "hands": [
+    "4 ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 hh sx",
+      "8 hh"
+     ]
+    },
+    "4 ho",
+    "4 hh sx"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Cross-stick on 4 (bar 28)"
+  }
+ ],
+ "song": {
+  "title": "Fly Me to the Moon",
+  "artist": "Frank Sinatra",
+  "video": "https://www.youtube.com/watch?v=yqEGaqdqbhI",
+  "part": "The end of verse 2: hi-hat swing with cross-stick"
+ }
+}

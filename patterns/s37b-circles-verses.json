@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "id": "circles-verses",
+ "title": "Circles · Verse 1",
+ "difficulty": 1,
+ "style": "Pop",
+ "description": "The first verse is the sparest part of the song: the kick alone on every beat for eight bars. Bars 1 to 3 are the last three of them. In bar 4 the groove comes back: hi-hat in eighths, kick on 1 and 3, snare on 2 and 4. Keep the quarters even and count the bars so the hands come in on time.",
+ "focus": [
+  "Kick on every beat",
+  "Counting bars",
+  "Bringing the groove back in"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Kick on every beat (bar 14)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Kick on every beat (bar 15)"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Kick on every beat (bar 16)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove comes back (bar 17)"
+  }
+ ],
+ "song": {
+  "title": "Circles",
+  "artist": "Post Malone",
+  "video": "https://www.youtube.com/watch?v=P69ooyukIKs",
+  "part": "The end of the kick-only verse and the groove coming back"
+ }
+}

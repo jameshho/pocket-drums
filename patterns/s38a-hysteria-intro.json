@@ -4,11 +4,11 @@
  "title": "Hysteria · Intro & Riff Groove",
  "difficulty": 4,
  "style": "Rock",
- "description": "Bar 1 is the intro: mid tom, floor tom and kick on 1, a snare flam on 2 and four snare sixteenths on 4, while the left foot plays the hi-hat pedal in eighth notes. From bar 2 the right hand rides in eighth notes and the left hand opens the hi-hat on every 'and' and plays the snare on 2 and 4, with the kick on every beat. Bar 4 ends with snare on the 'and' and 'a' of 3, on 4, and a flam on the 'and' of 4.",
+ "description": "Bars 1 and 2 are the end of the intro: mid tom, floor tom and kick on 1 and snare flams on 2 and 4, while the left foot plays the hi-hat pedal in eighth notes. Bar 2 ends with four snare sixteenths on 4 instead of the flam. From bar 3 the right hand rides in eighth notes (with a crash on 1 of bar 3), the left hand opens the hi-hat on every 'and' and plays the snare on 2 and 4, and the kick plays every beat.",
  "focus": [
   "Flams over a hi-hat pedal",
-  "Ride with an open hi-hat on every 'and'",
-  "Snare sixteenths into the next bar"
+  "Snare sixteenths into the riff",
+  "Ride with an open hi-hat on every 'and'"
  ],
  "tempo": {
   "bpm": 93,
@@ -16,6 +16,26 @@
  },
  "timeSignature": "4/4",
  "measures": [
+  {
+   "hands": [
+    "4 t2 t3",
+    "4 s:fl",
+    "4 r",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8 k hp",
+    "8 hp",
+    "8 hp",
+    "8 hp",
+    "8 hp",
+    "8 hp",
+    "8 hp",
+    "8 hp"
+   ],
+   "label": "Toms and flams (bar 3)",
+   "dynamic": "mf"
+  },
   {
    "hands": [
     "4 t2 t3",
@@ -36,8 +56,7 @@
     "8 hp",
     "8 hp"
    ],
-   "label": "Toms, flam and snare run (bar 4)",
-   "dynamic": "mf"
+   "label": "Snare sixteenths on 4 (bar 4)"
   },
   {
    "hands": [
@@ -56,7 +75,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Riff groove (bar 5)"
+   "label": "Crash + riff groove (bar 5)"
   },
   {
    "hands": [
@@ -66,10 +85,8 @@
     "8 rd ho",
     "8 rd",
     "8 rd ho",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 s"
+    "8 rd s",
+    "8 rd ho"
    ],
    "feet": [
     "4 k",
@@ -77,34 +94,13 @@
     "4 k",
     "4 k"
    ],
-   "label": "Snare sixteenths on 4 (bar 8)"
-  },
-  {
-   "hands": [
-    "8 rd",
-    "8 rd ho",
-    "8 rd s",
-    "8 rd ho",
-    "8 rd",
-    "16 s",
-    "16 s",
-    "8 s",
-    "8 s:fl"
-   ],
-   "feet": [
-    "4 k",
-    "4 k",
-    "4 k",
-    "16 r",
-    "8. k"
-   ],
-   "label": "Snare and flam fill (bar 32)"
+   "label": "Riff groove (bar 6)"
   }
  ],
  "song": {
   "title": "Hysteria",
   "artist": "Muse",
   "video": "https://www.youtube.com/watch?v=3dm_5qWWDV8",
-  "part": "Intro, the riff groove and its fills"
+  "part": "The end of the intro and the start of the riff groove"
  }
 }

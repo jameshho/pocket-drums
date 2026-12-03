@@ -1,0 +1,137 @@
+{
+ "format": 1,
+ "id": "californication-floor-tom-fill",
+ "title": "Californication · Snare + Floor-Tom Fill",
+ "difficulty": 5,
+ "style": "Rock",
+ "description": "The verse groove with a crash + kick on 1 of bars 1 and 3. Bar 4 is the fill into the last chorus: hi-hat + kick on the 'and' of 2 and snare on its 'a', hi-hat + kick on 3, then snare + floor tom together in six sixteenths from the 'and' of 3, getting louder.",
+ "focus": [
+  "Crash + kick on 1",
+  "Snare and floor tom together",
+  "Sixteenth-note crescendo"
+ ],
+ "tempo": {
+  "bpm": 97,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "16 hh s",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 112)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "16 hh s",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 113)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "16 hh s",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 114)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "16 s t3",
+    "16 s t3",
+    "16 s t3",
+    "16 s t3",
+    "16 s t3",
+    "16 s t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 6,
+     "to": 11,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare + floor tom run (bar 115)"
+  }
+ ],
+ "song": {
+  "title": "Californication",
+  "artist": "Red Hot Chili Peppers",
+  "video": "https://www.youtube.com/watch?v=PcpC2ZsRFBI",
+  "part": "The end of the last pre-chorus and the fill into the last chorus"
+ }
+}

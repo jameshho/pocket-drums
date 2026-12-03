@@ -1,0 +1,118 @@
+{
+ "format": 1,
+ "id": "uptown-funk-hey-hey-hey",
+ "title": "Uptown Funk · Hey, Hey, Hey",
+ "difficulty": 4,
+ "style": "Funk",
+ "description": "The end of the chorus closes the hi-hat and plays the snare run in every bar: hi-hat eighths with the kick on every beat and the snare on 2, then six sixteenth notes on the snare from the 'and' of 3, with the kick on 4. Bar 4 is the \"hey, hey, hey\": snare on 1, flams on 2, 3 and 4, and the kick on the 'and' of 1, 2 and 3 and on the 'e' of 4.",
+ "focus": [
+  "Snare sixteenths from the 'and' of 3",
+  "Closed hi-hat",
+  "Flams with the kick in between"
+ ],
+ "tempo": {
+  "bpm": 115,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Closed hi-hat, snare sixteenths (bar 41)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare sixteenths (bar 42)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare sixteenths (bar 43)"
+  },
+  {
+   "hands": [
+    "8 s",
+    "8 r",
+    "8 s:fl",
+    "8 r",
+    "8 s:fl",
+    "8 r",
+    "16 s:fl",
+    "16 r",
+    "8 r"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Hey, hey, hey (bar 44)"
+  }
+ ],
+ "song": {
+  "title": "Uptown Funk",
+  "artist": "Mark Ronson ft. Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=SSQg-jrD3yA",
+  "part": "The end of the chorus and the \"hey, hey, hey\" flams"
+ }
+}

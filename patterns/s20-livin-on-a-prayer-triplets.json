@@ -1,121 +1,101 @@
 {
-  "format": 1,
-  "id": "livin-on-a-prayer-triplets",
-  "title": "Livin' On A Prayer · Triplet Fill & Chorus",
-  "difficulty": 4,
-  "style": "Arena Rock",
-  "description": "From Livin' On A Prayer: the verse groove and the bar that ends its phrase (kick on the 'and' of 3, a quarter-note open hi-hat with the snare on 4), the quarter-note triplet fill on the mid and floor tom together at the end of the pre-chorus with a flam on 4, and the chorus groove on a loose hi-hat with the kick on 1, the 'and' of 2 and 3.",
-  "focus": ["Quarter-note triplet fill", "Flam into the chorus", "Chorus kick on the 'and' of 2"],
-  "tempo": {
-    "bpm": 122,
-    "unit": "q"
+ "format": 1,
+ "id": "livin-on-a-prayer-triplets",
+ "title": "Livin' On A Prayer · Triplet Fill & Chorus",
+ "difficulty": 4,
+ "style": "Arena Rock",
+ "description": "The end of the first pre-chorus into the chorus, on a loose hi-hat. Bar 1 ends with a quarter-note hi-hat on 3 and snare + floor tom on 4. Bar 2 crashes and grooves. Bar 3 is the fill: three quarter-note triplets on the mid and floor tom together across beats 1 and 2, the toms again on 3, then a flam on 4, with no kick. Bar 4 crashes into the chorus with a kick on the 'and' of 2.",
+ "focus": [
+  "Quarter-note triplets on the toms",
+  "Flam into the chorus",
+  "Chorus kick on the 'and' of 2"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "4 hf",
+    "4 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus pickup (bar 35)",
+   "dynamic": "mf"
   },
-  "timeSignature": "4/4",
-  "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 36)"
+  },
+  {
+   "hands": [
     {
-      "hands": ["8 cr", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
-      "feet": ["4 k", "4 r", "4 k", "4 r"],
-      "dynamic": "mf",
-      "label": "Verse"
+     "tuplet": "3:2",
+     "notes": [
+      "4 t2 t3",
+      "4 t2 t3",
+      "4 t2 t3"
+     ]
     },
-    {
-      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "4 ho s"],
-      "feet": ["4 k", "4 r", "8 k", "8 k", "4 r"]
-    },
-    {
-      "hands": [
-        {
-          "tuplet": "3:2",
-          "notes": ["4 t2 t3 R", "4 t2 t3 L", "4 t2 t3 R"]
-        },
-        "4 t2 t3 L",
-        "4 s:fl R"
-      ],
-      "feet": ["1 r"],
-      "label": "Pre-chorus fill"
-    },
-    {
-      "hands": ["8 cr", "8 hf", "8 hf s", "8 hf", "8 hf", "8 hf", "8 hf s", "8 hf"],
-      "feet": ["4 k", "8 r", "8 k", "4 k", "4 r"],
-      "label": "Chorus",
-      "dynamic": "f"
-    }
-  ],
-  "song": {
-    "title": "Livin' On A Prayer",
-    "artist": "Bon Jovi",
-    "part": "Verse, pre-chorus triplet fill and flam, chorus groove",
-    "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
-    "map": [
-      {
-        "t": 0,
-        "section": "Intro",
-        "play": "Rests, then a snare fill"
-      },
-      {
-        "t": 10,
-        "section": "Intro groove",
-        "play": "Loose hi-hat; crash every two bars; fill into the verse"
-      },
-      {
-        "t": 33,
-        "section": "Verse",
-        "play": "Closed hi-hat groove (bar 1); open hi-hat on 4 to end the phrase (bar 2)"
-      },
-      {
-        "t": 65,
-        "section": "Pre-chorus",
-        "play": "Loose hi-hat; triplet fill and flam at the end (bar 3)"
-      },
-      {
-        "t": 80,
-        "section": "Chorus",
-        "mark": "C",
-        "play": "Kick on the 'and' of 2 (bar 4)"
-      },
-      {
-        "t": 96,
-        "section": "Interlude",
-        "play": "Closed hi-hat; snare pickup into verse 2"
-      },
-      {
-        "t": 100,
-        "section": "Verse 2",
-        "play": "Closed hi-hat groove"
-      },
-      {
-        "t": 131,
-        "section": "Pre-chorus",
-        "play": "Triplet fill and flam at the end"
-      },
-      {
-        "t": 147,
-        "section": "Chorus",
-        "mark": "C",
-        "play": "Kick on the 'and' of 2"
-      },
-      {
-        "t": 162,
-        "section": "Hits",
-        "play": "Crash hits with a push, then a tom pickup"
-      },
-      {
-        "t": 166,
-        "section": "Guitar solo",
-        "mark": "I",
-        "play": "Crash pushes on the 'and' of 2; build fill at the end"
-      },
-      {
-        "t": 184,
-        "section": "Pre-chorus",
-        "play": "Three bars, then a 3/4 bar of triplets"
-      },
-      {
-        "t": 191,
-        "section": "Last chorus",
-        "mark": "C",
-        "play": "Crash every two bars to the end"
-      }
-    ]
+    "4 t2 t3",
+    "4 s:fl"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Triplet fill + flam (bar 37)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Chorus (bar 38)"
   }
+ ],
+ "song": {
+  "title": "Livin' On A Prayer",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
+  "part": "The end of the pre-chorus, its triplet fill and the chorus"
+ }
 }

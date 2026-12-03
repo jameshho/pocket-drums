@@ -5,8 +5,8 @@ Source: https://www.youtube.com/watch?v=78Rnh_yKE3I ([Lv.04], 83.5 BPM). The
 first six bars of the video are guitar only; the drums come in at the video's bar 7 on
 "known", so the score starts there: our bar 1 is the video's bar 7, and the video's
 bar 90 is our last bar (84). The outro's repeat is written out.
-Writes patterns/s24e-boulevard-of-broken-dreams-full.json; then run
-tools/boulevard-of-broken-dreams-lessons.py for the four lessons.
+Writes patterns/s24f-boulevard-of-broken-dreams-full.json; then run
+tools/boulevard-of-broken-dreams-lessons.py for the lessons.
 
 Reading of the video's notation: x above the staff = closed hi-hat, o over a hi-hat =
 open hi-hat, circled x = crash, x on the ledger line = ride (the camera shows the right
@@ -132,6 +132,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's24e-boulevard-of-broken-dreams-full.json'
+out = ROOT / 'patterns' / 's24f-boulevard-of-broken-dreams-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

@@ -4,7 +4,7 @@
  "title": "海闊天空 · Verse to Pre-Chorus",
  "difficulty": 2,
  "style": "Cantopop Rock",
- "description": "The verse is half time: kick on 1, cross-stick on 3. Bar 1 adds a kick on the 'and' of 4, and bar 2 ends with two sixteenth hi-hats and an open hi-hat. The pre-chorus adds kicks on the 'and' of 2 and on 3, with the backbeat on 4: cross-stick in bar 3, full snare in bar 4.",
+ "description": "The verse is half time: kick on 1, cross-stick on 3. Bar 2 ends with two sixteenth hi-hats on 4 and an open hi-hat on its 'and'. The pre-chorus adds kicks on the 'and' of 2 and on 3, with the backbeat on 4: cross-stick in bar 3, full snare in bar 4.",
  "focus": [
   "Cross-stick on 3",
   "Kick on the 'and' of 2",
@@ -30,11 +30,9 @@
    "feet": [
     "4 k",
     "4 r",
-    "4 r",
-    "8 r",
-    "8 k"
+    "2 r"
    ],
-   "label": "Verse, kick pickup (bar 7)",
+   "label": "Verse (bar 8)",
    "dynamic": "mf"
   },
   {
@@ -54,7 +52,7 @@
     "4 r",
     "2 r"
    ],
-   "label": "Verse end (bar 9)"
+   "label": "Verse end, open hi-hat (bar 9)"
   },
   {
    "hands": [

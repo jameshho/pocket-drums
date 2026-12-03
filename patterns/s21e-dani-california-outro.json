@@ -1,0 +1,131 @@
+{
+ "format": 1,
+ "id": "dani-california-outro",
+ "title": "Dani California · Outro Pushes",
+ "difficulty": 5,
+ "style": "Rock",
+ "description": "Four bars of the outro. The groove moves the snare to the 'a' of 2 and the 'e' of 3, with a half-open hi-hat on 3 and the kick on 1, its 'and' and the 'and' of 3. Bar 2 pushes crash + kick onto the 'a' of 2 and the 'a' of 4. Bar 3 leaves beat 1 empty under the ringing crash and ends with a fill on beat 4: snare, high tom and two floor toms. Bar 4 starts the next phrase with a crash.",
+ "focus": [
+  "Crash pushes on the 'a'",
+  "Half-open hi-hat on 3",
+  "Sixteenth-note tom fill"
+ ],
+ "tempo": {
+  "bpm": 96,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hf",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "16 r",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro crash (bar 100)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 cr",
+    "16 r",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 r",
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 k"
+   ],
+   "label": "Crash pushes on the 'a' (bar 101)"
+  },
+  {
+   "hands": [
+    "16 r",
+    "16 s",
+    "16 hh",
+    "16 r",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare-tom fill (bar 102)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hf",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "16 r",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 103)"
+  }
+ ],
+ "song": {
+  "title": "Dani California",
+  "artist": "Red Hot Chili Peppers",
+  "video": "https://www.youtube.com/watch?v=lQZswHBsaN8",
+  "part": "The outro pushes and fill"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "everlong-outro",
+ "title": "Everlong · Outro",
+ "difficulty": 5,
+ "style": "Rock",
+ "description": "The outro moves the groove to the floor tom: floor tom on every eighth up to the 'and' of 3, with the kick on 1, 3 and their 'and's, snare + floor tom on 2, a high-tom pickup on the 'a' of 2 and crash + snare on 4. Bar 1 starts with a crash instead of the floor tom. Bar 4 drops the pickup and the crash and ends with snare flams on the 'and' of 3 and on 4 and a kick on the 'and' of 4.",
+ "focus": [
+  "Floor-tom groove",
+  "High-tom pickup on the 'a' of 2",
+  "Flams on the 'and' of 3 and on 4"
+ ],
+ "tempo": {
+  "bpm": 158,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t1",
+    "8 t3",
+    "8 t3",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 k",
+    "4. k",
+    "8 k",
+    "4. k"
+   ],
+   "label": "Crash + floor-tom groove (bar 147)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 t3",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t1",
+    "8 t3",
+    "8 t3",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 k",
+    "4. k",
+    "8 k",
+    "4. k"
+   ],
+   "label": "Floor-tom groove (bar 148)"
+  },
+  {
+   "hands": [
+    "8 t3",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t1",
+    "8 t3",
+    "8 t3",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 k",
+    "4. k",
+    "8 k",
+    "4. k"
+   ],
+   "label": "Floor-tom groove (bar 149)"
+  },
+  {
+   "hands": [
+    "8 t3",
+    "8 t3",
+    "8 s t3",
+    "8 t3",
+    "8 t3",
+    "8 s:fl",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8 k",
+    "4. k",
+    "4. k",
+    "8 k"
+   ],
+   "label": "Flams (bar 150)"
+  }
+ ],
+ "song": {
+  "title": "Everlong",
+  "artist": "Foo Fighters",
+  "video": "https://www.youtube.com/watch?v=4AggxesLc1k",
+  "part": "The outro: floor-tom groove and flams"
+ }
+}

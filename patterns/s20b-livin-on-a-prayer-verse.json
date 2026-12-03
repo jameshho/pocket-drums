@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "livin-on-a-prayer-verse",
- "title": "Livin' On A Prayer · Intro & Verse",
+ "title": "Livin' On A Prayer · Intro Fill & Verse",
  "difficulty": 3,
  "style": "Arena Rock",
- "description": "Bar 1 ends the intro: snare and kick take turns in eighth notes, then a flam on 4. The verse groove is kick on 1 and 3, snare on 2 and 4. Bar 2 adds a kick on the 'and' of 3. In bar 3, open the hi-hat on 4 with the snare and let it ring for the whole beat. Bar 4 leads into the pre-chorus with the snare on the 'and' of 3, on 4 and on the 'and' of 4.",
+ "description": "The end of the intro into verse 1. Bar 1 is the intro groove on a loose hi-hat: kick on 1 and 3, snare on 2 and 4. Bar 2 is the intro fill: snare on 1, kicks on the 'and' of 1 and on 2, snare on the 'and' of 2, kicks on 3 and its 'and', then a flam on 4. Bar 3 starts the verse with a crash, and the hi-hat is closed from there.",
  "focus": [
   "Snare and kick in turns",
-  "Open hi-hat quarter note",
-  "Snare pickup into the pre-chorus"
+  "Flam on 4",
+  "Loose to closed hi-hat"
  ],
  "tempo": {
   "bpm": 122,
@@ -16,6 +16,26 @@
  },
  "timeSignature": "4/4",
  "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + loose hi-hat (bar 12)",
+   "dynamic": "mf"
+  },
   {
    "hands": [
     "8 hf s",
@@ -35,8 +55,26 @@
     "8 k",
     "4 r"
    ],
-   "label": "Intro fill (bar 13)",
-   "dynamic": "mf"
+   "label": "Intro fill (bar 13)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Verse crash (bar 14)"
   },
   {
    "hands": [
@@ -52,55 +90,16 @@
    "feet": [
     "4 k",
     "4 r",
-    "8 k",
-    "8 k",
-    "4 r"
-   ],
-   "label": "Kick on the 'and' of 3 (bar 17)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "4 ho s"
-   ],
-   "feet": [
-    "4 k",
-    "4 r",
-    "8 k",
-    "8 k",
-    "4 r"
-   ],
-   "label": "Open hi-hat on 4 (bar 21)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh s",
-    "8 hh s"
-   ],
-   "feet": [
-    "4 k",
-    "4 r",
     "4 k",
     "4 r"
    ],
-   "label": "Snare pickup (bar 29)"
+   "label": "Verse groove (bar 15)"
   }
  ],
  "song": {
   "title": "Livin' On A Prayer",
   "artist": "Bon Jovi",
   "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
-  "part": "Intro fill, verse variations and the pickup into the pre-chorus"
+  "part": "The intro fill into the verse"
  }
 }

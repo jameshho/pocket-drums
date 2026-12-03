@@ -14,8 +14,8 @@ interlude, pre-chorus, chorus, D.S. back to the verse (repeat taken again),
 interlude and pre-chorus, then the coda (chorus, guitar solo, break, verse 3,
 interlude, pre-chorus, last chorus). They are written out here as played.
 
-Writes patterns/s35e-californication-full.json; then run
-tools/californication-lessons.py for the four lessons.
+Writes patterns/s35g-californication-full.json; then run
+tools/californication-lessons.py for the six lessons.
 
 Reading of the video's notation: x on the top line = closed hi-hat, o over a
 hi-hat = open hi-hat, circled x on the ledger line = crash, note in the
@@ -177,6 +177,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's35e-californication-full.json'
+out = ROOT / 'patterns' / 's35g-californication-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

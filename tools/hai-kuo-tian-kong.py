@@ -4,8 +4,8 @@
 Source: https://www.youtube.com/watch?v=O6_NyhVGsQA (76.9 BPM). The drums come
 in at the video's bar 33 (1:43), so the score starts there: our bar 1 is the
 video's bar 33, and the video's bar 100 is our last bar (68).
-Writes patterns/s22e-hai-kuo-tian-kong-full.json; then run
-tools/hai-kuo-tian-kong-lessons.py for the four lessons.
+Writes patterns/s22g-hai-kuo-tian-kong-full.json; then run
+tools/hai-kuo-tian-kong-lessons.py for the lessons.
 
 Reading of the video's notation: x in the snare space = cross-stick, x with a
 slash = crash, o over a hi-hat = open hi-hat, stacked snare + floor-tom heads
@@ -163,6 +163,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's22e-hai-kuo-tian-kong-full.json'
+out = ROOT / 'patterns' / 's22g-hai-kuo-tian-kong-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Builds the Viva la Vida lessons from the full score.
 
-Each lesson takes four bars of patterns/s23e-viva-la-vida-full.json with
-the hard parts of the song, so they can be practised on their own before the
-full song.
+Each lesson is four bars in a row of patterns/s23e-viva-la-vida-full.json,
+a real passage of the song, so it can be practised on its own (and played
+along with the recording) before the full song.
 
     python3 tools/viva-la-vida-lessons.py && node tools/validate-patterns.mjs
 """
@@ -15,10 +15,10 @@ FULL = os.path.join(ROOT, 'patterns', 's23e-viva-la-vida-full.json')
 LESSONS = [
     dict(file='s23a-viva-la-vida-verse.json', id='viva-la-vida-verse',
          title='Viva la Vida · Verse Groove', difficulty=3,
-         bars=[(17, 'Crash + groove'), (18, "Cross-stick on the 'and' of 1"), (23, 'Groove'), (24, 'Open hi-hat on 4')],
+         bars=[(27, 'Cross-stick on 3 and the \'and\' of 4'), (28, "Cross-stick on the 'and' of 1, 3, 4"), (29, 'Pattern again'), (30, 'Open hi-hat on 4')],
          focus=['Kick on every beat', 'Cross-stick on the offbeats', 'Two-bar pattern'],
-         part='Verse groove with syncopated cross-sticks',
-         description="The verse keeps the kick on every beat under hi-hat eighths. The cross-stick makes a two-bar pattern: on 3 and the 'and' of 4 in bar 1, then on the 'and' of 1, on 3 and on 4 in bar 2. Bar 4 ends the phrase with an open hi-hat on 4. In the third verse the same pattern is played on the snare."),
+         part='The end of verse 2, up to the build',
+         description="The last four bars of verse 2. The kick plays every beat under hi-hat eighths, and the cross-stick makes a two-bar pattern: on 3 and the 'and' of 4 in bar 1, then on the 'and' of 1, on 3 and on 4 in bar 2. Bars 3 and 4 repeat it, and bar 4 ends the verse with an open hi-hat on 4, right before the build. In the third verse the same pattern is played on the snare."),
     dict(file='s23b-viva-la-vida-build.json', id='viva-la-vida-build',
          title='Viva la Vida · Build into the Chorus', difficulty=4,
          bars=[(31, 'Flam + offbeats'), (32, 'Floor-tom pickup'), (33, 'Chorus crash'), (34, 'Chorus toms')],
@@ -27,10 +27,10 @@ LESSONS = [
          description="The two bars before the chorus. The kick stays on every beat while the snare and floor tom play together around it, starting with a flam on 1. Bar 2 ends with two sixteenths on the floor tom. Then the chorus: a crash on 1, then the hands move to the floor tom with the mid tom, and in bar 4 the high tom, on top."),
     dict(file='s23c-viva-la-vida-chorus.json', id='viva-la-vida-chorus',
          title='Viva la Vida · Chorus Toms', difficulty=4,
-         bars=[(35, 'Mid tom on 2 and 3'), (36, "High and mid tom on the 'ands'"), (39, 'Mid tom on 2 and 3'), (40, 'Floor-tom run')],
+         bars=[(37, 'Mid tom on 2 and 3'), (38, "High and mid tom on the 'ands'"), (39, 'Mid tom on 2 and 3'), (40, 'Floor-tom run')],
          focus=['Floor-tom eighths', 'High and mid tom on top', 'Sixteenth-note floor-tom run'],
-         part='Chorus tom pattern and its run',
-         description="The chorus is played on the toms over four-on-the-floor kicks. The floor tom plays eighth notes. In bar 1 the mid tom joins on 2 and 3 and the snare on the 'and' of 4. In bar 2 the high tom is on the 'and' of 1 and the mid tom on the 'and' of 2, with two sixteenths on the floor tom at the end. Bar 4 is the run at the end of the first half: sixteenths on the floor tom from the 'and' of 3."),
+         part='The end of the first half of the chorus, with its run',
+         description="The chorus is played on the toms over four-on-the-floor kicks. The floor tom plays eighth notes. In bar 1 the mid tom joins on 2 and 3 and the snare on the 'and' of 4. In bar 2 the high tom is on the 'and' of 1 and the mid tom on the 'and' of 2, with two sixteenths on the floor tom at the end. Bar 3 repeats bar 1, and bar 4 ends the first half of the chorus with a run: sixteenths on the floor tom from the 'and' of 3, getting louder."),
     dict(file='s23d-viva-la-vida-bridge.json', id='viva-la-vida-bridge',
          title='Viva la Vida · Bridge Fills', difficulty=5,
          bars=[(94, 'Tom pickup'), (95, 'Crash hits'), (96, 'Snare run'), (97, 'Crash + ride groove')],

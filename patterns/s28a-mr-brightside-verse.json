@@ -4,7 +4,7 @@
  "title": "Mr. Brightside · Verse Groove",
  "difficulty": 4,
  "style": "Rock",
- "description": "The verse runs sixteenth notes on the hi-hat at 148, so alternate hands. On 2 and 4 the hand leaves the hi-hat to play the snare. Bar 1 opens the hi-hat on the 'a' of 3 and the 'a' of 4 (close it on the next beat); bar 2 is straight sixteenths; bar 3 adds a crash on 1 and a kick on the 'and' of 4. Bar 4 is the break: groove for two beats, then a kick on 3, open hi-hat + snare on its 'and' and on 4, and a kick on the 'and' of 4.",
+ "description": "The verse runs sixteenth notes on the hi-hat at 148, so alternate hands. On 2 and 4 the hand leaves the hi-hat to play the snare. The kick plays 1 and 3, and bars 1 and 3 add one on the 'and' of 4. Bar 2 opens the hi-hat on the 'a' of 3 and the 'a' of 4 (close it on the next beat) and leaves out the 'e' of 4. Bar 4 is the break: groove for two beats, then a kick on 3, open hi-hat + snare on its 'and' and on 4, and a kick on the 'and' of 4.",
  "focus": [
   "Sixteenth-note hi-hat with both hands",
   "Open hi-hat on the 'a'",
@@ -29,18 +29,20 @@
     "16 hh",
     "16 hh",
     "16 hh",
-    "16 ho",
-    "8 s",
     "16 hh",
-    "16 ho"
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
    ],
    "feet": [
     "4 k",
     "4 r",
     "4 k",
-    "4 r"
+    "8 r",
+    "8 k"
    ],
-   "label": "Open hi-hat on the 'a' of 3 and 4 (bar 1)",
+   "label": "Kick on the 'and' of 4 (bar 13)",
    "dynamic": "mf"
   },
   {
@@ -56,11 +58,10 @@
     "16 hh",
     "16 hh",
     "16 hh",
+    "16 ho",
+    "8 s",
     "16 hh",
-    "16 s",
-    "16 hh",
-    "16 hh",
-    "16 hh"
+    "16 ho"
    ],
    "feet": [
     "4 k",
@@ -68,11 +69,11 @@
     "4 k",
     "4 r"
    ],
-   "label": "Straight sixteenths (bar 4)"
+   "label": "Open hi-hat on the 'a' of 3 and 4 (bar 14)"
   },
   {
    "hands": [
-    "16 cr",
+    "16 hh",
     "16 hh",
     "16 hh",
     "16 hh",
@@ -96,7 +97,7 @@
     "8 r",
     "8 k"
    ],
-   "label": "Crash + kick on the 'and' of 4 (bar 9)"
+   "label": "Kick on the 'and' of 4 (bar 15)"
   },
   {
    "hands": [
@@ -128,6 +129,6 @@
   "title": "Mr. Brightside",
   "artist": "The Killers",
   "video": "https://www.youtube.com/watch?v=NcHlfMHVSaM",
-  "part": "Verse groove"
+  "part": "Verse groove and the break"
  }
 }

@@ -318,8 +318,16 @@ song("Livin' On A Prayer", 'Bon Jovi', 'Verse, pre-chorus triplet fill and flam,
   (191, 'Last chorus', 'C', 'Crash every two bars to the end'),
 ])
 
+# The songs' drills are now written by the songs' lessons scripts as real passages
+# of their full scores (tools/<slug>-lessons.py), and the Eye of the Tiger drill was
+# dropped for its lessons; this script keeps their definitions only so the other
+# patterns keep their numbers.
+SONG_LESSONS = {'levitating-build-up', 'get-lucky-pickup', 'thriller-chorus-hits', 'dance-monkey-stops',
+                'eye-of-the-tiger-stabs', 'livin-on-a-prayer-triplets'}
+
 if __name__ == '__main__':
     for i, p in enumerate(bp.P, 1):
+        if p['slug'] in SONG_LESSONS: continue
         name = f's{i:02d}-{p["slug"]}.json'
         with open(os.path.join(bp.ROOT, 'patterns', name), 'w') as f: f.write(bp.dump(p['json']))
         print(name)

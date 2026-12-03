@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "dani-california-fills",
- "title": "Dani California · Sextuplet Fill & Outro",
+ "title": "Dani California · Sextuplet Fill",
  "difficulty": 6,
  "style": "Rock",
- "description": "Bar 2 is the big fill out of the last chorus: six notes per beat, on the snare for beat 3, then two each on the high, mid and floor toms. Bars 3 and 4 come from the outro: crash + kick pushes on the 'a' of 2 and of 4, then a fill of snare, high tom and two floor toms on beat 4.",
+ "description": "The end of the last chorus. Bars 1 and 2 are the chorus groove, with the 'a' of 2 on the snare, then on the kick. Bar 3 adds a kick on the 'a' of 4, which leads into bar 4, where the linear figure starts on beat 1: crash, snare on the 'e', crash + kick on the 'and'. Then the big fill: six notes per beat, on the snare for beat 3, then two each on the high, mid and floor toms, getting louder.",
  "focus": [
   "Sextuplets on snare and toms",
-  "Crash pushes on the 'a'",
-  "Sixteenth-note tom fill"
+  "Kick pickup on the 'a' of 4",
+  "Linear figure on beat 1"
  ],
  "tempo": {
   "bpm": 96,
@@ -16,6 +16,59 @@
  },
  "timeSignature": "4/4",
  "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "16 cr",
+    "16 s",
+    "16 cr",
+    "16 s",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 r",
+    "16 r",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 90)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "16 cr",
+    "16 r",
+    "16 cr",
+    "16 s",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'a' of 2 (bar 91)"
+  },
   {
    "hands": [
     "8 cr",
@@ -43,8 +96,7 @@
     "16 r",
     "16 k"
    ],
-   "label": "End of chorus (bar 92)",
-   "dynamic": "mf"
+   "label": "Kick pickup (bar 92)"
   },
   {
    "hands": [
@@ -92,68 +144,12 @@
     }
    ],
    "label": "Sextuplet fill (bar 93)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "16 hh",
-    "16 cr",
-    "16 r",
-    "16 s",
-    "8 hh",
-    "8 hh s",
-    "16 hh",
-    "16 cr"
-   ],
-   "feet": [
-    "8 k",
-    "8 k",
-    "8 r",
-    "16 r",
-    "16 k",
-    "16 r",
-    "16 r",
-    "8 k",
-    "8 r",
-    "16 r",
-    "16 k"
-   ],
-   "label": "Crash pushes (bar 101)"
-  },
-  {
-   "hands": [
-    "16 r",
-    "16 s",
-    "16 hh",
-    "16 r",
-    "8 hh s",
-    "16 hh",
-    "16 s",
-    "8 hh",
-    "8 hh s",
-    "16 s",
-    "16 t1",
-    "16 t3",
-    "16 t3"
-   ],
-   "feet": [
-    "8 r",
-    "16 k",
-    "16 k",
-    "4 r",
-    "8 k",
-    "8 r",
-    "4 r"
-   ],
-   "label": "Snare-tom fill (bar 102)"
   }
  ],
  "song": {
   "title": "Dani California",
   "artist": "Red Hot Chili Peppers",
   "video": "https://www.youtube.com/watch?v=lQZswHBsaN8",
-  "part": "The fill out of the last chorus, and the outro"
+  "part": "The end of the last chorus and its big fill"
  }
 }

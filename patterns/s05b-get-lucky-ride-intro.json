@@ -4,7 +4,7 @@
  "title": "Get Lucky · Ride Intro",
  "difficulty": 2,
  "style": "Disco Funk",
- "description": "The intro plays the groove on the ride: kick on 1 and 3, snare on 2 and 4. Bar 4 ends the phrase with a pickup: after the kick on 3, two sixteenth notes on the snare, the snare on 4 and the high tom on the 'and' of 4. Keep the ride steady right up to the fill.",
+ "description": "The second half of the intro, with the groove on the ride: kick on 1 and 3, snare on 2 and 4. Bar 4 ends the intro with a pickup: after the kick on 3, two sixteenth notes on the snare on the 'and' and 'a' of 3, the snare on 4 and the high tom on the 'and' of 4. Keep the ride steady right up to the fill.",
  "focus": [
   "Eighth notes on the ride",
   "Two sixteenths on the 'and' of 3",
@@ -18,7 +18,7 @@
  "measures": [
   {
    "hands": [
-    "8 cr",
+    "8 rd",
     "8 rd",
     "8 rd s",
     "8 rd",
@@ -33,7 +33,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash + ride groove (bar 1)",
+   "label": "Ride groove (bar 5)",
    "dynamic": "mf"
   },
   {
@@ -53,7 +53,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Ride groove (bar 2)"
+   "label": "Ride groove (bar 6)"
   },
   {
    "hands": [
@@ -99,6 +99,6 @@
   "title": "Get Lucky",
   "artist": "Daft Punk",
   "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",
-  "part": "Intro on the ride and its pickup"
+  "part": "The end of the intro on the ride, and its pickup"
  }
 }

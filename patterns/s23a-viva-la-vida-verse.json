@@ -4,7 +4,7 @@
  "title": "Viva la Vida · Verse Groove",
  "difficulty": 3,
  "style": "Pop Rock",
- "description": "The verse keeps the kick on every beat under hi-hat eighths. The cross-stick makes a two-bar pattern: on 3 and the 'and' of 4 in bar 1, then on the 'and' of 1, on 3 and on 4 in bar 2. Bar 4 ends the phrase with an open hi-hat on 4. In the third verse the same pattern is played on the snare.",
+ "description": "The last four bars of verse 2. The kick plays every beat under hi-hat eighths, and the cross-stick makes a two-bar pattern: on 3 and the 'and' of 4 in bar 1, then on the 'and' of 1, on 3 and on 4 in bar 2. Bars 3 and 4 repeat it, and bar 4 ends the verse with an open hi-hat on 4, right before the build. In the third verse the same pattern is played on the snare.",
  "focus": [
   "Kick on every beat",
   "Cross-stick on the offbeats",
@@ -18,7 +18,7 @@
  "measures": [
   {
    "hands": [
-    "8 cr",
+    "8 hh",
     "8 hh",
     "8 hh",
     "8 hh",
@@ -33,7 +33,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Crash + groove (bar 17)",
+   "label": "Cross-stick on 3 and the 'and' of 4 (bar 27)",
    "dynamic": "mf"
   },
   {
@@ -53,7 +53,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Cross-stick on the 'and' of 1 (bar 18)"
+   "label": "Cross-stick on the 'and' of 1, 3, 4 (bar 28)"
   },
   {
    "hands": [
@@ -72,7 +72,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Groove (bar 23)"
+   "label": "Pattern again (bar 29)"
   },
   {
    "hands": [
@@ -90,13 +90,13 @@
     "4 k",
     "4 k"
    ],
-   "label": "Open hi-hat on 4 (bar 24)"
+   "label": "Open hi-hat on 4 (bar 30)"
   }
  ],
  "song": {
   "title": "Viva la Vida",
   "artist": "Coldplay",
   "video": "https://www.youtube.com/watch?v=cZod6H42XIk",
-  "part": "Verse groove with syncopated cross-sticks"
+  "part": "The end of verse 2, up to the build"
  }
 }

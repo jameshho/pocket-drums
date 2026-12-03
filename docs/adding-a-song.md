@@ -1,9 +1,13 @@
 # Adding a song
 
-Every song in the app is the same five lessons: a **full score** of the whole
+Every song in the app has the same shape: a **full score** of the whole
 song with **Play with song** (the recording plays, audio only, and the score
-follows it), and before it **four 4-bar lessons** on its hardest parts, taken
-from the full score. This is the short checklist; the details of the pattern
+follows it), and before it **4-bar lessons** on its hardest parts. How many
+is a judgement call for each song: as many as it has parts worth learning on
+their own, fewer for a simple song, more for a long or varied one. Each
+lesson is a real passage of the song: four bars **in a row** from the full score,
+in song order, so the lessons build towards the full score and each one can play
+with the recording too. This is the short checklist; the details of the pattern
 format are in [pattern-format.md](pattern-format.md), and the history of each
 song is in [song-research.md](song-research.md).
 
@@ -45,9 +49,16 @@ ASCII; pinyin for Chinese titles).
   title `<Song> · Full Score`, every bar from where the drums come in, with
   section labels; `song` with `title`, `artist`, `part`, `video`, `map`, and
   `sync: {start, bpm, hideVideo: true}` (plus `points` if the recording drifts).
-- `tools/<slug>-lessons.py` writes `sNNa…sNNd-<slug>-<part>.json`: four bars
-  each from the full score, labelled `"<label> (bar N)"`, titled
-  `<Song> · <Part>`. Copy the builder from any existing lessons script.
+- `tools/<slug>-lessons.py` writes `sNNa-<slug>-<part>.json`, `sNNb-…` and so on: four
+  consecutive bars each from the full score (e.g. bars 41–44, never 5, 6, 10,
+  16), labelled `"<label> (bar N)"`, titled `<Song> · <Part>`, ordered by where
+  they come in the song. The app times Play with song for a lesson from the full
+  score's `sync`, so lessons carry no `sync` of their own. If an idea (say, the
+  song's fills) needs bars from more than one place, make it two lessons, each
+  a real passage. Don't pad a song with near-repeats to reach a number, or
+  squeeze a hard part out to stay under one. The full score keeps the last
+  letter. `add-song.py` checks the bars are in a row. Copy the builder
+  from any existing lessons script.
 
 Recent examples: `tools/zombie.py` (with `points`), `tools/everlong.py`.
 
@@ -70,7 +81,7 @@ they name its songs.
 
 Then write the teaching notes, as [course-notes.md](course-notes.md) describes:
 `brief` and `note` for the song's section in `patterns/index.json`, and an entry
-for each of its five patterns in `data/lesson-notes.json`. Run
+for each of its patterns in `data/lesson-notes.json`. Run
 `python3 tools/course-notes.py --check` to see what is missing, then
 `python3 tools/course-notes.py` and `node tools/build-sw.mjs`. Use `--dry-run` to see what it would change.
 
@@ -88,5 +99,6 @@ the song. Re-run it after adding or changing a cover.
 ## 4. Check it in the app
 
 `python3 tools/serve.py`, open `#/p/<slug>-full`, turn on Play with song and
-check it lands on the right bar early and late, then open the four lessons.
+check it lands on the right bar early and late, then open the lessons and
+check Play with song starts each one at its bars.
 No console errors.

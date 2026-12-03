@@ -1,0 +1,98 @@
+{
+ "format": 1,
+ "id": "circles-rest-fill",
+ "title": "Circles · Fill After a Rest",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "Two bars of the groove, then the fill into the second chorus: kick on 1, nothing on 2, then snare on 3, high tom on its 'and', and snare + floor tom together on 4 and its 'and'. Bar 4 is the start of the chorus: a crash on 1 and the groove.",
+ "focus": [
+  "Starting a fill after a rest",
+  "Snare to high tom",
+  "Landing on the crash"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 54)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 55)"
+  },
+  {
+   "hands": [
+    "2 r",
+    "8 s",
+    "8 t1",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "2. r"
+   ],
+   "label": "Fill after a rest (bar 56)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 57)"
+  }
+ ],
+ "song": {
+  "title": "Circles",
+  "artist": "Post Malone",
+  "video": "https://www.youtube.com/watch?v=P69ooyukIKs",
+  "part": "The end of the second verse and the fill into the second chorus"
+ }
+}

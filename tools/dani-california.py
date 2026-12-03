@@ -2,8 +2,8 @@
 """Full Dani California score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=lQZswHBsaN8 (96 BPM, 113 bars).
-Writes patterns/s21e-dani-california-full.json; then run
-tools/dani-california-lessons.py for the four lessons.
+Writes patterns/s21f-dani-california-full.json; then run
+tools/dani-california-lessons.py for the lessons.
 
 Reading of the video's notation: x above the staff = closed hi-hat, circled x
 = open hi-hat, x on the ledger line = crash, diamond on the hi-hat line =
@@ -186,6 +186,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's21e-dani-california-full.json'
+out = ROOT / 'patterns' / 's21f-dani-california-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

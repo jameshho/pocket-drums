@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "livin-on-a-prayer-build",
+ "title": "Livin' On A Prayer · Solo Push & Build",
+ "difficulty": 4,
+ "style": "Arena Rock",
+ "description": "The end of the guitar solo. Bar 1 is the solo groove with kicks on 3 and its 'and'. Bar 2 pushes crash + kick onto the 'and' of 2 with nothing on 3, then a kick on the 'and' of 3 and an open hi-hat with the snare on 4. Bar 3 puts the kick on every beat with no snare, then snare + floor tom on the last 'and'. Bar 4 is the build: snare + floor tom in eighth notes, getting louder, a flam on 4 and a kick on its 'and'.",
+ "focus": [
+  "Crash push on the 'and' of 2",
+  "Snare and floor tom eighths",
+  "Getting louder through the build"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 3 (bar 87)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "4 cr",
+    "8 r",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "4 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Push + open hi-hat (bar 88)"
+  },
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Four on the floor (bar 89)"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s:fl",
+    "8 r"
+   ],
+   "feet": [
+    "2. r",
+    "8 r",
+    "8 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 5,
+     "voice": "hands"
+    }
+   ],
+   "label": "Build fill (bar 90)"
+  }
+ ],
+ "song": {
+  "title": "Livin' On A Prayer",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
+  "part": "The end of the guitar solo and the build"
+ }
+}

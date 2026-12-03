@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "perfect-fills",
- "title": "Perfect · Snare & Flam Fills",
- "difficulty": 4,
+ "title": "Perfect · Pre-Chorus Flam Fill",
+ "difficulty": 3,
  "style": "12/8 Ballad",
- "description": "Each bar starts with two beats of the snare groove and fills beats 3 and 4. Bar 1 puts a snare with the hi-hat on the second eighth of 3, then opens the hi-hat with the snare on 4 before the high and mid tom. Bar 2: crash and kick on 3, a kick on its last eighth, then a flam on the snare and the high and mid tom. Bar 3 moves the flam to the high tom on 4, and bar 4 plays it on the second eighth of 3, then snare and high tom as two sixteenths on 4 before the mid and floor tom.",
+ "description": "From verse 2 the cross-stick becomes a full snare on 2 and 4. Bar 1 opens with a crash and the kick and hi-hat foot together on 1. Bar 2 opens the hi-hat on the last eighth and closes it on the next 1. Bar 4 keeps the groove for two beats, then plays crash + kick on 3, a kick on its last eighth, and on beat 4 a snare flam, high tom and mid tom.",
  "focus": [
-  "Flams on the snare and toms",
+  "Snare on 2 and 4",
   "Kick on the last eighth of beat 3",
-  "Two sixteenths inside a triplet eighth"
+  "A flam on the snare"
  ],
  "tempo": {
   "bpm": 63,
@@ -24,6 +24,32 @@
  "measures": [
   {
    "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4. k hp",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. r"
+   ],
+   "label": "Crash + snare groove (bar 31)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
     "8 hh",
     "8 hh",
     "8 hh",
@@ -31,23 +57,46 @@
     "8 hh",
     "8 hh",
     "8 hh",
+    "8 hh",
+    "8 hh",
     "8 hh s",
     "8 hh",
-    "8 ho s",
-    "8 t1",
-    "8 t2"
+    "8 ho"
    ],
    "feet": [
     "4. k",
     "8 r",
     "8 r",
     "8 k",
-    "4 k",
-    "8 k",
+    "4. k",
     "4. r"
    ],
-   "label": "Snare + open hi-hat fill (bar 30)",
-   "dynamic": "mf"
+   "label": "Open hi-hat on the last eighth (bar 32)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. r"
+   ],
+   "label": "Groove (bar 33)"
   },
   {
    "hands": [
@@ -72,64 +121,12 @@
     "4. r"
    ],
    "label": "Crash, flam, toms (bar 34)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 t1:fl",
-    "8 t2",
-    "8 t3"
-   ],
-   "feet": [
-    "4. k",
-    "8 r",
-    "8 r",
-    "8 k",
-    "4 k",
-    "8 k",
-    "4. r"
-   ],
-   "label": "Flam on the high tom (bar 38)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "4 t1:fl",
-    "16 s",
-    "16 t1",
-    "8 t2",
-    "8 t3"
-   ],
-   "feet": [
-    "4. k",
-    "8 r",
-    "8 r",
-    "8 k",
-    "4 k",
-    "8 k",
-    "4. r"
-   ],
-   "label": "Sixteenths inside the fill (bar 42)"
   }
  ],
  "song": {
   "title": "Perfect",
   "artist": "Ed Sheeran",
   "video": "https://www.youtube.com/watch?v=heFkdb974DI",
-  "part": "The fills in the second pre-chorus and chorus"
+  "part": "The second pre-chorus and its fill"
  }
 }

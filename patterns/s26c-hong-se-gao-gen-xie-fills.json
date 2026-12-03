@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "id": "hong-se-gao-gen-xie-fills",
+ "title": "红色高跟鞋 · Flam & Drag Fill",
+ "difficulty": 4,
+ "style": "Mandopop",
+ "description": "The last four bars of the first chorus. Bars 1 to 3 are the chorus groove, with the snare on the 'a' of 2, an open hi-hat on the 'and' of 1 in bar 1, and snares on the 'and' of 3, 4 and the 'and' of 4 in bar 2. Bar 4 is the fill, with no kick: hi-hat, mid tom, then snare, high, mid and floor tom in sixteenths on 2, a flam on 3, and a drag on 4 with a snare on its 'e' and the mid tom on its 'and'.",
+ "focus": [
+  "Snare on the 'a' of 2",
+  "Sixteenth-note tom run",
+  "Flam and drag on the snare"
+ ],
+ "tempo": {
+  "bpm": 88,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 ho",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare on the 'a' of 2 (bar 18)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "8 hh s",
+    "8 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare on the 'and' of 3 (bar 19)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 20)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 t2",
+    "16 s",
+    "16 t1",
+    "16 t2",
+    "16 t3",
+    "4 s:fl",
+    "16 s:dr",
+    "16 s",
+    "8 t2"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Tom run, flam and drag (bar 21)"
+  }
+ ],
+ "song": {
+  "title": "红色高跟鞋",
+  "artist": "蔡健雅",
+  "video": "https://www.youtube.com/watch?v=Jthqi1P7UUo",
+  "part": "The end of the first chorus and its fill"
+ }
+}

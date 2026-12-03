@@ -4,9 +4,9 @@
  "title": "Levitating · Rest & Pickup",
  "difficulty": 2,
  "style": "Disco Pop",
- "description": "The end of the first chorus and the way back into verse 2. Bar 1 ends with snare + floor tom on the 'and' of 3 and on 4. Then the drums stop: count bar 2 out loud, play the pickup on the 'and' of 3 and on 4 in bar 3, and come back in with the crash on bar 4.",
+ "description": "Verse 2 starts with the drums out. Bars 1 and 2 are silent: count them out loud. Bar 3 stays silent until the pickup, snare + floor tom on the 'and' of 3 and on 4. Bar 4 comes back in with the crash and the groove.",
  "focus": [
-  "Counting a silent bar",
+  "Counting silent bars",
   "Snare + floor-tom pickup",
   "Coming back in on the crash"
  ],
@@ -18,21 +18,12 @@
  "measures": [
   {
    "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "8 s t3",
-    "4 s t3"
+    "1 r"
    ],
    "feet": [
-    "4 k",
-    "4 r",
-    "4 k",
-    "4 r"
+    "1 r"
    ],
-   "label": "End of chorus (bar 22)",
+   "label": "Rest (bar 24)",
    "dynamic": "mf"
   },
   {
@@ -81,6 +72,6 @@
   "title": "Levitating",
   "artist": "Dua Lipa",
   "video": "https://www.youtube.com/watch?v=KvWTOEVOeno",
-  "part": "End of the first chorus into verse 2"
+  "part": "The way back into verse 2"
  }
 }

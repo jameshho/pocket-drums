@@ -1,0 +1,134 @@
+{
+ "format": 1,
+ "id": "perfect-last-chorus",
+ "title": "Perfect · Ride & Last Chorus",
+ "difficulty": 4,
+ "style": "12/8 Ballad",
+ "description": "The last third of the song moves the right hand to the ride, with the snare on 2 and 4 and a crash on 1 of bars 1 and 3. Bar 4 is the last fill: ride on the first eighth of beat 3, a high-tom flam on its second eighth, a kick on its last eighth, then a mid-tom flam on 4 and the floor tom. The kick also plays 3 and the last eighth of the bar.",
+ "focus": [
+  "Groove on the ride",
+  "Kick on the last eighth of beat 3",
+  "Flams moving down the toms"
+ ],
+ "tempo": {
+  "bpm": 63,
+  "unit": "q."
+ },
+ "timeSignature": "12/8",
+ "grouping": [
+  3,
+  3,
+  3,
+  3
+ ],
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. r"
+   ],
+   "label": "Crash + ride groove (bar 51)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. r"
+   ],
+   "label": "Ride groove (bar 52)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4. k",
+    "4. r"
+   ],
+   "label": "Crash + ride groove (bar 53)"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "4 t1:fl",
+    "8 t2:fl",
+    "4 t3"
+   ],
+   "feet": [
+    "4. k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Two flams and kicks (bar 54)"
+  }
+ ],
+ "song": {
+  "title": "Perfect",
+  "artist": "Ed Sheeran",
+  "video": "https://www.youtube.com/watch?v=heFkdb974DI",
+  "part": "The last chorus and its final fill"
+ }
+}

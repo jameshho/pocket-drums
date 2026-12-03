@@ -1,0 +1,103 @@
+{
+ "format": 1,
+ "id": "livin-on-a-prayer-pickup",
+ "title": "Livin' On A Prayer · Into the Pre-Chorus",
+ "difficulty": 2,
+ "style": "Arena Rock",
+ "description": "The end of verse 1 into the pre-chorus. Bar 2 leads in with the snare on the 'and' of 3, on 4 and on the 'and' of 4, with the hi-hat still on every eighth note. Bar 3 crashes into the pre-chorus, where the hi-hat turns loose (half open) and stays that way.",
+ "focus": [
+  "Snare pickup on the off-beats",
+  "Closed to loose hi-hat",
+  "Crash on 1"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 28)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh s",
+    "8 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare pickup (bar 29)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus crash (bar 30)"
+  },
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Loose hi-hat (bar 31)"
+  }
+ ],
+ "song": {
+  "title": "Livin' On A Prayer",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
+  "part": "The end of the verse into the pre-chorus"
+ }
+}

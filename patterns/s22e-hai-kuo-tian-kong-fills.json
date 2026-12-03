@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "hai-kuo-tian-kong-fills",
+ "title": "海闊天空 · Last-Chorus Tom Fill",
+ "difficulty": 4,
+ "style": "Cantopop Rock",
+ "description": "A phrase from the last chorus: three bars of the eighth-note groove, then the fill. Bar 4 plays the snare on 1, the high tom on 2 and the floor tom on 3, each followed by two kicks on the 'e' and the 'a', then snare + floor tom on 4 and on its 'and'.",
+ "focus": [
+  "Hands and kick in turns",
+  "Two kicks after each hand note",
+  "Snare + floor-tom hits"
+ ],
+ "tempo": {
+  "bpm": 77,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 56)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 3 (bar 57)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 58)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "8. r",
+    "16 t1",
+    "8. r",
+    "16 t3",
+    "8. r",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "16 r",
+    "8 k",
+    "16 k",
+    "16 r",
+    "8 k",
+    "16 k",
+    "16 r",
+    "8 k",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Tom + kick fill (bar 59)"
+  }
+ ],
+ "song": {
+  "title": "海闊天空",
+  "artist": "Beyond",
+  "video": "https://www.youtube.com/watch?v=O6_NyhVGsQA",
+  "part": "A phrase of the last chorus and its tom fill"
+ }
+}

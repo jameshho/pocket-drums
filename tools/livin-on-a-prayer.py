@@ -2,8 +2,8 @@
 """Full Livin' On A Prayer score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=aMqfqDeUo0Q (marked 122 BPM, 110 bars).
-Writes patterns/s20f-livin-on-a-prayer-full.json; then run
-tools/livin-on-a-prayer-lessons.py for the four lessons.
+Writes patterns/s20h-livin-on-a-prayer-full.json; then run
+tools/livin-on-a-prayer-lessons.py for the lessons.
 
 Reading of the video's notation: x on the top line = hi-hat, circled x on a
 ledger line = crash, o above the hi-hat = open hi-hat, <HH open> = loose hi-hat
@@ -188,6 +188,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's20f-livin-on-a-prayer-full.json'
+out = ROOT / 'patterns' / 's20h-livin-on-a-prayer-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

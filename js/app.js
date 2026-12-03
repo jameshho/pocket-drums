@@ -236,7 +236,7 @@ function openPattern(p) {
   navList = contextFor(p);
   store.set('lastPattern', p.id);
   app.dataset.screen = 'practice';
-  app.dataset.kind = p.song?.sync ? 'song' : p.song ? 'lesson' : 'pattern';
+  app.dataset.kind = p.songRef?.full === p ? 'song' : p.song ? 'lesson' : 'pattern';
   if (switching) closeSettings();
   renderNavs();
   renderHeader(p);

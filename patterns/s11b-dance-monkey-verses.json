@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "dance-monkey-verses",
- "title": "Dance Monkey · Verse Grooves",
- "difficulty": 3,
+ "title": "Dance Monkey · Verse 1",
+ "difficulty": 2,
  "style": "Pop",
- "description": "The two verses. Bar 1 plays only three hi-hats: on 1, the 'and' of 2 and 4. Bar 2 fills in the hi-hat eighths with a cross-stick on 2 and 4. Bars 3 and 4 are verse 2: kick on 1 and the 'and' of 2, with the snare on 4 only in bar 3 and on 2 and 4 in bar 4.",
+ "description": "Verse 1 has no kick at all. Bars 1 and 2 play only three hi-hats: on 1, the 'and' of 2 and 4. Bars 3 and 4 fill in the hi-hat eighths and add a cross-stick on 2 and 4.",
  "focus": [
   "Hi-hat on 1, the 'and' of 2 and 4",
   "Cross-stick on 2 and 4",
-  "Kick on the 'and' of 2"
+  "No kick: keeping time with the hands"
  ],
  "tempo": {
   "bpm": 98,
@@ -26,8 +26,36 @@
    "feet": [
     "1 r"
    ],
-   "label": "Verse 1 hi-hat (bar 4)",
-   "dynamic": "mf"
+   "label": "Three hi-hats (bar 3)",
+   "dynamic": "mp"
+  },
+  {
+   "hands": [
+    "4. hh",
+    "8 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Three hi-hats (bar 4)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Cross-stick (bar 5)"
   },
   {
    "hands": [
@@ -44,58 +72,12 @@
     "1 r"
    ],
    "label": "Cross-stick (bar 6)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh"
-   ],
-   "feet": [
-    "8 k",
-    "8 r",
-    "8 r",
-    "8 k",
-    "8 r",
-    "8 r",
-    "8 r",
-    "8 r"
-   ],
-   "label": "Kick on the 'and' of 2 (bar 28)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh"
-   ],
-   "feet": [
-    "8 k",
-    "8 r",
-    "8 r",
-    "8 k",
-    "8 r",
-    "8 r",
-    "8 r",
-    "8 r"
-   ],
-   "label": "Snare on 2 and 4 (bar 29)"
   }
  ],
  "song": {
   "title": "Dance Monkey",
   "artist": "Tones And I",
   "video": "https://www.youtube.com/watch?v=EAmgEaQ3fCk",
-  "part": "The verse 1 and verse 2 grooves"
+  "part": "Verse 1: the three hi-hats and the cross-stick"
  }
 }

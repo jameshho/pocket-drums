@@ -6,8 +6,8 @@ score opens with seven bars' rest under the guitar; the drums come in on the
 hi-hat at the video's bar 8 (0:11), so the score starts there: our bar 1 is
 the video's bar 8, and the video's last bar (158, the final crash) is our
 bar 151. The quiet bridge (the video's bars 122-128) is written as rests.
-Writes patterns/s36e-everlong-full.json; then run tools/everlong-lessons.py
-for the four lessons.
+Writes patterns/s36f-everlong-full.json; then run tools/everlong-lessons.py
+for the lessons.
 
 Reading of the video's notation: x above the staff = closed hi-hat, circled x
 above the staff = open hi-hat, x on a ledger line = crash, note in the third
@@ -292,6 +292,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's36e-everlong-full.json'
+out = ROOT / 'patterns' / 's36f-everlong-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

@@ -8,8 +8,8 @@ hi-hat on the 'and' of 4 in the video's bar 16, keep time on the hi-hat pedal
 through the first half of the first chorus and enter with the full kit at the
 video's bar 27. Our bar 1 is the video's bar 16; the video's last bar (123)
 is our bar 108.
-Writes patterns/s32e-basket-case-full.json; then run
-tools/basket-case-lessons.py for the four lessons.
+Writes patterns/s32g-basket-case-full.json; then run
+tools/basket-case-lessons.py for the six lessons.
 
 Reading of the video's notation: x above the staff = closed hi-hat, o over a
 hi-hat = open hi-hat, triangle on the hi-hat line = half-open hi-hat (the
@@ -233,6 +233,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's32e-basket-case-full.json'
+out = ROOT / 'patterns' / 's32g-basket-case-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

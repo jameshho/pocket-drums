@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "yellow-outro",
+ "title": "Yellow · Outro",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The outro goes back to the loose open hi-hat, but the kick changes from bar to bar. The crash bars have the kick on 1, 3 and the 'and' of 3; the bars between add a kick on the 'and' of 1. Bar 4 ends with the snare on 4 and two sixteenths on its 'and', leading to the next crash.",
+ "focus": [
+  "Loose open hi-hat eighths",
+  "Switching the kick on the 'and' of 1",
+  "Snare on 4 + two sixteenths"
+ ],
+ "tempo": {
+  "bpm": 87,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 77)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 1 (bar 78)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 79)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 1 + fill (bar 80)"
+  }
+ ],
+ "song": {
+  "title": "Yellow",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=Ssz69tFTS7Y",
+  "part": "The outro, where the kick changes every bar"
+ }
+}

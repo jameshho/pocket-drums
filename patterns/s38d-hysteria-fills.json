@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "hysteria-fills",
- "title": "Hysteria · Builds & Ending",
+ "title": "Hysteria · Snare Build",
  "difficulty": 6,
  "style": "Rock",
- "description": "Bar 1 is the build out of the second chorus: snare, then crash + kick on the 'e', crash + snare on 2, five snare sixteenths from the 'and' of 2 and crash + snare on 4. Bars 2 and 3 are the fills of the interlude and the solo: snare flams on and off the beat, high + floor tom, with the kick in between. Bar 4 is the ending figure: the kick plays a 3-3-2 rhythm (1, the 'a' of 1, the 'and' of 2, then the same from 3) and snare + floor tom fill the gaps.",
+ "description": "Two bars of the chorus groove; bar 3 ends with one kick on the 'a' of 4 instead of the 'e'. Bar 4 is the build out of the second chorus: snare on 1, crash + kick on the 'e', kick on the 'a', crash + snare on 2, five snare sixteenths from the 'and' of 2, kick on the 'a' of 3 and crash + snare on 4.",
  "focus": [
+  "The chorus kick pattern",
   "Five snare sixteenths in a row",
-  "Flams on the off-beats",
-  "Hands against the kick in the ending"
+  "Crash + kick on the 'e' of 1"
  ],
  "tempo": {
   "bpm": 93,
@@ -16,6 +16,82 @@
  },
  "timeSignature": "4/4",
  "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 ho",
+    "16 r",
+    "16 s",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "16 r",
+    "8. k"
+   ],
+   "label": "Chorus groove (bar 45)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 ho",
+    "16 r",
+    "16 s",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "16 r",
+    "8. k"
+   ],
+   "label": "Chorus groove (bar 46)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 ho",
+    "16 r",
+    "16 s",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k"
+   ],
+   "label": "Kick on the 'a' of 4 (bar 47)"
+  },
   {
    "hands": [
     "16 s",
@@ -37,91 +113,13 @@
     "16 k",
     "4 r"
    ],
-   "label": "Snare build (bar 48)",
-   "dynamic": "mf"
-  },
-  {
-   "hands": [
-    "8 cr",
-    "8 cr",
-    "8 cr s",
-    "8 cr",
-    "8. s:fl",
-    "16 t1 t3",
-    "8 r",
-    "8 s:fl"
-   ],
-   "feet": [
-    "8 k",
-    "8 k",
-    "16 r",
-    "8. k",
-    "16 r",
-    "16 k",
-    "8 k",
-    "16 k",
-    "8. k"
-   ],
-   "label": "Flam and tom fill (bar 52)"
-  },
-  {
-   "hands": [
-    "8. s:fl",
-    "16 s:fl",
-    "8 r",
-    "8 s:fl",
-    "16 r",
-    "8. s:fl",
-    "8 t1 t3",
-    "8 s:fl"
-   ],
-   "feet": [
-    "16 r",
-    "16 k",
-    "8 k",
-    "16 k",
-    "8 k",
-    "16 k",
-    "8 k",
-    "16 k",
-    "16 k",
-    "16 r",
-    "8. k"
-   ],
-   "label": "Flams between kicks (bar 60)"
-  },
-  {
-   "hands": [
-    "16 r",
-    "16 s t3",
-    "8 s t3",
-    "16 s t3",
-    "8 s t3",
-    "16 s t3",
-    "16 r",
-    "16 s t3",
-    "8 s t3",
-    "16 s t3",
-    "8 s t3",
-    "16 s t3"
-   ],
-   "feet": [
-    "8. k",
-    "16 k",
-    "8 r",
-    "8 k",
-    "8. k",
-    "16 k",
-    "8 r",
-    "8 k"
-   ],
-   "label": "Ending figure (bar 82)"
+   "label": "Snare build (bar 48)"
   }
  ],
  "song": {
   "title": "Hysteria",
   "artist": "Muse",
   "video": "https://www.youtube.com/watch?v=3dm_5qWWDV8",
-  "part": "The snare build, the solo fills and the ending"
+  "part": "The end of the second chorus and the snare build out of it"
  }
 }

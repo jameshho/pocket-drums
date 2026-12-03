@@ -1,0 +1,86 @@
+{
+ "format": 1,
+ "id": "circles-verse-2",
+ "title": "Circles · Verse 2",
+ "difficulty": 1,
+ "style": "Pop",
+ "description": "The second verse starts sparse. Bar 1 has crash and kick on 1, kicks on 2 and 3 and a snare on 4. Bars 2 and 3 play the kick on 1 and 3 and the snare on 2 and 4 in quarter notes, with no hi-hat. Bar 4 is the same with a rest on 4. Keep the quarters even and count the rest.",
+ "focus": [
+  "Kick and snare in quarters",
+  "No hi-hat to lean on",
+  "Counting a rest"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + kicks, snare on 4 (bar 41)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Kick and snare (bar 42)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Kick and snare (bar 43)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Rest on 4 (bar 44)"
+  }
+ ],
+ "song": {
+  "title": "Circles",
+  "artist": "Post Malone",
+  "video": "https://www.youtube.com/watch?v=P69ooyukIKs",
+  "part": "The opening of the second verse"
+ }
+}

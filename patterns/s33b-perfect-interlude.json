@@ -1,12 +1,12 @@
 {
  "format": 1,
  "id": "perfect-interlude",
- "title": "Perfect · Chorus Fills & Interlude",
+ "title": "Perfect · Chorus Fill & Interlude",
  "difficulty": 3,
  "style": "12/8 Ballad",
- "description": "Bar 1 opens the hi-hat on the second eighth of beat 3, closes it on the third, then plays a cross-stick, high tom and mid tom on beat 4. Bar 2 opens the hi-hat on beat 3 and plays the mid tom on its last eighth and the floor tom on 4, closing the hi-hat with the foot. Bars 3 and 4 are the interlude: no kick, only the ride on the beats, with one beat split into a quarter and an eighth, and a run down the toms on beat 4.",
+ "description": "Bar 1 starts with the ride on 1, with the kick and the hi-hat foot, then plays the groove. Bar 2 is the fill: open the hi-hat on beat 3, play the mid tom on its last eighth and the floor tom on 4, closing the hi-hat with the foot. Bars 3 and 4 are the interlude: no kick, only the ride on the beats. Beat 4 of bar 3 and beat 2 of bar 4 add the ride on their last eighth, and bar 4 runs down the toms on beat 4.",
  "focus": [
-  "Short tom fills in triplet eighths",
+  "A short tom fill in triplet eighths",
   "Open and closed hi-hat",
   "Dotted quarters on the ride"
  ],
@@ -24,28 +24,28 @@
  "measures": [
   {
    "hands": [
-    "8 hh",
+    "8 rd",
     "8 hh",
     "8 hh",
     "8 hh sx",
     "8 hh",
     "8 hh",
     "8 hh",
-    "8 ho",
+    "8 hh",
     "8 hh",
     "8 hh sx",
-    "8 t1",
-    "8 t2"
+    "8 hh",
+    "8 hh"
    ],
    "feet": [
-    "4. k",
+    "4. k hp",
     "8 r",
     "8 r",
     "8 k",
     "4. k",
     "4. r"
    ],
-   "label": "Open hi-hat, high and mid tom (bar 12)",
+   "label": "Ride on 1 (bar 15)",
    "dynamic": "mf"
   },
   {
@@ -104,6 +104,6 @@
   "title": "Perfect",
   "artist": "Ed Sheeran",
   "video": "https://www.youtube.com/watch?v=heFkdb974DI",
-  "part": "The fills at the end of the first chorus and the interlude"
+  "part": "The end of the first chorus and the interlude"
  }
 }

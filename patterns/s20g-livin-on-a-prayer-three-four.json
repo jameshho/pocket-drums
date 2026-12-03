@@ -1,0 +1,104 @@
+{
+ "format": 1,
+ "id": "livin-on-a-prayer-three-four",
+ "title": "Livin' On A Prayer · 3/4 Bar & Last Chorus",
+ "difficulty": 5,
+ "style": "Arena Rock",
+ "description": "The short pre-chorus before the last chorus. Bars 1 and 2 are the groove on a loose hi-hat, with a crash in bar 2. Bar 3 has only three beats: three quarter-note triplets on the mid and floor tom together across beats 1 and 2, then one more on beat 3, with no kick. Bar 4 is the last chorus, back in 4/4 with the crash and a kick on the 'and' of 2.",
+ "focus": [
+  "Quarter-note triplets on the toms",
+  "Counting a 3/4 bar",
+  "Crash on the next 1"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus (bar 92)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 93)"
+  },
+  {
+   "timeSignature": "3/4",
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "4 t2 t3",
+      "4 t2 t3",
+      "4 t2 t3"
+     ]
+    },
+    "4 t2 t3"
+   ],
+   "feet": [
+    "2. r"
+   ],
+   "label": "3/4 bar of triplets (bar 94)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "timeSignature": "4/4",
+   "label": "Last chorus (bar 95)"
+  }
+ ],
+ "song": {
+  "title": "Livin' On A Prayer",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
+  "part": "The short pre-chorus and the 3/4 bar into the last chorus"
+ }
+}
