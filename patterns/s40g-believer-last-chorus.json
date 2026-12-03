@@ -1,0 +1,157 @@
+{
+ "format": 1,
+ "id": "believer-last-chorus",
+ "title": "Believer · Last Chorus",
+ "difficulty": 6,
+ "style": "Pop",
+ "description": "Bar 1 is the build: thirty-second notes on the floor tom for two beats, getting louder, then open hi-hat and kick on 3 (\"Pain!\") and on 4. From bar 2 the open hi-hat plays every beat, the snare is on 3 and the kick adds the 'ands'. Bar 4 ends with a triplet of snare, kick and high tom on 3 and high, mid and floor tom on 4.",
+ "focus": [
+  "Thirty-second notes on the floor tom, getting louder",
+  "Open hi-hat with kicks on the 'ands'",
+  "Triplet tom fill"
+ ],
+ "tempo": {
+  "bpm": 125,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "32 t3",
+    "4 ho",
+    "8 ho",
+    "8 r"
+   ],
+   "feet": [
+    "2 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 15,
+     "voice": "hands"
+    }
+   ],
+   "label": "Floor-tom roll (bar 89)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "8 ho",
+    "8 r",
+    "8 ho s",
+    "8 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 ho",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat chorus (bar 90)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 r",
+    "8 ho",
+    "8 r",
+    "8 ho s",
+    "8 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 ho",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kicks on the 'ands' (bar 91)"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "8 ho",
+    "8 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 ho s",
+      "8 r",
+      "8 t1"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t1",
+      "8 t2",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 k",
+      "8 r"
+     ]
+    },
+    "4 r"
+   ],
+   "label": "Triplet tom fill (bar 92)"
+  }
+ ],
+ "song": {
+  "title": "Believer",
+  "artist": "Imagine Dragons",
+  "video": "https://www.youtube.com/watch?v=nNkWuiILCaw",
+  "part": "The start of the last chorus"
+ }
+}

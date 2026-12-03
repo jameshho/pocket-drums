@@ -126,6 +126,7 @@
     "Circles": { "genre": "Pop", "cover": "covers/circles.jpg" },
     "Hysteria": { "genre": "Rock", "cover": "covers/hysteria.jpg" },
     "From The Start": { "genre": "Jazz", "cover": "covers/from-the-start.jpg" },
-    "BIRDS OF A FEATHER": { "genre": "Pop", "cover": "covers/birds-of-a-feather.jpg" }
+    "BIRDS OF A FEATHER": { "genre": "Pop", "cover": "covers/birds-of-a-feather.jpg" },
+    "Believer": { "genre": "Pop", "cover": "covers/believer.jpg" }
   }
 }

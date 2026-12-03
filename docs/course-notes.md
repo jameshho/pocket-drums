@@ -1771,12 +1771,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count and play eighth-note triplets, hold a shuffle with a triplet fill, play in 12/8, and play quarter-note triplets over a steady kick.
 - **Coming from:** Straight eighths and sixteenths in several styles.
-- **What to expect:** Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then two songs.
+- **What to expect:** Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then three songs.
 - **Watch out for:** Uneven triplets: two quick notes and a gap.
 - **Ready when:** Your shuffle bounces, and your fills swing with it.
 - **Next:** Chapter 12 brings in the left foot and four-limb independence.
 
-> Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to "1 trip let". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with Perfect, a slow 12/8 ballad, and Livin' On A Prayer.
+> Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to "1 trip let". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with three songs: Perfect, a slow 12/8 ballad, Livin' On A Prayer and Believer.
 
 ### 11.1 · Counting triplets
 
@@ -2011,6 +2011,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play through with the recording and come out of the 3/4 bar on the last-chorus crash.
 
 > The whole song is 110 bars and uses everything from the lessons: the triplet fill ending each pre-chorus, the hits and pushes around the guitar solo, and the 3/4 bar at bar 94. Know that short bar before you start. Begin at 75%.
+
+### 11.9 · Song: Believer
+
+- **Why this song:** Its groove ends every bar with an eighth-note triplet on the floor tom, and its fills are triplets with flams, all in straight 4/4.
+- **How to approach:** The seven short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** Rushing the triplet on 4 into the next 1, and losing the count in the seven empty bars of the bridge.
+- **Ready when:** You play the whole song with the recording, your triplets are even, and you come back in after the bridge on time.
+
+> Believer puts this chapter's triplets inside a straight 4/4 beat. The groove is half time, with the snare on 3, and every bar ends with an eighth-note triplet that throws you back to 1. Keep those three notes even and don't rush them. Later come a verse of hi-hat triplets, triplet fills with flams and a long silence in the bridge. Take the seven lessons in order, then the full score at 75%.
+
+#### 11.9a · Believer · Intro Groove (`believer-intro`)
+
+- **New:** The song's half-time groove: kick and floor tom on 1, snare on 3, and a floor-tom triplet on 4.
+- **Tip:** Count "4 trip let" on beat 4 so the triplet fills the beat and lands back on 1.
+- **Ready when:** The triplet is three even notes every time, and bar 4's rest on 4 doesn't make you rush.
+
+> This is the beat Believer is built on. It's half time, like the grooves from chapter 4: kick and floor tom on 1, snare on 3. New is the triplet on the floor tom on 4, three even notes that lead back to 1. Say "4 trip let". Bar 4 leaves it out.
+
+#### 11.9b · Believer · Pre-chorus (`believer-pre-chorus`)
+
+- **New:** The crash on 2 and on the first note of the floor-tom triplet.
+- **Tip:** Play the crash and the floor tom with different hands so the triplet stays even.
+- **Ready when:** The crash on the triplet doesn't slow down the two floor-tom notes after it.
+
+> The intro groove with a crash added on 2 and on the first note of the triplet. Bar 1 also opens the hi-hat with the kick. Moving from the crash to the floor tom inside a triplet is the hard part, so take it slowly first.
+
+#### 11.9c · Believer · Chorus (`believer-chorus`)
+
+- **New:** Hi-hat quarter notes, an open hi-hat with the snare on 3, and the "Pain!" bar with a rest on 2.
+- **Tip:** Close the hi-hat on the first note of the triplet after the open hi-hat on 3.
+- **Ready when:** The open hi-hat on 3 rings and closes in time, and the triplet stays even.
+
+> The chorus keeps the snare on 3 but adds the hi-hat on every beat. Bar 1 is the "Pain!" bar: rest on 2, then snare and open hi-hat on 3. Close the hi-hat on the next note. Then the triplet: hi-hat and two floor-tom notes on 4.
+
+#### 11.9d · Believer · Crash Chorus & Flam Fill (`believer-crash-chorus`)
+
+- **New:** Kicks on the 'ands' under the crash, and a triplet fill with two flams.
+- **Tip:** Count the fill in triplets, "1 trip let 2 trip let", and play the flams no louder than the notes around them.
+- **Ready when:** The kicks on the 'ands' are steady, and the fill lands on the next bar's 1.
+
+> The second half of the chorus moves to the crash, and the kick adds notes on the 'ands'. Bar 4 is a triplet fill with flams from this chapter: snare flam, kick and high-tom flam on 3, then kick and floor toms on 4. Count it in triplets and land on 1.
+
+#### 11.9e · Believer · Triplet Verse (`believer-verse-2`)
+
+- **New:** Eighth-note triplets on every beat, with the kick and snare on the first note of the triplet.
+- **Tip:** Keep the hi-hat soft and let the kick on 1 and the snare on 3 stand out.
+- **Ready when:** All twelve triplet notes in each bar are even, and the floor-tom triplet on 4 matches them.
+
+> Verse 2 fills every beat with an eighth-note triplet, like the triplet exercises at the start of this chapter. Kick on 1 and snare on 3 take the first note, and the hi-hat plays the rest. Keep the hi-hat light so the backbeat stands out.
+
+#### 11.9f · Believer · Pre-chorus 2 (`believer-pre-chorus-2`)
+
+- **New:** A full hi-hat triplet on 2, and a short tom fill that stops on 3.
+- **Tip:** In bar 4, count through the rest on 4 so you're ready for "Pain!" on the next 1.
+- **Ready when:** The fill flows from floor tom to high tom to the snare on 3, and you stay still on 4.
+
+> Like verse 2, but the hi-hat plays all three notes on beat 2. Bar 4 is the fill for "it rained down": floor toms, then high and mid tom, and one snare on 3. Then nothing on 4. Count through that rest so the next bar starts on time.
+
+#### 11.9g · Believer · Last Chorus (`believer-last-chorus`)
+
+- **New:** Thirty-second notes on the floor tom that get louder, and an open hi-hat chorus with kicks on the 'ands'.
+- **Tip:** Start the roll quietly and use small, relaxed strokes so you can get louder without speeding up.
+- **Ready when:** The roll lasts exactly two beats and the open hi-hat on 3 lands with the kick.
+
+> The last chorus starts with a build: two beats of thirty-second notes on the floor tom, getting louder, into "Pain!" on 3. Start soft so there's room to grow. Then the chorus groove on the open hi-hat, ending with a triplet tom fill.
+
+#### 11.9h · Believer · Full Score (`believer-full`)
+
+- **New:** The whole song, 104 bars, with every part from the lessons in place.
+- **Tip:** Count the seven empty bars of the bridge, then start with Play with song at 75%.
+- **Ready when:** You play all 104 bars with the recording and come back in after the bridge on time.
+
+> The whole song is 104 bars and uses everything from the lessons: the half-time groove with its triplet on 4, the crash and open-hi-hat choruses, the triplet verse and the flam fills. The bridge has seven empty bars, so count them. Begin at 75%.
 
 ## Chapter 12 · Four-Limb Independence
 

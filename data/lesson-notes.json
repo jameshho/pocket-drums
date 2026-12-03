@@ -2014,5 +2014,69 @@
    "ready": "The hi-hat stays even for all 90 bars and you come out of the breakdown in the right bar."
   },
   "note": "The full song is 90 bars of one groove, so the challenge is staying relaxed and even. Each section is eight or sixteen bars, and some end with a pickup. Count the phrases, start at 75%, and keep counting through the breakdown."
+ },
+ "believer-intro": {
+  "brief": {
+   "new": "The song's half-time groove: kick and floor tom on 1, snare on 3, and a floor-tom triplet on 4.",
+   "tip": "Count \"4 trip let\" on beat 4 so the triplet fills the beat and lands back on 1.",
+   "ready": "The triplet is three even notes every time, and bar 4's rest on 4 doesn't make you rush."
+  },
+  "note": "This is the beat Believer is built on. It's half time, like the grooves from chapter 4: kick and floor tom on 1, snare on 3. New is the triplet on the floor tom on 4, three even notes that lead back to 1. Say \"4 trip let\". Bar 4 leaves it out."
+ },
+ "believer-pre-chorus": {
+  "brief": {
+   "new": "The crash on 2 and on the first note of the floor-tom triplet.",
+   "tip": "Play the crash and the floor tom with different hands so the triplet stays even.",
+   "ready": "The crash on the triplet doesn't slow down the two floor-tom notes after it."
+  },
+  "note": "The intro groove with a crash added on 2 and on the first note of the triplet. Bar 1 also opens the hi-hat with the kick. Moving from the crash to the floor tom inside a triplet is the hard part, so take it slowly first."
+ },
+ "believer-chorus": {
+  "brief": {
+   "new": "Hi-hat quarter notes, an open hi-hat with the snare on 3, and the \"Pain!\" bar with a rest on 2.",
+   "tip": "Close the hi-hat on the first note of the triplet after the open hi-hat on 3.",
+   "ready": "The open hi-hat on 3 rings and closes in time, and the triplet stays even."
+  },
+  "note": "The chorus keeps the snare on 3 but adds the hi-hat on every beat. Bar 1 is the \"Pain!\" bar: rest on 2, then snare and open hi-hat on 3. Close the hi-hat on the next note. Then the triplet: hi-hat and two floor-tom notes on 4."
+ },
+ "believer-crash-chorus": {
+  "brief": {
+   "new": "Kicks on the 'ands' under the crash, and a triplet fill with two flams.",
+   "tip": "Count the fill in triplets, \"1 trip let 2 trip let\", and play the flams no louder than the notes around them.",
+   "ready": "The kicks on the 'ands' are steady, and the fill lands on the next bar's 1."
+  },
+  "note": "The second half of the chorus moves to the crash, and the kick adds notes on the 'ands'. Bar 4 is a triplet fill with flams from this chapter: snare flam, kick and high-tom flam on 3, then kick and floor toms on 4. Count it in triplets and land on 1."
+ },
+ "believer-verse-2": {
+  "brief": {
+   "new": "Eighth-note triplets on every beat, with the kick and snare on the first note of the triplet.",
+   "tip": "Keep the hi-hat soft and let the kick on 1 and the snare on 3 stand out.",
+   "ready": "All twelve triplet notes in each bar are even, and the floor-tom triplet on 4 matches them."
+  },
+  "note": "Verse 2 fills every beat with an eighth-note triplet, like the triplet exercises at the start of this chapter. Kick on 1 and snare on 3 take the first note, and the hi-hat plays the rest. Keep the hi-hat light so the backbeat stands out."
+ },
+ "believer-pre-chorus-2": {
+  "brief": {
+   "new": "A full hi-hat triplet on 2, and a short tom fill that stops on 3.",
+   "tip": "In bar 4, count through the rest on 4 so you're ready for \"Pain!\" on the next 1.",
+   "ready": "The fill flows from floor tom to high tom to the snare on 3, and you stay still on 4."
+  },
+  "note": "Like verse 2, but the hi-hat plays all three notes on beat 2. Bar 4 is the fill for \"it rained down\": floor toms, then high and mid tom, and one snare on 3. Then nothing on 4. Count through that rest so the next bar starts on time."
+ },
+ "believer-last-chorus": {
+  "brief": {
+   "new": "Thirty-second notes on the floor tom that get louder, and an open hi-hat chorus with kicks on the 'ands'.",
+   "tip": "Start the roll quietly and use small, relaxed strokes so you can get louder without speeding up.",
+   "ready": "The roll lasts exactly two beats and the open hi-hat on 3 lands with the kick."
+  },
+  "note": "The last chorus starts with a build: two beats of thirty-second notes on the floor tom, getting louder, into \"Pain!\" on 3. Start soft so there's room to grow. Then the chorus groove on the open hi-hat, ending with a triplet tom fill."
+ },
+ "believer-full": {
+  "brief": {
+   "new": "The whole song, 104 bars, with every part from the lessons in place.",
+   "tip": "Count the seven empty bars of the bridge, then start with Play with song at 75%.",
+   "ready": "You play all 104 bars with the recording and come back in after the bridge on time."
+  },
+  "note": "The whole song is 104 bars and uses everything from the lessons: the half-time groove with its triplet on 4, the crash and open-hi-hat choruses, the triplet verse and the flam fills. The bridge has seven empty bars, so count them. Begin at 75%."
  }
 }
