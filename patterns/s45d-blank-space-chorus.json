@@ -1,0 +1,130 @@
+{
+ "format": 1,
+ "id": "blank-space-chorus",
+ "title": "Blank Space · Chorus Fill",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The chorus groove is the pre-chorus groove with the kick on the 'and' of 3 in every bar. Bars 1 and 3 start with a crash. Bar 4 plays two snare sixteenths on 3 and a kick with the hi-hat on its 'and', then snare, high tom, floor tom, floor tom in sixteenths on 4.",
+ "focus": [
+  "Crash every other bar",
+  "Sixteenth snares on beat 3",
+  "Snare and tom sixteenths on 4"
+ ],
+ "tempo": {
+  "bpm": 96,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 cr",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 23)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 24)"
+  },
+  {
+   "hands": [
+    "16 cr",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 25)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 hh",
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare and tom fill (bar 26)"
+  }
+ ],
+ "song": {
+  "title": "Blank Space",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=JpWt3ydGxX8",
+  "part": "Middle of the chorus and its fill"
+ }
+}

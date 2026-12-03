@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 289
+scaling up to iPads and desktops. It works as an interactive reference book: 297
 patterns organised into 17 chapters, each split into named sections, with engraved
 drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
 240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
@@ -257,6 +257,7 @@ numbers in a lesson's labels are the full score's.
 | You Belong With Me | 120 bars | intro groove, pre-chorus & cowbell break, tom fill & stop, verse 2 groove, cowbell break & snare fill, fill into the cowbell, bridge groove, bridge push & stop, stop & build, ending |
 | 24K Magic | 89 bars | hook groove, hook stops, pre-chorus tom fill, second-verse drop-out, second-verse stops, bridge, bridge fills |
 | Still Into You | 114 bars | verse & flam fill, stop & fill, chorus & flam fill, interlude fill, crash groove & flams, bridge hits, bridge toms & fill, build & tom fill, outro |
+| Blank Space | 92 bars | verse with no hi-hat, pre-chorus, flam fill into the chorus, chorus fill, chorus pickups & stop, bridge flams, bridge floor-tom groove & fill |
 
 ### Play with song
 

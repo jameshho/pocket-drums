@@ -831,16 +831,16 @@
         "Reading",
         "Timing"
       ],
-      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You and You Belong With Me.",
+      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space and You Belong With Me.",
       "brief": {
         "goal": "Count through a silence and come back in on time, and play written hits, stabs and pushes.",
         "from": "Dynamics and accents, and five songs.",
-        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then five songs that use them.",
+        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then six songs that use them.",
         "watch": "Coming back in early after a stop, and restarting the count on a pushed crash.",
         "ready": "You come back in on time after a stop, every time.",
         "next": "Songbook I: two songs to finish Part 2."
       },
-      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come five songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You and You Belong With Me.",
+      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come six songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space and You Belong With Me.",
       "concepts": [
         {
           "term": "Stops",
@@ -969,6 +969,27 @@
             "s43h-still-into-you-build.json",
             "s43i-still-into-you-outro.json",
             "s43j-still-into-you-full.json"
+          ]
+        },
+        {
+          "song": "Blank Space",
+          "title": "Blank Space",
+          "brief": {
+            "why": "Each chorus ends with a fill and two beats of silence, and the verse leaves most of the bar empty: this chapter's stops and space in a pop song.",
+            "how": "The seven short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "The kick on the 'a' of 1 creeping toward beat 2 when there is no hi-hat to place it.",
+            "ready": "You land the fill at the end of each chorus, stay silent through beats 3 and 4, and come back in on time."
+          },
+          "note": "Blank Space ends each chorus with a short fill and two beats of silence, the kind of stop this chapter has trained. The verse has no hi-hat at all, so nothing tells you where the kick on the 'a' of 1 goes: count the sixteenths and keep it just before the snare. The bridge brings back flams. Take the seven lessons in order, then the full score with Play with song at 75%.",
+          "patterns": [
+            "s45a-blank-space-verse.json",
+            "s45b-blank-space-pre-chorus.json",
+            "s45c-blank-space-into-chorus.json",
+            "s45d-blank-space-chorus.json",
+            "s45e-blank-space-chorus-end.json",
+            "s45f-blank-space-bridge.json",
+            "s45g-blank-space-bridge-build.json",
+            "s45h-blank-space-full.json"
           ]
         },
         {
