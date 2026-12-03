@@ -1295,16 +1295,16 @@
         "Coordination",
         "Styles"
       ],
-      "intro": "The left foot joins in. Hold a repeating part with some limbs while another changes, then use it in swing and bossa nova. Ends with Fly Me to the Moon.",
+      "intro": "The left foot joins in. Hold a repeating part with some limbs while another changes, then use it in swing and bossa nova. Ends with Fly Me to the Moon and From The Start.",
       "brief": {
         "goal": "Keep time with the hi-hat foot under a ride groove, change the kick or the snare without disturbing the other limbs, and play basic swing and bossa nova time.",
         "from": "Triplets and the shuffle, and grooves in six styles.",
-        "expect": "The left foot as timekeeper, a snare that moves over steady feet, swing, bossa nova, a four-limb song section, then a swing song.",
+        "expect": "The left foot as timekeeper, a snare that moves over steady feet, swing, bossa nova, a four-limb song section, then a swing song and a bossa nova song.",
         "watch": "The steady limbs changing whenever another limb does something new.",
         "ready": "Your feet keep going while you think about your hands.",
         "next": "Songbook II: three bigger songs to finish Part 3."
       },
-      "note": "Up to now your limbs have mostly moved together. Independence means each one can hold its own part while another changes. It isn't a talent you're born with; it comes from slow, patient practice of how the limbs line up. You'll bring in your left foot as a timekeeper, free up the kick and the snare, then use it all in swing and bossa nova. Expect to feel like a beginner again for a little while. Fly Me to the Moon is your reward.",
+      "note": "Up to now your limbs have mostly moved together. Independence means each one can hold its own part while another changes. It isn't a talent you're born with; it comes from slow, patient practice of how the limbs line up. You'll bring in your left foot as a timekeeper, free up the kick and the snare, then use it all in swing and bossa nova. Expect to feel like a beginner again for a little while. Fly Me to the Moon and From The Start are your reward.",
       "concepts": [
         {
           "term": "Independence",
@@ -1396,6 +1396,24 @@
             "s34e-fly-me-to-the-moon-last-chorus.json",
             "s34f-fly-me-to-the-moon-triplet-fill.json",
             "s34g-fly-me-to-the-moon-full.json"
+          ]
+        },
+        {
+          "song": "From The Start",
+          "title": "From The Start",
+          "brief": {
+            "why": "A bossa nova song: the kick and two-bar cross-stick pattern from Bossa Nova, at a quicker tempo.",
+            "how": "The four short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The stops at the end of each section, and the hi-hat breaks after them.",
+            "ready": "The kick stays steady under the cross-stick through the whole song, stops included."
+          },
+          "note": "From The Start puts your bossa nova into a real song. The kick plays the same figure in every bar, and the cross-stick switches between two bars, just as you practised, then moves to the snare in the choruses. It's quick, so take the four lessons first and play the full score at 75%. Each section ends with a push and a sudden stop. Count the silence, and the hi-hat breaks, before you come back in.",
+          "patterns": [
+            "s41a-from-the-start-verse.json",
+            "s41b-from-the-start-chorus-stop.json",
+            "s41c-from-the-start-break.json",
+            "s41d-from-the-start-ending.json",
+            "s41e-from-the-start-full.json"
           ]
         }
       ]

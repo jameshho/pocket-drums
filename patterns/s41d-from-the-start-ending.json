@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "id": "from-the-start-ending",
+ "title": "From The Start · Ending",
+ "difficulty": 3,
+ "style": "Bossa nova",
+ "description": "The last chorus ends like the others: two bars of the snare groove, then the push bar with a snare on the 'and' of 4 (left hand). The song ends on one crash with the kick on 1 of the last bar; let it ring through the rests.",
+ "focus": [
+  "Snare groove at full volume",
+  "Snare push on the 'and' of 4",
+  "Last crash"
+ ],
+ "tempo": {
+  "bpm": 150,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare groove (bar 95)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh s",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare groove (bar 96)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare push on the 'and' of 4 (bar 97)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash + kick (bar 98)"
+  }
+ ],
+ "song": {
+  "title": "From The Start",
+  "artist": "Laufey",
+  "video": "https://www.youtube.com/watch?v=NQYFcebfnTE",
+  "part": "End of the last chorus and the last crash"
+ }
+}

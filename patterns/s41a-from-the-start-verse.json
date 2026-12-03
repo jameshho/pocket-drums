@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "id": "from-the-start-verse",
+ "title": "From The Start · Verse Groove",
+ "difficulty": 3,
+ "style": "Bossa nova",
+ "description": "The verse is a quick bossa nova. The right hand plays hi-hat eighths and the kick plays 1, the 'and' of 2, 3 and the 'and' of 4 in every bar. The cross-stick changes over two bars: 2 and the 'and' of 3 in the first, then 1, 2 and the 'and' of 4 in the second, where the kick on the 'and' of 4 drops out. Lay the stick across the snare and click the rim.",
+ "focus": [
+  "Bossa nova kick: 1, the 'and' of 2, 3, the 'and' of 4",
+  "Two-bar cross-stick pattern",
+  "Steady hi-hat eighths"
+ ],
+ "tempo": {
+  "bpm": 150,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 sx hh",
+    "8 hh",
+    "8 hh",
+    "8 sx hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Cross-stick on 2 and the 'and' of 3 (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh sx",
+    "8 hh",
+    "8 sx hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Cross-stick on 1, 2 and the 'and' of 4 (bar 2)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 sx hh",
+    "8 hh",
+    "8 hh",
+    "8 sx hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "First bar again (bar 3)"
+  },
+  {
+   "hands": [
+    "8 hh sx",
+    "8 hh",
+    "8 sx hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Second bar again (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "From The Start",
+  "artist": "Laufey",
+  "video": "https://www.youtube.com/watch?v=NQYFcebfnTE",
+  "part": "Verse groove: bossa nova with the cross-stick"
+ }
+}

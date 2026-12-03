@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "from-the-start-chorus-stop",
+ "title": "From The Start · Chorus Push & Stop",
+ "difficulty": 3,
+ "style": "Bossa nova",
+ "description": "The chorus plays the same pattern with the stick on the snare head. Bar 3 plays the first bar's groove but drops the hi-hat on the 'and' of 4 for a snare push. Bar 4 is a single snare on 1, then three beats of silence: stop all four limbs at once and count the rests.",
+ "focus": [
+  "The bossa pattern on the snare",
+  "Snare push on the 'and' of 4",
+  "Stopping dead"
+ ],
+ "tempo": {
+  "bpm": 150,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare on 2 and the 'and' of 3 (bar 43)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh s",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare on 1, 2 and the 'and' of 4 (bar 44)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare push on the 'and' of 4 (bar 45)"
+  },
+  {
+   "hands": [
+    "4 s",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Land on 1 and stop (bar 46)"
+  }
+ ],
+ "song": {
+  "title": "From The Start",
+  "artist": "Laufey",
+  "video": "https://www.youtube.com/watch?v=NQYFcebfnTE",
+  "part": "End of the chorus: snare groove, push and stop"
+ }
+}
