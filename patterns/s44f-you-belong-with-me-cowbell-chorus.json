@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "you-belong-with-me-cowbell-chorus",
+ "title": "You Belong With Me · Fill into the Cowbell",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "Bar 1 moves the kick to 1, the 'and' of 2, the 'and' of 3 and 4. Bar 2 is a fill around the hi-hat: snare on 1, kick on the 'and' and 2, snare on the 'and' of 2, kick on 3, two snare sixteenths on the 'and' of 3, then snare + kick on 4 and two more sixteenths. Then the hand moves to the cowbell (ride bell) for eighths over the same kick and snare.",
+ "focus": [
+  "Syncopated kick",
+  "Snare fill with the kick",
+  "Cowbell eighths"
+ ],
+ "tempo": {
+  "bpm": 130,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4. k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 k"
+   ],
+   "label": "Kick on the 'and' of 2 and 3 (bar 77)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare fill (bar 78)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + cowbell (bar 79)"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 80)"
+  }
+ ],
+ "song": {
+  "title": "You Belong With Me",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=DPZ2kn-ipgU",
+  "part": "End of chorus 2 and its cowbell half"
+ }
+}

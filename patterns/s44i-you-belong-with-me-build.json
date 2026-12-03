@@ -1,0 +1,87 @@
+{
+ "format": 1,
+ "id": "you-belong-with-me-build",
+ "title": "You Belong With Me · Stop & Build",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "A crash + kick on 1, then seven beats of silence: count them. Bar 3 comes back on the cowbell (ride bell) with the groove, and bar 4 plays the groove to 3, then snare sixteenths from the 'e' of 3 to the end of the bar, R L R L, with the kick on 3 and 4.",
+ "focus": [
+  "Counting a long rest",
+  "Cowbell eighths",
+  "Snare sixteenths into the last chorus"
+ ],
+ "tempo": {
+  "bpm": 130,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "1 cr"
+   ],
+   "feet": [
+    "1 k"
+   ],
+   "label": "Crash stop (bar 100)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Rest (bar 101)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + cowbell (bar 102)"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "16 rb",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare sixteenths (bar 103)"
+  }
+ ],
+ "song": {
+  "title": "You Belong With Me",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=DPZ2kn-ipgU",
+  "part": "Stop and build into the last chorus"
+ }
+}
