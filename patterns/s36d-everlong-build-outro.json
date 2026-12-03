@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "everlong-build-outro",
- "title": "Everlong · Snare Build & Outro",
+ "title": "Everlong · Snare Build",
  "difficulty": 6,
  "style": "Rock",
- "description": "Bar 1 is the build after the quiet bridge: snare sixteenths, accents and kick on every beat. Bar 2 turns it into a fill: high tom on the 'and' and 'a' of 3, mid tom, mid tom, floor tom and kick on 4. Bars 3 and 4 are the outro: crash on 1, floor tom on the eighths with the kick on 1, 3 and their 'and's, snare + floor tom on 2 with a high tom pickup, a crash + snare on 4, and in the last bar two flams on the 'and' of 3 and on 4.",
+ "description": "Bars 1 and 2 are the build after the quiet bridge: snare sixteenths, with an accent and the kick on every beat. Bar 3 turns it into a fill: high tom on the 'and' and 'a' of 3, mid tom + kick on 4, mid tom on its 'e', floor tom on the 'and' and a kick on the 'a'. Bar 4 lands in the last chorus: crash + snare on 1, the 'and' of 2 and 4, with open hi-hat + kick on the other eighths.",
  "focus": [
   "Snare sixteenths with accents",
   "High, mid and floor tom run",
-  "Floor-tom groove with flams"
+  "Landing in the chorus"
  ],
  "tempo": {
   "bpm": 158,
@@ -56,6 +56,33 @@
     "16 s",
     "16 s>",
     "16 s",
+    "16 s",
+    "16 s",
+    "16 s>",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare sixteenths (bar 127)"
+  },
+  {
+   "hands": [
+    "16 s>",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s>",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s>",
+    "16 s",
     "16 t1",
     "16 t1",
     "16 t2",
@@ -73,46 +100,30 @@
   },
   {
    "hands": [
-    "8 cr",
-    "8 t3",
-    "8 s t3",
-    "16 t3",
-    "16 t1",
-    "8 t3",
-    "8 t3",
-    "4 cr s"
+    "8 cr s",
+    "8 ho",
+    "8 ho",
+    "8 cr s",
+    "8 ho",
+    "8 ho",
+    "8 cr s",
+    "8 ho"
    ],
    "feet": [
+    "8 r",
     "8 k",
-    "4. k",
+    "4 k",
     "8 k",
-    "4. k"
-   ],
-   "label": "Floor-tom groove (bar 147)"
-  },
-  {
-   "hands": [
-    "8 t3",
-    "8 t3",
-    "8 s t3",
-    "8 t3",
-    "8 t3",
-    "8 s:fl",
-    "4 s:fl"
-   ],
-   "feet": [
-    "8 k",
-    "4. k",
-    "4. k",
+    "4 k",
     "8 k"
    ],
-   "label": "Flams (bar 150)"
+   "label": "Crash + snare 1, &2, 4 (bar 129)"
   }
  ],
  "song": {
   "title": "Everlong",
   "artist": "Foo Fighters",
   "video": "https://www.youtube.com/watch?v=4AggxesLc1k",
-  "part": "The snare build before the last chorus and the outro"
+  "part": "The snare build after the bridge, into the last chorus"
  }
 }

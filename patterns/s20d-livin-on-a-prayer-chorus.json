@@ -1,0 +1,106 @@
+{
+ "format": 1,
+ "id": "livin-on-a-prayer-chorus",
+ "title": "Livin' On A Prayer · Chorus & Interlude",
+ "difficulty": 4,
+ "style": "Arena Rock",
+ "description": "The end of the first chorus into the interlude. The chorus keeps the hi-hat loose and adds a kick on the 'and' of 2, right before the kick on 3. Bar 2 opens the hi-hat on the last 'and'. Bars 3 and 4 are the interlude: a crash, a closed hi-hat and a kick on the 'and' of 4, then three eighth notes on the snare from the 'and' of 3 into verse 2.",
+ "focus": [
+  "Kick on the 'and' of 2",
+  "Loose hi-hat",
+  "Snare pickup"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 44)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat on the 'and' (bar 45)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Interlude (bar 46)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Snare pickup (bar 47)"
+  }
+ ],
+ "song": {
+  "title": "Livin' On A Prayer",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=aMqfqDeUo0Q",
+  "part": "The end of the first chorus and the interlude into verse 2"
+ }
+}

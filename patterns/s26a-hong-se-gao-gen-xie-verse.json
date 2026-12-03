@@ -4,7 +4,7 @@
  "title": "红色高跟鞋 · Verse Groove",
  "difficulty": 2,
  "style": "Mandopop",
- "description": "The verse groove switches between two bars. Bars 1 and 3: snare on 2 and 4, kick on 1, 3 and the 'and' of 3. Bars 2 and 4: kick on 1 and 3 only, and after the snare on 2 the snare plays the 'and' of 3, 4 and the 'and' of 4. Bars 2 and 3 open the hi-hat on the 'and' of 1; close it again on 2.",
+ "description": "The first four bars of the verse switch between two bars. Bars 1 and 3: snare on 2 and 4, kick on 1, 3 and the 'and' of 3. Bars 2 and 4: kick on 1 and 3 only, and after the snare on 2 the snare plays the 'and' of 3, 4 and the 'and' of 4. Bars 2 and 3 open the hi-hat on the 'and' of 1; close it again on 2.",
  "focus": [
   "Kick on 3 and the 'and' of 3",
   "Snare on the 'and' of 3, 4 and the 'and' of 4",
@@ -100,6 +100,6 @@
   "title": "红色高跟鞋",
   "artist": "蔡健雅",
   "video": "https://www.youtube.com/watch?v=Jthqi1P7UUo",
-  "part": "Verse groove"
+  "part": "The start of the first verse"
  }
 }

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Builds the Get Lucky lessons from the full score.
 
-Each lesson takes four bars of patterns/s05f-get-lucky-full.json with
-the hard parts of the song, so they can be practised on their own before the
-full song.
+Each lesson is four bars in a row of patterns/s05f-get-lucky-full.json, a real
+passage of the song, labelled "(bar N)" so the app can play it along with the
+recording. The phrase pickup (s05) used to be written by tools/song-path.py;
+this script now writes it.
 
     python3 tools/get-lucky-lessons.py && node tools/validate-patterns.mjs
 """
@@ -15,22 +16,28 @@ FULL = os.path.join(ROOT, 'patterns', 's05f-get-lucky-full.json')
 LESSONS = [
     dict(file='s05b-get-lucky-ride-intro.json', id='get-lucky-ride-intro',
          title='Get Lucky · Ride Intro', difficulty=2,
-         bars=[(1, 'Crash + ride groove'), (2, 'Ride groove'), (7, 'Ride groove'), (8, 'Snare-tom pickup')],
+         bars=[(5, 'Ride groove'), (6, 'Ride groove'), (7, 'Ride groove'), (8, 'Snare-tom pickup')],
          focus=['Eighth notes on the ride', "Two sixteenths on the 'and' of 3", "High tom on the 'and' of 4"],
-         part='Intro on the ride and its pickup',
-         description="The intro plays the groove on the ride: kick on 1 and 3, snare on 2 and 4. Bar 4 ends the phrase with a pickup: after the kick on 3, two sixteenth notes on the snare, the snare on 4 and the high tom on the 'and' of 4. Keep the ride steady right up to the fill."),
+         part='The end of the intro on the ride, and its pickup',
+         description="The second half of the intro, with the groove on the ride: kick on 1 and 3, snare on 2 and 4. Bar 4 ends the intro with a pickup: after the kick on 3, two sixteenth notes on the snare on the 'and' and 'a' of 3, the snare on 4 and the high tom on the 'and' of 4. Keep the ride steady right up to the fill."),
     dict(file='s05c-get-lucky-verse-run.json', id='get-lucky-verse-run',
          title='Get Lucky · Verse Snare Run', difficulty=3,
-         bars=[(9, 'Crash + groove'), (10, 'Groove'), (15, 'Groove'), (16, 'Snare run')],
-         focus=['Four sixteenths on the snare', 'High tom to finish', 'Back to the crash on 1'],
-         part='Verse groove and the snare run at the end of the verse',
-         description="The verse groove on the hi-hat, with a crash on bar 1. Bar 4 ends the verse with a longer run: after the kick on 3, four sixteenth notes on the snare from the 'and' of 3, then the high tom on the 'and' of 4. Land on the crash when the lesson starts again."),
+         bars=[(13, 'Groove'), (14, 'Groove'), (15, 'Groove'), (16, 'Snare run')],
+         focus=['Four sixteenths on the snare', 'High tom to finish', 'Hi-hat groove'],
+         part='The end of verse 1 and its snare run',
+         description="The end of verse 1: three bars of the groove on the hi-hat, kick on 1 and 3 and snare on 2 and 4. Bar 4 ends the verse with a longer run: after the kick on 3, four sixteenth notes on the snare from the 'and' of 3, then the high tom on the 'and' of 4."),
+    dict(file='s05-get-lucky-pickup.json', id='get-lucky-pickup',
+         title='Get Lucky · Phrase Pickup', difficulty=2,
+         bars=[(21, 'Crash + groove'), (22, 'Groove'), (23, 'Groove'), (24, 'Pickup')],
+         focus=['Song groove at 116 BPM', 'Phrase pickup fill', "Snare on the 'and' of 3 and on 4"],
+         part='The end of the pre-chorus and its pickup',
+         description="The second half of the pre-chorus: a crash on bar 1, then the groove, and the pickup that ends the phrase. Bar 4: after the kick on 3, the snare on the 'and' of 3 and on 4, then two sixteenths on the 'and' and 'a' of 4. It's the same fill as Pickup, but faster. Keep the groove relaxed and even."),
     dict(file='s05d-get-lucky-tom-pickups.json', id='get-lucky-tom-pickups',
-         title='Get Lucky · Tom Pickups', difficulty=3,
-         bars=[(32, 'Snare-tom pickup'), (33, 'Crash + groove'), (39, 'Groove'), (40, 'Tom pickup')],
-         focus=["High tom on the 'and' of 3", 'Snare to floor tom', 'Two different pickups'],
-         part='The pickups in the chorus and into the second verse',
-         description="Two of the song's pickups. Bar 1 is the chorus pickup: two sixteenths on the snare, the snare on 4 and the high tom on the 'and'. Bar 2 lands on the crash. Bar 4 goes the other way round the kit: the high tom on the 'and' of 3, two sixteenths on the snare on 4, then the floor tom on the 'and'."),
+         title='Get Lucky · Interlude Tom Pickup', difficulty=3,
+         bars=[(37, 'Crash + groove'), (38, 'Groove'), (39, 'Groove'), (40, 'Tom pickup')],
+         focus=["High tom on the 'and' of 3", 'Two snare sixteenths on 4', "Floor tom on the 'and' of 4"],
+         part='The interlude and the tom pickup into verse 2',
+         description="The short interlude after the first chorus: a crash on bar 1, then the groove. Bar 4 is a pickup that goes round the kit: after the kick on 3, the high tom on the 'and' of 3, two sixteenth notes on the snare on 4, then the floor tom on the 'and' of 4, leading into verse 2."),
     dict(file='s05e-get-lucky-breakdown.json', id='get-lucky-breakdown',
          title='Get Lucky · Breakdown', difficulty=3,
          bars=[(66, 'Hi-hat on 2 and 4'), (67, 'Hi-hat on 2 and 4'), (68, 'Fill back in'), (69, 'Crash + ride')],
@@ -44,13 +51,15 @@ def main():
     full = json.load(open(FULL))
     ms = full['measures']
     for L in LESSONS:
+        ns = [n for n, _ in L['bars']]
+        assert ns == list(range(ns[0], ns[0] + len(ns))), f"{L['id']}: bars must be in a row"
         bars = []
         for n, label in L['bars']:
             m = copy.deepcopy(ms[n - 1])
-            m.pop('dynamic', None)
             m['label'] = f'{label} (bar {n})'
             bars.append(m)
-        bars[0]['dynamic'] = 'mf'
+        # The dynamic in force at the first bar (later changes stay on their own bars).
+        bars[0]['dynamic'] = next((m['dynamic'] for m in reversed(ms[:ns[0]]) if 'dynamic' in m), 'mf')
         out = {
             'format': 1, 'id': L['id'], 'title': L['title'], 'difficulty': L['difficulty'],
             'style': full['style'], 'description': L['description'], 'focus': L['focus'],

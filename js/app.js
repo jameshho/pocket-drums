@@ -36,6 +36,10 @@ let visualsDirty = true;
 let section = 'home'; // the library page last shown
 let navList = null; // { title, ids, chapter }: the sections previous / next and the sidebar walk through
 let chapterId = null; // the chapter overview on show
+// Where the user last was (chapter id, section number). Backing out of a section marks
+// it on the chapter overview, and backing out of a chapter marks it on the Course page.
+let recent = { chapter: null, section: null };
+let recentMark = null; // what the library page on show marks: { chapter } or { section }
 const VIEWS = ['score', 'score-kit', 'lanes-kit'];
 window.pocket = { engine, transport, sync, preview, get renderer() { return renderer; } }; // handy for debugging in the console
 
@@ -138,8 +142,11 @@ function showLibrary(sec, chapter = null, secNo = null) {
   section = sec;
   chapterId = id;
   current = null;
+  recentMark = sec === 'course' && recent.chapter ? { chapter: recent.chapter }
+    : chapter && recent.chapter === id && recent.section ? { section: recent.section } : null;
+  if (chapter) recent = { chapter: id, section: secNo ? Number(secNo) : recent.chapter === id ? recent.section : null };
   renderNavs();
-  const meta = chapter ? { title: `Chapter ${chapter.number}` } : SECTIONS.find((x) => x.id === sec);
+  const meta = chapter ? { title: `Ch. ${chapter.number} ${chapter.title}` } : SECTIONS.find((x) => x.id === sec);
   $('libTitle').textContent = meta.title;
   $('libBack').hidden = !chapter;
   document.title = sec === 'home' ? 'Pocket — Drum Practice' : `${chapter ? chapter.title : meta.title} — Pocket`;
@@ -170,6 +177,26 @@ function renderResults() {
     const c = repo.chapters.find((x) => x.id === chapterId);
     renderChapter($('grid'), c, repo, viewCtx());
   } else renderPage($('grid'), section, libState(section), repo, viewCtx());
+  markRecent();
+}
+
+/** Marks where the user just came from (see `recent`) and brings it into view if it is off-screen. */
+function markRecent() {
+  const grid = $('grid');
+  let els = [];
+  if (recentMark?.section && section === 'chapter') els = [document.getElementById(`sec-${recentMark.section}`)];
+  else if (recentMark?.chapter && section === 'course') {
+    const id = CSS.escape(recentMark.chapter);
+    els = [grid.querySelector(`.outline a[href="#/c/${id}"]`), grid.querySelector(`#chapter-${id} > .g-head`)];
+  }
+  els = els.filter(Boolean);
+  els.forEach((el) => el.classList.add('is-recent'));
+  const first = els[0];
+  if (!first) return;
+  requestAnimationFrame(() => {
+    const box = $('libScroll').getBoundingClientRect(), r = first.getBoundingClientRect();
+    if (r.bottom <= box.top || r.top >= box.bottom) first.scrollIntoView({ block: section === 'chapter' ? 'start' : 'nearest' });
+  });
 }
 
 function renderNavs() {
@@ -205,10 +232,11 @@ function openPattern(p) {
   const switching = current && current.id !== p.id;
   if (switching || !current) { sync.attach(p); transport.stop(); }
   current = p;
+  if (p.chapterRef) recent = { chapter: p.chapterRef.id, section: p.sectionNo };
   navList = contextFor(p);
   store.set('lastPattern', p.id);
   app.dataset.screen = 'practice';
-  app.dataset.kind = p.song?.sync ? 'song' : p.song ? 'lesson' : 'pattern';
+  app.dataset.kind = p.songRef?.full === p ? 'song' : p.song ? 'lesson' : 'pattern';
   if (switching) closeSettings();
   renderNavs();
   renderHeader(p);
@@ -271,6 +299,49 @@ function updateFavBtn() {
   $('favBtn').title = on ? 'Remove from favorites' : 'Add to favorites';
 }
 
+// ---------------- Sharing a song ----------------
+// A song's link is its page in share/ (made by tools/share-cards.mjs), not the app's
+// own #/p/... address: Messenger and the like only show a preview with the song's
+// title and picture for a page of its own. Links always point at the published app
+// (og:url in index.html), so a link shared from a local copy still works.
+const SITE = document.querySelector('meta[property="og:url"]')?.content || location.href.replace(/[#?].*$/, '');
+
+function shareURL(p) {
+  const full = p?.songRef?.full;
+  return full ? new URL(`share/${full.id.replace(/-full$/, '')}.html`, SITE).href : null;
+}
+
+async function shareSong(p) {
+  const url = shareURL(p);
+  if (!url) return;
+  const title = `Practice ${p.songRef.title} with me on Pocket`;
+  if (navigator.share) {
+    try { await navigator.share({ title, text: title, url }); return; }
+    catch (e) { if (e.name === 'AbortError') return; } // closed the share sheet; else fall back to copying
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('Link copied');
+  } catch {
+    window.prompt('Copy this link', url);
+  }
+}
+
+function toast(text) {
+  let t = $('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    document.body.append(t);
+  }
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
 // The slim strip under the header appears only when there is something to play from it:
 // a song's parts (Intro, Verse…) and Play with song. Song links live in Settings.
 function renderContext(p) {
@@ -278,6 +349,8 @@ function renderContext(p) {
   const fl = $('fullScoreLink');
   fl.hidden = !full || full === p;
   if (full) fl.href = `#/p/${encodeURIComponent(full.id)}`;
+  const share = shareURL(p);
+  $('shareBtn').hidden = $('setShare').hidden = !share;
   const link = $('songLink');
   link.hidden = !p.song;
   if (p.song) { link.href = p.song.video; link.title = `Watch ${p.song.title} on YouTube`; }
@@ -412,7 +485,13 @@ function bindUI() {
   $('sizeVal').onclick = () => setNotationSize(1);
   $('sideClose').onclick = closeDrawer;
   $('scrim').onclick = closeDrawer;
-  document.addEventListener('visibilitychange', () => { if (document.hidden) preview.stop(); updateWakeLock(); });
+  // Nothing plays while the app can't be seen: locked screen, home screen, another app or
+  // tab, or closing. Playback pauses where it was (tap Play to carry on) and the audio
+  // hardware is released; a call or another app taking the audio pauses it the same way.
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseEverything(true); updateWakeLock(); });
+  window.addEventListener('pagehide', () => pauseEverything(true));
+  document.addEventListener('freeze', () => pauseEverything(true));
+  engine.onInterrupt = () => pauseEverything(false);
   $('importFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importScore(f); };
   $('prevBtn').onclick = () => step(-1);
   $('nextBtn').onclick = () => step(1);
@@ -478,6 +557,8 @@ function bindUI() {
   $('setClose').onclick = closeSettings;
   $('setScrim').onclick = closeSettings;
   $('fullScoreLink').addEventListener('click', closeSettings);
+  $('shareBtn').onclick = () => shareSong(current);
+  $('setShare').onclick = () => { closeSettings(); shareSong(current); };
 
   transport.addEventListener('state', updatePlayUI);
   transport.addEventListener('seek', updatePlayUI);
@@ -842,6 +923,14 @@ function showTempo(bpm) {
   bpm = Math.round(bpm);
   if (document.activeElement !== $('bpmInput')) $('bpmInput').value = bpm;
   if (current?.model) $('tempoRef').classList.toggle('off', bpm !== current.model.tempo.bpm);
+}
+
+/** Pause the practice transport, the song video and any card preview; `release` also suspends the audio. */
+function pauseEverything(release) {
+  preview.stop();
+  if (sync.active) sync.pause();
+  else transport.pause();
+  if (release) engine.sleep();
 }
 
 const togglePlay = () => {

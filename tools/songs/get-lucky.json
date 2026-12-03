@@ -1,8 +1,8 @@
 {
   "chapter": "sixteenths",
   "genre": "Funk & Disco",
-  "lessons": "ride intro, verse snare run, tom pickups, breakdown",
+  "lessons": "ride intro, verse snare run, phrase pickup, interlude tom pickup, breakdown",
   "level": "Lv.02",
   "groove": "8th notes on the hi-hat (ride in the intro, second interlude and outro), kick 1 & 3, snare 2 & 4, crash every 4 bars",
-  "hardest": "Full score (118 bars, both repeats written out) and four lessons: ride intro pickup, verse **snare run** (four 16ths + high tom), the tom pickups, and the **breakdown** (hi-hat on 2 and 4, fill back in). Each 8-bar phrase ends in one of four pickups; the drill is the pre-chorus one. x on the ledger line = ride. The screenshot frame shows only ~1020 px of the page, so the video was enlarged to 2000 px and captured in halves to see the last bar of each line. Sync measured by reading the score cursor from video frames"
+  "hardest": "Full score (118 bars, both repeats written out) and five lessons, each four bars in a row: ride intro pickup, verse **snare run** (four 16ths + high tom), the pre-chorus pickup, the interlude tom pickup, and the **breakdown** (hi-hat on 2 and 4, fill back in). Each 8-bar phrase ends in one of four pickups. x on the ledger line = ride. The screenshot frame shows only ~1020 px of the page, so the video was enlarged to 2000 px and captured in halves to see the last bar of each line. Sync measured by reading the score cursor from video frames"
 }

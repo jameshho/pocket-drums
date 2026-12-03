@@ -1,0 +1,114 @@
+{
+ "format": 1,
+ "id": "hysteria-ending",
+ "title": "Hysteria · Ending",
+ "difficulty": 6,
+ "style": "Rock",
+ "description": "Bar 1 is the outro groove: crash on every eighth, kick on 1, the 'and' of 1 and the 'e' of 2 and the same from 3, snare on 2 and 4, and a snare pickup on the 'a' of 4. Bar 2 puts the kick under every crash, with the snare on 2 and 4. Bar 3 is the ending figure: the kick plays a 3-3-2 rhythm (1, the 'a' of 1, the 'and' of 2, then the same from 3) and snare + floor tom together fill every sixteenth in between. Bar 4 is the last crash + kick.",
+ "focus": [
+  "Crash on every eighth",
+  "Kick in a 3-3-2 rhythm",
+  "Snare + floor tom against the kick"
+ ],
+ "tempo": {
+  "bpm": 93,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "16 cr",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "16 r",
+    "8. k",
+    "8 k",
+    "8 k",
+    "16 r",
+    "8. k"
+   ],
+   "label": "Outro groove + pickup (bar 80)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Kick on every eighth (bar 81)"
+  },
+  {
+   "hands": [
+    "16 r",
+    "16 s t3",
+    "8 s t3",
+    "16 s t3",
+    "8 s t3",
+    "16 s t3",
+    "16 r",
+    "16 s t3",
+    "8 s t3",
+    "16 s t3",
+    "8 s t3",
+    "16 s t3"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Ending figure (bar 82)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Last crash (bar 83)"
+  }
+ ],
+ "song": {
+  "title": "Hysteria",
+  "artist": "Muse",
+  "video": "https://www.youtube.com/watch?v=3dm_5qWWDV8",
+  "part": "The end of the outro and the ending"
+ }
+}

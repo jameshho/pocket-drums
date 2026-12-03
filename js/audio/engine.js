@@ -27,6 +27,7 @@ export class AudioEngine {
     this.clickBuffers = null;
     this.ready = false;
     this.allMuted = false;
+    this.onInterrupt = null; // called when the system takes the audio away (call, other app, page hidden)
   }
 
   ensureContext() {
@@ -34,6 +35,12 @@ export class AudioEngine {
     const AC = window.AudioContext || window.webkitAudioContext;
     this.ctx = new AC({ latencyHint: 'interactive' });
     const ctx = this.ctx;
+    this.sleeping = false;
+    // iOS reports 'interrupted' (Safari) or 'suspended' when a call or another app takes the
+    // audio; anything scheduled would then play late or not at all, so let the app pause.
+    ctx.onstatechange = () => {
+      if (ctx === this.ctx && ctx.state !== 'running' && !this.sleeping && this.onInterrupt) this.onInterrupt();
+    };
 
     this.master = ctx.createGain();
     this.master.gain.value = this.allMuted ? 0 : MASTER_GAIN;
@@ -59,7 +66,35 @@ export class AudioEngine {
     }
     this._applyMix();
     this.clickBuffers = { hi: this._click(1760, 0.9), lo: this._click(1180, 0.6) };
+    for (const inst of Object.values(this.instruments)) this._wire(inst); // after a rebuild
     return ctx;
+  }
+
+  /** An instrument's level and pan nodes, into its mixer channel. */
+  _wire(inst) {
+    const ctx = this.ctx;
+    inst.node = ctx.createGain();
+    inst.node.gain.value = inst.def.level ?? 1;
+    let out = inst.node;
+    if (ctx.createStereoPanner) {
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = inst.def.pan ?? 0;
+      inst.node.connect(pan);
+      out = pan;
+    }
+    out.connect(this.channels[inst.def.channel] || this.bus);
+  }
+
+  /**
+   * The app can't be seen (screen locked, another app or tab, closing): silence
+   * everything and hand the audio hardware back, so nothing plays in the background.
+   * The next unlock() (a tap on Play) wakes it.
+   */
+  sleep() {
+    if (!this.ctx) return;
+    this.stopAll(0.01);
+    this.sleeping = true;
+    if (this.ctx.state === 'running') this.ctx.suspend().catch(() => {});
   }
 
   /** Mute or unmute everything the app plays: drums and the metronome click. */
@@ -76,13 +111,45 @@ export class AudioEngine {
 
   /** Must be called from a user gesture (iOS). */
   async unlock() {
-    const ctx = this.ensureContext();
+    this.ensureContext();
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
-    if (ctx.state !== 'running') await ctx.resume();
+    this.sleeping = false;
+    if (this.ctx.state !== 'running') await this._wake();
+    const ctx = this.ctx; // _wake() may have replaced it
     const src = ctx.createBufferSource();
     src.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
     src.connect(ctx.destination);
     src.start();
+  }
+
+  /**
+   * Resume the context. After the phone was locked or a call, iOS can leave it
+   * 'interrupted' so resume() hangs or fails; then start a fresh context (the
+   * decoded samples are kept) so the drums are never silent.
+   */
+  async _wake() {
+    // Already interrupted: start the new context now, while still inside the tap.
+    if (this.ctx.state === 'interrupted' || this.ctx.state === 'closed') this._rebuild();
+    const ctx = this.ctx;
+    const ok = await Promise.race([
+      ctx.resume().then(() => ctx.state === 'running', () => false),
+      new Promise((r) => setTimeout(() => r(false), 600)),
+    ]);
+    if (ok || ctx.state === 'running' || ctx !== this.ctx) return;
+    this._rebuild();
+    await this.ctx.resume().catch(() => {});
+  }
+
+  _rebuild() {
+    console.warn('Audio did not resume; starting a new audio context');
+    const old = this.ctx;
+    this.voices.clear();
+    Object.values(this.chokeVoices).forEach((v) => v.clear());
+    old.onstatechange = null;
+    if (old.state !== 'closed') old.close().catch(() => {});
+    this.ctx = null;
+    this.ensureContext();
+    this.ctx.resume().catch(() => {}); // inside the tap when called from one
   }
 
   async loadKit(url, onProgress = () => {}) {
@@ -93,17 +160,8 @@ export class AudioEngine {
     const base = new URL(kit.baseUrl, new URL(url, location.href));
     const jobs = [];
     for (const [id, def] of Object.entries(kit.instruments)) {
-      const node = ctx.createGain();
-      node.gain.value = def.level ?? 1;
-      let out = node;
-      if (ctx.createStereoPanner) {
-        const pan = ctx.createStereoPanner();
-        pan.pan.value = def.pan ?? 0;
-        node.connect(pan);
-        out = pan;
-      }
-      out.connect(this.channels[def.channel] || this.bus);
-      const inst = { node, channel: def.channel, layers: def.layers.map((l) => new Array(l.length)), last: {} };
+      const inst = { def, channel: def.channel, layers: def.layers.map((l) => new Array(l.length)), last: {} };
+      this._wire(inst);
       this.instruments[id] = inst;
       def.layers.forEach((files, li) => files.forEach((f, fi) => jobs.push({ inst, li, fi, url: new URL(f, base).href })));
     }

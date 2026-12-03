@@ -1,0 +1,86 @@
+{
+ "format": 1,
+ "id": "basket-case-fills",
+ "title": "Basket Case · Stop & Floor-Tom Fill",
+ "difficulty": 4,
+ "style": "Punk Rock",
+ "description": "The stop at the end of the first chorus. Bar 1: crash + kick on 1, then only the hi-hat pedal on 2 and 4, for three bars, while your hands wait. Bar 4 is the fill into verse 2: snare + floor tom together on 1, the 'and' of 2 and 4, floor tom alone on the 'and' of 1, on 2 and on the 'and' of 3, and single snare sixteenths on the 'a' of 1 and the 'e' of 3. The kick plays 1, 3 and the 'and' of 4.",
+ "focus": [
+  "Counting through a stop",
+  "Hi-hat pedal on 2 and 4",
+  "Snare and floor tom together"
+ ],
+ "tempo": {
+  "bpm": 175,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "2. r"
+   ],
+   "feet": [
+    "4 k",
+    "4 hp",
+    "4 r",
+    "4 hp"
+   ],
+   "label": "Crash, then hi-hat pedal (bar 16)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "4 r",
+    "4 hp",
+    "4 r",
+    "4 hp"
+   ],
+   "label": "Hi-hat pedal (bar 17)"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "4 r",
+    "4 hp",
+    "4 r",
+    "4 hp"
+   ],
+   "label": "Hi-hat pedal (bar 18)"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "16 t3",
+    "16 s",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 s",
+    "8 t3",
+    "8 s t3",
+    "8 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare + floor tom fill (bar 19)"
+  }
+ ],
+ "song": {
+  "title": "Basket Case",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=w8wansKtBzo",
+  "part": "The stop after the first chorus and the fill into verse 2"
+ }
+}

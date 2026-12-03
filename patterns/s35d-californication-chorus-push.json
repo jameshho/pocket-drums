@@ -1,0 +1,130 @@
+{
+ "format": 1,
+ "id": "californication-chorus-push",
+ "title": "Californication · Chorus Push",
+ "difficulty": 5,
+ "style": "Rock",
+ "description": "Two bars of the chorus groove, then bar 3 plays kick + hi-hat on 3 and its 'and', snare on 4, and a crash + kick on the 'and' of 4 that is held over the bar line. In bar 4 don't hit on 1: come in with the snare on the 'e', hi-hat + kick on the 'and', snare on 2, its 'e' and its 'a', and kicks on the 'e' and 'and' of 3 and the 'a' of 4.",
+ "focus": [
+  "Crash + kick on the 'and' of 4, held over",
+  "Coming in on the 'e' of 1",
+  "Kicks on the 'e' of 3 and the 'a' of 4"
+ ],
+ "tempo": {
+  "bpm": 97,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 70)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 71)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Push over the bar line (bar 72)"
+  },
+  {
+   "hands": [
+    "16 r",
+    "16 s",
+    "8 hh",
+    "16 hh s",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 r"
+   ],
+   "feet": [
+    "16 r",
+    "16 r",
+    "8 k",
+    "4 r",
+    "16 r",
+    "16 k",
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 k"
+   ],
+   "label": "Tied beat 1 (bar 73)"
+  }
+ ],
+ "song": {
+  "title": "Californication",
+  "artist": "Red Hot Chili Peppers",
+  "video": "https://www.youtube.com/watch?v=PcpC2ZsRFBI",
+  "part": "The second chorus: the crash push tied over the bar line"
+ }
+}

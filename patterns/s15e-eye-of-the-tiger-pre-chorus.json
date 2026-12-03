@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "eye-of-the-tiger-pre-chorus",
+ "title": "Eye of the Tiger · Pre-Chorus Flam",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The end of the pre-chorus into the first chorus. Bar 2 stops the hi-hat on beat 4 and plays a flam on the snare there instead, while the kick carries on through every beat. Bar 3 starts the chorus with a crash on 1, back on the same groove.",
+ "focus": [
+  "Flam on beat 4",
+  "Kick on every beat under the flam",
+  "Crash into the chorus"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Pre-chorus groove (bar 33)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 s:fl"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Flam on 4 (bar 34)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Chorus crash (bar 35)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Chorus groove (bar 36)"
+  }
+ ],
+ "song": {
+  "title": "Eye of the Tiger",
+  "artist": "Survivor",
+  "video": "https://www.youtube.com/watch?v=gpYDVEsuXio",
+  "part": "The end of the pre-chorus into the first chorus"
+ }
+}

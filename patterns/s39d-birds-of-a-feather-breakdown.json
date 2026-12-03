@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "birds-of-a-feather-breakdown",
- "title": "BIRDS OF A FEATHER · Breakdown & Outro",
+ "title": "BIRDS OF A FEATHER · Breakdown",
  "difficulty": 4,
  "style": "Pop",
- "description": "Bar 1 is the breakdown: the hi-hat plays the kick's rhythm (1, the 'a' of 1, the 'and' of 2 and 3) and 4, with no feet. Bar 2 rests until two hi-hat sixteenths at the end. Bar 3 is the fill into the last chorus: snare on 1 and its 'e', kick on 2, snare on the 'and' and 'a' of 2, hi-hat with the kick on the 'and' of 3, then snare, high tom and floor tom on 4. Bar 4 is the outro: hi-hat eighths plus the 'e' of 3, the groove's kick and no snare.",
+ "description": "Bar 1 is a crash and kick on 1, then rest. Bar 2 plays the kick's rhythm on the hi-hat (1, the 'a' of 1, the 'and' of 2 and 3) and 4, with no feet. Bar 3 has one hi-hat, on the 'e' of 1, and bar 4 rests until two hi-hat sixteenths at the very end. Count every beat out loud.",
  "focus": [
+  "One crash and kick, then nothing",
   "The kick's rhythm on the hi-hat",
-  "Snares between the kicks",
-  "An outro groove without snare"
+  "Counting through the rests"
  ],
  "tempo": {
   "bpm": 105,
@@ -16,6 +16,16 @@
  },
  "timeSignature": "4/4",
  "measures": [
+  {
+   "hands": [
+    "1 cr"
+   ],
+   "feet": [
+    "1 k"
+   ],
+   "label": "Crash + kick (bar 59)",
+   "dynamic": "mf"
+  },
   {
    "hands": [
     "8. hh",
@@ -29,8 +39,19 @@
    "feet": [
     "1 r"
    ],
-   "label": "Hi-hat on the kick rhythm (bar 60)",
-   "dynamic": "mf"
+   "label": "Hi-hat on the kick's rhythm (bar 60)"
+  },
+  {
+   "hands": [
+    "16 r",
+    "8. hh",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on the 'e' of 1 (bar 61)"
   },
   {
    "hands": [
@@ -43,57 +64,12 @@
     "1 r"
    ],
    "label": "Two hi-hats into the next bar (bar 62)"
-  },
-  {
-   "hands": [
-    "16 s",
-    "8. s",
-    "8 r",
-    "16 s",
-    "16 s",
-    "8 r",
-    "8 hh",
-    "16 s",
-    "16 t1",
-    "8 t3"
-   ],
-   "feet": [
-    "4 r",
-    "4 k",
-    "8 r",
-    "8 k",
-    "4 r"
-   ],
-   "label": "Snare and tom fill (bar 66)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "16 hh",
-    "16 hh",
-    "8 hh",
-    "8 hh",
-    "8 hh"
-   ],
-   "feet": [
-    "8. k",
-    "16 k",
-    "8 r",
-    "8 k",
-    "8 r",
-    "8 k",
-    "4 r"
-   ],
-   "label": "Outro groove (bar 83)"
   }
  ],
  "song": {
   "title": "BIRDS OF A FEATHER",
   "artist": "Billie Eilish",
   "video": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
-  "part": "The breakdown, its fill and the outro"
+  "part": "The start of the breakdown"
  }
 }

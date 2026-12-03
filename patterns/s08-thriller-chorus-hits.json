@@ -1,146 +1,100 @@
 {
-  "format": 1,
-  "id": "thriller-chorus-hits",
-  "title": "Thriller · Chorus Hits",
-  "difficulty": 3,
-  "style": "Funk Pop",
-  "description": "From Thriller: the end of the pre-chorus into the chorus. After a bar of groove comes the build fill: hi-hat and kick on 1, five eighth notes on the snare and floor tom together, then four sixteenths on the snare. The chorus starts on the crash, and its second bar is the chorus hits: crash on 1, 2 and 3 with the kick on 1 and 3 and the snare on 2, then hi-hat and snare on 4.",
-  "focus": ["Snare + floor-tom build", "Sixteenths into the chorus", "Chorus hits"],
-  "tempo": {
-    "bpm": 118,
-    "unit": "q"
+ "format": 1,
+ "id": "thriller-chorus-hits",
+ "title": "Thriller · Chorus Hits",
+ "difficulty": 3,
+ "style": "Funk Pop",
+ "description": "The end of the pre-chorus into the chorus. After a bar of groove comes the build fill: hi-hat and kick on 1, five eighth notes on the snare and floor tom together, then four sixteenths on the snare on beat 4. The chorus starts on the crash, and its second bar is the chorus hits: crash on 1, 2 and 3 with the kick on 1 and 3 and the snare on 2, then hi-hat and snare on 4.",
+ "focus": [
+  "Snare + floor-tom build",
+  "Sixteenths into the chorus",
+  "Chorus hits"
+ ],
+ "tempo": {
+  "bpm": 118,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus (bar 35)",
+   "dynamic": "mf"
   },
-  "timeSignature": "4/4",
-  "measures": [
-    {
-      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
-      "feet": ["4 k", "4 r", "4 k", "4 r"],
-      "dynamic": "mf",
-      "label": "Pre-chorus"
-    },
-    {
-      "hands": ["8 hh", "8 s t3 L", "8 s t3 R", "8 s t3 L", "8 s t3 R", "8 s t3 L", "16 s R", "16 s L", "16 s R", "16 s L"],
-      "feet": ["4 k", "2. r"],
-      "label": "Build fill"
-    },
-    {
-      "hands": ["8 cr", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
-      "feet": ["4 k", "4 r", "4 k", "4 r"],
-      "label": "Chorus"
-    },
-    {
-      "hands": ["4 cr", "4 cr s", "4 cr", "8 hh s", "8 hh"],
-      "feet": ["4 k", "4 r", "4 k", "4 r"],
-      "label": "Hits"
-    }
-  ],
-  "song": {
-    "title": "Thriller",
-    "artist": "Michael Jackson",
-    "part": "The build fill and the chorus hits",
-    "video": "https://www.youtube.com/watch?v=SPAd-4dzFu0",
-    "map": [
-      {
-        "t": 17,
-        "section": "Intro",
-        "mark": "I",
-        "play": "Pickup, hi-hat quarters, then hi-hat and kick"
-      },
-      {
-        "t": 37,
-        "section": "Band hits",
-        "mark": "I",
-        "play": "Crash stabs, a snare fill, then the groove"
-      },
-      {
-        "t": 49,
-        "section": "Interlude",
-        "mark": "I",
-        "play": "Groove; snare-tom fill"
-      },
-      {
-        "t": 57,
-        "section": "Verse",
-        "mark": "A",
-        "play": "Groove; snare fill"
-      },
-      {
-        "t": 74,
-        "section": "Pre-chorus",
-        "mark": "B",
-        "play": "Groove, then the build fill (bars 1–2)"
-      },
-      {
-        "t": 90,
-        "section": "Chorus",
-        "mark": "C",
-        "play": "Crash, then the chorus hits (bars 3–4), twice"
-      },
-      {
-        "t": 106,
-        "section": "Interlude",
-        "mark": "I",
-        "play": "Groove; snare-tom fill"
-      },
-      {
-        "t": 114,
-        "section": "Verse 2",
-        "mark": "A",
-        "play": "Groove; snare fill"
-      },
-      {
-        "t": 130,
-        "section": "Pre-chorus",
-        "mark": "B",
-        "play": "Build fill at the end"
-      },
-      {
-        "t": 147,
-        "section": "Chorus",
-        "mark": "C",
-        "play": "Chorus hits, then a tom fill"
-      },
-      {
-        "t": 165,
-        "section": "Bridge",
-        "mark": "D",
-        "play": "Crash eighths; build fill at the end"
-      },
-      {
-        "t": 185,
-        "section": "Verse 3",
-        "mark": "A",
-        "play": "Groove; snare fill"
-      },
-      {
-        "t": 201,
-        "section": "Pre-chorus",
-        "mark": "B",
-        "play": "Build fill at the end"
-      },
-      {
-        "t": 217,
-        "section": "Chorus",
-        "mark": "C",
-        "play": "Chorus hits"
-      },
-      {
-        "t": 232,
-        "section": "Coda",
-        "play": "Hits, tom fill and build"
-      },
-      {
-        "t": 238,
-        "section": "Last chorus",
-        "mark": "C",
-        "play": "Groove; hits and a stop"
-      },
-      {
-        "t": 262,
-        "section": "Outro",
-        "mark": "O",
-        "play": "3 bars of groove + 1 bar of fill, repeated"
-      }
-    ]
+  {
+   "hands": [
+    "8 hh",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "2. r"
+   ],
+   "label": "Build fill (bar 36)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Chorus (bar 37)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 cr s",
+    "4 cr",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hits (bar 38)"
   }
+ ],
+ "song": {
+  "title": "Thriller",
+  "artist": "Michael Jackson",
+  "video": "https://www.youtube.com/watch?v=SPAd-4dzFu0",
+  "part": "The build fill and the chorus hits"
+ }
 }

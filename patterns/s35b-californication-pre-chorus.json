@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "californication-pre-chorus",
- "title": "Californication · Pre-Chorus Push & Snare Fill",
+ "title": "Californication · Pre-Chorus & Snare Fill",
  "difficulty": 4,
  "style": "Rock",
- "description": "Bar 1 ends with a crash + kick on the 'a' of 4, a sixteenth early, and bar 2 crashes again on 1. Bar 3 adds a kick on the 'and' of 4 under the hi-hat. Bar 4 is the fill into the chorus: kick on 1 and its 'a', snare on 2 and its 'a', then hi-hat + kick on 3 and seven sixteenths on the snare.",
+ "description": "The verse groove with a crash + kick on 1 of bar 1 (in the song a crash push on the 'a' of 4 comes just before it). Bar 3 adds a kick on the 'and' of 4 under the hi-hat. Bar 4 is the fill into the chorus: kick on 1 and its 'a', snare on 2 and its 'a', then hi-hat + kick on 3 and seven sixteenths on the snare from the 'e' of 3 to the 'a' of 4.",
  "focus": [
-  "Crash + kick on the 'a' of 4",
-  "Snare sixteenths",
-  "Kick inside the fill"
+  "Crash + kick on 1",
+  "Kick on the 'and' of 4",
+  "Seven snare sixteenths"
  ],
  "tempo": {
   "bpm": 97,
@@ -16,34 +16,6 @@
  },
  "timeSignature": "4/4",
  "measures": [
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "16 hh s",
-    "16 s",
-    "16 hh",
-    "16 s",
-    "16 hh",
-    "16 s",
-    "8 hh",
-    "8 hh s",
-    "16 hh",
-    "16 cr"
-   ],
-   "feet": [
-    "8 k",
-    "8 r",
-    "4 r",
-    "8 r",
-    "8 k",
-    "8 r",
-    "16 r",
-    "16 k"
-   ],
-   "label": "Crash push on the 'a' of 4 (bar 29)",
-   "dynamic": "mf"
-  },
   {
    "hands": [
     "8 cr",
@@ -67,7 +39,33 @@
     "8 k",
     "4 r"
    ],
-   "label": "Crash + groove (bar 30)"
+   "label": "Crash + groove (bar 30)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "16 hh s",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 31)"
   },
   {
    "hands": [
@@ -130,6 +128,6 @@
   "title": "Californication",
   "artist": "Red Hot Chili Peppers",
   "video": "https://www.youtube.com/watch?v=PcpC2ZsRFBI",
-  "part": "Pre-chorus push and the snare fill into the chorus"
+  "part": "The second half of the pre-chorus and the snare fill into the chorus"
  }
 }

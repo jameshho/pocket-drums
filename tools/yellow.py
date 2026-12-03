@@ -144,6 +144,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's25e-yellow-full.json'
+out = ROOT / 'patterns' / 's25f-yellow-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

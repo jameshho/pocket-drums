@@ -8,7 +8,7 @@ jumps to a coda after the third chorus; both are written out here.
 The video fades out at the start of the 11th outro pass, so the score
 stops after the 10th (bar 161).
 Writes patterns/s08f-thriller-full.json; then run tools/thriller-lessons.py
-for the four lessons. The Thriller drill (s08) is made by tools/song-path.py.
+for the lessons. The chorus-hits lesson (s08, the old drill) is written there too.
 
 Reading of the video's notation: x above the staff = closed hi-hat, x on the
 ledger line = crash (circled x = crash on a new phrase), stacked snare and

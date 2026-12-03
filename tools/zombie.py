@@ -21,8 +21,8 @@ length in front ('8:', '16:'). Instruments: c crash, h closed hi-hat, o open
 hi-hat, s snare, x cross-stick, t1 high tom, k kick, '-' rest; join hits with
 '+' and add '>' for an accent.
 
-Writes patterns/s27e-zombie-full.json; then run tools/zombie-lessons.py for
-the four lessons.
+Writes patterns/s27f-zombie-full.json; then run tools/zombie-lessons.py for
+the lessons.
 """
 import json, pathlib
 
@@ -264,6 +264,6 @@ MAP = [
 
 
 score['song']['map'] = [{'t': t(b), 'section': s, 'play': p} for b, s, p in MAP]
-out = ROOT / 'patterns' / 's27e-zombie-full.json'
+out = ROOT / 'patterns' / 's27f-zombie-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

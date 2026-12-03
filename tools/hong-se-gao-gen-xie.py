@@ -5,8 +5,8 @@ Source: https://www.youtube.com/watch?v=Jthqi1P7UUo (88 BPM). The video opens
 with three bars' rest; the drums come in with a fill at the video's bar 4
 (0:08), so the score starts there: our bar 1 is the video's bar 4, and the
 video's last bar (74, the final crash) is our bar 71.
-Writes patterns/s26e-hong-se-gao-gen-xie-full.json; then run
-tools/hong-se-gao-gen-xie-lessons.py for the four lessons.
+Writes patterns/s26f-hong-se-gao-gen-xie-full.json; then run
+tools/hong-se-gao-gen-xie-lessons.py for the lessons.
 
 Reading of the video's notation: x above the staff = closed hi-hat, o over a
 hi-hat = open hi-hat (closed again on the next one), circled x = crash, note
@@ -175,6 +175,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's26e-hong-se-gao-gen-xie-full.json'
+out = ROOT / 'patterns' / 's26f-hong-se-gao-gen-xie-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

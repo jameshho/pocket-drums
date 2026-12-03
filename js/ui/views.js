@@ -354,13 +354,13 @@ function homeHTML(repo, ctx, take) {
   if (last) {
     const nextUp = !last.mine && repo.patterns.find((p) => p.number === last.number + 1 && !ctx.practiced[p.id]);
     html += `<section class="group"><header class="g-head"><h2>Continue</h2></header><div class="cards">${
-      [last, nextUp].filter(Boolean).map((p) => (p.song?.sync && p.songRef ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join('')}</div></section>`;
+      [last, nextUp].filter(Boolean).map((p) => (p.songRef?.full === p ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join('')}</div></section>`;
   } else {
     const first = repo.patterns[0];
     html += `<section class="group welcome"><header class="g-head"><h2>Start practicing</h2><p>Follow the course from the first lesson, or pick a pattern or a song.</p></header><div class="cards">${patternCard(first, ctx)}</div></section>`;
   }
 
-  html += group('Favorites', '', favs.length ? cards(take(favs).map((p) => (p.song?.sync && p.songRef ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join(''))
+  html += group('Favorites', '', favs.length ? cards(take(favs).map((p) => (p.songRef?.full === p ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join(''))
     : empty('Tap the heart on any pattern or song to keep it here.'));
   if (recent.length) html += group('Recently practiced', '', `<div class="rows">${take(recent.slice(0, 8)).map((p) => rowHTML(p, ctx, { num: false })).join('')}</div>`);
 

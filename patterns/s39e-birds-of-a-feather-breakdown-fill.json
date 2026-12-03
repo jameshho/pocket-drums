@@ -1,0 +1,85 @@
+{
+ "format": 1,
+ "id": "birds-of-a-feather-breakdown-fill",
+ "title": "BIRDS OF A FEATHER · Breakdown Fill",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "Three bars of hi-hat quarter notes, no feet. Bar 4 is the fill into the last chorus: snare on 1 and its 'e', kick on 2, snare on the 'and' and 'a' of 2, hi-hat with the kick on the 'and' of 3, then snare, high tom and floor tom on 4.",
+ "focus": [
+  "Steady hi-hat quarter notes",
+  "Snares between the kicks",
+  "Snare, high tom, floor tom on 4"
+ ],
+ "tempo": {
+  "bpm": 105,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat quarters (bar 63)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat quarters (bar 64)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat quarters (bar 65)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "8. s",
+    "8 r",
+    "16 s",
+    "16 s",
+    "8 r",
+    "8 hh",
+    "16 s",
+    "16 t1",
+    "8 t3"
+   ],
+   "feet": [
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare and tom fill (bar 66)"
+  }
+ ],
+ "song": {
+  "title": "BIRDS OF A FEATHER",
+  "artist": "Billie Eilish",
+  "video": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
+  "part": "The end of the breakdown and the fill into the last chorus"
+ }
+}

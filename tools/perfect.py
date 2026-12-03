@@ -6,8 +6,8 @@ Source: https://www.youtube.com/watch?v=heFkdb974DI, written in 12/8 at about
 rests; the drums come in at the video's bar 9 (0:35), so the score starts
 there: our bar 1 is the video's bar 9. The video ends on the crash of its bar 63
 (our bar 55) and cuts to the end card, so that is where the score ends.
-Writes patterns/s33e-perfect-full.json; then run tools/perfect-lessons.py for
-the four lessons.
+Writes patterns/s33f-perfect-full.json; then run tools/perfect-lessons.py for
+the lessons.
 
 Reading of the video's notation: x above the staff = closed hi-hat, o over a
 hi-hat = open hi-hat, + = closed again (over a rest or another drum: closed with
@@ -164,6 +164,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's33e-perfect-full.json'
+out = ROOT / 'patterns' / 's33f-perfect-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

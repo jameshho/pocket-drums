@@ -1,10 +1,10 @@
 {
  "format": 1,
  "id": "birds-of-a-feather-pickups",
- "title": "BIRDS OF A FEATHER · Pickups",
+ "title": "BIRDS OF A FEATHER · Chorus Pickups",
  "difficulty": 4,
  "style": "Pop",
- "description": "Bar 2 adds a kick on the 'a' of 4. Bar 3 changes the feel: hi-hat eighths, snare with the hi-hat on 1, 2 and 3, the kick on every 'and', then snare on 4 and its 'e' and the high tom on the 'and'. Bar 4 is the pickup out of the last chorus: no hi-hat on the 'a' of 2 and the 'a' of 3, then the same snare and tom pickup.",
+ "description": "Two bars of the groove. Bar 3 adds a kick on the 'a' of 4. Bar 4 changes the feel: hi-hat eighths, snare with the hi-hat on 1, 2 and 3, the kick on every 'and', then snare on 4 and its 'e' and the high tom on the 'and'.",
  "focus": [
   "Kick on the 'a' of 4 into the next bar",
   "Hi-hat eighths with snare on 1, 2 and 3",
@@ -44,8 +44,38 @@
     "8 k",
     "4 r"
    ],
-   "label": "Groove (bar 32)",
+   "label": "Chorus groove (bar 31)",
    "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 32)"
   },
   {
    "hands": [
@@ -75,7 +105,7 @@
     "8. r",
     "16 k"
    ],
-   "label": "Extra kick on the a of 4 (bar 33)"
+   "label": "Extra kick on the 'a' of 4 (bar 33)"
   },
   {
    "hands": [
@@ -99,39 +129,12 @@
     "4 r"
    ],
    "label": "Snare and tom pickup (bar 34)"
-  },
-  {
-   "hands": [
-    "16 hh",
-    "16 hh",
-    "16 hh",
-    "16 hh",
-    "16 s",
-    "16 hh",
-    "8 hh",
-    "16 hh",
-    "16 hh",
-    "8 hh",
-    "16 s",
-    "16 s",
-    "8 t1"
-   ],
-   "feet": [
-    "8. k",
-    "16 k",
-    "8 r",
-    "8 k",
-    "8 r",
-    "8 k",
-    "4 r"
-   ],
-   "label": "Last chorus pickup (bar 74)"
   }
  ],
  "song": {
   "title": "BIRDS OF A FEATHER",
   "artist": "Billie Eilish",
   "video": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
-  "part": "The pickups out of the chorus"
+  "part": "The end of the chorus and the pickups out of it"
  }
 }

@@ -1,0 +1,122 @@
+{
+ "format": 1,
+ "id": "boulevard-of-broken-dreams-fills",
+ "title": "Boulevard of Broken Dreams · Chorus Ending: Drag Fill",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The second half of the first chorus. Bars 1 to 3 are the chorus groove on the ride, with a crash on 1 of bars 1 and 3, the snare on the 'a' of 2 in bar 2 and a kick on the 'and' of 4 in bars 2 and 3. Bar 4 plays crash, snare and kick together in eighth notes up to 3, getting louder, then on 4 a drag on the snare, the high tom on the 'e' and the mid tom on the 'and'.",
+ "focus": [
+  "Crash + snare eighths getting louder",
+  "Drag into snare, high tom, mid tom",
+  "Kick on the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 84,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + chorus (bar 17)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 s",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare on the 'a' of 2 (bar 18)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash, kick on the 'and' of 4 (bar 19)"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "8 cr s",
+    "8 cr s",
+    "8 cr s",
+    "4 cr s",
+    "16 s:dr",
+    "16 t1",
+    "8 t2"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 4,
+     "voice": "hands"
+    }
+   ],
+   "label": "Drag fill (bar 20)"
+  }
+ ],
+ "song": {
+  "title": "Boulevard of Broken Dreams",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=78Rnh_yKE3I",
+  "part": "How the first chorus ends"
+ }
+}

@@ -6,8 +6,8 @@ opens with two bars' rest and a two-bar stick count-in (bars 3-4); the drums
 come in at the video's bar 5 (0:11), so the score starts there: our bar 1 is
 the video's bar 5, and the video's last drum bar (132, the final crashes) is
 our bar 128. The video's bar 133 is a rest.
-Writes patterns/s28e-mr-brightside-full.json; then run
-tools/mr-brightside-lessons.py for the four lessons.
+Writes patterns/s28f-mr-brightside-full.json; then run
+tools/mr-brightside-lessons.py for the lessons.
 
 Reading of the video's notation (one bar per line): x above the staff =
 closed hi-hat, circled x above the staff = open hi-hat, x on a ledger line =
@@ -200,6 +200,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's28e-mr-brightside-full.json'
+out = ROOT / 'patterns' / 's28f-mr-brightside-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

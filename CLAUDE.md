@@ -3,7 +3,8 @@
 ## Adding a song
 
 Follow [docs/adding-a-song.md](docs/adding-a-song.md) for every new song: a full
-score plus four 4-bar lessons, audio-only Play with song. Use the tools it
+score plus 4-bar lessons (as many as the song needs, each four bars in a row
+from the score), audio-only Play with song. Use the tools it
 names: `tools/score-capture.js` to read the video, `tools/fit-sync.py` to time the
 sync, and `python3 tools/add-song.py <slug>` (with `tools/songs/<slug>.json`)
 to add it to the app. Don't hand-edit `patterns/index.json`, `data/catalog.json`,

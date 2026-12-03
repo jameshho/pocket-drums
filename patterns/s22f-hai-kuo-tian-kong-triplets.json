@@ -1,0 +1,139 @@
+{
+ "format": 1,
+ "id": "hai-kuo-tian-kong-triplets",
+ "title": "海闊天空 · Triplet Fill",
+ "difficulty": 4,
+ "style": "Cantopop Rock",
+ "description": "The next phrase of the last chorus. After three bars of groove, bar 4 keeps the hi-hat for beats 1 and 2, then plays two beats of sixteenth-note triplets, six notes a beat, getting louder: ten on the snare and the last two on the high tom. The kick plays only on 1.",
+ "focus": [
+  "Sixteenth-note triplets",
+  "Getting louder through the fill",
+  "Ending on the high tom"
+ ],
+ "tempo": {
+  "bpm": 77,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 60)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 3 (bar 61)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 62)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "16 s",
+      "16 s",
+      "16 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "16 s",
+      "16 s",
+      "16 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "16 s",
+      "16 s",
+      "16 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "16 s",
+      "16 t1",
+      "16 t1"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 4,
+     "to": 15,
+     "voice": "hands"
+    }
+   ],
+   "label": "Triplet fill (bar 63)"
+  }
+ ],
+ "song": {
+  "title": "海闊天空",
+  "artist": "Beyond",
+  "video": "https://www.youtube.com/watch?v=O6_NyhVGsQA",
+  "part": "The next phrase of the last chorus and its triplet fill"
+ }
+}

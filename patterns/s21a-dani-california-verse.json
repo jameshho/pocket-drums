@@ -4,7 +4,7 @@
  "title": "Dani California · Verse Groove",
  "difficulty": 4,
  "style": "Rock",
- "description": "The verse groove: kick on 1, the 'and' of 1, the 'a' of 2, 3 and the 'and' of 3, snare on 2, 4 and the 'a' of 4. Bar 2 opens the hi-hat on 4 and its 'and', bar 3 only on the 'and', and bar 4 ends the phrase with two open hi-hats and no 'a'. Close the hi-hat right on the next note.",
+ "description": "The start of verse 1. The groove: kick on 1, the 'and' of 1, the 'a' of 2, 3 and the 'and' of 3; snare on 2, 4 and the 'a' of 4. Bar 2 opens the hi-hat with the snare on 4 and lets it ring until the 'a'. Bar 3 starts with a crash. Bar 4 opens the hi-hat on 4 and again on its 'and'. Close the hi-hat right on the next note.",
  "focus": [
   "Kick on the 'a' of 2",
   "Snare on the 'a' of 4",
@@ -16,6 +16,56 @@
  },
  "timeSignature": "4/4",
  "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 k",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 3)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8. ho s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 k",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat on 4 (bar 4)"
+  },
   {
    "hands": [
     "8 cr",
@@ -39,8 +89,7 @@
     "8 k",
     "4 r"
    ],
-   "label": "Crash + groove (bar 5)",
-   "dynamic": "mf"
+   "label": "Crash + groove (bar 5)"
   },
   {
    "hands": [
@@ -65,62 +114,13 @@
     "8 k",
     "4 r"
    ],
-   "label": "Open hi-hat on 4 (bar 6)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "16 hh",
-    "16 r",
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "16 ho",
-    "16 s"
-   ],
-   "feet": [
-    "8 k",
-    "8 k",
-    "8 r",
-    "16 r",
-    "16 k",
-    "8 k",
-    "8 k",
-    "4 r"
-   ],
-   "label": "Open hi-hat on the 'and' (bar 10)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "16 hh",
-    "16 r",
-    "8 hh",
-    "8 hh",
-    "8 ho s",
-    "8 ho"
-   ],
-   "feet": [
-    "8 k",
-    "8 k",
-    "8 r",
-    "16 r",
-    "16 k",
-    "8 k",
-    "8 k",
-    "4 r"
-   ],
-   "label": "Phrase end (bar 16)"
+   "label": "Open hi-hat on 4 and the 'and' (bar 6)"
   }
  ],
  "song": {
   "title": "Dani California",
   "artist": "Red Hot Chili Peppers",
   "video": "https://www.youtube.com/watch?v=lQZswHBsaN8",
-  "part": "Verse groove and its open hi-hats"
+  "part": "The start of the verse and its open hi-hats"
  }
 }

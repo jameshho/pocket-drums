@@ -1,10 +1,10 @@
 {
  "format": 1,
  "id": "zombie-intro",
- "title": "Zombie · Intro & Chorus",
+ "title": "Zombie · Intro Pushes & Fill",
  "difficulty": 3,
  "style": "Rock",
- "description": "The intro and the chorus share this groove: loose open hi-hat eighths, the snare on 2 and 4, and the kick on 1, the 'and' of 1, the 'and' of 2, 3, the 'and' of 3 and the 'and' of 4. Bars 2 and 3 end with a crash + snare on the 'and' of 4 that pushes into the next bar; bar 2 starts with a closed hi-hat and leaves out the kick on the 'and' of 1. Bar 4 crashes on the 'and' of 2 and of 3, then plays two snares and two high toms.",
+ "description": "The intro and the chorus share this groove: loose open hi-hat eighths, the snare on 2 and 4, and the kick on 1, the 'and' of 1, the 'and' of 2, 3, the 'and' of 3 and the 'and' of 4. Bar 1 starts with a crash. Bar 2 starts on a closed hi-hat, leaves out the kick on the 'and' of 1 and ends with crash + snare on the 'and' of 4 in place of the kick, pushing into the next bar; bar 3 pushes the same way. Bar 4 crashes with the snare on the 'and' of 2 and of 3, then plays snare, snare, high tom, high tom in sixteenths into the verse.",
  "focus": [
   "Kick on the 'and' of 1, 2 and 4",
   "Crash on the 'and' of 4",
@@ -37,7 +37,7 @@
     "8 r",
     "8 k"
    ],
-   "label": "Crash + groove (bar 2)",
+   "label": "Crash + groove (bar 6)",
    "dynamic": "mf"
   },
   {
@@ -60,7 +60,7 @@
     "8 k",
     "4 r"
    ],
-   "label": "Crash push on the 'and' of 4 (bar 3)"
+   "label": "Crash push on the 'and' of 4 (bar 7)"
   },
   {
    "hands": [
@@ -82,7 +82,7 @@
     "8 k",
     "4 r"
    ],
-   "label": "Crash push (bar 8)"
+   "label": "Crash push again (bar 8)"
   },
   {
    "hands": [
@@ -112,6 +112,6 @@
   "title": "Zombie",
   "artist": "The Cranberries",
   "video": "https://www.youtube.com/watch?v=RGI-Qd88KR4",
-  "part": "Intro groove, crash pushes and the fill"
+  "part": "End of the intro: crash pushes and the fill into the verse"
  }
 }

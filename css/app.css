@@ -173,7 +173,7 @@ h1, h2, h3 { margin: 0; }
   padding: 0 12px; padding-right: max(12px, env(safe-area-inset-right));
   border-bottom: 1px solid var(--line);
 }
-.title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 0 8px 0 4px; }
+.title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 0 8px 0 4px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icon-btn {
   width: var(--hit); height: var(--hit); display: grid; place-items: center; border-radius: var(--r-sm); flex: none; color: var(--ink);
 }
@@ -206,7 +206,8 @@ h1, h2, h3 { margin: 0; }
 .seg button:hover { color: var(--ink); }
 
 /* Difficulty: five stars in half stars (level 1–10) */
-.stars { position: relative; display: inline-block; flex: none; font-size: 11px; line-height: 1; letter-spacing: 1px; white-space: nowrap; color: var(--line); }
+/* width/justify-self: as a grid item it must not stretch, because the gold overlay is a percentage of its width */
+.stars { position: relative; display: inline-block; flex: none; width: max-content; justify-self: start; font-size: 11px; line-height: 1; letter-spacing: 1px; white-space: nowrap; color: var(--line); }
 .stars::before { content: '★★★★★'; }
 .stars::after { content: '★★★★★'; position: absolute; left: 0; top: 0; width: var(--v); overflow: hidden; color: var(--gold); }
 
@@ -261,6 +262,8 @@ h1, h2, h3 { margin: 0; }
 .ol-part ol { margin: 0; padding: 0; list-style: none; }
 .ol-part a { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 6px; align-items: center; min-height: var(--hit); padding: 0 8px; border-radius: var(--r-sm); font-size: 13px; }
 .ol-part a:hover { background: var(--surface-2); }
+/* Where the user just came from (a chapter here, a section on the chapter overview): a faint grey, not gold. */
+.ol-part a.is-recent { background: var(--surface-2); }
 .ol-n, .ol-p { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
 .ol-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lead { margin: 0 2px 16px; max-width: 70ch; font-size: 14px; color: var(--muted); }
@@ -630,7 +633,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .topbar { padding: 0 4px; gap: 0; }
   .title { font-size: 18px; }
   .p-name { font-size: 15px; }
-  .p-top .p-menu, #focusBtn, .fav-btn { display: none !important; }
+  .p-top .p-menu, #focusBtn, .fav-btn, .share-btn { display: none !important; }
   .next-btn.to-chapter #nextLabel { font-size: 12px; }
   .sheet-wrap { padding: 0 4px 8px; }
   .transport {
@@ -691,6 +694,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 .group.chapter-group { scroll-margin-top: 12px; }
+.chapter-group > .g-head.is-recent { margin: 0 -8px 12px; padding: 4px 10px 10px; border-radius: var(--r); background: var(--surface); }
 
 /* ---------- Chapter overview ---------- */
 .u-link { display: inline-flex; align-items: center; gap: 4px; min-height: var(--hit); }
@@ -730,6 +734,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 /* ---------- Album covers (songs only) ---------- */
 .cover { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 6px; overflow: hidden; background: var(--surface-2); color: var(--dim); }
 .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* A hairline edge so white artwork doesn't melt into a white card. */
+.cover:not(.is-empty) { position: relative; }
+.cover:not(.is-empty)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(128 128 128 / .25); pointer-events: none; }
 .cover.is-empty { background: linear-gradient(135deg, var(--surface-2), var(--line)); }
 .cover svg { width: 40%; height: 40%; }
 .cover.sm { width: 28px; height: 28px; border-radius: 4px; }
@@ -765,4 +772,10 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .ch-note { margin: 10px 0 8px; max-width: 66ch; font-size: 14px; line-height: 1.55; color: var(--ink); opacity: .9; }
 .set-note { margin: 0 4px 12px; font-size: 14px; line-height: 1.5; color: var(--ink); opacity: .9; }
 .ch-head .u-goal + .u-goal { margin-top: 4px; }
+.ch-part.is-recent { margin-left: -10px; margin-right: -10px; padding: 20px 10px 10px; border-top-color: transparent; border-radius: var(--r); background: var(--surface); }
+.ch-part.is-recent .ch-sec:hover { background: var(--surface-2); }
 .ch-part > .u-ready { margin: 8px 8px 0; max-width: 66ch; font-size: 14px; line-height: 1.5; }
+
+/* ---------- Toast (e.g. "Link copied") ---------- */
+.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 60; transform: translate(-50%, 8px); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

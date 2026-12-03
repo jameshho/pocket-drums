@@ -4,7 +4,7 @@
  "title": "Viva la Vida · Chorus Toms",
  "difficulty": 4,
  "style": "Pop Rock",
- "description": "The chorus is played on the toms over four-on-the-floor kicks. The floor tom plays eighth notes. In bar 1 the mid tom joins on 2 and 3 and the snare on the 'and' of 4. In bar 2 the high tom is on the 'and' of 1 and the mid tom on the 'and' of 2, with two sixteenths on the floor tom at the end. Bar 4 is the run at the end of the first half: sixteenths on the floor tom from the 'and' of 3.",
+ "description": "The chorus is played on the toms over four-on-the-floor kicks. The floor tom plays eighth notes. In bar 1 the mid tom joins on 2 and 3 and the snare on the 'and' of 4. In bar 2 the high tom is on the 'and' of 1 and the mid tom on the 'and' of 2, with two sixteenths on the floor tom at the end. Bar 3 repeats bar 1, and bar 4 ends the first half of the chorus with a run: sixteenths on the floor tom from the 'and' of 3, getting louder.",
  "focus": [
   "Floor-tom eighths",
   "High and mid tom on top",
@@ -33,7 +33,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Mid tom on 2 and 3 (bar 35)",
+   "label": "Mid tom on 2 and 3 (bar 37)",
    "dynamic": "mf"
   },
   {
@@ -54,7 +54,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "High and mid tom on the 'ands' (bar 36)"
+   "label": "High and mid tom on the 'ands' (bar 38)"
   },
   {
    "hands": [
@@ -110,6 +110,6 @@
   "title": "Viva la Vida",
   "artist": "Coldplay",
   "video": "https://www.youtube.com/watch?v=cZod6H42XIk",
-  "part": "Chorus tom pattern and its run"
+  "part": "The end of the first half of the chorus, with its run"
  }
 }

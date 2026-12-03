@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Builds the Don't Stop Believin' lessons from the full score.
 
-Each lesson takes four bars of patterns/s31e-dont-stop-believin-full.json with
-the hard parts of the song, so they can be practised on their own before the
-full song.
+Each lesson takes four bars in a row of patterns/s31e-dont-stop-believin-full.json,
+a real passage of the song, so it can be practised on its own (and played
+along with the recording) before the full song.
 
     python3 tools/dont-stop-believin-lessons.py && node tools/validate-patterns.mjs
 """
@@ -15,10 +15,10 @@ FULL = os.path.join(ROOT, 'patterns', 's31e-dont-stop-believin-full.json')
 LESSONS = [
     dict(file='s31a-dont-stop-believin-groove.json', id='dont-stop-believin-groove',
          title="Don't Stop Believin' · Pre-Chorus Groove", difficulty=3,
-         bars=[(4, 'Crash + groove'), (5, 'High tom and floor tom'), (10, 'Mid tom on 4'), (11, 'Three toms')],
+         bars=[(4, 'Crash + groove'), (5, 'High tom and floor tom'), (6, 'Mid tom on 4'), (7, 'High tom and floor tom')],
          focus=['Kick on every beat', 'Hi-hat with one hand, snare and toms with the other', "Toms on the 'and's"],
-         part='Pre-chorus groove',
-         description="The kick plays every beat and the hi-hat every eighth note after the opening crash. Keep one hand on the hi-hat the whole time; the other hand plays the snare on 2 and the toms. Bars 1 and 3 put the mid tom on 4. Bar 2 moves the toms to the 'and's: high tom on the 'and' of 3, floor tom on the 'and' of 4. Bar 4 adds the mid tom on 4 in between, so the toms walk down high, mid, floor."),
+         part='Pre-chorus groove, the first four bars',
+         description="The first four bars of the pre-chorus. The kick plays every beat; after the opening crash on 1, one hand plays the hi-hat in eighth notes and the other plays the snare on 2 and the toms. Bars 1 and 3 put the mid tom on 4. Bars 2 and 4 move the toms to the 'and's: high tom on the 'and' of 3, floor tom on the 'and' of 4. The pre-chorus keeps swapping these two bars."),
     dict(file='s31b-dont-stop-believin-hits.json', id='dont-stop-believin-hits',
          title="Don't Stop Believin' · Stop Hits", difficulty=3,
          bars=[(17, 'Three toms'), (18, 'Crash hits'), (19, 'Crash hits'), (20, 'Crash + bell groove')],

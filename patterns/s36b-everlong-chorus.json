@@ -4,11 +4,11 @@
  "title": "Everlong · Chorus Crashes",
  "difficulty": 5,
  "style": "Rock",
- "description": "The chorus moves to eighth notes: open hi-hat + kick, with crash + snare every three eighths, across two bars (1, the 'and' of 2 and 4, then the 'and' of 1 and 3), a flam on 4 and a crash + kick on the 'and' of 4. Bars 3 and 4 are the snare runs: open hi-hat + kick on 1, the 'and' of 2 and 4 with snare sixteenths between, then two high toms, two floor toms and a crash on the 'and' of 4.",
+ "description": "The chorus moves to eighth notes: open hi-hat + kick, with crash + snare every three eighths, across two bars (1, the 'and' of 2 and 4, then the 'and' of 1 and 3), a flam on 4 and a crash + kick on the 'and' of 4 that pushes over the bar line. So bar 3 leaves beat 1 empty: kick on the 'and' of 1, crash + snare on 2, crash + kick on 3, kick on its 'and', crash + snare on 4, kick on its 'and'. Bar 4 is the first snare run: open hi-hat + kick on 1, the 'and' of 2 and 4, with snare sixteenths in between.",
  "focus": [
   "Crash + snare every three eighths",
-  "Open hi-hat + kick on the eighths",
-  "Snare and tom sixteenths"
+  "An empty beat 1 after the push",
+  "Snare sixteenths between the kicks"
  ],
  "tempo": {
   "bpm": 158,
@@ -60,6 +60,22 @@
   },
   {
    "hands": [
+    "4 r",
+    "4 cr s",
+    "4 cr",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 r",
+    "4. k",
+    "8 k",
+    "4 k",
+    "8 k"
+   ],
+   "label": "Stabs after the push (bar 52)"
+  },
+  {
+   "hands": [
     "8 ho",
     "16 s",
     "16 s",
@@ -80,36 +96,12 @@
     "4 k"
    ],
    "label": "Snare run (bar 53)"
-  },
-  {
-   "hands": [
-    "16 s",
-    "16 s",
-    "8 ho",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 t1",
-    "16 t1",
-    "16 t3",
-    "16 t3",
-    "8 cr"
-   ],
-   "feet": [
-    "8 r",
-    "2. k",
-    "8 k"
-   ],
-   "label": "Snare and tom run (bar 54)"
   }
  ],
  "song": {
   "title": "Everlong",
   "artist": "Foo Fighters",
   "video": "https://www.youtube.com/watch?v=4AggxesLc1k",
-  "part": "Chorus: crashes every three eighths and the snare runs"
+  "part": "The start of the chorus: crashes every three eighths, stabs and a snare run"
  }
 }

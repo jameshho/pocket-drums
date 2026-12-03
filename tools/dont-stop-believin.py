@@ -7,7 +7,7 @@ with hi-hat quarter notes at the video's bar 6 (0:10.8), so the score starts
 there: our bar 1 is the video's bar 6, and the video's last bar (93, the final
 crash) is our bar 88.
 Writes patterns/s31e-dont-stop-believin-full.json; then run
-tools/dont-stop-believin-lessons.py for the four lessons.
+tools/dont-stop-believin-lessons.py for the lessons.
 
 Reading of the video's notation: x on the top line = closed hi-hat, o over a
 hi-hat = open hi-hat, circled x above the staff = crash, triangle on the top

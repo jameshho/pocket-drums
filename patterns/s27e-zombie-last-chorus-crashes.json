@@ -1,0 +1,123 @@
+{
+ "format": 1,
+ "id": "zombie-last-chorus-crashes",
+ "title": "Zombie · Last Chorus Crashes",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "Three bars put crash + snare + kick on every beat and open hi-hat + kick on every 'and', so the kick still plays every eighth note. Bar 4 is the fill: open hi-hat + snare + kick on every eighth up to 3, crash + snare + kick on the 'and' of 3, then snare, snare, high tom, high tom in sixteenths, with the kick on 4 and its 'and'.",
+ "focus": [
+  "Crash + snare on every beat",
+  "Kick on every eighth",
+  "Snare and high tom fill"
+ ],
+ "tempo": {
+  "bpm": 84,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Crash + snare on every beat (bar 94)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Keep the kick going (bar 95)"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho",
+    "8 cr s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Last crash bar (bar 96)"
+  },
+  {
+   "hands": [
+    "8 ho s",
+    "8 ho s",
+    "8 ho s",
+    "8 ho s",
+    "8 ho s",
+    "8 cr s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r"
+   ],
+   "label": "Snare and tom fill (bar 97)"
+  }
+ ],
+ "song": {
+  "title": "Zombie",
+  "artist": "The Cranberries",
+  "video": "https://www.youtube.com/watch?v=RGI-Qd88KR4",
+  "part": "Last chorus: crash beats and the fill into the outro"
+ }
+}

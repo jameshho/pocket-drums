@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "hai-kuo-tian-kong-chorus",
- "title": "海闊天空 · Chorus & Open Hi-Hats",
+ "title": "海闊天空 · Chorus & Open Hi-Hat Fill",
  "difficulty": 3,
  "style": "Cantopop Rock",
- "description": "Bar 1 is the chorus groove with sixteenth hi-hats, ending on an open hi-hat. Bar 2 opens the hi-hat on beats 2 and 3 and ends with snare, snare, high tom. Bar 3 ends with four sixteenths on the snare. Bar 4 is the end of the second chorus: a quarter hi-hat on 3, kicks on 3 and the 'a' of 3, and a kick on the 'and' of 4 after the snare.",
+ "description": "The end of the first chorus. The groove plays sixteenth notes on the hi-hat, the kick on 1 and 3 and the snare on 2 and 4; bar 2 adds a kick on the 'and' of 3. Bar 3 starts with a crash. Bar 4 is the fill into the bridge: open hi-hat eighths from beat 2, with the snare on 2, then snare, snare, high tom on beat 4.",
  "focus": [
   "Sixteenth-note hi-hat",
   "Open hi-hat eighths",
-  "Syncopated kicks"
+  "Snare-snare-tom fill"
  ],
  "tempo": {
   "bpm": 77,
@@ -32,7 +32,36 @@
     "16 hh",
     "16 hh s",
     "16 hh",
-    "8 ho"
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Sixteenth hi-hat chorus (bar 25)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
    ],
    "feet": [
     "4 k",
@@ -41,8 +70,33 @@
     "8 k",
     "4 r"
    ],
-   "label": "Sixteenth hi-hat chorus (bar 22)",
-   "dynamic": "mf"
+   "label": "Kick on the 'and' of 3 (bar 26)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 27)"
   },
   {
    "hands": [
@@ -66,59 +120,12 @@
     "4 r"
    ],
    "label": "Open hi-hats + fill (bar 28)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "8 ho s",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 s"
-   ],
-   "feet": [
-    "4 k",
-    "4 r",
-    "8 k",
-    "8 r",
-    "4 r"
-   ],
-   "label": "Snare sixteenths (bar 32)"
-  },
-  {
-   "hands": [
-    "16 hh",
-    "16 hh",
-    "16 hh",
-    "16 hh",
-    "16 hh s",
-    "16 hh",
-    "16 hh",
-    "16 hh",
-    "4 hh",
-    "8 s",
-    "8 r"
-   ],
-   "feet": [
-    "4 k",
-    "8 r",
-    "8 k",
-    "8. k",
-    "16 k",
-    "8 r",
-    "8 k"
-   ],
-   "label": "Chorus end (bar 39)"
   }
  ],
  "song": {
   "title": "海闊天空",
   "artist": "Beyond",
   "video": "https://www.youtube.com/watch?v=O6_NyhVGsQA",
-  "part": "Choruses and the fills between them"
+  "part": "The end of the first chorus"
  }
 }

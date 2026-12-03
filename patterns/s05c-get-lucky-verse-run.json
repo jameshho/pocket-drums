@@ -4,11 +4,11 @@
  "title": "Get Lucky · Verse Snare Run",
  "difficulty": 3,
  "style": "Disco Funk",
- "description": "The verse groove on the hi-hat, with a crash on bar 1. Bar 4 ends the verse with a longer run: after the kick on 3, four sixteenth notes on the snare from the 'and' of 3, then the high tom on the 'and' of 4. Land on the crash when the lesson starts again.",
+ "description": "The end of verse 1: three bars of the groove on the hi-hat, kick on 1 and 3 and snare on 2 and 4. Bar 4 ends the verse with a longer run: after the kick on 3, four sixteenth notes on the snare from the 'and' of 3, then the high tom on the 'and' of 4.",
  "focus": [
   "Four sixteenths on the snare",
   "High tom to finish",
-  "Back to the crash on 1"
+  "Hi-hat groove"
  ],
  "tempo": {
   "bpm": 116,
@@ -18,7 +18,7 @@
  "measures": [
   {
    "hands": [
-    "8 cr",
+    "8 hh",
     "8 hh",
     "8 hh s",
     "8 hh",
@@ -33,7 +33,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash + groove (bar 9)",
+   "label": "Groove (bar 13)",
    "dynamic": "mf"
   },
   {
@@ -53,7 +53,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Groove (bar 10)"
+   "label": "Groove (bar 14)"
   },
   {
    "hands": [
@@ -100,6 +100,6 @@
   "title": "Get Lucky",
   "artist": "Daft Punk",
   "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",
-  "part": "Verse groove and the snare run at the end of the verse"
+  "part": "The end of verse 1 and its snare run"
  }
 }

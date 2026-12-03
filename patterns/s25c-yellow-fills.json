@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "yellow-fills",
+ "title": "Yellow · Tom Fill into the Chorus",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The last four bars of the first verse. Bars 1 and 2 are the verse groove, with the open hi-hat on the 'and' of 4 in bar 2. In bar 3 the hi-hat opens up for the whole bar over the same kick. Bar 4 is the fill: a high tom on the 'and' of 3, then snare, high tom and mid tom on beat 4, with no kick on the 'and' of 3.",
+ "focus": [
+  "Open hi-hat on the 'and' of 4",
+  "Loosening the hi-hat for a whole bar",
+  "Snare, high tom, mid tom"
+ ],
+ "tempo": {
+  "bpm": 87,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 25)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat on the 'and' of 4 (bar 26)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat (bar 27)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 t1",
+    "16 s",
+    "16 t1",
+    "8 t2"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "High tom + fill (bar 28)"
+  }
+ ],
+ "song": {
+  "title": "Yellow",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=Ssz69tFTS7Y",
+  "part": "The end of the first verse and the tom fill into the chorus"
+ }
+}

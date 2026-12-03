@@ -1,133 +1,104 @@
 {
-  "format": 1,
-  "id": "get-lucky-pickup",
-  "title": "Get Lucky · Phrase Pickup",
-  "difficulty": 2,
-  "style": "Disco Funk",
-  "description": "From Get Lucky: the pre-chorus. A steady eighth-note groove with a crash every four bars, and the pickup fill that closes the eight-bar phrase. It's the same fill as Pickup, but faster. Keep the groove relaxed and even, and count the eight bars so the pickup lands at the end of the phrase.",
-  "focus": ["Song groove at 116 BPM", "Phrase pickup fill", "Eight-bar phrases"],
-  "tempo": {
-    "bpm": 116,
-    "unit": "q"
+ "format": 1,
+ "id": "get-lucky-pickup",
+ "title": "Get Lucky · Phrase Pickup",
+ "difficulty": 2,
+ "style": "Disco Funk",
+ "description": "The second half of the pre-chorus: a crash on bar 1, then the groove, and the pickup that ends the phrase. Bar 4: after the kick on 3, the snare on the 'and' of 3 and on 4, then two sixteenths on the 'and' and 'a' of 4. It's the same fill as Pickup, but faster. Keep the groove relaxed and even.",
+ "focus": [
+  "Song groove at 116 BPM",
+  "Phrase pickup fill",
+  "Snare on the 'and' of 3 and on 4"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 21)",
+   "dynamic": "mf"
   },
-  "timeSignature": "4/4",
-  "measures": [
-    {
-      "hands": ["8 cr", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
-      "feet": ["4 k", "4 r", "4 k", "4 r"],
-      "dynamic": "mf",
-      "label": "Pre-chorus"
-    },
-    {
-      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
-      "feet": ["4 k", "4 r", "4 k", "4 r"]
-    },
-    {
-      "copy": 1
-    },
-    {
-      "copy": 1
-    },
-    {
-      "hands": ["8 cr", "8 hh", "8 hh s", "8 hh", "8 hh", "8 hh", "8 hh s", "8 hh"],
-      "feet": ["4 k", "4 r", "4 k", "4 r"]
-    },
-    {
-      "copy": 1
-    },
-    {
-      "copy": 1
-    },
-    {
-      "hands": ["8 hh", "8 hh", "8 hh s", "8 hh", "8 hh", "8 s L", "8 s R", "16 s L", "16 s R"],
-      "feet": ["4 k", "4 r", "4 k", "4 r"],
-      "label": "Pickup"
-    }
-  ],
-  "song": {
-    "title": "Get Lucky",
-    "artist": "Daft Punk",
-    "part": "Pre-chorus groove and the pickup that ends the phrase",
-    "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",
-    "map": [
-      {
-        "t": 6,
-        "section": "Intro",
-        "mark": "I",
-        "play": "Ride groove; snare-tom pickup at the end"
-      },
-      {
-        "t": 22,
-        "section": "Verse",
-        "mark": "A",
-        "play": "Hi-hat groove; four-snare pickup at the end"
-      },
-      {
-        "t": 39,
-        "section": "Pre-chorus",
-        "mark": "B",
-        "play": "This drill: crash every 4 bars, pickup in bar 8"
-      },
-      {
-        "t": 55,
-        "section": "Chorus",
-        "mark": "C",
-        "play": "Groove, 12 bars; snare-tom pickup in bar 8"
-      },
-      {
-        "t": 80,
-        "section": "Interlude",
-        "mark": "I",
-        "play": "Groove; tom pickup in bar 4"
-      },
-      {
-        "t": 89,
-        "section": "Verse 2",
-        "mark": "A",
-        "play": "Hi-hat groove; four-snare pickup at the end"
-      },
-      {
-        "t": 105,
-        "section": "Pre-chorus",
-        "mark": "B",
-        "play": "This drill: crash every 4 bars, pickup in bar 8"
-      },
-      {
-        "t": 122,
-        "section": "Chorus",
-        "mark": "C",
-        "play": "Groove, 4 bars"
-      },
-      {
-        "t": 130,
-        "section": "Breakdown",
-        "mark": "C",
-        "play": "Hi-hat on 2 and 4; fill back in"
-      },
-      {
-        "t": 146,
-        "section": "Interlude",
-        "mark": "I",
-        "play": "Ride groove, 8 bars twice"
-      },
-      {
-        "t": 180,
-        "section": "Pre-chorus",
-        "mark": "B",
-        "play": "This drill: crash every 4 bars, pickup in bar 8"
-      },
-      {
-        "t": 196,
-        "section": "Last chorus",
-        "mark": "C",
-        "play": "Groove, 16 bars; tom pickup to end"
-      },
-      {
-        "t": 229,
-        "section": "Outro",
-        "mark": "O",
-        "play": "Ride groove until the fade"
-      }
-    ]
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 22)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 23)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "8 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pickup (bar 24)"
   }
+ ],
+ "song": {
+  "title": "Get Lucky",
+  "artist": "Daft Punk",
+  "video": "https://www.youtube.com/watch?v=t1NiwohhJsw",
+  "part": "The end of the pre-chorus and its pickup"
+ }
 }

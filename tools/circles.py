@@ -5,8 +5,8 @@ Source: https://www.youtube.com/watch?v=P69ooyukIKs (120 BPM). The video opens
 with eight bars' rest; the drums come in at the video's bar 9 (0:19.8), so the
 score starts there: our bar 1 is the video's bar 9, and the video's last bar
 (97, the final crash) is our bar 89.
-Writes patterns/s37e-circles-full.json; then run tools/circles-lessons.py for
-the four lessons.
+Writes patterns/s37g-circles-full.json; then run tools/circles-lessons.py for
+the six lessons.
 
 Reading of the video's notation: x above the staff = closed hi-hat, circled x
 = crash, note in the third space = snare, in the top space = high tom, in the
@@ -124,6 +124,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's37e-circles-full.json'
+out = ROOT / 'patterns' / 's37g-circles-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "id": "thriller-drums-in",
+ "title": "Thriller · Drums In",
+ "difficulty": 2,
+ "style": "Funk Pop",
+ "description": "How the drums come in. Bar 1 starts with snare + floor tom on 1 and the kick on the 'e' and the 'a', then hi-hat quarters on 2, 3 and 4 with the kick on 3. Bar 2 is hi-hat quarters with the kick on 1 and 3. Bars 3 and 4 move to hi-hat eighths, still with no snare.",
+ "focus": [
+  "Sixteenth-note pickup (1, 'e', 'a')",
+  "Hi-hat quarters, then eighths",
+  "Kick on 1 and 3, no snare"
+ ],
+ "tempo": {
+  "bpm": 118,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 s t3",
+    "8 r",
+    "16 r",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "16 r",
+    "8 k",
+    "16 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pickup (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hi-hat quarters (bar 2)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hi-hat eighths (bar 3)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hi-hat eighths (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "Thriller",
+  "artist": "Michael Jackson",
+  "video": "https://www.youtube.com/watch?v=SPAd-4dzFu0",
+  "part": "How the drums come in"
+ }
+}

@@ -7,7 +7,7 @@ then play the flam fill at bar 4. The score starts there: our bar 1 is the video
 bar 3, and the video's last bar (141, the final crash) is our bar 139. The video
 has no repeat signs; every bar is written out in it.
 Writes patterns/s30e-smells-like-teen-spirit-full.json; then run
-tools/smells-like-teen-spirit-lessons.py for the four lessons.
+tools/smells-like-teen-spirit-lessons.py for the lessons.
 
 Reading of the video's notation: x on the top line = hi-hat, 0 above it = open
 hi-hat, circled x = crash, note in the third space = snare, in the bottom space

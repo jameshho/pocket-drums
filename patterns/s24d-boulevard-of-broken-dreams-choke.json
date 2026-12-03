@@ -1,0 +1,122 @@
+{
+ "format": 1,
+ "id": "boulevard-of-broken-dreams-choke",
+ "title": "Boulevard of Broken Dreams · Chorus Ending: Choked Stop",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The second chorus ends differently. Bars 1 to 3 are the same chorus groove as before. Bar 4 builds the same way, crash and kick on 1, then crash, snare and kick together in eighth notes getting louder, but it stops on 3: grab the crash to choke it and stay silent for the rest of the bar.",
+ "focus": [
+  "Crash + snare eighths getting louder",
+  "Choking the crash",
+  "Counting the silence"
+ ],
+ "tempo": {
+  "bpm": 84,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + chorus (bar 43)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "16 rd",
+    "16 s",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare on the 'a' of 2 (bar 44)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash, kick on the 'and' of 4 (bar 45)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr s",
+    "8 cr s",
+    "8 cr s",
+    "8 cr s",
+    "8 r",
+    "4 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 4,
+     "voice": "hands"
+    }
+   ],
+   "label": "Choked stop (bar 46)"
+  }
+ ],
+ "song": {
+  "title": "Boulevard of Broken Dreams",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=78Rnh_yKE3I",
+  "part": "How the second chorus ends"
+ }
+}

@@ -5,7 +5,7 @@ Score source: https://www.youtube.com/watch?v=7M81R1MEEC0 (written 105 BPM, 92 b
 The video's bar 1 is a count-in on the hi-hat that isn't in the record and its
 bar 92 is the empty "Fine" bar; both are left out, so bar N here is the video's
 bar N + 1 (90 bars).
-Writes patterns/s39e-birds-of-a-feather-full.json; then run
+Writes patterns/s39g-birds-of-a-feather-full.json; then run
 tools/birds-of-a-feather-lessons.py for the four lessons.
 
 Reading of the video's notation: x above the staff = hi-hat, slashed x =
@@ -177,6 +177,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's39e-birds-of-a-feather-full.json'
+out = ROOT / 'patterns' / 's39g-birds-of-a-feather-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars, start {START}, {BPM} BPM')

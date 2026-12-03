@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "id": "hong-se-gao-gen-xie-double-toms",
+ "title": "红色高跟鞋 · Double-Tom Fill",
+ "difficulty": 3,
+ "style": "Mandopop",
+ "description": "The last four bars of the second chorus, with a crash every two bars. Bar 2 plays snares on the 'and' of 3, 4 and the 'and' of 4. Bar 3 adds snares on the 'a' of 2 and the 'e' of 3. Bar 4 is the fill: kicks on 1 and its 'and', then a crash + snare on 3, a high tom on its 'and', high and mid tom together on 4 and mid and floor tom together on its 'and'.",
+ "focus": [
+  "Snare on the 'a' of 2 and the 'e' of 3",
+  "Crash + snare on 3",
+  "Two toms at once"
+ ],
+ "tempo": {
+  "bpm": 88,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 38)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh s",
+    "8 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare on the 'and' of 3 (bar 39)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + snare on the 'e' of 3 (bar 40)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 ho",
+    "8 hh s",
+    "8 hh",
+    "8 cr s",
+    "8 t1",
+    "8 t1 t2",
+    "8 t2 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash and double toms (bar 41)"
+  }
+ ],
+ "song": {
+  "title": "红色高跟鞋",
+  "artist": "蔡健雅",
+  "video": "https://www.youtube.com/watch?v=Jthqi1P7UUo",
+  "part": "The end of the second chorus and its fill"
+ }
+}

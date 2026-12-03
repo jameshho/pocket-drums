@@ -3,8 +3,8 @@
 
 Score source: https://www.youtube.com/watch?v=Ngpri-GPGOI (written 93.3 BPM, 83 bars:
 the drums play from the video's first bar to its "Fine").
-Writes patterns/s38e-hysteria-full.json; then run tools/hysteria-lessons.py
-for the four lessons.
+Writes patterns/s38f-hysteria-full.json; then run tools/hysteria-lessons.py
+for the lessons.
 
 Reading of the video's notation: x on the top line = ride, x just above it =
 hi-hat (circled "o" above = open), slashed x above the staff = crash, x below
@@ -213,6 +213,6 @@ score = {
     'measures': measures,
 }
 score['song']['sync']['start'] = round(START, 2)
-out = ROOT / 'patterns' / 's38e-hysteria-full.json'
+out = ROOT / 'patterns' / 's38f-hysteria-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

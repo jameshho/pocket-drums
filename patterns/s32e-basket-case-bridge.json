@@ -1,0 +1,111 @@
+{
+ "format": 1,
+ "id": "basket-case-bridge",
+ "title": "Basket Case · Bridge Flams",
+ "difficulty": 4,
+ "style": "Punk Rock",
+ "description": "The bridge. Bars 1 and 2 are the groove with kicks on the 'and's: bar 1 has crash + kick on 1 and kicks on the 'and' of 2, on 3 and its 'and' and on the 'and' of 4; bar 2 starts on the hi-hat alone, with kicks on every 'and' and on 3. Bar 3 puts a snare flam on every beat with hi-hat + kick on each 'and'. Bar 4 is the stop: a flam on 1, silence, a kick on the 'and' of 3, a flam on 4 and a kick on its 'and'.",
+ "focus": [
+  "Flams on every beat",
+  "Hi-hat + kick on the 'and's",
+  "Counting the stop"
+ ],
+ "tempo": {
+  "bpm": 175,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash + groove (bar 58)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kicks on the 'and's (bar 59)"
+  },
+  {
+   "hands": [
+    "8 s:fl",
+    "8 hh",
+    "8 s:fl",
+    "8 hh",
+    "8 s:fl",
+    "8 hh",
+    "8 s:fl",
+    "8 hh"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Flammed snare (bar 60)"
+  },
+  {
+   "hands": [
+    "4 s:fl",
+    "4 r",
+    "4 r",
+    "8 s:fl",
+    "8 r"
+   ],
+   "feet": [
+    "2 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Stop (bar 61)"
+  }
+ ],
+ "song": {
+  "title": "Basket Case",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=w8wansKtBzo",
+  "part": "The bridge"
+ }
+}

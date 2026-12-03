@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "id": "californication-fills",
+ "title": "Californication · Solo Groove & Tom Fill",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The end of the solo plays the groove in eighths: kick on 1 and 3, snare on 2 and 4 with a snare on the 'a' of 2 and of 4. Bar 1 crashes on 1 and bar 3 on 1 and 3. Bar 4 is the fill into the break: high tom on the 'and' of 3, snare + floor tom together on 4 and a kick on its 'and'.",
+ "focus": [
+  "Eighth-note groove",
+  "Crash on 1 and 3",
+  "High tom, then snare + floor tom"
+ ],
+ "tempo": {
+  "bpm": 97,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash + eighth groove (bar 90)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Eighth groove (bar 91)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash on 1 and 3 (bar 92)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 t1",
+    "8 s t3",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Tom fill (bar 93)"
+  }
+ ],
+ "song": {
+  "title": "Californication",
+  "artist": "Red Hot Chili Peppers",
+  "video": "https://www.youtube.com/watch?v=PcpC2ZsRFBI",
+  "part": "The end of the guitar solo and its tom fill"
+ }
+}

@@ -4,10 +4,10 @@
  "title": "Thriller · Bridge",
  "difficulty": 3,
  "style": "Funk Pop",
- "description": "The bridge moves the eighth notes from the hi-hat to the crash. Bar 1 ends with crash + snare on 4, which leads in. Bar 4 is the bridge build: five eighth notes on snare + floor tom, then the snare on 4, its 'e' and its 'a'. Don't play the snare on the 'and' of 4.",
+ "description": "The end of the bridge, which moves the eighth notes from the hi-hat to the crash, with the kick on 1 and 3 and the snare on 2 and 4. Bar 4 is the bridge build: crash and kick on 1, five eighth notes on snare + floor tom, then the snare on 4, its 'e' and its 'a'. Don't play the snare on the 'and' of 4.",
  "focus": [
   "Riding on the crash",
-  "Crash + snare on beat 4",
+  "Snare + floor-tom build",
   "Snare on 4, the 'e' and the 'a'"
  ],
  "tempo": {
@@ -19,12 +19,13 @@
   {
    "hands": [
     "8 cr",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "8 hh",
-    "4 cr s"
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
    ],
    "feet": [
     "4 k",
@@ -32,7 +33,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash + snare on 4 (bar 73)",
+   "label": "Crash groove (bar 80)",
    "dynamic": "mf"
   },
   {
@@ -52,7 +53,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash groove (bar 74)"
+   "label": "Crash groove (bar 81)"
   },
   {
    "hands": [
@@ -96,6 +97,6 @@
   "title": "Thriller",
   "artist": "Michael Jackson",
   "video": "https://www.youtube.com/watch?v=SPAd-4dzFu0",
-  "part": "Into the bridge, and its build fill"
+  "part": "The end of the bridge and its build"
  }
 }

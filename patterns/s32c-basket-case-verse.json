@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "basket-case-verse",
+ "title": "Basket Case · Verse Groove",
+ "difficulty": 3,
+ "style": "Punk Rock",
+ "description": "The verse groove is eighth notes on the hi-hat with the snare on 2 and 4, at a punk tempo. Bar 1: crash + kick on 1, kick on 3 and its 'and' and on the 'and' of 4. Bar 2 moves the kicks to the 'and' of 1, 2 and 3. Bar 3 is the push: snare alone on 4, then crash + kick on its 'and', held over the bar line. Bar 4 leaves beat 1 empty and comes back in on its 'and'.",
+ "focus": [
+  "Kick on the 'and's",
+  "Crash on the 'and' of 4",
+  "Leaving beat 1 empty after a push"
+ ],
+ "tempo": {
+  "bpm": 175,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash + groove (bar 24)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 2 (bar 25)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash push (bar 26)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "After the push (bar 27)"
+  }
+ ],
+ "song": {
+  "title": "Basket Case",
+  "artist": "Green Day",
+  "video": "https://www.youtube.com/watch?v=w8wansKtBzo",
+  "part": "Verse 2 groove and the crash push"
+ }
+}

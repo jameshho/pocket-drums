@@ -1,10 +1,10 @@
 {
   "chapter": "songbook-1",
   "genre": "Rock",
-  "lessons": "intro stabs, intro fills, verse fills, last-chorus fill",
+  "lessons": "intro stabs, intro fills, verse fill, pre-chorus flam, last-chorus fills, outro figure",
   "level": "Lv.04",
   "video_extra": "(tutorial: [m7jDlmqbTIQ](https://www.youtube.com/watch?v=m7jDlmqbTIQ))",
   "tempo": "~109",
   "groove": "Four-on-the-floor kick, 8th hi-hat, snare 2 & 4, crash at each 4-bar phrase, open hi-hat on the 'and' of 4 at phrase ends",
-  "hardest": "Full score (99 bars) and four lessons: intro **stabs** (choked crash + kick a dotted eighth apart: 3, the 'a' of 3, the 'and' of 4), intro fills, verse fills (open hi-hat with kick, flam on 4) and the last-chorus **snare-tom fill** with a flam on 3. The video's score has repeat signs; the cursor plays them out on the same line, and the score writes them out. The sync was fitted through the cursor's bar highlight on all 100 downbeats"
+  "hardest": "Full score (99 bars) and six lessons, each four bars in a row: intro **stabs** (choked crash + kick a dotted eighth apart: 3, the 'a' of 3, the 'and' of 4), intro fills, the verse fill (open hi-hat with kick), the pre-chorus flam on 4, the last-chorus **snare-tom fill** with a flam on 3, and the outro's kick-flam-kick figure. The video's score has repeat signs; the cursor plays them out on the same line, and the score writes them out. The sync was fitted through the cursor's bar highlight on all 100 downbeats"
 }

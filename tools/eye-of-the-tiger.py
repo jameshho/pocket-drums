@@ -2,8 +2,8 @@
 """Full Eye of the Tiger score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=gpYDVEsuXio (108.7 BPM, 99 bars).
-Writes patterns/s15f-eye-of-the-tiger-full.json; then run
-tools/eye-of-the-tiger-lessons.py for the four lessons.
+Writes patterns/s15h-eye-of-the-tiger-full.json; then run
+tools/eye-of-the-tiger-lessons.py for the lessons.
 
 The video's score uses repeat signs (the pre-chorus and chorus are played
 twice, with a first and a second ending, and the outro twice); the score
@@ -141,6 +141,6 @@ score = {
     },
     'measures': measures,
 }
-out = ROOT / 'patterns' / 's15f-eye-of-the-tiger-full.json'
+out = ROOT / 'patterns' / 's15h-eye-of-the-tiger-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

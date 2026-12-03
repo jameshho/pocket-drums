@@ -4,7 +4,7 @@
  "title": "Yellow · Intro",
  "difficulty": 2,
  "style": "Rock",
- "description": "The intro groove: the hi-hat stays loose and open on every eighth note, with the kick on 1, 3 and the 'and' of 3 and the snare on 2 and 4. Crash on 1 every other bar. Bar 4 ends with two sixteenths on the snare and a high tom on the 'and' of 4, leading into the verse.",
+ "description": "The last four bars of the intro: the hi-hat stays loose and open on every eighth note, with the kick on 1, 3 and the 'and' of 3 and the snare on 2 and 4. Crash on 1 every other bar. Bar 4 ends with two sixteenths on the snare and a high tom on the 'and' of 4, leading into the verse.",
  "focus": [
   "Loose open hi-hat eighths",
   "Kick on 3 and the 'and' of 3",
@@ -103,6 +103,6 @@
   "title": "Yellow",
   "artist": "Coldplay",
   "video": "https://www.youtube.com/watch?v=Ssz69tFTS7Y",
-  "part": "Intro groove and the fill into the verse"
+  "part": "The end of the intro and the fill into the verse"
  }
 }

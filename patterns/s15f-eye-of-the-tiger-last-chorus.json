@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "eye-of-the-tiger-last-chorus",
+ "title": "Eye of the Tiger · Last Chorus Fills",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The end of the last chorus. Bar 2 is the fill on snare and toms only, with no kick: snare on 1, the 'e' and the 'a', then snare, high tom and mid tom on beat 2, a flam on 3 and silence on 4. Bar 3 comes back in with the crash and the kick on every beat. Bar 4 opens the hi-hat on the 'and' of 3, then plays two sixteenths on the snare on 4 and the high tom on its 'and', into the outro.",
+ "focus": [
+  "Sixteenths with a gap on the snare",
+  "Flam on 3, then silence",
+  "Open hi-hat before a fill"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Last chorus groove (bar 80)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 r",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "8 t2",
+    "4 s:fl",
+    "4 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare-tom fill, no kick (bar 81)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + groove (bar 82)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Open hi-hat, snare-tom (bar 83)"
+  }
+ ],
+ "song": {
+  "title": "Eye of the Tiger",
+  "artist": "Survivor",
+  "video": "https://www.youtube.com/watch?v=gpYDVEsuXio",
+  "part": "The fills at the end of the last chorus"
+ }
+}

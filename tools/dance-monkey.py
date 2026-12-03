@@ -6,7 +6,7 @@ first four bars are rests, so the score starts where the drums come in: our
 bar 1 is the video's bar 5 (0:13.6). The video's last two bars are rests after
 the final hits, so our last bar (78) is the video's bar 82.
 Writes patterns/s11f-dance-monkey-full.json; then run
-tools/dance-monkey-lessons.py for the four lessons.
+tools/dance-monkey-lessons.py for the lessons.
 
 Reading of the video's notation: x above the staff = closed hi-hat, x in the
 snare space = cross-stick, x or circled x on the ledger line above = crash,

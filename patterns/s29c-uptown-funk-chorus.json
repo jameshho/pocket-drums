@@ -2,13 +2,13 @@
  "format": 1,
  "id": "uptown-funk-chorus",
  "title": "Uptown Funk · Chorus",
- "difficulty": 4,
+ "difficulty": 3,
  "style": "Funk",
- "description": "The chorus plays the groove on a loose hi-hat. Every fourth bar the hands leave the hi-hat on the 'and' of 3 and play six sixteenth notes on the snare, with the kick on 4. Bar 3 is the same with a closed hi-hat. Bar 4 is the \"hey, hey, hey\": snare on 1, flams on 2, 3 and 4, and the kick on the 'and' of 1, 2 and 3 and on the 'e' of 4.",
+ "description": "The chorus plays the groove on a loose, half-open hi-hat, with the kick on every beat and the snare on 2 and 4. Bars 1 and 3 start with a crash. In bar 4 the hands leave the hi-hat on the 'and' of 3 and play six sixteenth notes on the snare, with the kick on 4.",
  "focus": [
-  "Snare sixteenths from the 'and' of 3",
   "Loose hi-hat",
-  "Flams with the kick in between"
+  "Snare sixteenths from the 'and' of 3",
+  "Four-on-the-floor kick"
  ],
  "tempo": {
   "bpm": 115,
@@ -33,8 +33,46 @@
     "4 k",
     "4 k"
    ],
-   "label": "Crash + loose hi-hat (bar 35)",
+   "label": "Crash + loose hi-hat (bar 33)",
    "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Loose hi-hat (bar 34)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash (bar 35)"
   },
   {
    "hands": [
@@ -57,59 +95,12 @@
     "4 k"
    ],
    "label": "Snare sixteenths (bar 36)"
-  },
-  {
-   "hands": [
-    "8 hh",
-    "8 hh",
-    "8 hh s",
-    "8 hh",
-    "8 hh",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 s"
-   ],
-   "feet": [
-    "4 k",
-    "4 k",
-    "4 k",
-    "4 k"
-   ],
-   "label": "Closed hi-hat (bar 43)"
-  },
-  {
-   "hands": [
-    "8 s",
-    "8 r",
-    "8 s:fl",
-    "8 r",
-    "8 s:fl",
-    "8 r",
-    "16 s:fl",
-    "16 r",
-    "8 r"
-   ],
-   "feet": [
-    "8 r",
-    "8 k",
-    "8 r",
-    "8 k",
-    "8 r",
-    "8 k",
-    "16 r",
-    "16 k",
-    "8 r"
-   ],
-   "label": "Hey, hey, hey (bar 44)"
   }
  ],
  "song": {
   "title": "Uptown Funk",
   "artist": "Mark Ronson ft. Bruno Mars",
   "video": "https://www.youtube.com/watch?v=SSQg-jrD3yA",
-  "part": "The \"Don't believe me just watch\" chorus"
+  "part": "The start of the \"Don't believe me just watch\" chorus"
  }
 }

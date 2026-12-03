@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Dani California lessons from the full score.
 
-Each lesson takes four bars of patterns/s21e-dani-california-full.json with
+Each lesson takes four bars in a row of patterns/s21f-dani-california-full.json with
 the hard parts of the song, so they can be practised on their own before the
 full song.
 
@@ -10,33 +10,39 @@ full song.
 import copy, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FULL = os.path.join(ROOT, 'patterns', 's21e-dani-california-full.json')
+FULL = os.path.join(ROOT, 'patterns', 's21f-dani-california-full.json')
 
 LESSONS = [
     dict(file='s21a-dani-california-verse.json', id='dani-california-verse',
          title='Dani California · Verse Groove', difficulty=4,
-         bars=[(5, 'Crash + groove'), (6, 'Open hi-hat on 4'), (10, "Open hi-hat on the 'and'"), (16, 'Phrase end')],
+         bars=[(3, 'Verse groove'), (4, 'Open hi-hat on 4'), (5, 'Crash + groove'), (6, "Open hi-hat on 4 and the 'and'")],
          focus=["Kick on the 'a' of 2", "Snare on the 'a' of 4", 'Opening the hi-hat on time'],
-         part='Verse groove and its open hi-hats',
-         description="The verse groove: kick on 1, the 'and' of 1, the 'a' of 2, 3 and the 'and' of 3, snare on 2, 4 and the 'a' of 4. Bar 2 opens the hi-hat on 4 and its 'and', bar 3 only on the 'and', and bar 4 ends the phrase with two open hi-hats and no 'a'. Close the hi-hat right on the next note."),
-    dict(file='s21b-dani-california-pre-chorus.json', id='dani-california-pre-chorus',
+         part='The start of the verse and its open hi-hats',
+         description="The start of verse 1. The groove: kick on 1, the 'and' of 1, the 'a' of 2, 3 and the 'and' of 3; snare on 2, 4 and the 'a' of 4. Bar 2 opens the hi-hat with the snare on 4 and lets it ring until the 'a'. Bar 3 starts with a crash. Bar 4 opens the hi-hat on 4 and again on its 'and'. Close the hi-hat right on the next note."),
+    dict(file='s21b-dani-california-chorus.json', id='dani-california-chorus',
+         title='Dani California · Chorus', difficulty=5,
+         bars=[(26, 'Chorus groove'), (27, "Snare on the 'a' of 2"), (28, "Kick on the 'a' of 2"), (29, 'Snare pair')],
+         focus=['Linear figure on 3 (crash, snare, crash + kick)', "Kick or snare on the 'a' of 2", 'Sixteenth-note snare pair'],
+         part='The start of the chorus',
+         description="The first four bars of the chorus. You ride the crash in eighth notes, with the kick on 1 and its 'and'. Beat 3 is linear: crash, snare on the 'e', then crash + kick on the 'and'. The 'a' of 2 switches between kick (bars 1 and 3) and snare (bars 2 and 4), and bar 4 ends with two sixteenths on the snare."),
+    dict(file='s21c-dani-california-pre-chorus.json', id='dani-california-pre-chorus',
          title='Dani California · Pre-Chorus Run', difficulty=4,
          bars=[(72, 'Crash + open hi-hat'), (73, 'Open hi-hat'), (74, "Snare on the 'a'"), (75, 'Snare run')],
          focus=['Open hi-hat eighths', "Kick on the 'and' of 3", 'Six-note snare run'],
          part='The long pre-chorus before the last chorus',
          description="The four-bar pre-chorus before the last chorus. Keep the hi-hat loose and open on every eighth note, with the kick on the 'and' of 3. Bar 3 adds the snare on the 'a' of 2 and of 4. Bar 4 ends with six sixteenth notes on the snare from the 'and' of 3, getting louder into the chorus."),
-    dict(file='s21c-dani-california-chorus.json', id='dani-california-chorus',
-         title='Dani California · Chorus', difficulty=5,
-         bars=[(28, 'Chorus groove'), (29, 'Snare pair'), (33, 'Kick pickup'), (34, 'Turnaround')],
-         focus=['Linear figure on 3 (crash, snare, crash + kick)', "Kick or snare on the 'a' of 2", 'Sixteenth-note snare pair'],
-         part='Chorus groove and turnaround',
-         description="The chorus rides the crash in eighth notes. Beat 3 is linear: crash, snare on the 'e', then crash + kick on the 'and'. The 'a' of 2 switches between kick (bar 1) and snare (bar 2), and bar 2 ends with two sixteenths on the snare. Bar 3 ends with a kick on the 'a' of 4, which leads into bar 4, where the linear figure starts on beat 1 as well."),
     dict(file='s21d-dani-california-fills.json', id='dani-california-fills',
-         title='Dani California · Sextuplet Fill & Outro', difficulty=6,
-         bars=[(92, 'End of chorus'), (93, 'Sextuplet fill'), (101, 'Crash pushes'), (102, 'Snare-tom fill')],
-         focus=['Sextuplets on snare and toms', "Crash pushes on the 'a'", 'Sixteenth-note tom fill'],
-         part='The fill out of the last chorus, and the outro',
-         description="Bar 2 is the big fill out of the last chorus: six notes per beat, on the snare for beat 3, then two each on the high, mid and floor toms. Bars 3 and 4 come from the outro: crash + kick pushes on the 'a' of 2 and of 4, then a fill of snare, high tom and two floor toms on beat 4."),
+         title='Dani California · Sextuplet Fill', difficulty=6,
+         bars=[(90, 'Chorus groove'), (91, "Kick on the 'a' of 2"), (92, 'Kick pickup'), (93, 'Sextuplet fill')],
+         focus=['Sextuplets on snare and toms', "Kick pickup on the 'a' of 4", 'Linear figure on beat 1'],
+         part='The end of the last chorus and its big fill',
+         description="The end of the last chorus. Bars 1 and 2 are the chorus groove, with the 'a' of 2 on the snare, then on the kick. Bar 3 adds a kick on the 'a' of 4, which leads into bar 4, where the linear figure starts on beat 1: crash, snare on the 'e', crash + kick on the 'and'. Then the big fill: six notes per beat, on the snare for beat 3, then two each on the high, mid and floor toms, getting louder."),
+    dict(file='s21e-dani-california-outro.json', id='dani-california-outro',
+         title='Dani California · Outro Pushes', difficulty=5,
+         bars=[(100, 'Outro crash'), (101, "Crash pushes on the 'a'"), (102, 'Snare-tom fill'), (103, 'Crash + groove')],
+         focus=["Crash pushes on the 'a'", 'Half-open hi-hat on 3', 'Sixteenth-note tom fill'],
+         part='The outro pushes and fill',
+         description="Four bars of the outro. The groove moves the snare to the 'a' of 2 and the 'e' of 3, with a half-open hi-hat on 3 and the kick on 1, its 'and' and the 'and' of 3. Bar 2 pushes crash + kick onto the 'a' of 2 and the 'a' of 4. Bar 3 leaves beat 1 empty under the ringing crash and ends with a fill on beat 4: snare, high tom and two floor toms. Bar 4 starts the next phrase with a crash."),
 ]
 
 

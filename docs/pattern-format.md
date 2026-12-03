@@ -92,7 +92,7 @@ is plenty; time them from the score cursor (see `tools/zombie.py`).
         { "song": "Circles", "title": "Circles",
           "brief": { "why": "…", "how": "…", "watch": "…", "ready": "…" },
           "note": "…",
-          "patterns": ["s37a-circles-verses.json", "…", "s37e-circles-full.json"] }
+          "patterns": ["s37a-circles-groove.json", "…", "s37g-circles-full.json"] }
       ] }
 ] }
 ```

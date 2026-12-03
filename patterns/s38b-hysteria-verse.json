@@ -1,10 +1,10 @@
 {
  "format": 1,
  "id": "hysteria-verse",
- "title": "Hysteria · Verse Groove",
+ "title": "Hysteria · Verse Groove & Flam Fill",
  "difficulty": 5,
  "style": "Rock",
- "description": "The verse kick pattern is 1, the 'and' of 1, the 'e' of 2, then the same from 3. In bars 1 and 2 the hi-hat plays only on 1, 3 and the 'ands' (open), and the snare is alone on 2 and 4; bar 3 adds the hi-hat on the snare too. Bar 4 is the fill into the chorus: snare flams, high tom + floor tom, with the kick filling the sixteenths in between.",
+ "description": "The verse kick pattern is 1, the 'and' of 1, the 'e' of 2, then the same from 3. The hi-hat plays on every beat, with the snare on 2 and 4, and opens on every 'and'; bar 1 starts with a crash. Bar 4 is the fill into the chorus: snare flams on 1, the 'and' of 2 and 4, high tom + floor tom on the 'a' of 1, the 'e' of 3 and the 'and' of 4, with the kick filling the sixteenths in between.",
  "focus": [
   "Kick on 1, the 'and' of 1 and the 'e' of 2",
   "Open hi-hat on every 'and'",
@@ -20,11 +20,11 @@
    "hands": [
     "8 cr",
     "8 ho",
-    "8 s",
+    "8 hh s",
     "8 ho",
     "8 hh",
     "8 ho",
-    "8 s",
+    "8 hh s",
     "8 ho"
    ],
    "feet": [
@@ -37,21 +37,19 @@
     "16 r",
     "8. k"
    ],
-   "label": "Crash + verse groove (bar 13)",
+   "label": "Crash + verse groove (bar 17)",
    "dynamic": "mf"
   },
   {
    "hands": [
     "8 hh",
     "8 ho",
-    "8 s",
+    "8 hh s",
     "8 ho",
     "8 hh",
     "8 ho",
-    "16 s",
-    "16 s",
-    "16 s",
-    "16 s"
+    "8 hh s",
+    "8 ho"
    ],
    "feet": [
     "8 k",
@@ -60,13 +58,14 @@
     "8. k",
     "8 k",
     "8 k",
-    "4 r"
+    "16 r",
+    "8. k"
    ],
-   "label": "Snare sixteenths on 4 (bar 16)"
+   "label": "Verse groove (bar 18)"
   },
   {
    "hands": [
-    "8 cr",
+    "8 hh",
     "8 ho",
     "8 hh s",
     "8 ho",
@@ -85,7 +84,7 @@
     "16 r",
     "8. k"
    ],
-   "label": "Hi-hat on every eighth (bar 17)"
+   "label": "Verse groove (bar 19)"
   },
   {
    "hands": [
@@ -118,6 +117,6 @@
   "title": "Hysteria",
   "artist": "Muse",
   "video": "https://www.youtube.com/watch?v=3dm_5qWWDV8",
-  "part": "Verse groove and the flam fill into the chorus"
+  "part": "The second half of the verse and the flam fill into the chorus"
  }
 }

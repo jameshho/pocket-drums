@@ -4,7 +4,7 @@
  "title": "Boulevard of Broken Dreams · Verse Groove",
  "difficulty": 2,
  "style": "Rock",
- "description": "The verse groove: eighth notes on the hi-hat, kick on 1, 3 and the 'and' of 3, snare on 2 and 4. The drums come in with a crash on 1. Bar 4 is the fill into the chorus: open the hi-hat with the snare on 2 and let it ring for a beat, crash with the kick on 3 and its 'and', then four sixteenths on the snare.",
+ "description": "The last four bars of the first verse. The groove: eighth notes on the hi-hat, kick on 1, 3 and the 'and' of 3, snare on 2 and 4. Bar 4 is the fill into the chorus: open the hi-hat with the snare on 2 and let it ring for a beat, crash with the kick on 3 and its 'and', then four sixteenths on the snare.",
  "focus": [
   "Kick on the 'and' of 3",
   "Open hi-hat with the snare",
@@ -18,7 +18,7 @@
  "measures": [
   {
    "hands": [
-    "8 cr",
+    "8 hh",
     "8 hh",
     "8 hh s",
     "8 hh",
@@ -34,7 +34,7 @@
     "8 k",
     "4 r"
    ],
-   "label": "Crash + groove (bar 1)",
+   "label": "Verse groove (bar 9)",
    "dynamic": "mf"
   },
   {
@@ -55,7 +55,7 @@
     "8 k",
     "4 r"
    ],
-   "label": "Verse groove (bar 2)"
+   "label": "Verse groove (bar 10)"
   },
   {
    "hands": [
@@ -103,6 +103,6 @@
   "title": "Boulevard of Broken Dreams",
   "artist": "Green Day",
   "video": "https://www.youtube.com/watch?v=78Rnh_yKE3I",
-  "part": "Verse groove and the fill into the chorus"
+  "part": "The end of the first verse and the fill into the chorus"
  }
 }
