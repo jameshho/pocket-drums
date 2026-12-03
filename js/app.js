@@ -36,6 +36,10 @@ let visualsDirty = true;
 let section = 'home'; // the library page last shown
 let navList = null; // { title, ids, chapter }: the sections previous / next and the sidebar walk through
 let chapterId = null; // the chapter overview on show
+// Where the user last was (chapter id, section number). Backing out of a section marks
+// it on the chapter overview, and backing out of a chapter marks it on the Course page.
+let recent = { chapter: null, section: null };
+let recentMark = null; // what the library page on show marks: { chapter } or { section }
 const VIEWS = ['score', 'score-kit', 'lanes-kit'];
 window.pocket = { engine, transport, sync, preview, get renderer() { return renderer; } }; // handy for debugging in the console
 
@@ -138,8 +142,11 @@ function showLibrary(sec, chapter = null, secNo = null) {
   section = sec;
   chapterId = id;
   current = null;
+  recentMark = sec === 'course' && recent.chapter ? { chapter: recent.chapter }
+    : chapter && recent.chapter === id && recent.section ? { section: recent.section } : null;
+  if (chapter) recent = { chapter: id, section: secNo ? Number(secNo) : recent.chapter === id ? recent.section : null };
   renderNavs();
-  const meta = chapter ? { title: `Chapter ${chapter.number}` } : SECTIONS.find((x) => x.id === sec);
+  const meta = chapter ? { title: `Ch. ${chapter.number} ${chapter.title}` } : SECTIONS.find((x) => x.id === sec);
   $('libTitle').textContent = meta.title;
   $('libBack').hidden = !chapter;
   document.title = sec === 'home' ? 'Pocket — Drum Practice' : `${chapter ? chapter.title : meta.title} — Pocket`;
@@ -170,6 +177,26 @@ function renderResults() {
     const c = repo.chapters.find((x) => x.id === chapterId);
     renderChapter($('grid'), c, repo, viewCtx());
   } else renderPage($('grid'), section, libState(section), repo, viewCtx());
+  markRecent();
+}
+
+/** Marks where the user just came from (see `recent`) and brings it into view if it is off-screen. */
+function markRecent() {
+  const grid = $('grid');
+  let els = [];
+  if (recentMark?.section && section === 'chapter') els = [document.getElementById(`sec-${recentMark.section}`)];
+  else if (recentMark?.chapter && section === 'course') {
+    const id = CSS.escape(recentMark.chapter);
+    els = [grid.querySelector(`.outline a[href="#/c/${id}"]`), grid.querySelector(`#chapter-${id} > .g-head`)];
+  }
+  els = els.filter(Boolean);
+  els.forEach((el) => el.classList.add('is-recent'));
+  const first = els[0];
+  if (!first) return;
+  requestAnimationFrame(() => {
+    const box = $('libScroll').getBoundingClientRect(), r = first.getBoundingClientRect();
+    if (r.bottom <= box.top || r.top >= box.bottom) first.scrollIntoView({ block: section === 'chapter' ? 'start' : 'nearest' });
+  });
 }
 
 function renderNavs() {
@@ -205,6 +232,7 @@ function openPattern(p) {
   const switching = current && current.id !== p.id;
   if (switching || !current) { sync.attach(p); transport.stop(); }
   current = p;
+  if (p.chapterRef) recent = { chapter: p.chapterRef.id, section: p.sectionNo };
   navList = contextFor(p);
   store.set('lastPattern', p.id);
   app.dataset.screen = 'practice';
