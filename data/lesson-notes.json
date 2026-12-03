@@ -2374,5 +2374,69 @@
    "ready": "You come back in after each stop on time, and reach the last hit with the recording."
   },
   "note": "The full score runs 92 bars. The tempo is steady, so it's the stops and the space that test you: the quiet verses with no hi-hat, and the two silent beats at the end of each chorus. Start with Play with song at 75%, then work up to full speed."
+ },
+ "i-just-might-intro": {
+  "brief": {
+   "new": "The verse groove: sixteenth hi-hats accented on every \"and\", the kick on every beat, the snare in place of the hi-hat on 2 and 4.",
+   "tip": "Play the hi-hats without accents first, then add them; keep the other hi-hats low.",
+   "ready": "The accents are clear and the snare on 2 and 4 doesn't break the hi-hat line."
+  },
+  "note": "This is the groove of the verses. Your right hand plays sixteenths on the hi-hat and accents each \"and\"; on 2 and 4 it moves to the snare. The kick plays every beat. Bar 4 is the pickup: a snare on the \"a\" of 3, then snare and kick on 4 and an open hi-hat."
+ },
+ "i-just-might-into-chorus": {
+  "brief": {
+   "new": "The switch to the open hi-hat groove, then a stop with crash + kick off the beat.",
+   "tip": "Count \"3 and 4 e\" out loud in bar 4 and land the crashes on \"and\" and \"e\".",
+   "ready": "Both crashes land in place and the chorus starts right on 1."
+  },
+  "note": "Two bars of verse groove, then the chorus groove a bar early: two hi-hats and an open hi-hat in each beat, closed by your foot with the snare. Bar 4 is the stop: snares around beat 2, then crash and kick on the \"and\" of 3 and the \"e\" of 4. Let it ring into the chorus."
+ },
+ "i-just-might-chorus": {
+  "brief": {
+   "new": "The disco chorus: an open hi-hat on every \"and\", closed by the foot with the snare on 2 and 4.",
+   "tip": "Practise the feet alone first: kick on every beat, the hi-hat foot with the kick on 2 and 4.",
+   "ready": "Each open hi-hat is the same length and closes cleanly on 2 and 4."
+  },
+  "note": "This is the heart of the song. Each beat is two closed hi-hats and an open one. On 2 and 4 your foot closes the hi-hat as the snare and kick play. Bar 1 starts with a crash, and bar 4 adds a snare on the \"a\" of 4 into the next bar."
+ },
+ "i-just-might-chorus-fills": {
+  "brief": {
+   "new": "Crash hits on 3 and 4, then two short fills: snare and high tom, and sixteenth snares.",
+   "tip": "Keep the kick on every beat under both fills; it holds the time.",
+   "ready": "The hits are together and both fills finish in time for the next bar."
+  },
+  "note": "The end of the first chorus. Bar 2 plays two snares on 2, then crash and kick on 3 and 4. Bar 3 ends with snare, snare, high tom, high tom. Bar 4 starts the fill earlier: two snares on the end of 3 and four on 4."
+ },
+ "i-just-might-verse-2": {
+  "brief": {
+   "new": "The band drops out: quarter-note hi-hats, then a sixteenth pickup back into the groove.",
+   "tip": "Count every sixteenth of beat 3 in bar 3 so the snare on the \"e\" isn't late.",
+   "ready": "The quiet bars stay in time and the crash in bar 4 lands on 1."
+  },
+  "note": "Bar 1 ends the interlude with snares on the end of 3. Then nearly everything stops: kick and hi-hat foot on 1, the hi-hat on 2 and 4. Bar 3 builds back: a snare on the \"e\" of 3, kick and open hi-hat, then a sixteenth pickup. Bar 4 is the verse groove again."
+ },
+ "i-just-might-bridge": {
+  "brief": {
+   "new": "The bridge with no snare: accented sixteenth hi-hats over four on the floor.",
+   "tip": "Keep the right hand on the hi-hat on 2 and 4; it's easy to reach for the snare.",
+   "ready": "Three bars stay snare-free and the pickup in bar 4 is clean."
+  },
+  "note": "The bridge drops the snare. Bar 1 has a crash on 1, then it's the intro's first bar: sixteenth hi-hats accented on the \"and\" with the kick on every beat. Bar 4 brings the snare back with a pickup on the \"a\" of 3 and on 4."
+ },
+ "i-just-might-chorus-stop": {
+  "brief": {
+   "new": "The crash hits, then a fill of six snare sixteenths into a stop.",
+   "tip": "Play bar 4 slowly first: crash on 1, six snares, snare on 3, then the two crashes.",
+   "ready": "The snares are even and the stop's crashes land on the \"and\" of 3 and the \"e\" of 4."
+  },
+  "note": "A chorus ending. Bar 2 has the crash hits on 3 and 4, and bar 3 starts with a crash. Bar 4 is the fill: crash on 1, then sixteenth snares from the \"and\" of 1 through beat 2, a snare on 3, and the stop with crash and kick off the beat."
+ },
+ "i-just-might-full": {
+  "brief": {
+   "new": "The whole song, 89 bars: accented verse groove, disco chorus, crash hits, stops and fills, a verse that drops out and a bridge with no snare.",
+   "tip": "Start with Play with song at 75% and read ahead for the stops and fills.",
+   "ready": "You reach the last bar with the accents steady and every stop in place."
+  },
+  "note": "The full I Just Might switches between two grooves: the accented verse groove and the open hi-hat chorus. Watch the bar before each chorus, the hits and fills at its end, the quiet start of verse 2 and the bridge with no snare. Start at 75%, then go to full speed."
  }
 }

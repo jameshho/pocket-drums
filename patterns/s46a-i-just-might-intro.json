@@ -1,0 +1,148 @@
+{
+ "format": 1,
+ "id": "i-just-might-intro",
+ "title": "I Just Might · Intro",
+ "difficulty": 2,
+ "style": "Funk & Disco",
+ "description": "Sixteenth hi-hats with an accent on every 'and' and a kick on every beat. On 2 and 4 the right hand leaves the hi-hat and plays the snare with the kick. Keep the other hi-hats quiet so the accents stand out. Bar 4 is the pickup: an extra accent on the 'e' of 1, a snare on the 'a' of 3, then snare + kick on 4 and an open hi-hat on its 'and'.",
+ "focus": [
+  "Accent on every 'and'",
+  "Snare in place of the hi-hat on 2 and 4",
+  "Open hi-hat on the last eighth"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Crash + groove (bar 2)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Verse groove (bar 3)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Verse groove (bar 4)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh>",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 s",
+    "8 s",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Snare pickup (bar 5)"
+  }
+ ],
+ "song": {
+  "title": "I Just Might",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=zVvh5rkeiDI",
+  "part": "Intro: the verse groove and its pickup"
+ }
+}

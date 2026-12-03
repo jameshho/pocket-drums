@@ -1,0 +1,135 @@
+{
+ "format": 1,
+ "id": "i-just-might-chorus",
+ "title": "I Just Might · Chorus",
+ "difficulty": 3,
+ "style": "Funk & Disco",
+ "description": "The disco groove: the kick on every beat, two closed hi-hat sixteenths and an open hi-hat eighth in each beat. On 2 and 4 the snare plays with the kick and the hi-hat foot, which closes the open hi-hat. Bar 1 starts with a crash in place of the first two hi-hats; bar 4 ends with an open hi-hat and a snare on the 'and' and 'a' of 4.",
+ "focus": [
+  "Open hi-hat on every 'and'",
+  "Foot closes the hi-hat on 2 and 4",
+  "Kick on every beat"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r"
+   ],
+   "label": "Crash + open hi-hats (bar 22)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r"
+   ],
+   "label": "Chorus groove (bar 23)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r"
+   ],
+   "label": "Chorus groove (bar 24)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "16 ho",
+    "16 s"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r"
+   ],
+   "label": "Snare on the 'a' of 4 (bar 25)"
+  }
+ ],
+ "song": {
+  "title": "I Just Might",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=zVvh5rkeiDI",
+  "part": "Chorus groove"
+ }
+}

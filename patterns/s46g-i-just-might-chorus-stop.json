@@ -1,0 +1,130 @@
+{
+ "format": 1,
+ "id": "i-just-might-chorus-stop",
+ "title": "I Just Might · Chorus Stop",
+ "difficulty": 4,
+ "style": "Funk & Disco",
+ "description": "The chorus groove, the crash hits on 3 and 4, and a crash bar. Bar 4 is the fill and stop: crash + kick on 1, then sixteenth snares from the 'and' of 1 through beat 2, a snare on 3, and crash + kick on the 'and' of 3 and the 'e' of 4, held.",
+ "focus": [
+  "Crash hits",
+  "Six snare sixteenths in a row",
+  "Crash + kick off the beat"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r"
+   ],
+   "label": "Chorus groove (bar 74)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "8 ho",
+    "8 cr",
+    "8 ho",
+    "8 cr",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Crash hits (bar 75)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r"
+   ],
+   "label": "Crash + open hi-hats (bar 76)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 s",
+    "8 cr",
+    "16 r",
+    "8. cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "8. k"
+   ],
+   "label": "Snare fill and stop (bar 77)"
+  }
+ ],
+ "song": {
+  "title": "I Just Might",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=zVvh5rkeiDI",
+  "part": "End of a chorus: the snare fill into the stop"
+ }
+}

@@ -1817,12 +1817,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Recognise and play the basic groove of six styles, and say what makes each one sound like itself.
 - **Coming from:** Rock and pop grooves, fills, dynamics and song form.
-- **What to expect:** Six short grooves, each with one new idea, then two funk-pop songs and a punk song.
+- **What to expect:** Six short grooves, each with one new idea, then three funk-pop songs and a punk song.
 - **Watch out for:** Playing every style with a rock feel.
 - **Ready when:** Each groove sounds like its style without the score in front of you.
 - **Next:** Chapter 11 splits the beat in three.
 
-> So far you've mostly played rock and pop. Drummers get asked for much more, so here's a quick trip through other styles: hip-hop, a waltz, house, reggae, a tom groove and punk. Each has a signature, usually where the kick and snare fall. Listen to a song or two in each style before you practise; it helps more than you'd think. The chapter ends with Uptown Funk, the fast punk of Basket Case and 24K Magic.
+> So far you've mostly played rock and pop. Drummers get asked for much more, so here's a quick trip through other styles: hip-hop, a waltz, house, reggae, a tom groove and punk. Each has a signature, usually where the kick and snare fall. Listen to a song or two in each style before you practise; it helps more than you'd think. The chapter ends with Uptown Funk, the fast punk of Basket Case, 24K Magic and I Just Might.
 
 ### 10.1 · Hip-hop and a waltz
 
@@ -2098,6 +2098,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You reach the last stops with the groove steady and the fills in the right bars.
 
 > The full 24K Magic is mostly the hook groove, so the work is staying relaxed for four minutes. Watch for the stops at the end of each hook, the fills before each hook, the quiet start of the second verse and the bridge. Start at 75% and count the bars.
+
+### 10.7 · Song: I Just Might
+
+- **Why this song:** A disco song: house's kick on every beat with sixteenth hi-hats accented on the "and", and an open hi-hat closed by the foot in the chorus.
+- **How to approach:** Learn the seven lessons in order, then play the full score with Play with song at 75%.
+- **Watch out for:** On 2 and 4 the snare replaces the hi-hat in the verse, and in the chorus your foot closes the hi-hat with the snare.
+- **Ready when:** You play the full score at 75% with the accents clear, the stops held and every fill in the right bar.
+
+> I Just Might is disco: the kick on every beat, like the house groove, under sixteenth hi-hats accented on every "and". On 2 and 4 the snare takes the hi-hat's place. In the chorus the hi-hat opens on each "and" and your foot closes it with the snare. Watch for the crash hits and stops at the end of each chorus. Take the seven lessons in order, then the full score at 75%.
+
+#### 10.7a · I Just Might · Intro (`i-just-might-intro`)
+
+- **New:** The verse groove: sixteenth hi-hats accented on every "and", the kick on every beat, the snare in place of the hi-hat on 2 and 4.
+- **Tip:** Play the hi-hats without accents first, then add them; keep the other hi-hats low.
+- **Ready when:** The accents are clear and the snare on 2 and 4 doesn't break the hi-hat line.
+
+> This is the groove of the verses. Your right hand plays sixteenths on the hi-hat and accents each "and"; on 2 and 4 it moves to the snare. The kick plays every beat. Bar 4 is the pickup: a snare on the "a" of 3, then snare and kick on 4 and an open hi-hat.
+
+#### 10.7b · I Just Might · Into the Chorus (`i-just-might-into-chorus`)
+
+- **New:** The switch to the open hi-hat groove, then a stop with crash + kick off the beat.
+- **Tip:** Count "3 and 4 e" out loud in bar 4 and land the crashes on "and" and "e".
+- **Ready when:** Both crashes land in place and the chorus starts right on 1.
+
+> Two bars of verse groove, then the chorus groove a bar early: two hi-hats and an open hi-hat in each beat, closed by your foot with the snare. Bar 4 is the stop: snares around beat 2, then crash and kick on the "and" of 3 and the "e" of 4. Let it ring into the chorus.
+
+#### 10.7c · I Just Might · Chorus (`i-just-might-chorus`)
+
+- **New:** The disco chorus: an open hi-hat on every "and", closed by the foot with the snare on 2 and 4.
+- **Tip:** Practise the feet alone first: kick on every beat, the hi-hat foot with the kick on 2 and 4.
+- **Ready when:** Each open hi-hat is the same length and closes cleanly on 2 and 4.
+
+> This is the heart of the song. Each beat is two closed hi-hats and an open one. On 2 and 4 your foot closes the hi-hat as the snare and kick play. Bar 1 starts with a crash, and bar 4 adds a snare on the "a" of 4 into the next bar.
+
+#### 10.7d · I Just Might · Chorus Hits & Fills (`i-just-might-chorus-fills`)
+
+- **New:** Crash hits on 3 and 4, then two short fills: snare and high tom, and sixteenth snares.
+- **Tip:** Keep the kick on every beat under both fills; it holds the time.
+- **Ready when:** The hits are together and both fills finish in time for the next bar.
+
+> The end of the first chorus. Bar 2 plays two snares on 2, then crash and kick on 3 and 4. Bar 3 ends with snare, snare, high tom, high tom. Bar 4 starts the fill earlier: two snares on the end of 3 and four on 4.
+
+#### 10.7e · I Just Might · Verse 2 Break (`i-just-might-verse-2`)
+
+- **New:** The band drops out: quarter-note hi-hats, then a sixteenth pickup back into the groove.
+- **Tip:** Count every sixteenth of beat 3 in bar 3 so the snare on the "e" isn't late.
+- **Ready when:** The quiet bars stay in time and the crash in bar 4 lands on 1.
+
+> Bar 1 ends the interlude with snares on the end of 3. Then nearly everything stops: kick and hi-hat foot on 1, the hi-hat on 2 and 4. Bar 3 builds back: a snare on the "e" of 3, kick and open hi-hat, then a sixteenth pickup. Bar 4 is the verse groove again.
+
+#### 10.7f · I Just Might · Bridge (`i-just-might-bridge`)
+
+- **New:** The bridge with no snare: accented sixteenth hi-hats over four on the floor.
+- **Tip:** Keep the right hand on the hi-hat on 2 and 4; it's easy to reach for the snare.
+- **Ready when:** Three bars stay snare-free and the pickup in bar 4 is clean.
+
+> The bridge drops the snare. Bar 1 has a crash on 1, then it's the intro's first bar: sixteenth hi-hats accented on the "and" with the kick on every beat. Bar 4 brings the snare back with a pickup on the "a" of 3 and on 4.
+
+#### 10.7g · I Just Might · Chorus Stop (`i-just-might-chorus-stop`)
+
+- **New:** The crash hits, then a fill of six snare sixteenths into a stop.
+- **Tip:** Play bar 4 slowly first: crash on 1, six snares, snare on 3, then the two crashes.
+- **Ready when:** The snares are even and the stop's crashes land on the "and" of 3 and the "e" of 4.
+
+> A chorus ending. Bar 2 has the crash hits on 3 and 4, and bar 3 starts with a crash. Bar 4 is the fill: crash on 1, then sixteenth snares from the "and" of 1 through beat 2, a snare on 3, and the stop with crash and kick off the beat.
+
+#### 10.7h · I Just Might · Full Score (`i-just-might-full`)
+
+- **New:** The whole song, 89 bars: accented verse groove, disco chorus, crash hits, stops and fills, a verse that drops out and a bridge with no snare.
+- **Tip:** Start with Play with song at 75% and read ahead for the stops and fills.
+- **Ready when:** You reach the last bar with the accents steady and every stop in place.
+
+> The full I Just Might switches between two grooves: the accented verse groove and the open hi-hat chorus. Watch the bar before each chorus, the hits and fills at its end, the quiet start of verse 2 and the bridge with no snare. Start at 75%, then go to full speed.
 
 ## Chapter 11 · Triplets & Shuffle
 

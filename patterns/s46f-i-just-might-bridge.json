@@ -1,0 +1,148 @@
+{
+ "format": 1,
+ "id": "i-just-might-bridge",
+ "title": "I Just Might · Bridge",
+ "difficulty": 2,
+ "style": "Funk & Disco",
+ "description": "The bridge takes the snare out: sixteenth hi-hats accented on every 'and' over a kick on every beat, with the right hand on the hi-hat on 2 and 4 too. Bar 1 starts with a crash. Bar 4 brings the snare back for the pickup: snare on the 'a' of 3, snare + kick on 4 and an open hi-hat on its 'and'.",
+ "focus": [
+  "Four on the floor with no snare",
+  "Accents on the 'and'",
+  "Snare pickup into the groove"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Crash, no snare (bar 58)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Four on the floor (bar 59)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Four on the floor (bar 60)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 s",
+    "8 s",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Snare pickup (bar 61)"
+  }
+ ],
+ "song": {
+  "title": "I Just Might",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=zVvh5rkeiDI",
+  "part": "Bridge: hi-hats and kick only"
+ }
+}

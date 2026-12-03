@@ -1,0 +1,122 @@
+{
+ "format": 1,
+ "id": "i-just-might-verse-2",
+ "title": "I Just Might · Verse 2 Break",
+ "difficulty": 3,
+ "style": "Funk & Disco",
+ "description": "Bar 1 ends the interlude with snares on the 'and' and 'a' of 3, snare + kick on 4 and an open hi-hat. Then the band drops out: kick and hi-hat foot on 1 and the hi-hat on 2 and 4. Bar 3 is the pickup: a snare on the 'e' of 3, kick and open hi-hat on its 'and', then snare with the hi-hat foot, kick, hi-hat and snare in sixteenths on 4. Bar 4 is back in the verse groove with a crash.",
+ "focus": [
+  "Space with quarter-note hi-hats",
+  "Sixteenth pickups between the hands and feet",
+  "Coming back in with a crash"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh>",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 s",
+    "8 s",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Snare pickup (bar 33)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "4 hp k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Band drops out (bar 34)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "16 r",
+    "16 s",
+    "8 ho",
+    "16 s",
+    "16 r",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "2 r",
+    "8 r",
+    "8 k",
+    "16 hp",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Snare and kick pickup (bar 35)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Crash + groove (bar 36)"
+  }
+ ],
+ "song": {
+  "title": "I Just Might",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=zVvh5rkeiDI",
+  "part": "End of the interlude and the break at the start of verse 2"
+ }
+}

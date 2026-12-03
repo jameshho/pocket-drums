@@ -1,0 +1,143 @@
+{
+ "format": 1,
+ "id": "i-just-might-into-chorus",
+ "title": "I Just Might · Into the Chorus",
+ "difficulty": 3,
+ "style": "Funk & Disco",
+ "description": "Two bars of verse groove, then the chorus groove arrives a bar early: hi-hat, hi-hat, open hi-hat in each beat, closed by the foot with the snare on 2 and 4. Bar 4 is the stop: snares on the 'and' of 1, beat 2 and the 'a' of 2 and the snare on 3, then crash + kick on the 'and' of 3 and on the 'e' of 4, held into the chorus.",
+ "focus": [
+  "Switching to the open hi-hat on the 'and'",
+  "Crash + kick off the beat",
+  "Holding the stop"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Verse groove (bar 18)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh>",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Verse groove (bar 19)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r"
+   ],
+   "label": "Open hi-hats (bar 20)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "8 s",
+    "8 cr",
+    "16 r",
+    "8. cr"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "8. k"
+   ],
+   "label": "Stop (bar 21)"
+  }
+ ],
+ "song": {
+  "title": "I Just Might",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=zVvh5rkeiDI",
+  "part": "End of the pre-chorus: open hi-hats and the stop"
+ }
+}

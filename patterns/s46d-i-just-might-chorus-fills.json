@@ -1,0 +1,134 @@
+{
+ "format": 1,
+ "id": "i-just-might-chorus-fills",
+ "title": "I Just Might · Chorus Hits & Fills",
+ "difficulty": 4,
+ "style": "Funk & Disco",
+ "description": "Bar 2 plays two snare sixteenths on 2, then crash + kick on 3 and on 4 with an open hi-hat after each. Bar 3 is the groove with a crash on 1 and a fill on 4: snare + kick, snare, high tom, high tom. Bar 4 moves the fill earlier: snares on the 'and' and 'a' of 3 and four sixteenth snares on 4, the first with the kick.",
+ "focus": [
+  "Crash + kick on 3 and 4",
+  "Sixteenth fills on beat 4",
+  "Keeping the open hi-hat under the fills"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r"
+   ],
+   "label": "Chorus groove (bar 26)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "8 ho",
+    "8 cr",
+    "8 ho",
+    "8 cr",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "16 k hp",
+    "8. r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Crash hits (bar 27)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Tom fill (bar 28)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "16 s",
+    "16 hh",
+    "8 ho",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "16 k hp",
+    "8. r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Snare fill (bar 29)"
+  }
+ ],
+ "song": {
+  "title": "I Just Might",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=zVvh5rkeiDI",
+  "part": "End of the chorus: hits and two fills"
+ }
+}

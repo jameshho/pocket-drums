@@ -1099,16 +1099,16 @@
         "Styles",
         "Grooves"
       ],
-      "intro": "Hip-hop, a waltz, house, reggae, a tom groove and punk: one signature groove from each. Ends with Uptown Funk, Basket Case and 24K Magic.",
+      "intro": "Hip-hop, a waltz, house, reggae, a tom groove and punk: one signature groove from each. Ends with Uptown Funk, Basket Case, 24K Magic and I Just Might.",
       "brief": {
         "goal": "Recognise and play the basic groove of six styles, and say what makes each one sound like itself.",
         "from": "Rock and pop grooves, fills, dynamics and song form.",
-        "expect": "Six short grooves, each with one new idea, then two funk-pop songs and a punk song.",
+        "expect": "Six short grooves, each with one new idea, then three funk-pop songs and a punk song.",
         "watch": "Playing every style with a rock feel.",
         "ready": "Each groove sounds like its style without the score in front of you.",
         "next": "Chapter 11 splits the beat in three."
       },
-      "note": "So far you've mostly played rock and pop. Drummers get asked for much more, so here's a quick trip through other styles: hip-hop, a waltz, house, reggae, a tom groove and punk. Each has a signature, usually where the kick and snare fall. Listen to a song or two in each style before you practise; it helps more than you'd think. The chapter ends with Uptown Funk, the fast punk of Basket Case and 24K Magic.",
+      "note": "So far you've mostly played rock and pop. Drummers get asked for much more, so here's a quick trip through other styles: hip-hop, a waltz, house, reggae, a tom groove and punk. Each has a signature, usually where the kick and snare fall. Listen to a song or two in each style before you practise; it helps more than you'd think. The chapter ends with Uptown Funk, the fast punk of Basket Case, 24K Magic and I Just Might.",
       "concepts": [
         {
           "term": "Style",
@@ -1226,6 +1226,27 @@
             "s42f-24k-magic-bridge.json",
             "s42g-24k-magic-bridge-fill.json",
             "s42h-24k-magic-full.json"
+          ]
+        },
+        {
+          "song": "I Just Might",
+          "title": "I Just Might",
+          "brief": {
+            "why": "A disco song: house's kick on every beat with sixteenth hi-hats accented on the \"and\", and an open hi-hat closed by the foot in the chorus.",
+            "how": "Learn the seven lessons in order, then play the full score with Play with song at 75%.",
+            "watch": "On 2 and 4 the snare replaces the hi-hat in the verse, and in the chorus your foot closes the hi-hat with the snare.",
+            "ready": "You play the full score at 75% with the accents clear, the stops held and every fill in the right bar."
+          },
+          "note": "I Just Might is disco: the kick on every beat, like the house groove, under sixteenth hi-hats accented on every \"and\". On 2 and 4 the snare takes the hi-hat's place. In the chorus the hi-hat opens on each \"and\" and your foot closes it with the snare. Watch for the crash hits and stops at the end of each chorus. Take the seven lessons in order, then the full score at 75%.",
+          "patterns": [
+            "s46a-i-just-might-intro.json",
+            "s46b-i-just-might-into-chorus.json",
+            "s46c-i-just-might-chorus.json",
+            "s46d-i-just-might-chorus-fills.json",
+            "s46e-i-just-might-verse-2.json",
+            "s46f-i-just-might-bridge.json",
+            "s46g-i-just-might-chorus-stop.json",
+            "s46h-i-just-might-full.json"
           ]
         }
       ]
