@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "blank-space-verse",
+ "title": "Blank Space · Verse",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The verse has no hi-hat at all. The kick plays a dotted eighth and a sixteenth: on 1 and on the 'a' of 1, just before the snare on 2. Then a kick on the 'and' of 2 and the snare on 4. Every other bar adds a kick on the 'and' of 3. Bar 4 is the fill: a hi-hat with that kick, then snare on 4 and two high-tom sixteenths on its 'and' and 'a'.",
+ "focus": [
+  "Kick on the 'a' of 1",
+  "Space with no hi-hat",
+  "Snare and high tom pickup"
+ ],
+ "tempo": {
+  "bpm": 96,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "8 s",
+    "8 r",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Verse groove (bar 7)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 s",
+    "8 r",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 3 (bar 8)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 s",
+    "8 r",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Verse groove (bar 9)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 s",
+    "8 r",
+    "8 r",
+    "8 hh",
+    "8 s",
+    "16 t1",
+    "16 t1"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Tom fill (bar 10)"
+  }
+ ],
+ "song": {
+  "title": "Blank Space",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=JpWt3ydGxX8",
+  "part": "Verse groove and the fill into the pre-chorus"
+ }
+}

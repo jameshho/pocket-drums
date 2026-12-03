@@ -1,0 +1,129 @@
+{
+ "format": 1,
+ "id": "blank-space-chorus-end",
+ "title": "Blank Space · Chorus Ending",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "Bar 3 adds snare pickups: a snare on the 'e' of 3, the kick and hi-hat on its 'and', then snare + hi-hat on 4, a kick on its 'e' and two snares on the 'and' and 'a'. Bar 4 is a short fill, kick, two high toms, floor tom, kick and a flam on the 'and' of 2, and then the band stops for beats 3 and 4. Count them and don't play.",
+ "focus": [
+  "Snare on the 'e' of 3",
+  "Snare sixteenths on the end of 4",
+  "Two beats of silence"
+ ],
+ "tempo": {
+  "bpm": 96,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 cr",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 31)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 32)"
+  },
+  {
+   "hands": [
+    "16 cr",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 r",
+    "16 s hh",
+    "16 r",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Crash + snare pickups (bar 33)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "16 t1",
+    "16 t1",
+    "16 t3",
+    "16 r",
+    "8 s:fl",
+    "2 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 k",
+    "8 r",
+    "2 r"
+   ],
+   "label": "Fill and stop (bar 34)"
+  }
+ ],
+ "song": {
+  "title": "Blank Space",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=JpWt3ydGxX8",
+  "part": "End of the chorus: the pickups and the stop"
+ }
+}

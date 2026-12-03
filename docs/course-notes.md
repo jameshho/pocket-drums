@@ -1120,12 +1120,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count through a silence and come back in on time, and play written hits, stabs and pushes.
 - **Coming from:** Dynamics and accents, and five songs.
-- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then three songs that use them.
+- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then four songs that use them.
 - **Watch out for:** Coming back in early after a stop, and restarting the count on a pushed crash.
 - **Ready when:** You come back in on time after a stop, every time.
 - **Next:** Songbook I: two songs to finish Part 2.
 
-> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come three songs that are full of them: Dance Monkey, Thriller and Don't Stop Believin'.
+> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come four songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin' and Blank Space.
 
 ### 8.1 · Hits and stops
 
@@ -1353,6 +1353,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You reach the final crash with the recording and the hi-hat has stayed steady through the chorus.
 
 > The full score starts where the drums come in and runs 88 bars. The kick stays on every beat almost all the way, so your foot needs stamina as well as your hands. The longest stretch is the chorus phrase, eight times. Start with Play with song at 75%.
+
+### 8.6 · Song: Blank Space
+
+- **Why this song:** Each chorus ends with a fill and two beats of silence, and the verse leaves most of the bar empty: this chapter's stops and space in a pop song.
+- **How to approach:** The seven short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** The kick on the 'a' of 1 creeping toward beat 2 when there is no hi-hat to place it.
+- **Ready when:** You land the fill at the end of each chorus, stay silent through beats 3 and 4, and come back in on time.
+
+> Blank Space ends each chorus with a short fill and two beats of silence, the kind of stop this chapter has trained. The verse has no hi-hat at all, so nothing tells you where the kick on the 'a' of 1 goes: count the sixteenths and keep it just before the snare. The bridge brings back flams. Take the seven lessons in order, then the full score with Play with song at 75%.
+
+#### 8.6a · Blank Space · Verse (`blank-space-verse`)
+
+- **New:** The verse: no hi-hat, kick on 1, the 'a' of 1 and the 'and' of 2, snare on 2 and 4, and a snare and high-tom fill.
+- **Tip:** Count "1 e and a" out loud; the second kick goes on the "a", right before the snare.
+- **Ready when:** The second kick sits just before the snare on 2 every time, and the fill ends back on beat 1.
+
+> With no hi-hat, the kick and snare are all there is, so every note is exposed. The second kick is a sixteenth before the snare on 2: count "1 e and a" and put it on the "a". Bar 4 ends with a snare and two quick high toms.
+
+#### 8.6b · Blank Space · Pre-chorus (`blank-space-pre-chorus`)
+
+- **New:** Eighth hi-hats over the verse kick, with a kick on the 'and' of 3 every other bar.
+- **Tip:** The kick on the 'a' of 1 falls between two hi-hats; play it slowly until it stops pulling the hand with it.
+- **Ready when:** The hi-hat stays even while the kick plays on the 'a' of 1.
+
+> Now the hi-hat plays eighths over the verse kick. The kick on the 'a' of 1 lands between two hi-hats, on its own. Keep the hand steady and let the foot fit in. Bars 2 and 4 add a kick on the 'and' of 3.
+
+#### 8.6c · Blank Space · Into the Chorus (`blank-space-into-chorus`)
+
+- **New:** The pre-chorus fill: a flam, then kick, toms and snare in sixteenths into the chorus crash.
+- **Tip:** Play bar 3 slowly on its own: kick, high tom, kick on 3 is a gallop.
+- **Ready when:** You come out of the fill with the crash on beat 1 of bar 4, on time.
+
+> Bar 3 is the fill into the chorus. It keeps the verse kick, plays a flam on the 'and' of 2, then mixes kick, high tom, snare and floor tom in sixteenths. The flams you learned earlier come in here. The crash on bar 4 is the test: on beat 1, not early.
+
+#### 8.6d · Blank Space · Chorus Fill (`blank-space-chorus`)
+
+- **New:** The chorus groove with crashes every other bar and a snare and tom fill on beats 3 and 4.
+- **Tip:** The sixteenths on 4 go snare, high tom, floor tom, floor tom; play them slowly first.
+- **Ready when:** The fill ends on time and bar 1 comes round again with the crash.
+
+> The chorus keeps the kick on the 'and' of 3 in every bar and adds a crash every other bar. Bar 4's fill starts with two snare sixteenths on 3, then runs snare, high tom, floor tom, floor tom on 4. Keep it in time rather than loud.
+
+#### 8.6e · Blank Space · Chorus Ending (`blank-space-chorus-end`)
+
+- **New:** The end of the chorus: snare pickups on beats 3 and 4, a short fill and two beats of silence.
+- **Tip:** Say "3, 4" out loud in the last bar; nobody plays.
+- **Ready when:** You stop dead after the flam and come back in on beat 1 when the lesson loops.
+
+> Bar 3 adds snare pickups on the 'e' of 3 and the end of 4. Bar 4 is the chapter's skill: a short fill ending in a flam on the 'and' of 2, then two silent beats. Count them out loud and come back in on 1.
+
+#### 8.6f · Blank Space · Bridge Flams (`blank-space-bridge`)
+
+- **New:** The bridge: the verse kick with no hi-hat, a flam on 2 and 4, and floor-tom sixteenths at the end of every other bar.
+- **Tip:** Keep the grace note low and quiet so the flam sounds as one thick note.
+- **Ready when:** Every flam sounds like one note, and the floor toms end on time for the crash.
+
+> The bridge goes back to the verse's open sound, but each backbeat is now a flam. Keep the grace note quiet and close so it thickens the snare rather than sounding twice. Bars 2 and 4 end with a kick and two floor toms in sixteenths.
+
+#### 8.6g · Blank Space · Bridge Build (`blank-space-bridge-build`)
+
+- **New:** The chorus groove on the floor tom, flams among the toms, and a long sixteenth tom fill into the last chorus.
+- **Tip:** Learn bar 4 one beat at a time, then join the beats in pairs.
+- **Ready when:** Bar 4's fill runs without a gap and lands on the crash of the last chorus.
+
+> The right hand moves from the hi-hat to the floor tom for the chorus groove, which makes it boom. Bars 3 and 4 build to the last chorus with flams, toms and kick in sixteenths. Bar 4 is the hardest bar in the song: learn it one beat at a time.
+
+#### 8.6h · Blank Space · Full Score (`blank-space-full`)
+
+- **New:** The whole song, 92 bars, with the second verse and chorus written out.
+- **Tip:** Start with Play with song at 75%, and count the two silent beats after each chorus.
+- **Ready when:** You come back in after each stop on time, and reach the last hit with the recording.
+
+> The full score runs 92 bars. The tempo is steady, so it's the stops and the space that test you: the quiet verses with no hi-hat, and the two silent beats at the end of each chorus. Start with Play with song at 75%, then work up to full speed.
 
 ## Chapter 9 · Songbook I
 

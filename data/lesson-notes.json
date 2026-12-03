@@ -1918,5 +1918,69 @@
    "ready": "The crash beats stay even and the fill ends on the high tom in time for the outro."
   },
   "note": "This is the loudest moment in Zombie: crash and snare on every beat, with the kick still on every eighth. Keep your leg low and loose and let the cymbals ring. Aim for a fill that finishes on the high tom in time, ready for the quiet outro."
+ },
+ "blank-space-verse": {
+  "brief": {
+   "new": "The verse: no hi-hat, kick on 1, the 'a' of 1 and the 'and' of 2, snare on 2 and 4, and a snare and high-tom fill.",
+   "tip": "Count \"1 e and a\" out loud; the second kick goes on the \"a\", right before the snare.",
+   "ready": "The second kick sits just before the snare on 2 every time, and the fill ends back on beat 1."
+  },
+  "note": "With no hi-hat, the kick and snare are all there is, so every note is exposed. The second kick is a sixteenth before the snare on 2: count \"1 e and a\" and put it on the \"a\". Bar 4 ends with a snare and two quick high toms."
+ },
+ "blank-space-pre-chorus": {
+  "brief": {
+   "new": "Eighth hi-hats over the verse kick, with a kick on the 'and' of 3 every other bar.",
+   "tip": "The kick on the 'a' of 1 falls between two hi-hats; play it slowly until it stops pulling the hand with it.",
+   "ready": "The hi-hat stays even while the kick plays on the 'a' of 1."
+  },
+  "note": "Now the hi-hat plays eighths over the verse kick. The kick on the 'a' of 1 lands between two hi-hats, on its own. Keep the hand steady and let the foot fit in. Bars 2 and 4 add a kick on the 'and' of 3."
+ },
+ "blank-space-into-chorus": {
+  "brief": {
+   "new": "The pre-chorus fill: a flam, then kick, toms and snare in sixteenths into the chorus crash.",
+   "tip": "Play bar 3 slowly on its own: kick, high tom, kick on 3 is a gallop.",
+   "ready": "You come out of the fill with the crash on beat 1 of bar 4, on time."
+  },
+  "note": "Bar 3 is the fill into the chorus. It keeps the verse kick, plays a flam on the 'and' of 2, then mixes kick, high tom, snare and floor tom in sixteenths. The flams you learned earlier come in here. The crash on bar 4 is the test: on beat 1, not early."
+ },
+ "blank-space-chorus": {
+  "brief": {
+   "new": "The chorus groove with crashes every other bar and a snare and tom fill on beats 3 and 4.",
+   "tip": "The sixteenths on 4 go snare, high tom, floor tom, floor tom; play them slowly first.",
+   "ready": "The fill ends on time and bar 1 comes round again with the crash."
+  },
+  "note": "The chorus keeps the kick on the 'and' of 3 in every bar and adds a crash every other bar. Bar 4's fill starts with two snare sixteenths on 3, then runs snare, high tom, floor tom, floor tom on 4. Keep it in time rather than loud."
+ },
+ "blank-space-chorus-end": {
+  "brief": {
+   "new": "The end of the chorus: snare pickups on beats 3 and 4, a short fill and two beats of silence.",
+   "tip": "Say \"3, 4\" out loud in the last bar; nobody plays.",
+   "ready": "You stop dead after the flam and come back in on beat 1 when the lesson loops."
+  },
+  "note": "Bar 3 adds snare pickups on the 'e' of 3 and the end of 4. Bar 4 is the chapter's skill: a short fill ending in a flam on the 'and' of 2, then two silent beats. Count them out loud and come back in on 1."
+ },
+ "blank-space-bridge": {
+  "brief": {
+   "new": "The bridge: the verse kick with no hi-hat, a flam on 2 and 4, and floor-tom sixteenths at the end of every other bar.",
+   "tip": "Keep the grace note low and quiet so the flam sounds as one thick note.",
+   "ready": "Every flam sounds like one note, and the floor toms end on time for the crash."
+  },
+  "note": "The bridge goes back to the verse's open sound, but each backbeat is now a flam. Keep the grace note quiet and close so it thickens the snare rather than sounding twice. Bars 2 and 4 end with a kick and two floor toms in sixteenths."
+ },
+ "blank-space-bridge-build": {
+  "brief": {
+   "new": "The chorus groove on the floor tom, flams among the toms, and a long sixteenth tom fill into the last chorus.",
+   "tip": "Learn bar 4 one beat at a time, then join the beats in pairs.",
+   "ready": "Bar 4's fill runs without a gap and lands on the crash of the last chorus."
+  },
+  "note": "The right hand moves from the hi-hat to the floor tom for the chorus groove, which makes it boom. Bars 3 and 4 build to the last chorus with flams, toms and kick in sixteenths. Bar 4 is the hardest bar in the song: learn it one beat at a time."
+ },
+ "blank-space-full": {
+  "brief": {
+   "new": "The whole song, 92 bars, with the second verse and chorus written out.",
+   "tip": "Start with Play with song at 75%, and count the two silent beats after each chorus.",
+   "ready": "You come back in after each stop on time, and reach the last hit with the recording."
+  },
+  "note": "The full score runs 92 bars. The tempo is steady, so it's the stops and the space that test you: the quiet verses with no hi-hat, and the two silent beats at the end of each chorus. Start with Play with song at 75%, then work up to full speed."
  }
 }

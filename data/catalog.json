@@ -124,6 +124,7 @@
     "Californication": { "genre": "Rock", "cover": "covers/californication.jpg" },
     "Everlong": { "genre": "Rock", "cover": "covers/everlong.jpg" },
     "Circles": { "genre": "Pop", "cover": "covers/circles.jpg" },
-    "Hysteria": { "genre": "Rock", "cover": "covers/hysteria.jpg" }
+    "Hysteria": { "genre": "Rock", "cover": "covers/hysteria.jpg" },
+    "Blank Space": { "genre": "Pop", "cover": "covers/blank-space.jpg" }
   }
 }

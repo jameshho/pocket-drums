@@ -1,0 +1,140 @@
+{
+ "format": 1,
+ "id": "blank-space-bridge-build",
+ "title": "Blank Space · Bridge Build",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "The chorus groove with the right hand on the floor tom in place of the hi-hat. Bar 2 adds a high tom on the 'e' of 3 and a kick and two floor toms on 4. Bar 3 mixes flams with the toms and kick. Bar 4 is the long fill in sixteenths: kick, flam, kick on 1; floor tom, high tom, kick on 2; flam, kick, snare, high tom on 3; mid, mid, floor, floor on 4, into the last chorus.",
+ "focus": [
+  "Groove on the floor tom",
+  "Flams between toms and kick",
+  "Sixteenth tom fill"
+ ],
+ "tempo": {
+  "bpm": 96,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 cr",
+    "16 r",
+    "16 t3",
+    "16 r",
+    "8 s t3",
+    "8 t3",
+    "8 t3",
+    "8 t3",
+    "8 s t3",
+    "8 t3"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove on the floor tom (bar 73)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 t3",
+    "16 r",
+    "16 t3",
+    "16 r",
+    "8 s t3",
+    "8 t3",
+    "16 t3",
+    "16 t1",
+    "8 t3",
+    "16 s t3",
+    "16 r",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Floor tom and high tom (bar 74)"
+  },
+  {
+   "hands": [
+    "8. cr",
+    "16 r",
+    "8 s:fl",
+    "8 r",
+    "16 t3",
+    "8 t1",
+    "16 r",
+    "16 s:fl",
+    "16 r",
+    "16 t3",
+    "16 t1"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8. r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Flams and toms (bar 75)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "16 s:fl",
+    "16 r",
+    "16 t3",
+    "8 t1",
+    "16 r",
+    "16 s:fl",
+    "16 r",
+    "16 s",
+    "16 t1",
+    "16 t2",
+    "16 t2",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Fill into the last chorus (bar 76)"
+  }
+ ],
+ "song": {
+  "title": "Blank Space",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=JpWt3ydGxX8",
+  "part": "Bridge: the floor-tom groove and the fill into the last chorus"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "format": 1,
+ "id": "blank-space-pre-chorus",
+ "title": "Blank Space · Pre-chorus",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "Eighth hi-hats join the verse kick. The kick on the 'a' of 1 falls between two hi-hats, so it sounds on its own, just before the snare on 2. The kick on the 'and' of 2 plays with the hi-hat. Bar 1 starts with a crash; bars 2 and 4 add a kick on the 'and' of 3.",
+ "focus": [
+  "Eighth hi-hats over the verse kick",
+  "Kick alone on the 'a' of 1",
+  "Kick on the 'and' of 3 every other bar"
+ ],
+ "tempo": {
+  "bpm": 96,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 cr",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Crash + hi-hats (bar 11)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 3 (bar 12)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Groove (bar 13)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8 r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 3 (bar 14)"
+  }
+ ],
+ "song": {
+  "title": "Blank Space",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=JpWt3ydGxX8",
+  "part": "Pre-chorus groove"
+ }
+}
