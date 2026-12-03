@@ -25,10 +25,20 @@ or Play with song can't play it. Then read the score video with
    storage, so the short line works after that (a reload, the next song) until
    the file changes. YouTube blocks loading it from the local server. Then run
    `await sc.setup()`. If it reports an ad, `find("Skip")`, click it, and run
-   setup again.
+   setup again. If setup reports `saved`, an earlier capture of this video was
+   kept: `await sc.restore()` brings back its pages and timing, and a job it
+   says was cut short carries on with `sc.timeDownbeats({resume: true})`.
+   `await sc.forget()` starts again. Captures are saved in the page's storage as
+   they go, so a closed tab or pane loses nothing; open the video's watch URL
+   again (`sc.load` doesn't change the URL) and load the tool.
 2. Time the downbeats: `sc.timeDownbeats(); await sc.wait(40)`, repeating
-   `await sc.wait(40)` until it returns (1–4 min). Check `odd` and `dropped`,
-   then copy `downbeats` into `.captures/<slug>/downbeats.json` (git-ignored).
+   `await sc.wait(40)` until it returns (1–4 min). It finds the cursor colour
+   itself (`cursorCandidates` lists the best three; if it picked the paper or the
+   notes, rerun with `{cursor: {hue, tol}}` from the next one). Check `odd`;
+   `flips` and `dropped` list steps it merged into the bar before them (page
+   turns, a scrolling strip, a stem taken for a barline), and `{fix: false}`
+   keeps them. Then copy `downbeats` into `.captures/<slug>/downbeats.json`
+   (git-ignored).
 3. Check for a count-in before numbering anything: `sc.bars(1)` and a
    screenshot. `countIn` in the timing result names bars that look sparse
    (clicks or rests only). If bar 1 is a count-in, our bar 1 is the next video

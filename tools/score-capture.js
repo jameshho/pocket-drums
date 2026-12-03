@@ -3,18 +3,30 @@
 // `node tools/sc-load.mjs` prints; if that says to paste, paste the whole file into the
 // browser pane's JavaScript tool once (it saves itself in youtube.com's storage, so the short
 // line works after that, until this file changes). It defines window.sc. The pane can't save
-// files or reach the local server from YouTube (CSP and the pane block it), so pages stay in
-// memory: sc.show() and sc.bars() draw them for a screenshot, and results come back as JSON
-// to paste into .captures/<slug>/.
+// files or reach the local server from YouTube (CSP and the pane block it), so captures are
+// kept in the page's IndexedDB ('sc-capture', per video) as they happen: page images, page
+// geometry, the downbeats and, while a job runs, a checkpoint every 20 samples. If the tab or
+// pane closes, open the video again, load the tool and sc.restore(). sc.show() and sc.bars()
+// draw pages for a screenshot, and results come back as JSON to paste into .captures/<slug>/.
 //
 //   await sc.setup()          wait out ads (a JS click can't skip one: find("Skip") and click
 //                             it, then call again), 1080p, pause, hide captions and controls
+//                             -> {..., saved} when this video has a capture saved
 //   await sc.findScore()      score box, staves and barlines; or findScore({t}) / ({box})
-//   sc.timeDownbeats({start, end, bar, step, cursor})      background job, then sc.wait()
-//                             -> {downbeats: '[[videoBar, s], ...]', odd, dropped, pages, countIn}
+//   sc.timeDownbeats({start, end, bar, step, cursor, fix})      background job, then sc.wait()
+//                             -> {downbeats: '[[videoBar, s], ...]', odd, dropped, flips, pages,
+//                                 countIn, cursorCandidates}
 //                             bar: video bar the cursor is in at `start` (default 1)
-//                             cursor: {hue, tol} if the auto-detected colour is wrong
+//                             cursor: {hue, tol} if the auto-detected colour is wrong; the
+//                             result's cursorCandidates lists the next best colours to try
+//                             flips / dropped: steps merged into the bar before them because
+//                             with it they make one bar (a page turn or scroll; a stem taken
+//                             for a barline). fix: false keeps them
 //   sc.captureAll({start, end, step})   pages only, no cursor needed; then sc.wait()
+//   sc.timeDownbeats({resume: true}), sc.captureAll({resume: true})
+//                             carry on a job cut short (tab closed) from its last checkpoint
+//   await sc.restore()        reload this video's saved capture -> {pages, bars, cutShort, result}
+//   await sc.saved(), sc.forget()   what is saved for this video; delete it
 //   await sc.wait(sec = 25)   result of the running job, or its progress (keep sec <= 40)
 //   sc.stop()                 stop the running job
 //   sc.show(i, {n, x0, x1})   draw pages i.. over the page (as many as fit, bar numbers in
@@ -74,7 +86,9 @@
       await I.seek(Math.min(v.duration - 1, t0 + 0.5 + i * 0.25));
       await sleep(300);
     }
-    return { duration: r3(v.duration), quality: q, size: [v.videoWidth, v.videoHeight], ad };
+    const saved = await sc.saved().catch(() => null);
+    return { duration: r3(v.duration), quality: q, size: [v.videoWidth, v.videoHeight], ad,
+      ...(saved ? { saved: { ...saved, note: 'await sc.restore() to pick it up, sc.forget() to start again' } } : {}) };
   };
   sc.load = async id => {
     player().loadVideoById(id);
@@ -358,22 +372,66 @@
     const [pa, sa, ba] = a.split('.'), [pb, sb, bb] = b.split('.');
     return sa === sb && ba === bb && I.diff(sc.pages[pa].sig, sc.pages[pb].sig) < PAGE_DIFF;
   }
-  I.autoCursor = function (list) {   // list of {F, S}: most common moving hue among coloured staff pixels
-    const bins = Array.from({ length: 24 }, () => ({ n: 0, xs: [], ys: [] }));
+  // Cursor colour from a list of {F, S} frames spread over the video. The cursor is the colour
+  // that, in most frames, sits in a narrow band on one staff, and is somewhere else in each.
+  // A tinted paper fills the whole staff and played notes that change colour spread over
+  // everything already played, so neither is narrow; a coloured logo is narrow but never
+  // moves. Each hue range (15 degree bins, alone or with a neighbour) is scored that way.
+  // Some scores colour more than one moving thing (the current bar's notes, the current note
+  // and a cursor line): of the colours seen in most frames, the narrowest band is the cursor.
+  // -> [{hue, tol, frames, width, n, inBand}, ...] best first (width: median band, px).
+  I.cursorCandidates = function (list) {
+    const NB = 24, per = [];   // per frame: per staff, per hue bin, a column histogram (x / 2)
     for (const { F, S } of list) {
-      const per = Array.from({ length: 24 }, () => [0, 0, 0]);
-      for (const s of S) {
+      const f = S.map(s => {
+        const xa = Math.max(0, Math.round(s.left - s.gap)), xb = Math.min(F.w, Math.round(s.right + s.gap)), cols = (xb - xa) >> 1;
+        const h = Array.from({ length: NB }, () => new Uint32Array(cols + 1));
         const y0 = Math.max(0, Math.round(s.top - 2 * s.gap)), y1 = Math.min(F.h - 1, Math.round(s.bottom + 2 * s.gap));
-        for (let y = y0; y <= y1; y++) for (let x = s.left, o = y * F.w; x < s.right; x += 2)
-          if (F.cls[o + x] & 4) { const p = per[(F.hue[o + x] / 15) | 0]; p[0]++; p[1] += x; p[2] += y; }
-      }
-      per.forEach((p, i) => { if (p[0] > 20) { bins[i].n += p[0]; bins[i].xs.push(p[1] / p[0]); bins[i].ys.push(p[2] / p[0]); } });
+        for (let y = y0; y <= y1; y++) for (let x = xa, o = y * F.w; x < xb; x += 2)
+          if (F.cls[o + x] & 4) h[(F.hue[o + x] / 15) | 0][(x - xa) >> 1]++;
+        return { s, xa, cols, h };
+      });
+      per.push(f);
     }
-    const sd = a => { const m = a.reduce((s, x) => s + x, 0) / a.length; return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / a.length); };
-    const score = i => { const b = bins[i]; return b.xs.length >= 2 && sd(b.xs) + sd(b.ys) > 15 ? b.n : 0; };
-    let bi = 0; for (let i = 1; i < 24; i++) if (score(i) + score((i + 23) % 24) + score((i + 1) % 24) > score(bi) + score((bi + 23) % 24) + score((bi + 1) % 24)) bi = i;
-    if (!score(bi)) return null;
-    return { hue: bi * 15 + 7.5, tol: 25 };
+    const look = bins => {   // narrow-band frames for this set of hue bins
+      const pos = [], widths = [];
+      let n = 0, total = 0;
+      for (const f of per) {
+        let best = null;
+        for (const [k, { s, xa, cols, h }] of f.entries()) {
+          const col = new Uint32Array(cols + 1);
+          for (const b of bins) for (let i = 0; i <= cols; i++) col[i] += h[b][i];
+          let m = 0; for (let i = 0; i <= cols; i++) m += col[i];
+          if (!best || m > best.m) best = { k, s, xa, cols, col, m };
+        }
+        total += f.reduce((a, { h }) => a + bins.reduce((c, b) => c + h[b].reduce((x, y) => x + y, 0), 0), 0);
+        if (!best || best.m < best.s.gap) continue;   // too few pixels to be a cursor
+        // the middle 80% of this colour's pixels on its staff
+        let acc = 0, p10 = -1, p90 = -1;
+        for (let i = 0; i <= best.cols; i++) { acc += best.col[i]; if (p10 < 0 && acc >= 0.1 * best.m) p10 = i; if (acc >= 0.9 * best.m) { p90 = i; break; } }
+        const width = (p90 - p10) * 2, span = best.s.right - best.s.left;
+        if (width > 0.3 * span) continue;
+        widths.push(width);
+        pos.push(best.k * 1e4 + best.xa + (p10 + p90));   // staff and x of the band (a staff change counts as a big move)
+        n += best.m;
+      }
+      const m = pos.reduce((a, x) => a + x, 0) / (pos.length || 1), moves = Math.sqrt(pos.reduce((a, x) => a + (x - m) ** 2, 0) / (pos.length || 1));
+      widths.sort((a, b) => a - b);
+      return { frames: pos.length, n, total, moves, width: widths[widths.length >> 1] };
+    };
+    const out = [];
+    for (let b = 0; b < NB; b++) for (const bins of [[b], [b, (b + 1) % NB]]) {
+      const r = look(bins);
+      if (r.frames < Math.max(3, 0.4 * per.length) || r.moves < 30) continue;
+      const hue = bins.length === 1 ? b * 15 + 7.5 : ((b + 1) * 15) % 360;
+      out.push({ hue, tol: bins.length === 1 ? 12 : 18, frames: r.frames, width: r.width, n: r.n, inBand: r3(r.n / r.total) });
+    }
+    // seen in most frames (within a quarter of the best, so one missed frame doesn't decide it);
+    // then the narrowest band (a cursor line, not a bar of notes); then the most pixels
+    const most = Math.max(0, ...out.map(c => c.frames)), many = c => c.frames >= 0.75 * most;
+    out.sort((a, b) => many(b) - many(a) || a.width - b.width || b.n - a.n);
+    // one entry per colour: drop ranges overlapping a better one
+    return out.filter((c, i) => !out.slice(0, i).some(d => Math.abs(((c.hue - d.hue + 540) % 360) - 180) <= 15));
   }
 
   // ---- scanning -------------------------------------------------------------------------
@@ -425,11 +483,100 @@
     return ok;
   }
 
-  // Step through [start, end]; a page is a score image that stays for 2+ samples.
-  I.pagesScan = async function (j, { start, end, step, onSample }) {
-    const pages = sc.pages = [], samples = [];
-    let cand = null, cur = null;
-    for (let t = start; t <= end + 1e-6; t += step) {
+  // ---- saving ---------------------------------------------------------------------------
+  // Everything a scan finds is kept in youtube.com's IndexedDB, per video, as it is found:
+  // each page (its image and geometry) the moment it is seen, the scan's progress every
+  // CHECK samples, and the result when the job ends. If the tab or pane closes, open the
+  // video again, load the tool and run `await sc.restore()` (sc.setup() says when there is
+  // something saved); a job that was cut short carries on with timeDownbeats({resume: true})
+  // or captureAll({resume: true}). sc.forget() deletes what is saved for the video.
+  const CHECK = 20;
+  let dbp = null;
+  const db = () => dbp ??= new Promise((res, rej) => {
+    const r = indexedDB.open('sc-capture', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result); r.onerror = () => { dbp = null; rej(r.error); };
+  });
+  const store = async (mode, fn) => {
+    const d = await db();
+    return new Promise((res, rej) => {
+      const t = d.transaction('kv', mode), q = fn(t.objectStore('kv'));
+      t.oncomplete = () => res(q?.result); t.onerror = t.onabort = () => rej(t.error);
+    });
+  };
+  const range = p => IDBKeyRange.bound(p, p + '￿');
+  I.vid = () => { try { const id = player().getVideoData().video_id; if (id) return id; } catch {} return new URLSearchParams(location.search).get('v') || 'video'; };
+  I.put = (key, val) => store('readwrite', s => s.put(val, `${I.vid()}/${key}`));
+  I.get = key => store('readonly', s => s.get(`${I.vid()}/${key}`));
+  I.getAll = prefix => store('readonly', s => s.getAll(range(`${I.vid()}/${prefix}`)));
+  const pad = i => String(i).padStart(4, '0');
+  const meta = p => ({ i: p.i, t: p.t, same: p.same, sig: p.sig, staves: p.staves, fine: p.fine, k: p.img.k, w: p.img.width, h: p.img.height });
+  I.pending = [];
+  I.savePage = function (p) {   // image once, geometry now (and again at each checkpoint)
+    const v = I.vid();
+    const job = (async () => {
+      const blob = await new Promise(r => p.img.toBlob(r, 'image/png'));
+      await store('readwrite', s => { s.put({ i: p.i, blob }, `${v}/img/${pad(p.i)}`); s.put(meta(p), `${v}/page/${pad(p.i)}`); });
+    })().catch(e => { sc.saveError = String(e); });
+    I.pending.push(job);
+    return job;
+  }
+  I.flush = async () => { const p = I.pending; I.pending = []; await Promise.all(p); };
+  // state: box, cursor, result and (while a job runs) its checkpoint, with every page's geometry
+  I.saveState = async function (job = null) {
+    await I.flush();
+    const v = I.vid();
+    await store('readwrite', s => {
+      for (const p of sc.pages) s.put(meta(p), `${v}/page/${pad(p.i)}`);
+      s.put({ box: sc.box, cursor: sc.cursor, events: sc.events, downbeats: sc.downbeats, firstKey: sc.firstKey,
+        result: sc.result ?? null, pages: sc.pages.length, job, savedAt: Date.now() }, `${v}/state`);
+    });
+  }
+  sc.saved = async () => {
+    const st = await I.get('state').catch(() => null);
+    if (!st) return null;
+    return { pages: st.pages, bars: st.downbeats?.length ?? 0, cutShort: st.job ? `${st.job.name} stopped at t=${st.job.t?.toFixed(1)}` : null,
+      savedAt: new Date(st.savedAt).toISOString() };
+  };
+  sc.restore = async () => {
+    const st = await I.get('state'), metas = await I.getAll('page/'), imgs = await I.getAll('img/');
+    if (!st && !metas.length) return { error: `nothing saved for video ${I.vid()}` };
+    const blobs = new Map(imgs.map(x => [x.i, x.blob])), pages = [];
+    for (const m of metas.sort((a, b) => a.i - b.i)) {
+      if (m.i !== pages.length || !blobs.has(m.i)) break;   // keep the unbroken run from page 0
+      const bmp = await createImageBitmap(blobs.get(m.i)), img = mk(m.w, m.h);
+      img.getContext('2d').drawImage(bmp, 0, 0); img.k = m.k;
+      const { k, w, h, ...p } = m;
+      pages.push({ ...p, img });
+    }
+    sc.pages = pages;
+    sc.box = st?.box ?? sc.box; sc.cursor = st?.cursor ?? sc.cursor;
+    sc.events = st?.events ?? []; sc.downbeats = st?.downbeats ?? []; sc.firstKey = st?.firstKey; sc.result = st?.result ?? null;
+    return { video: I.vid(), pages: pages.length, bars: sc.downbeats.length,
+      ...(st?.job ? { cutShort: `${st.job.name} stopped at t=${st.job.t.toFixed(1)}: ${st.job.name}({resume: true}) carries on` } : {}),
+      ...(sc.result ? { result: sc.result } : {}) };
+  };
+  sc.forget = () => store('readwrite', s => s.delete(range(`${I.vid()}/`))).then(() => 'forgotten');
+  // a job's checkpoint, saved every CHECK samples, and how to pick it up again
+  I.checkpoint = (name, o, n, t, cur, samples) => I.saveState({ name, o, n, t, cur: cur?.i ?? -1, pages: sc.pages.length, cursor: sc.cursor,
+    samples: samples.map(x => ({ t: x.t, p: x.page ? x.page.i : -1, c: x.c ?? null })) });
+  I.resume = async function (name) {
+    const st = await I.get('state');
+    if (st?.job?.name !== name) return null;
+    const ck = st.job;
+    await sc.restore();
+    sc.pages.length = Math.min(sc.pages.length, ck.pages);   // pages found after the checkpoint come again
+    sc.cursor = ck.cursor;
+    return { o: ck.o, scan: { n: ck.n, cur: sc.pages[ck.cur] ?? null,
+      samples: ck.samples.map(x => ({ t: x.t, page: x.p >= 0 ? sc.pages[x.p] ?? null : null, c: x.c })) } };
+  }
+
+  // Step through [start, end]; a page is a score image that stays for 2+ samples. With
+  // `resume` ({n, cur, samples} from a checkpoint) it carries on after sample n.
+  I.pagesScan = async function (j, { start, end, step, onSample, resume, onCheck }) {
+    const pages = sc.pages = resume ? sc.pages : [], samples = resume ? resume.samples : [];
+    let cand = null, cur = resume?.cur ?? null;
+    for (let n = resume ? resume.n + 1 : 0, t; (t = start + n * step) <= end + 1e-6; n++) {
       const { F, s, S } = await I.look(t);
       j.progress = `t=${t.toFixed(1)}/${end} pages=${pages.length}`;
       let pg = null;
@@ -441,21 +588,32 @@
         const same = pages.findIndex(p => I.samePage(p, cur));
         if (same >= 0) cur.same = same;
         pages.push(cur); pg = cur;
+        I.savePage(cur);
         samples.forEach(x => { if (x.cand === cand) x.page = cur; });
         cand = null;
       } else cand = S.length ? { t, sig: s, staves: S } : null;
       const x = { t, page: pg, cand: pg ? null : cand, F: onSample ? F : null };
       samples.push(x);
       if (onSample) { await onSample(x); x.F = null; }
+      if (onCheck && n % CHECK === CHECK - 1) await onCheck(n, t, cur, samples);
     }
     return samples;
   }
 
   sc.captureAll = (o = {}) => I.bg('captureAll', async j => {
+    let resume = null;
+    if (o.resume) {
+      const r = await I.resume('captureAll');
+      if (!r) return { error: 'no cut-short captureAll saved for this video' };
+      o = r.o; resume = r.scan;
+    }
     if (!sc.box) await sc.findScore();
     const v = vid(), start = o.start ?? 0, end = Math.min(o.end ?? v.duration - 0.5, v.duration - 0.1);
-    await I.pagesScan(j, { start, end, step: o.step ?? 1 });
+    o = { start, end, step: o.step ?? 1 };
+    sc.result = null;
+    await I.pagesScan(j, { ...o, resume, onCheck: (n, t, cur, samples) => I.checkpoint('captureAll', o, n, t, cur, samples) });
     sc.events = []; sc.downbeats = [];
+    await I.saveState();
     return I.index();
   });
   I.index = function () {
@@ -464,29 +622,46 @@
   }
 
   sc.timeDownbeats = (o = {}) => I.bg('timeDownbeats', async j => {
+    let resume = null;
+    if (o.resume) {
+      const r = await I.resume('timeDownbeats');
+      if (!r) return { error: 'no cut-short timeDownbeats saved for this video' };
+      o = r.o; resume = r.scan;
+    }
     if (!sc.box) await sc.findScore();
     const v = vid(), start = o.start ?? 0, end = Math.min(o.end ?? v.duration - 0.5, v.duration - 0.1);
     const step = o.step ?? 0.3, eps = o.eps ?? 1 / 60;
+    o = { ...o, start, end, step, resume: undefined, cursor: undefined };
+    sc.result = null;
     // 1. cursor colour: from a dozen frames spread over the range
-    if (o.cursor) sc.cursor = o.cursor;
-    if (!sc.cursor) {
-      const list = [];
-      for (let k = 0; k < 12; k++) { const { F, S } = await I.look(start + (end - start) * (k + 0.5) / 12); if (S.length) list.push({ F, S }); }
-      sc.cursor = I.autoCursor(list);
-      if (!sc.cursor) return { error: 'no moving coloured cursor found; pass cursor: {hue, tol}' };
+    let cands;
+    if (!resume) {
+      sc.cursor = null;
+      if (o.cursor) sc.cursor = o.cursor;
+      else {
+        const list = [];
+        for (let k = 0; k < 12; k++) { const { F, S } = await I.look(start + (end - start) * (k + 0.5) / 12); if (S.length) list.push({ F, S }); }
+        cands = I.cursorCandidates(list);
+        sc.cursor = cands[0] ? { hue: cands[0].hue, tol: cands[0].tol } : null;
+        if (!sc.cursor) return { error: 'no moving coloured cursor found; pass cursor: {hue, tol}' };
+      }
     }
     const C = sc.cursor;
-    // 2. coarse scan: page + cursor position per sample
-    const samples = await I.pagesScan(j, { start, end, step, onSample: async x => {
+    // 2. coarse scan: page + cursor position per sample, saved every CHECK samples
+    const samples = await I.pagesScan(j, { start, end, step, resume, onSample: async x => {
       x.c = x.page && I.cursorIn(x.F, x.page.staves, C);
-    } });
+    }, onCheck: (n, t, cur, samples) => I.checkpoint('timeDownbeats', o, n, t, cur, samples) });
     samples.forEach(x => x.key = I.keyOf(x.page, x.c));   // with each page's final barlines
     // 3. bisect each change of (page, staff, bar) to ~1 frame
     const pageOf = key => sc.pages[+key.split('.')[0]];
+    // the key at time t; MOVING for a frame on neither page while the page changes (a strip
+    // mid-scroll, a page mid-fade): the change has begun, so it counts as after it
+    const MOVING = 'moving';
     async function keyAt(t, pa, pb) {
       const { F, s, S } = await I.look(t);
       const p = I.onPage(s, S, pa) ? pa : I.onPage(s, S, pb) ? pb : null;
-      return p && I.keyOf(p, I.cursorIn(F, p.staves, C));
+      if (!p) return pa !== pb ? MOVING : null;
+      return I.keyOf(p, I.cursorIn(F, p.staves, C));
     }
     const ev = [];
     let prev = null;
@@ -499,7 +674,8 @@
           let lo = ta, hi = x.t, khi = x.key;
           while (hi - lo > eps) {
             const m = (lo + hi) / 2, k = await keyAt(m, pa(), pb);
-            if (k && !I.sameKey(k, ka)) { hi = m; khi = k; } else lo = m;
+            if (k === MOVING) hi = m;
+            else if (k && !I.sameKey(k, ka)) { hi = m; khi = k; } else lo = m;
           }
           ev.push({ t: r3(hi), key: khi });
           ta = hi; ka = khi;
@@ -510,27 +686,42 @@
     }
     // changes a few frames apart are one change seen through a transition: keep the first time
     for (let i = ev.length - 1; i > 0; i--) if (ev[i].t - ev[i - 1].t < (o.merge ?? 0.12)) { ev[i - 1].key = ev[i].key; ev.splice(i, 1); }
-    // A stem taken for a barline splits a bar in two: drop a step to the next bar on the same
-    // staff when the bars either side of it add up to about one bar (fix: false keeps them).
-    const dropped = [];
-    if (o.fix !== false) for (let pass = 0; pass < 2; pass++) {
-      const gaps = ev.slice(1).map((e, i) => e.t - ev[i].t).sort((a, b) => a - b), med = gaps[gaps.length >> 1];
-      for (let i = 1; i < ev.length - 1; i++) {
-        const a = ev[i].t - ev[i - 1].t, b = ev[i + 1].t - ev[i].t, [, s0] = ev[i - 1].key.split('.'), [, s1] = ev[i].key.split('.');
-        if (s0 === s1 && Math.min(a, b) < 0.6 * med && Math.abs(a + b - med) < 0.15 * med) { dropped.push(ev[i].t); ev.splice(i, 1); }
+    const first = samples.find(x => x.key);
+    const dropped = [], flips = [];
+    if (o.fix !== false) {
+      // Steps that split one bar: a stem taken for a barline, a page that begins with the end
+      // of the bar before it, a strip caught mid-scroll looking like a new page. Each puts one
+      // or more short steps inside a bar, and the steps add up to about one bar. Keep the first
+      // step of such a run and drop the rest; a dropped step onto another page is listed in
+      // flips, any other in dropped (fix: false keeps them all).
+      const L = I.barLen(ev), pg = k => k.split('.')[0];
+      for (let i = 0; i < ev.length - 2; i++) {
+        let k = i + 1;
+        while (k < ev.length && ev[k].t - ev[i].t < 0.85 * L) k++;
+        if (k === i + 1 || k >= ev.length || Math.abs(ev[k].t - ev[i].t - L) >= 0.15 * L) continue;
+        for (const e of ev.splice(i + 1, k - i - 1)) (pg(e.key) !== pg(ev[i].key) ? flips : dropped).push(e.t);
       }
     }
     const bar0 = o.bar ?? 1;
     sc.events = ev.map((e, i) => ({ bar: bar0 + i + 1, ...e }));
     sc.downbeats = sc.events.map(e => [e.bar, e.t]);
-    const first = samples.find(x => x.key);
     if (first) sc.firstKey = { bar: bar0, key: first.key };
-    // 4. sanity: bar lengths far from the median usually mean a missed or extra bar
-    const d = sc.downbeats.slice(1).map((x, i) => x[1] - sc.downbeats[i][1]), med = [...d].sort((a, b) => a - b)[d.length >> 1];
+    // 4. sanity: bar lengths far from the typical one usually mean a missed or extra bar
+    const d = sc.downbeats.slice(1).map((x, i) => x[1] - sc.downbeats[i][1]), med = I.barLen(sc.events);
     const odd = d.map((x, i) => [sc.downbeats[i][0], r3(x)]).filter(([, x]) => x > 1.5 * med || x < 0.6 * med);
-    return { cursor: C, pages: sc.pages.length, bars: sc.downbeats.length, secPerBar: r3(med), odd, dropped,
-      countIn: I.countIn(), downbeats: JSON.stringify(sc.downbeats) };
+    sc.result = { cursor: C, ...(cands ? { cursorCandidates: cands.slice(0, 3) } : {}), pages: sc.pages.length, bars: sc.downbeats.length,
+      secPerBar: r3(med), odd, flips, dropped, countIn: I.countIn(), downbeats: JSON.stringify(sc.downbeats) };
+    await I.saveState();
+    return sc.result;
   });
+  // Typical bar length from event times: the median gap, leaving out gaps under half the upper
+  // quartile (extra events from page flips or stems make short gaps; they mustn't pull it down).
+  I.barLen = function (ev) {
+    const g = ev.slice(1).map((e, i) => e.t - ev[i].t).sort((a, b) => a - b);
+    if (!g.length) return 0;
+    const q3 = g[Math.floor(g.length * 0.75)], keep = g.filter(x => x >= 0.5 * q3);
+    return keep[keep.length >> 1];
+  }
 
   // ---- bars ----------------------------------------------------------------------------
   // Where video bar n is: {p: page, s: staff, b: bar index on the staff}, from the timing.
