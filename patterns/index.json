@@ -831,16 +831,16 @@
         "Reading",
         "Timing"
       ],
-      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller and Don't Stop Believin'.",
+      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin' and You Belong With Me.",
       "brief": {
         "goal": "Count through a silence and come back in on time, and play written hits, stabs and pushes.",
         "from": "Dynamics and accents, and five songs.",
-        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then three songs that use them.",
+        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then four songs that use them.",
         "watch": "Coming back in early after a stop, and restarting the count on a pushed crash.",
         "ready": "You come back in on time after a stop, every time.",
         "next": "Songbook I: two songs to finish Part 2."
       },
-      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come three songs that are full of them: Dance Monkey, Thriller and Don't Stop Believin'.",
+      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come four songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin' and You Belong With Me.",
       "concepts": [
         {
           "term": "Stops",
@@ -946,6 +946,30 @@
             "s31c-dont-stop-believin-bell-groove.json",
             "s31d-dont-stop-believin-chorus.json",
             "s31e-dont-stop-believin-full.json"
+          ]
+        },
+        {
+          "song": "You Belong With Me",
+          "title": "You Belong With Me",
+          "brief": {
+            "why": "A bright pop groove at 130 with every kind of stop in the chapter: a crash and silence, a seven-beat rest, a pickup back in, and crash pushes.",
+            "how": "Take the ten short lessons in song order, then play the full score with Play with song at 75%.",
+            "watch": "The pickup after the chorus 1 stop and the long rest before the build, where it's easy to come in early.",
+            "ready": "You come back in on time after every stop with the recording at full speed."
+          },
+          "note": "You Belong With Me rounds off the chapter with a fast, bright pop groove and a stop of every kind: a crash and silence, a pickup back in on beats 3 and 4, a seven-beat rest before the last chorus, and crash pushes in the bridge. The ten short lessons walk through it in order. Then play the full score at 75%. At 130 the gaps go by fast, so count them out loud.",
+          "patterns": [
+            "s44a-you-belong-with-me-intro.json",
+            "s44b-you-belong-with-me-pre-chorus.json",
+            "s44c-you-belong-with-me-chorus-stop.json",
+            "s44d-you-belong-with-me-verse-2.json",
+            "s44e-you-belong-with-me-snare-fill.json",
+            "s44f-you-belong-with-me-cowbell-chorus.json",
+            "s44g-you-belong-with-me-bridge.json",
+            "s44h-you-belong-with-me-bridge-stop.json",
+            "s44i-you-belong-with-me-build.json",
+            "s44j-you-belong-with-me-ending.json",
+            "s44k-you-belong-with-me-full.json"
           ]
         }
       ]

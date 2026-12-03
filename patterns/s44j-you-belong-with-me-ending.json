@@ -1,0 +1,94 @@
+{
+ "format": 1,
+ "id": "you-belong-with-me-ending",
+ "title": "You Belong With Me · Ending",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "Bar 2 is a push: kick on 1, the 'and' of 2 and 4, snare on 2 and the 'and' of 3, under cowbell eighths. Bar 3: crash + snare on 1, kick on 2 and 3, crash + snare on the 'and' of 3, kick on 4. Bar 4: snare + floor tom on 1 and its 'and', then the last crash + kick on 2.",
+ "focus": [
+  "Syncopated kick and snare",
+  "Crash + snare hits",
+  "Ending together"
+ ],
+ "tempo": {
+  "bpm": 130,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Cowbell groove (bar 117)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb"
+   ],
+   "feet": [
+    "4. k",
+    "8 k",
+    "4 r",
+    "4 k"
+   ],
+   "label": "Syncopated push (bar 118)"
+  },
+  {
+   "hands": [
+    "2 cr s",
+    "8 r",
+    "8 cr s",
+    "4 r"
+   ],
+   "feet": [
+    "4 r",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + snare hits (bar 119)"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "4 cr",
+    "2 r"
+   ],
+   "feet": [
+    "4 r",
+    "4 k",
+    "2 r"
+   ],
+   "label": "Last hits (bar 120)"
+  }
+ ],
+ "song": {
+  "title": "You Belong With Me",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=DPZ2kn-ipgU",
+  "part": "The end of the last chorus and the ending"
+ }
+}

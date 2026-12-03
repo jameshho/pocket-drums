@@ -1,0 +1,86 @@
+{
+ "format": 1,
+ "id": "you-belong-with-me-chorus-stop",
+ "title": "You Belong With Me · Tom Fill & Stop",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "Bar 1 plays the groove to 3, then two high-tom sixteenths on the 'and' of 3, the mid tom on 4 and a kick on its 'and'. Bar 2 is one crash + kick on 1 and silence. In bar 3 count 1, 2, then play the hi-hat on 3 and the snare on 4 to bring the band back in on bar 4.",
+ "focus": [
+  "Short tom fill",
+  "Counting through a stop",
+  "Pickup on 3 and 4"
+ ],
+ "tempo": {
+  "bpm": 130,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "16 t1",
+    "16 t1",
+    "4 t2"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4. k",
+    "8 k"
+   ],
+   "label": "High-tom fill (bar 34)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "1 cr"
+   ],
+   "feet": [
+    "1 k"
+   ],
+   "label": "Crash stop (bar 35)"
+  },
+  {
+   "hands": [
+    "2 r",
+    "4 hh",
+    "4 s"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat + snare pickup (bar 36)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Back in (bar 37)"
+  }
+ ],
+ "song": {
+  "title": "You Belong With Me",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=DPZ2kn-ipgU",
+  "part": "End of chorus 1: tom fill, stop and pickup"
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "you-belong-with-me-intro",
+ "title": "You Belong With Me · Intro Groove",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The groove for most of the song: hi-hat eighths, the kick on every beat, and the snare with the kick on 2 and 4. Every other bar adds a kick on the 'and' of 4, which leans into the next bar. Keep the hi-hat even and let the kick sit under it at 130.",
+ "focus": [
+  "Kick on every beat",
+  "Snare with the kick on 2 and 4",
+  "Kick push on the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 130,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Groove (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 2)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Groove (bar 3)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "You Belong With Me",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=DPZ2kn-ipgU",
+  "part": "Intro: the main groove"
+ }
+}

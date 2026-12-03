@@ -1,0 +1,96 @@
+{
+ "format": 1,
+ "id": "you-belong-with-me-verse-2",
+ "title": "You Belong With Me · Verse 2 Groove",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "Verse 2 thins the kick to 1 and 3. Bar 3 breaks it up: kick on 1 and its 'and', snare + hi-hat on 2 and its 'and', kick on 3, snare on its 'and', kick on 4. Bar 4 starts pre-chorus 2 with a crash and leaves out the hi-hat on the 'and' of 3.",
+ "focus": [
+  "Kick on 1 and 3 only",
+  "Snares on 2 and its 'and'",
+  "Hi-hat gap on the 'and' of 3"
+ ],
+ "tempo": {
+  "bpm": 130,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "2 k",
+    "2 k"
+   ],
+   "label": "Kick on 1 and 3 (bar 52)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "2 k",
+    "2 k"
+   ],
+   "label": "Kick on 1 and 3 (bar 53)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh s",
+    "8 r",
+    "8 hh s",
+    "4 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare break (bar 54)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "4 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "2 k",
+    "2 k"
+   ],
+   "label": "Crash: pre-chorus 2 (bar 55)"
+  }
+ ],
+ "song": {
+  "title": "You Belong With Me",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=DPZ2kn-ipgU",
+  "part": "Verse 2 groove into pre-chorus 2"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "format": 1,
+ "id": "you-belong-with-me-pre-chorus",
+ "title": "You Belong With Me · Pre-chorus & Break",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The pre-chorus leaves the hi-hat out on the 'and' of 2 and the 'and' of 4, so the snare beats stand alone, and the kick pushes on the 'and' of 4. Then the break: crash + kick on 1, cowbell (played on the ride bell) on 2, 3 and 4, kick on the 'and' of 2 and on 3. The last bar has a snare flam on 3 and crash + snare on 4.",
+ "focus": [
+  "Hi-hat without the 'and' of 2 and 4",
+  "Cowbell quarters",
+  "Flam into a crash"
+ ],
+ "tempo": {
+  "bpm": 130,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "4 hh s",
+    "8 hh",
+    "8 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 25)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "4 hh s",
+    "8 hh",
+    "8 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 26)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb",
+    "4 rb",
+    "4 rb"
+   ],
+   "feet": [
+    "4. k",
+    "8 k",
+    "2 k"
+   ],
+   "label": "Crash + cowbell (bar 27)"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb",
+    "4 s:fl",
+    "4 cr s"
+   ],
+   "feet": [
+    "4. k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Flam on 3, crash on 4 (bar 28)"
+  }
+ ],
+ "song": {
+  "title": "You Belong With Me",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=DPZ2kn-ipgU",
+  "part": "End of the pre-chorus and the cowbell break into chorus 1"
+ }
+}

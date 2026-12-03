@@ -1,0 +1,93 @@
+{
+ "format": 1,
+ "id": "you-belong-with-me-bridge-stop",
+ "title": "You Belong With Me · Bridge Push & Stop",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "Two bars of the bridge groove, then bar 3 changes its second half: snare on 3 and its 'and', floor tom on 4, and crash + kick on the 'and' of 4, with no kick on 3 or 4. That push lands on the crash + kick of bar 4, and the band stops.",
+ "focus": [
+  "Flam and tom groove",
+  "Crash push on the 'and' of 4",
+  "Holding a stop"
+ ],
+ "tempo": {
+  "bpm": 130,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 s:fl",
+    "16 t1",
+    "16 t1",
+    "8 t2",
+    "8 t3",
+    "8 s",
+    "8 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + bridge groove (bar 91)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 s:fl",
+    "16 t1",
+    "16 t1",
+    "8 t2",
+    "8 t3",
+    "8 s",
+    "8 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Bridge groove (bar 92)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 s:fl",
+    "16 t1",
+    "16 t1",
+    "8 s",
+    "8 s",
+    "8 t3",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4. r",
+    "8 k"
+   ],
+   "label": "Crash push on the 'and' of 4 (bar 93)"
+  },
+  {
+   "hands": [
+    "1 cr"
+   ],
+   "feet": [
+    "1 k"
+   ],
+   "label": "Stop (bar 94)"
+  }
+ ],
+ "song": {
+  "title": "You Belong With Me",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=DPZ2kn-ipgU",
+  "part": "End of the bridge: the push into the stop"
+ }
+}
