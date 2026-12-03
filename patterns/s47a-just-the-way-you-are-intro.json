@@ -1,0 +1,109 @@
+{
+ "format": 1,
+ "id": "just-the-way-you-are-intro",
+ "title": "Just The Way You Are · Intro into the Verse",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The intro is the kick alone on every beat. Bar 2 adds a high tom on the 'and' of 3 and a snare eighth and two sixteenths on 4. Then the verse: eighth hi-hats with sixteenth notes between them. The kick plays 1 and its 'a', the snare 2 and its 'a', a snare on the 'e' of 3 and a kick on its 'and', then the snare on 4 and its 'a'. Bar 3 starts with a crash.",
+ "focus": [
+  "Kick alone on the quarter notes",
+  "Snare sixteenths into the verse",
+  "Kick and snare on the 'a'"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Kick on the quarters (bar 3)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "2 r",
+    "8 r",
+    "8 t1",
+    "8 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare and tom pickup (bar 4)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "16 r",
+    "16 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse crash (bar 5)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "16 r",
+    "16 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 6)"
+  }
+ ],
+ "song": {
+  "title": "Just The Way You Are",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=um4x8GmCGUc",
+  "part": "End of the intro and the start of the verse"
+ }
+}

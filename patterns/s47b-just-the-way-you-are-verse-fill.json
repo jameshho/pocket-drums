@@ -1,0 +1,131 @@
+{
+ "format": 1,
+ "id": "just-the-way-you-are-verse-fill",
+ "title": "Just The Way You Are · Fill into the Chorus",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "Two bars of verse groove, then the fill: the groove's first half, two snare sixteenths on 3 and a high tom on its 'and', then mid, mid, floor, floor in sixteenths on 4. Bar 4 is the first bar of the chorus: crash with the kick on 1, and from there the kick on every beat under an eighth and two sixteenth hi-hats, with no snare.",
+ "focus": [
+  "Verse groove",
+  "Snare and tom fill",
+  "Into the chorus with no snare"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "16 r",
+    "16 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 18)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "16 r",
+    "16 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 19)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 s hh",
+    "16 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 t1",
+    "16 t2",
+    "16 t2",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "8 k",
+    "16 r",
+    "16 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Tom fill (bar 20)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus crash (bar 21)"
+  }
+ ],
+ "song": {
+  "title": "Just The Way You Are",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=um4x8GmCGUc",
+  "part": "End of the verse: the fill into the chorus"
+ }
+}

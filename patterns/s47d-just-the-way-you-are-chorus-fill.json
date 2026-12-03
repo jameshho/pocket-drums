@@ -1,0 +1,136 @@
+{
+ "format": 1,
+ "id": "just-the-way-you-are-chorus-fill",
+ "title": "Just The Way You Are · Chorus Fill",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "The second half of the chorus: kick on every beat, snare on 2 and 4, an eighth and two sixteenths on the hi-hat. Bar 4 is the fill: high tom on the 'e' and 'and' of 3 after the kick, then mid tom with the kick on 4, mid tom on its 'e' and the floor tom on its 'and', into the crash of verse 2.",
+ "focus": [
+  "Snare on 2 and 4 under the chorus hi-hat",
+  "Sixteenth tom fill",
+  "Kick under the mid tom"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus groove (bar 33)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "8. r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Sixteenth hi-hats on 3 (bar 34)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus groove (bar 35)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 t1",
+    "16 t1",
+    "16 t2",
+    "16 t2",
+    "8 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Tom fill (bar 36)"
+  }
+ ],
+ "song": {
+  "title": "Just The Way You Are",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=um4x8GmCGUc",
+  "part": "End of the chorus: the fill into verse 2"
+ }
+}

@@ -2438,5 +2438,53 @@
    "ready": "You reach the last bar with the accents steady and every stop in place."
   },
   "note": "The full I Just Might switches between two grooves: the accented verse groove and the open hi-hat chorus. Watch the bar before each chorus, the hits and fills at its end, the quiet start of verse 2 and the bridge with no snare. Start at 75%, then go to full speed."
+ },
+ "just-the-way-you-are-intro": {
+  "brief": {
+   "new": "The kick alone on the quarters, a snare pickup, then the verse: kick on the 'a' of 1, snare on the 'e' of 3 and the 'a' of 2 and 4.",
+   "tip": "Learn the verse bar with kick and snare alone, counting \"1 e and a\", then add the hi-hat.",
+   "ready": "The crash in bar 3 lands on 1 and the hi-hat stays even through the verse bars."
+  },
+  "note": "The intro is just the kick on every beat, then a high tom and three snares lead into the verse. The verse groove fills the gaps between eighth hi-hats: kick on the 'a' of 1, snare on the 'e' of 3 and on the 'a' of 2 and 4. Learn it with kick and snare first."
+ },
+ "just-the-way-you-are-verse-fill": {
+  "brief": {
+   "new": "A fill of two snare sixteenths and a high tom on 3, then mid and floor toms in sixteenths on 4, into a chorus with no snare.",
+   "tip": "Lead the fill with the right hand, so it moves from tom to tom without crossing.",
+   "ready": "The toms stay even and the crash in bar 4 lands on 1."
+  },
+  "note": "Two bars of verse, then the fill: snare, snare, high tom on 3 and mid, mid, floor, floor on 4. Bar 4 is the start of the chorus, where the snare drops out and the kick plays every beat. Keep the fill even so the crash lands on 1."
+ },
+ "just-the-way-you-are-chorus": {
+  "brief": {
+   "new": "The chorus hi-hat: an eighth with the kick, then two sixteenths, on every beat, then the snare comes back on 2 and 4.",
+   "tip": "Say \"1 and a, 2 and a\" with the hi-hat to keep the two sixteenths even.",
+   "ready": "The two sixteenths sound even, not rushed, and the snare in bar 4 lands with the kick."
+  },
+  "note": "The chorus starts with no snare: every beat is a kick and an eighth on the hi-hat, then two sixteenths. Bar 3 ends with a snare and two high toms, and bar 4 brings the snare back on 2 and 4 over the same hi-hat."
+ },
+ "just-the-way-you-are-chorus-fill": {
+  "brief": {
+   "new": "The second half of the chorus, then a fill that moves from high tom to mid tom to floor tom with the kick on 4.",
+   "tip": "Play the fill on its own with the kick on 3 and 4 until the toms fit evenly around it.",
+   "ready": "The floor tom on the 'and' of 4 leaves room for the crash on 1."
+  },
+  "note": "Three bars of the chorus groove with the snare on 2 and 4, then the fill into verse 2. After the kick on 3, two high toms; then the mid tom with the kick on 4, another mid tom and the floor tom. Practise the fill alone until it feels even."
+ },
+ "just-the-way-you-are-bridge-fill": {
+  "brief": {
+   "new": "A fill across the whole bar: each beat steps one drum down, snare to high tom to mid tom to floor tom, with the kick on every beat.",
+   "tip": "Play the kick on each beat first, then hang the drums on it.",
+   "ready": "The fill keeps the tempo of the groove and the two crashes come out even."
+  },
+  "note": "This is the longest fill in the song. After three bars of chorus groove, each beat plays one drum with the kick and two sixteenths on the next drum down, ending on the floor tom and two crashes. Keep the kick on every beat to hold it together."
+ },
+ "just-the-way-you-are-full": {
+  "brief": {
+   "new": "The whole song as far as the video goes: verse, chorus in two halves, verse 2, chorus 2 and the bridge.",
+   "tip": "Start at 75% with Play with song and only speed up when every fill lands on time.",
+   "ready": "You play it start to end with the recording at full speed."
+  },
+  "note": "Here's the whole song. Each verse and chorus repeats, so once you know the five lessons there's little new. Start at 75% with Play with song, and listen for the verse snares landing between the hi-hats. The video ends on the bridge fill, so the score does too."
  }
 }

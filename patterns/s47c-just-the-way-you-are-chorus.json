@@ -1,0 +1,137 @@
+{
+ "format": 1,
+ "id": "just-the-way-you-are-chorus",
+ "title": "Just The Way You Are · Chorus",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The chorus has no snare at first. Each beat is a kick with an eighth hi-hat and then two sixteenth hi-hats; bar 1 plays four sixteenths on 3. Bar 3 ends with a snare and kick on 4 and two high-tom sixteenths. Bar 4 is the second half of the chorus: the same hi-hat with a crash on 1 and the snare on 2 and 4.",
+ "focus": [
+  "Eighth and two sixteenths on the hi-hat",
+  "Kick on every beat",
+  "Snare comes back on 2 and 4"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "8. r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Sixteenth hi-hats on 3 (bar 26)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus groove (bar 27)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 t1",
+    "16 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "8. r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Snare and tom pickup (bar 28)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Snare on 2 and 4 (bar 29)"
+  }
+ ],
+ "song": {
+  "title": "Just The Way You Are",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=um4x8GmCGUc",
+  "part": "Chorus: the hi-hat groove and the pickup into its second half"
+ }
+}

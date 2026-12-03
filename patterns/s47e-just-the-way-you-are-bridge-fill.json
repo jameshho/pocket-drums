@@ -1,0 +1,137 @@
+{
+ "format": 1,
+ "id": "just-the-way-you-are-bridge-fill",
+ "title": "Just The Way You Are · Bridge Fill",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "Three bars of the chorus groove, then a fill across the whole bar. Beat 1 is a hi-hat and kick and two snare sixteenths. Beat 2 is snare with the kick and two high toms, beat 3 high tom with the kick and two mid toms: each beat steps one drum down. Beat 4 is floor tom with the kick, floor tom and two crash sixteenths. The video stops here.",
+ "focus": [
+  "Snare sixteenths in the groove",
+  "A fill across the whole bar",
+  "Two crashes to finish"
+ ],
+ "tempo": {
+  "bpm": 109,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus groove (bar 73)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "8. r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Sixteenth hi-hats on 3 (bar 74)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus groove (bar 75)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 s",
+    "16 t1",
+    "16 t1",
+    "8 t1",
+    "16 t2",
+    "16 t2",
+    "16 t3",
+    "16 t3",
+    "16 cr",
+    "16 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Long tom fill (bar 76)"
+  }
+ ],
+ "song": {
+  "title": "Just The Way You Are",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=um4x8GmCGUc",
+  "part": "End of the bridge: the long fill"
+ }
+}
