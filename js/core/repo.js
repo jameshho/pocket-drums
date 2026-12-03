@@ -153,7 +153,7 @@ function lessonSync(p, full) {
   };
   const t0 = timeAt(tickOfBar(first)), t1 = timeAt(tickOfBar(last + 1));
   const ticks = tickOfBar(last + 1) - tickOfBar(first);
-  const sync = { start: +t0.toFixed(3), bpm: +((60 * ticks) / ((t1 - t0) * lm.unitTicks)).toFixed(2), hideVideo: fs.hideVideo ?? true };
+  const sync = { start: +t0.toFixed(3), bpm: +((60 * ticks) / ((t1 - t0) * lm.unitTicks)).toFixed(2), hideVideo: fs.hideVideo ?? true, fromFull: true };
   if (pts) sync.points = bars.map((n, i) => [i + 1, +timeAt(tickOfBar(n)).toFixed(3)]).concat([[bars.length + 1, +t1.toFixed(3)]]);
   return sync;
 }

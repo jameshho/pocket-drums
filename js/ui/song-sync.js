@@ -491,9 +491,9 @@ export class SongSync extends EventTarget {
   _mute() { if (!this.muted) { this.player.mute(); this.muted = true; } }
   _unmute() { if (this.muted) { this.player?.unMute(); this.muted = false; } }
 
-  /** Where to start the video so one bar plays before `tick` (the intro, from the top). */
+  /** Where to start the video so one bar plays before `tick` (a full score's intro, from the top). */
   _leadIn(tick) {
-    if (tick <= 0) return 0;
+    if (tick <= 0 && !this.p.song.sync.fromFull) return 0; // a lesson from mid-song gets a bar's lead-in
     return Math.max(0, this.timeOf(tick - this.barTicksAt(tick)));
   }
 
