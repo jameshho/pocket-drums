@@ -1951,12 +1951,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Keep time with the hi-hat foot under a ride groove, change the kick or the snare without disturbing the other limbs, and play basic swing and bossa nova time.
 - **Coming from:** Triplets and the shuffle, and grooves in six styles.
-- **What to expect:** The left foot as timekeeper, a snare that moves over steady feet, swing, bossa nova, a four-limb song section, then a swing song.
+- **What to expect:** The left foot as timekeeper, a snare that moves over steady feet, swing, bossa nova, a four-limb song section, then a swing song and a bossa nova song.
 - **Watch out for:** The steady limbs changing whenever another limb does something new.
 - **Ready when:** Your feet keep going while you think about your hands.
 - **Next:** Songbook II: three bigger songs to finish Part 3.
 
-> Up to now your limbs have mostly moved together. Independence means each one can hold its own part while another changes. It isn't a talent you're born with; it comes from slow, patient practice of how the limbs line up. You'll bring in your left foot as a timekeeper, free up the kick and the snare, then use it all in swing and bossa nova. Expect to feel like a beginner again for a little while. Fly Me to the Moon is your reward.
+> Up to now your limbs have mostly moved together. Independence means each one can hold its own part while another changes. It isn't a talent you're born with; it comes from slow, patient practice of how the limbs line up. You'll bring in your left foot as a timekeeper, free up the kick and the snare, then use it all in swing and bossa nova. Expect to feel like a beginner again for a little while. Fly Me to the Moon and From The Start are your reward.
 
 ### 12.1 · The hi-hat foot
 
@@ -2102,6 +2102,55 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You get through the triplet build and the crash triplets without losing the swing.
 
 > Seventy-two bars of swing: two verses on the hi-hat, then the ride with your left foot on 2 and 4, a triplet build, the louder instrumental and a busy last chorus. Keep the verses soft. Start at 75%, and count carefully through the crash triplets near the end.
+
+### 12.6 · Song: From The Start
+
+- **Why this song:** A bossa nova song: the kick and two-bar cross-stick pattern from Bossa Nova, at a quicker tempo.
+- **How to approach:** The four short lessons first, then the full score with Play with song at 75%.
+- **Watch out for:** The stops at the end of each section, and the hi-hat breaks after them.
+- **Ready when:** The kick stays steady under the cross-stick through the whole song, stops included.
+
+> From The Start puts your bossa nova into a real song. The kick plays the same figure in every bar, and the cross-stick switches between two bars, just as you practised, then moves to the snare in the choruses. It's quick, so take the four lessons first and play the full score at 75%. Each section ends with a push and a sudden stop. Count the silence, and the hi-hat breaks, before you come back in.
+
+#### 12.6a · From The Start · Verse Groove (`from-the-start-verse`)
+
+- **New:** The bossa nova groove at 150: hi-hat eighths, a fixed kick figure and a two-bar cross-stick pattern.
+- **Tip:** Loop the feet and hi-hat first, then add the cross-stick one bar at a time.
+- **Ready when:** Both bars loop with the kick unchanged while the cross-stick switches.
+
+> This is the Bossa Nova groove with a hi-hat on every eighth. The kick plays 1, the 'and' of 2, 3 and the 'and' of 4. The cross-stick plays 2 and the 'and' of 3, then 1, 2 and the 'and' of 4 in the next bar. Start slowly; the song is quick.
+
+#### 12.6b · From The Start · Chorus Push & Stop (`from-the-start-chorus-stop`)
+
+- **New:** The same pattern on the snare head, a snare push on the 'and' of 4, and a stop.
+- **Tip:** Count "2, 3, 4" out loud through the silence after the stop.
+- **Ready when:** The push lands cleanly and all four limbs stop together on beat 1.
+
+> In the chorus the stick comes off the rim onto the snare head, so the same pattern sounds louder. Bar 3 swaps the last hi-hat for a snare push, and bar 4 is a single snare on 1 and then silence. Stop every limb at once and count the rests.
+
+#### 12.6c · From The Start · Hi-Hat Break (`from-the-start-break`)
+
+- **New:** The hi-hat alone with gaps, then the verse groove coming back.
+- **Tip:** Keep counting eighths in your head so the off-beat hi-hats land in place.
+- **Ready when:** Bar 3 comes in on time with kick and cross-stick together.
+
+> After the chorus the hi-hat plays on its own, with rests between the notes. Most of them land on an 'and', so keep the eighths going in your head. Then the full groove comes back on beat 1 of bar 3. Don't rush it in.
+
+#### 12.6d · From The Start · Ending (`from-the-start-ending`)
+
+- **New:** The last bars of the song: the snare groove, the push and a final crash.
+- **Tip:** Play the snare push with your left hand so the right is free for the crash.
+- **Ready when:** The crash and kick land together on 1 and you let them ring.
+
+> The song ends the way each section does, but with a crash in place of the stop. Two bars of snare groove, then the push on the 'and' of 4 with your left hand, then crash and kick together on 1. Let the crash ring through the last bar.
+
+#### 12.6e · From The Start · Full Score (`from-the-start-full`)
+
+- **New:** The whole song, 98 bars: four verses, two choruses, two hi-hat breaks and the ending.
+- **Tip:** Start with Play with song at 75%, and count the two bars of rest after the first stop.
+- **Ready when:** You get through every stop and break and come back in on time.
+
+> Now the whole song. The groove rarely changes, so the challenge is keeping it steady and relaxed at a quick tempo. Every section ends with a push and a stop, and the first stop is followed by two empty bars. Start at 75% and count every rest.
 
 ## Chapter 13 · Songbook II
 

@@ -1918,5 +1918,45 @@
    "ready": "The crash beats stay even and the fill ends on the high tom in time for the outro."
   },
   "note": "This is the loudest moment in Zombie: crash and snare on every beat, with the kick still on every eighth. Keep your leg low and loose and let the cymbals ring. Aim for a fill that finishes on the high tom in time, ready for the quiet outro."
+ },
+ "from-the-start-verse": {
+  "brief": {
+   "new": "The bossa nova groove at 150: hi-hat eighths, a fixed kick figure and a two-bar cross-stick pattern.",
+   "tip": "Loop the feet and hi-hat first, then add the cross-stick one bar at a time.",
+   "ready": "Both bars loop with the kick unchanged while the cross-stick switches."
+  },
+  "note": "This is the Bossa Nova groove with a hi-hat on every eighth. The kick plays 1, the 'and' of 2, 3 and the 'and' of 4. The cross-stick plays 2 and the 'and' of 3, then 1, 2 and the 'and' of 4 in the next bar. Start slowly; the song is quick."
+ },
+ "from-the-start-chorus-stop": {
+  "brief": {
+   "new": "The same pattern on the snare head, a snare push on the 'and' of 4, and a stop.",
+   "tip": "Count \"2, 3, 4\" out loud through the silence after the stop.",
+   "ready": "The push lands cleanly and all four limbs stop together on beat 1."
+  },
+  "note": "In the chorus the stick comes off the rim onto the snare head, so the same pattern sounds louder. Bar 3 swaps the last hi-hat for a snare push, and bar 4 is a single snare on 1 and then silence. Stop every limb at once and count the rests."
+ },
+ "from-the-start-break": {
+  "brief": {
+   "new": "The hi-hat alone with gaps, then the verse groove coming back.",
+   "tip": "Keep counting eighths in your head so the off-beat hi-hats land in place.",
+   "ready": "Bar 3 comes in on time with kick and cross-stick together."
+  },
+  "note": "After the chorus the hi-hat plays on its own, with rests between the notes. Most of them land on an 'and', so keep the eighths going in your head. Then the full groove comes back on beat 1 of bar 3. Don't rush it in."
+ },
+ "from-the-start-ending": {
+  "brief": {
+   "new": "The last bars of the song: the snare groove, the push and a final crash.",
+   "tip": "Play the snare push with your left hand so the right is free for the crash.",
+   "ready": "The crash and kick land together on 1 and you let them ring."
+  },
+  "note": "The song ends the way each section does, but with a crash in place of the stop. Two bars of snare groove, then the push on the 'and' of 4 with your left hand, then crash and kick together on 1. Let the crash ring through the last bar."
+ },
+ "from-the-start-full": {
+  "brief": {
+   "new": "The whole song, 98 bars: four verses, two choruses, two hi-hat breaks and the ending.",
+   "tip": "Start with Play with song at 75%, and count the two bars of rest after the first stop.",
+   "ready": "You get through every stop and break and come back in on time."
+  },
+  "note": "Now the whole song. The groove rarely changes, so the challenge is keeping it steady and relaxed at a quick tempo. Every section ends with a push and a stop, and the first stop is followed by two empty bars. Start at 75% and count every rest."
  }
 }

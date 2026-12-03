@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "id": "from-the-start-break",
+ "title": "From The Start · Hi-Hat Break",
+ "difficulty": 3,
+ "style": "Bossa nova",
+ "description": "After the chorus the hi-hat plays alone: a quarter on 1, eighths on 2 and its 'and', then only the 'and' of 3 and the 'and' of 4. The next bar has the 'and' of 1 and 2, then two beats of rest. Then the verse groove comes back with the kick and cross-stick on 1 of bar 3.",
+ "focus": [
+  "Hi-hat with rests",
+  "Counting the gaps",
+  "Coming back into the groove"
+ ],
+ "tempo": {
+  "bpm": 150,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "8 hh",
+    "8 hh",
+    "8 r",
+    "8 hh",
+    "8 r",
+    "8 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat alone (bar 47)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 hh",
+    "4 hh",
+    "2 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on the 'and' of 1 and on 2 (bar 48)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 sx hh",
+    "8 hh",
+    "8 hh",
+    "8 sx hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Back to the cross-stick (bar 49)"
+  },
+  {
+   "hands": [
+    "8 hh sx",
+    "8 hh",
+    "8 sx hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 50)"
+  }
+ ],
+ "song": {
+  "title": "From The Start",
+  "artist": "Laufey",
+  "video": "https://www.youtube.com/watch?v=NQYFcebfnTE",
+  "part": "The break and back into verse 3"
+ }
+}
