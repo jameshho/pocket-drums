@@ -2166,5 +2166,69 @@
    "ready": "You come back in on time after every stop at full speed without watching the cursor."
   },
   "note": "The full You Belong With Me puts all ten lessons in order. The grooves come back often, so the test is the moments between them: the stops, the pickup, the pushes and the long rest before the last chorus. Start at 75%, then go to full speed."
+ },
+ "24k-magic-hook": {
+  "brief": {
+   "new": "The hook groove: sixteenth hi-hats, kicks on the \"and\" and \"a\" of 2, and an open hi-hat closed by the foot.",
+   "tip": "Practise bar 3 alone: open the hi-hat with the kick on 1, then press the foot down with the snare on 2.",
+   "ready": "The kicks between the hats land without the hi-hat hand stumbling."
+  },
+  "note": "This is the groove of the whole song. The hi-hat plays sixteenths and the kick falls between them, on the \"and\" of 2 in bar 1 and the \"a\" of 2 in bar 2. In bar 3 the hi-hat opens on 1 and your foot shuts it with the snare on 2."
+ },
+ "24k-magic-stops": {
+  "brief": {
+   "new": "The stops at the end of each hook: open hi-hat + kick on 1, 3 and 4, each closed by the foot.",
+   "tip": "Count \"2\" out loud in the stops bar so beat 3 doesn't come early.",
+   "ready": "The stops are short and together, and the next bar starts on time."
+  },
+  "note": "Every hook and verse ends this way. Three bars of groove, then the stops: open hi-hat and kick on 1, 3 and 4, each closed by your foot on the \"and\", with nothing on 2. Keep counting through the gap so you come back in on time."
+ },
+ "24k-magic-fill": {
+  "brief": {
+   "new": "A sixteenth fill where the hands play two notes and the kick plays two, moving from snare to high tom to the lower toms.",
+   "tip": "Say \"hand hand foot foot\" for each beat until the pattern plays itself.",
+   "ready": "The four notes in each beat are even and the crash on 4 lands on time."
+  },
+  "note": "This fill takes the sixteenths around the kit and through your foot. Each beat is two hand notes and then two kicks: snare on 1, high tom on 2, the middle and floor toms on 3. The kicks keep it even, so don't rush them. Crash and snare end it on 4."
+ },
+ "24k-magic-verse-2": {
+  "brief": {
+   "new": "The start of the second verse: a ride hit and a few hi-hats with long rests, then the groove comes back.",
+   "tip": "Count every beat of the rests, quietly, and come back in with the open hi-hat in bar 3.",
+   "ready": "Bar 3 starts exactly on 1 after the two nearly empty bars."
+  },
+  "note": "After the hook the band drops out. Bar 1 is a ride on 1 and the hi-hat on 2 and 4; bar 2 is the hi-hat on 2 and the snare on 4. Count through all of it. The groove returns in bar 3, and bar 4 ends with two snares."
+ },
+ "24k-magic-drop": {
+  "brief": {
+   "new": "The end of the second verse: a bar that stops on 4, a bar that starts on 2, then the stops.",
+   "tip": "In bar 3, count \"1\" in your head and come in with the snare on 2.",
+   "ready": "Both gaps are counted and nothing lands early."
+  },
+  "note": "Two short gaps in a row. Bar 2 ends on a single snare on 4, and bar 3 leaves out beat 1 and comes in with the snare on 2. Then the stops. Don't let the gaps rush you: the beat keeps going even when you don't play."
+ },
+ "24k-magic-bridge": {
+  "brief": {
+   "new": "The bridge groove: sixteenth hi-hats with the snare on 3 and kicks around it.",
+   "tip": "Say \"3\" out loud as you hit the snare so it doesn't slide back to 2 or 4.",
+   "ready": "The snare sits on 3 in every bar and the hi-hat stays even."
+  },
+  "note": "In the bridge the snare moves to beat 3. Bar 1 rests for two beats and comes in on 3. The kick plays the \"and\" of 3 in every bar and moves around it. Bar 4 opens the hi-hat on the \"and\" of 4."
+ },
+ "24k-magic-bridge-fill": {
+  "brief": {
+   "new": "Two fills: snare and tom eighths and sixteenths in bar 2, and the hands-and-kick fill in bar 4.",
+   "tip": "In bar 2, keep counting through the eighth rest on 4 before the two floor toms.",
+   "ready": "Both fills stay in time and the crash lands on 1 of bar 3."
+  },
+  "note": "The end of the bridge has two fills. Bar 1 closes the hi-hat with your foot on 1. Bar 2 ends with a snare and two high toms, a short rest and two floor toms. Bar 4 is the hands-and-kick fill again, with the high tom inside each beat."
+ },
+ "24k-magic-full": {
+  "brief": {
+   "new": "The whole song, 89 bars: the hook groove, stops, two kinds of fill, a second verse that drops out and a bridge with the snare on 3.",
+   "tip": "Start with Play with song at 75% and read a bar ahead so you see the stops coming.",
+   "ready": "You reach the last stops with the groove steady and the fills in the right bars."
+  },
+  "note": "The full 24K Magic is mostly the hook groove, so the work is staying relaxed for four minutes. Watch for the stops at the end of each hook, the fills before each hook, the quiet start of the second verse and the bridge. Start at 75% and count the bars."
  }
 }

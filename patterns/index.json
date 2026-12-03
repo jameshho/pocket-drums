@@ -1055,16 +1055,16 @@
         "Styles",
         "Grooves"
       ],
-      "intro": "Hip-hop, a waltz, house, reggae, a tom groove and punk: one signature groove from each. Ends with Uptown Funk and Basket Case.",
+      "intro": "Hip-hop, a waltz, house, reggae, a tom groove and punk: one signature groove from each. Ends with Uptown Funk, Basket Case and 24K Magic.",
       "brief": {
         "goal": "Recognise and play the basic groove of six styles, and say what makes each one sound like itself.",
         "from": "Rock and pop grooves, fills, dynamics and song form.",
-        "expect": "Six short grooves, each with one new idea, then a funk-pop song and a punk song.",
+        "expect": "Six short grooves, each with one new idea, then two funk-pop songs and a punk song.",
         "watch": "Playing every style with a rock feel.",
         "ready": "Each groove sounds like its style without the score in front of you.",
         "next": "Chapter 11 splits the beat in three."
       },
-      "note": "So far you've mostly played rock and pop. Drummers get asked for much more, so here's a quick trip through other styles: hip-hop, a waltz, house, reggae, a tom groove and punk. Each has a signature, usually where the kick and snare fall. Listen to a song or two in each style before you practise; it helps more than you'd think. The chapter ends with Uptown Funk and the fast punk of Basket Case.",
+      "note": "So far you've mostly played rock and pop. Drummers get asked for much more, so here's a quick trip through other styles: hip-hop, a waltz, house, reggae, a tom groove and punk. Each has a signature, usually where the kick and snare fall. Listen to a song or two in each style before you practise; it helps more than you'd think. The chapter ends with Uptown Funk, the fast punk of Basket Case and 24K Magic.",
       "concepts": [
         {
           "term": "Style",
@@ -1161,6 +1161,27 @@
             "s32e-basket-case-bridge.json",
             "s32f-basket-case-tom-run.json",
             "s32g-basket-case-full.json"
+          ]
+        },
+        {
+          "song": "24K Magic",
+          "title": "24K Magic",
+          "brief": {
+            "why": "A second funk-pop song, with sixteenth hi-hats, kicks between the hats and the hi-hat foot closing an open hi-hat.",
+            "how": "Learn the seven lessons in order, then play the full score with Play with song at 75%.",
+            "watch": "The open hi-hat on 1 is closed by your foot on 2, and every hook ends with stops you have to count through.",
+            "ready": "You play the full score at 75% with the stops and fills in the right bars and the hi-hat never stumbles."
+          },
+          "note": "24K Magic is funk like Uptown Funk, with a different engine: sixteenth hi-hats, the snare on 2 and 4, and kicks that fall between the hats. On beat 1 the hi-hat opens and your foot closes it on 2. Every hook ends with stops, so keep counting through the gaps. Take the seven lessons in order, then the full score with Play with song at 75%.",
+          "patterns": [
+            "s42a-24k-magic-hook.json",
+            "s42b-24k-magic-stops.json",
+            "s42c-24k-magic-fill.json",
+            "s42d-24k-magic-verse-2.json",
+            "s42e-24k-magic-drop.json",
+            "s42f-24k-magic-bridge.json",
+            "s42g-24k-magic-bridge-fill.json",
+            "s42h-24k-magic-full.json"
           ]
         }
       ]

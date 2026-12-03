@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 271
+scaling up to iPads and desktops. It works as an interactive reference book: 279
 patterns organised into 17 chapters, each split into named sections, with engraved
 drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
 240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
@@ -255,6 +255,7 @@ numbers in a lesson's labels are the full score's.
 | BIRDS OF A FEATHER | 90 bars | verse groove, chorus & tom pickup, chorus pickups, breakdown, breakdown fill, into the outro |
 | Believer | 104 bars | intro groove, pre-chorus, chorus, crash chorus & flam fill, triplet verse, second pre-chorus, last chorus |
 | You Belong With Me | 120 bars | intro groove, pre-chorus & cowbell break, tom fill & stop, verse 2 groove, cowbell break & snare fill, fill into the cowbell, bridge groove, bridge push & stop, stop & build, ending |
+| 24K Magic | 89 bars | hook groove, hook stops, pre-chorus tom fill, second-verse drop-out, second-verse stops, bridge, bridge fills |
 
 ### Play with song
 

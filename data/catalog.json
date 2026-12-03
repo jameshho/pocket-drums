@@ -128,6 +128,7 @@
     "From The Start": { "genre": "Jazz", "cover": "covers/from-the-start.jpg" },
     "BIRDS OF A FEATHER": { "genre": "Pop", "cover": "covers/birds-of-a-feather.jpg" },
     "Believer": { "genre": "Pop", "cover": "covers/believer.jpg" },
-    "You Belong With Me": { "genre": "Pop", "cover": "covers/you-belong-with-me.jpg" }
+    "You Belong With Me": { "genre": "Pop", "cover": "covers/you-belong-with-me.jpg" },
+    "24K Magic": { "genre": "Funk & Disco", "cover": "covers/24k-magic.jpg" }
   }
 }

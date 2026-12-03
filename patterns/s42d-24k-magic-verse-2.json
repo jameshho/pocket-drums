@@ -1,0 +1,109 @@
+{
+ "format": 1,
+ "id": "24k-magic-verse-2",
+ "title": "24K Magic · Second Verse",
+ "difficulty": 3,
+ "style": "Funk",
+ "description": "The second verse starts almost empty: the ride on 1 and the hi-hat on 2 and 4 in bar 1, then the hi-hat on 2 and the snare on 4 in bar 2. The groove comes back in bar 3 with the open hi-hat on 1, and bar 4 ends with snares on the 'a' of 3 and on 4.",
+ "focus": [
+  "Leaving space",
+  "Coming back in on time",
+  "Open hi-hat closed with the foot"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 rd",
+    "4 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Ride on 1 (bar 34)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare on 4 (bar 35)"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "16 hp",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat, foot on 2 (bar 36)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "8 s",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8. r",
+    "16 k",
+    "16 k",
+    "8. r",
+    "4 r"
+   ],
+   "label": "Snare on the end (bar 37)"
+  }
+ ],
+ "song": {
+  "title": "24K Magic",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=alwsITVslys",
+  "part": "Second verse: the band drops out"
+ }
+}

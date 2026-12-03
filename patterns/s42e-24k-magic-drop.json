@@ -1,0 +1,132 @@
+{
+ "format": 1,
+ "id": "24k-magic-drop",
+ "title": "24K Magic · Second Verse Stops",
+ "difficulty": 4,
+ "style": "Funk",
+ "description": "Bar 2 ends with one snare on 4 and no hi-hat after it. Bar 3 leaves out beat 1 and comes in with the snare on 2. Bar 4 is the stops: an open hi-hat + kick on 1, 3 and 4, each closed with the foot on its 'and'.",
+ "focus": [
+  "Rests on the beat",
+  "Stops",
+  "Kicks between the hats"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 ho",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "16 hp",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat, foot on 2 (bar 38)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "4 s"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8. r",
+    "16 k",
+    "16 k",
+    "8. r",
+    "4 r"
+   ],
+   "label": "Snare on 4 only (bar 39)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Nothing on 1 (bar 40)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 r",
+    "4 r",
+    "8 ho",
+    "8 r",
+    "8 ho",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 hp",
+    "4 r",
+    "8 k",
+    "8 hp",
+    "8 k",
+    "8 hp"
+   ],
+   "label": "Stops (bar 41)"
+  }
+ ],
+ "song": {
+  "title": "24K Magic",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=alwsITVslys",
+  "part": "End of the second verse"
+ }
+}
