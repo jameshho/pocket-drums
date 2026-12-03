@@ -36,8 +36,9 @@ or Play with song can't play it. Then read the score video with
    itself (`cursorCandidates` lists the best three; if it picked the paper or the
    notes, rerun with `{cursor: {hue, tol}}` from the next one). Check `odd`;
    `flips` and `dropped` list steps it merged into the bar before them (page
-   turns, a scrolling strip, a stem taken for a barline), and `{fix: false}`
-   keeps them. Then copy `downbeats` into `.captures/<slug>/downbeats.json`
+   turns, a scrolling strip, a stem taken for a barline), `added` lists
+   barlines it found from the timing where the scan missed one (a line with a
+   beam or a note against it), and `{fix: false}` does neither. Then copy `downbeats` into `.captures/<slug>/downbeats.json`
    (git-ignored).
 3. Check for a count-in before numbering anything: `sc.bars(1)` and a
    screenshot. `countIn` in the timing result names bars that look sparse

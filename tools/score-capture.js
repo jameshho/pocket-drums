@@ -14,14 +14,15 @@
 //                             -> {..., saved} when this video has a capture saved
 //   await sc.findScore()      score box, staves and barlines; or findScore({t}) / ({box})
 //   sc.timeDownbeats({start, end, bar, step, cursor, fix})      background job, then sc.wait()
-//                             -> {downbeats: '[[videoBar, s], ...]', odd, dropped, flips, pages,
+//                             -> {downbeats: '[[videoBar, s], ...]', odd, dropped, flips, added, pages,
 //                                 countIn, cursorCandidates}
 //                             bar: video bar the cursor is in at `start` (default 1)
 //                             cursor: {hue, tol} if the auto-detected colour is wrong; the
 //                             result's cursorCandidates lists the next best colours to try
 //                             flips / dropped: steps merged into the bar before them because
 //                             with it they make one bar (a page turn or scroll; a stem taken
-//                             for a barline). fix: false keeps them
+//                             for a barline). added: steps added where a step of two or
+//                             more bars hid a barline the scan missed. fix: false does neither
 //   sc.captureAll({start, end, step})   pages only, no cursor needed; then sc.wait()
 //   sc.timeDownbeats({resume: true}), sc.captureAll({resume: true})
 //                             carry on a job cut short (tab closed) from its last checkpoint
@@ -261,6 +262,55 @@
     }
     return out.sort((a, b) => a.top - b.top);
   }
+  // a vertical line at x: grey/black in column x or x+1 (thin lines are split over two),
+  // and clearly darker than 2-3 px either side (so not the edge of a highlight), unless
+  // both sides are dark too (a staff line crossing it)
+  I.mark = function (F, x, y) {
+    const { w, cls, lum } = F, o = y * w + x, side = Math.min(lum[o - 2], lum[o + 3]);
+    return ((cls[o] | cls[o + 1]) & 8) && (Math.min(lum[o], lum[o + 1]) + 30 < side || side < 185);
+  }
+  // marked from the top line to the bottom one, no break over 2 px
+  I.solid = function (F, top, bot, x) {
+    let c = 0, run = 0;
+    for (let y = top; y <= bot; y++) { if (I.mark(F, x, y)) { c++; run = 0; } else if (++run > 2) return false; }
+    return c >= 0.95 * (bot - top + 1);
+  }
+  // A note stem can cover the whole staff too, but it ends in a notehead, which hangs off one
+  // side of it: over part of the staff its ink reaches well to one side only. A barline (thin,
+  // thick or double) is as wide all the way down, or wider on both sides where an accent or a
+  // beam crosses it.
+  I.stem = function (F, top, bot, g, x) {
+    const { w, cls } = F, runs = [], m = (X, y) => cls[y * w + X] & 8;
+    for (let y = top + 2; y <= bot - 2; y++) {
+      if ([0, 1, 2, 3, 4].some(k => Math.abs(y - (top + k * (bot - top) / 4)) <= 2)) continue;   // a staff line
+      let a = m(x, y) ? x : m(x + 1, y) ? x + 1 : m(x - 1, y) ? x - 1 : -1;
+      if (a < 0) continue;
+      let b = a; while (a > 0 && m(a - 1, y)) a--; while (b < w - 1 && m(b + 1, y)) b++;
+      runs.push([a, b]);
+    }
+    if (!runs.length) return false;
+    const mid = k => runs.map(r => r[k]).sort((p, q) => p - q)[runs.length >> 1], a0 = mid(0), b0 = mid(1);
+    return runs.filter(([a, b]) => b - a > b0 - a0 + 0.6 * g && Math.min(a0 - a, b - b0) < 0.2 * g).length >= 0.4 * g;
+  }
+  // The barline nearest x (within 1.5 spaces) on staff s of page p, from the page image: a
+  // line over the whole staff, even with a note or a beam against it; one that is not a stem
+  // first. null if there is none, or it is a barline already.
+  I.lineNear = function (p, s, x) {
+    const st = p.staves[s], g = st.gap, c = p.img;
+    if ((c.k ?? 1) !== 1) return null;
+    p.F ??= I.classify(c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height));
+    const F = p.F, groups = [];
+    for (let X = Math.max(3, Math.round(x - 1.5 * g)); X <= Math.min(F.w - 4, Math.round(x + 1.5 * g)); X++) {
+      if (!I.solid(F, st.top, st.bottom, X)) continue;
+      const q = groups[groups.length - 1];
+      if (q && X - q[1] <= 2) q[1] = X; else groups.push([X, X]);
+    }
+    const lines = groups.map(([a, b]) => Math.round((a + b) / 2))
+      .filter(X => !st.bounds.some(y => Math.abs(X - y) < 3 * g))
+      .map(X => ({ X, stem: I.stem(F, st.top, st.bottom, g, X), d: Math.abs(X - x) }))
+      .sort((a, b) => a.stem - b.stem || a.d - b.d);
+    return lines.length ? lines[0].X : null;
+  }
   I.staff = function (F, L, g) {
     const { w, h, cls, lum } = F, top = Math.round(L[0]), bot = Math.round(L[4]);
     // horizontal extent: longest run of ink on the top or bottom line, gaps up to one space
@@ -272,21 +322,10 @@
     const [left, right] = best;
     // barlines: ink on the whole staff height, nothing just above and below it
     const reach = Math.max(3, Math.round(0.7 * g)), cand = [];
-    // a vertical line at x: grey/black in column x or x+1 (thin lines are split over two),
-    // and clearly darker than 2-3 px either side (so not the edge of a highlight), unless
-    // both sides are dark too (a staff line crossing it)
-    const mark = (x, y) => {
-      const o = y * w + x, side = Math.min(lum[o - 2], lum[o + 3]);
-      return ((cls[o] | cls[o + 1]) & 8) && (Math.min(lum[o], lum[o + 1]) + 30 < side || side < 185);
-    };
+    const mark = (x, y) => I.mark(F, x, y);
     const inkFrac = (x, y0, y1) => { let c = 0; for (let y = y0; y <= y1; y++) if (mark(x, y)) c++; return c / (y1 - y0 + 1); };
-    const solid = x => {   // marked from the top line to the bottom one, no break over 2 px
-      let c = 0, run = 0;
-      for (let y = top; y <= bot; y++) { if (mark(x, y)) { c++; run = 0; } else if (++run > 2) return false; }
-      return c >= 0.95 * (bot - top + 1);
-    };
     for (let x = Math.max(left, 2) + 2; x < Math.min(right, w - 4) - 1; x++) {
-      if (!solid(x)) continue;
+      if (!I.solid(F, top, bot, x)) continue;
       const a0 = Math.max(0, top - 2 - reach), b1 = Math.min(h - 1, bot + 2 + reach);
       if (inkFrac(x, a0, top - 3) < 0.5 && inkFrac(x, bot + 3, b1) < 0.5) cand.push(x);
     }
@@ -295,10 +334,11 @@
       const p = bars[bars.length - 1];
       if (p && x - p[1] <= 0.9 * g) p[1] = x; else bars.push([x, x]);
     }
-    // no bar is narrower than 3 spaces: a line that close to the last one is a stem or an edge
+    // not a stem, and no bar is narrower than 3 spaces: a line that close to the last one is a
+    // stem or an edge
     const xs = [];
     for (const x of bars.map(([a, b]) => Math.round((a + b) / 2)))
-      if (x - (xs.length ? xs[xs.length - 1] : left) >= 3 * g && right - x >= 3 * g) xs.push(x);
+      if (!I.stem(F, top, bot, g, x) && x - (xs.length ? xs[xs.length - 1] : left) >= 3 * g && right - x >= 3 * g) xs.push(x);
     const bounds = [left, ...xs, right];
     return { top, bottom: bot, gap: r3(g), left, right, barlines: xs, bounds };
   }
@@ -687,7 +727,7 @@
     // changes a few frames apart are one change seen through a transition: keep the first time
     for (let i = ev.length - 1; i > 0; i--) if (ev[i].t - ev[i - 1].t < (o.merge ?? 0.12)) { ev[i - 1].key = ev[i].key; ev.splice(i, 1); }
     const first = samples.find(x => x.key);
-    const dropped = [], flips = [];
+    const dropped = [], flips = [], added = [];
     if (o.fix !== false) {
       // Steps that split one bar: a stem taken for a barline, a page that begins with the end
       // of the bar before it, a strip caught mid-scroll looking like a new page. Each puts one
@@ -695,12 +735,40 @@
       // step of such a run and drop the rest; a dropped step onto another page is listed in
       // flips, any other in dropped (fix: false keeps them all).
       const L = I.barLen(ev), pg = k => k.split('.')[0];
-      for (let i = 0; i < ev.length - 2; i++) {
+      const merge = () => { for (let i = 0; i < ev.length - 2; i++) {
         let k = i + 1;
         while (k < ev.length && ev[k].t - ev[i].t < 0.85 * L) k++;
         if (k === i + 1 || k >= ev.length || Math.abs(ev[k].t - ev[i].t - L) >= 0.15 * L) continue;
         for (const e of ev.splice(i + 1, k - i - 1)) (pg(e.key) !== pg(ev[i].key) ? flips : dropped).push(e.t);
+      } };
+      merge();
+      // A barline the scan missed (drawn against a note, under a beam) leaves a step of two or
+      // more bars. Where the cursor was one bar into such a step, the nearest line over the
+      // whole staff on that page is the missing barline: add it to the page, and a step there.
+      const cursorAt = t => {   // {p, s, x} from the coarse samples either side of t
+        const i = samples.findIndex(x => x.t >= t), a = samples[i - 1], b = samples[i];
+        if (!a?.c || !b?.c || a.page !== b.page || a.c.staff !== b.c.staff) return null;
+        return { p: a.page, s: a.c.staff, x: a.c.x + (b.c.x - a.c.x) * (t - a.t) / (b.t - a.t) };
+      };
+      for (let i = 0; i < ev.length - 1; i++) {
+        const d = ev[i + 1].t - ev[i].t, n = Math.round(d / L);
+        if (n < 2 || Math.abs(d - n * L) >= 0.15 * L) continue;
+        let t = ev[i].t + d / n;
+        const w = cursorAt(t), bx = w && I.lineNear(w.p, w.s, w.x);
+        if (bx == null) continue;
+        const st = w.p.staves[w.s];
+        st.barlines = [...st.barlines, bx].sort((a, b) => a - b); st.bounds = [st.left, ...st.barlines, st.right];
+        const bi = st.bounds.indexOf(bx), key = `${w.p.i}.${w.s}.${bi}`;
+        const shift = k => { const [p, s, b] = k.split('.').map(Number); return p === w.p.i && s === w.s && b >= bi ? `${p}.${s}.${b + 1}` : k; };
+        ev.forEach(e => e.key = shift(e.key)); if (first) first.key = shift(first.key);
+        // its time to a frame, as for the others
+        let lo = t - 0.3 * L, hi = t + 0.3 * L;
+        while (hi - lo > eps) { const m = (lo + hi) / 2; if (await keyAt(m, w.p, w.p) === key) hi = m; else lo = m; }
+        if (hi < t + 0.3 * L - eps) t = hi;
+        ev.splice(i + 1, 0, { t: r3(t), key });
+        added.push(r3(t));
       }
+      merge();   // a short step beside a missed barline only adds up to a bar once that is found
     }
     const bar0 = o.bar ?? 1;
     sc.events = ev.map((e, i) => ({ bar: bar0 + i + 1, ...e }));
@@ -710,7 +778,7 @@
     const d = sc.downbeats.slice(1).map((x, i) => x[1] - sc.downbeats[i][1]), med = I.barLen(sc.events);
     const odd = d.map((x, i) => [sc.downbeats[i][0], r3(x)]).filter(([, x]) => x > 1.5 * med || x < 0.6 * med);
     sc.result = { cursor: C, ...(cands ? { cursorCandidates: cands.slice(0, 3) } : {}), pages: sc.pages.length, bars: sc.downbeats.length,
-      secPerBar: r3(med), odd, flips, dropped, countIn: I.countIn(), downbeats: JSON.stringify(sc.downbeats) };
+      secPerBar: r3(med), odd, flips, dropped, added, countIn: I.countIn(), downbeats: JSON.stringify(sc.downbeats) };
     await I.saveState();
     return sc.result;
   });
