@@ -1,0 +1,103 @@
+{
+ "format": 1,
+ "id": "still-into-you-build",
+ "title": "Still Into You · Build & Tom Fill",
+ "difficulty": 5,
+ "style": "Pop",
+ "description": "Two bars of kick on every beat and nothing else. Bar 3 plays snare and floor tom together on every eighth, with the kick on the beats. Bar 4 is a sixteenth fill: snare, high tom, floor tom, kick; snare and two sixteenths; floor tom, kick, snare, snare; then snare, high tom, mid tom, floor tom.",
+ "focus": [
+  "Kick quarters alone",
+  "Snare and floor tom together",
+  "A sixteenth fill around the kit"
+ ],
+ "tempo": {
+  "bpm": 136,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Kick quarters (bar 93)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Kick quarters (bar 94)"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Snare + floor tom eighths (bar 95)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 r",
+    "8 s",
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 r",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t2",
+    "16 t3"
+   ],
+   "feet": [
+    "8. r",
+    "16 k",
+    "4 r",
+    "16 r",
+    "16 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Tom fill (bar 96)"
+  }
+ ],
+ "song": {
+  "title": "Still Into You",
+  "artist": "Paramore",
+  "video": "https://www.youtube.com/watch?v=qp8etdQjHPo",
+  "part": "The end of the build, into the last chorus"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "id": "still-into-you-pre-chorus",
+ "title": "Still Into You · Stop & Fill",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "Crash + kick on 1 of bar 1, then nothing for almost three bars: count every beat. The fill in bar 4 starts after an eighth rest with two snare sixteenths, then high tom, snare, high tom; two snares and a crash + kick on the 'and' of 3; and four snare sixteenths on 4 into the chorus.",
+ "focus": [
+  "Counting through two bars of silence",
+  "Coming in on the 'and' after an eighth rest",
+  "A crash in the middle of a fill"
+ ],
+ "tempo": {
+  "bpm": 136,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash, then stop (bar 17)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Rest (bar 18)"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Rest (bar 19)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 s",
+    "8 t1",
+    "16 s",
+    "16 s",
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "2 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare and tom fill (bar 20)"
+  }
+ ],
+ "song": {
+  "title": "Still Into You",
+  "artist": "Paramore",
+  "video": "https://www.youtube.com/watch?v=qp8etdQjHPo",
+  "part": "The first pre-chorus: the stop and the fill into the chorus"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "format": 1,
+ "id": "still-into-you-verse",
+ "title": "Still Into You · Verse & Flam Fill",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The verse groove: hi-hat eighths, snare on 2 and 4, kick on 1, the 'and' of 2, 3 and the 'and' of 3. Bar 3 moves the second kick of beat 3 to the snare and leaves the 'and' of 4 empty. Bar 4 is the fill: the groove up to 3, a snare flam on the 'and' of 3, then high tom on 4 and mid tom on its 'and'.",
+ "focus": [
+  "Kick on the 'and' of 2 and the 'and' of 3",
+  "An extra snare on the 'and' of 3",
+  "A flam, then high and mid tom"
+ ],
+ "tempo": {
+  "bpm": 136,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 13)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 14)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh s",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare on the 'and' of 3 (bar 15)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s:fl",
+    "8 t1",
+    "8 t2"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Flam and tom fill (bar 16)"
+  }
+ ],
+ "song": {
+  "title": "Still Into You",
+  "artist": "Paramore",
+  "video": "https://www.youtube.com/watch?v=qp8etdQjHPo",
+  "part": "The end of the first verse and the fill into the pre-chorus"
+ }
+}

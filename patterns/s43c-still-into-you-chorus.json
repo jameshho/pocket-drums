@@ -1,0 +1,121 @@
+{
+ "format": 1,
+ "id": "still-into-you-chorus",
+ "title": "Still Into You · Chorus & Flam Fill",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "The chorus groove is hi-hat eighths with the kick on every beat and the snare on 2 and 4. Bar 4 is the fill: hi-hat + kick, snare, kick in an eighth and two sixteenths; a snare flam and two snares; an eighth and two sixteenths on the snare; then two high tom and two mid tom sixteenths on 4.",
+ "focus": [
+  "Kick on every beat",
+  "Sixteenth snares after an eighth",
+  "High and mid tom sixteenths to finish"
+ ],
+ "tempo": {
+  "bpm": 136,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus groove (bar 25)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus groove (bar 26)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Chorus groove (bar 27)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 s",
+    "16 r",
+    "8 s:fl",
+    "16 s",
+    "16 s",
+    "8 s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1",
+    "16 t2",
+    "16 t2"
+   ],
+   "feet": [
+    "8 k",
+    "16 r",
+    "16 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Flam fill (bar 28)"
+  }
+ ],
+ "song": {
+  "title": "Still Into You",
+  "artist": "Paramore",
+  "video": "https://www.youtube.com/watch?v=qp8etdQjHPo",
+  "part": "The second half of the first chorus and its fill"
+ }
+}

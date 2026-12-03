@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "id": "still-into-you-bridge-toms",
+ "title": "Still Into You · Bridge Toms & Fill",
+ "difficulty": 5,
+ "style": "Pop",
+ "description": "The bridge groove with the high tom instead of the hi-hat on the 'and' of 3; bars 1 and 3 start with a crash, and bar 2 adds the floor tom on the 'and' of 4. Bar 4 is the fill: kick on 1, hi-hat + snare on its 'and', kick on 2 and its 'and', two snare sixteenths and hi-hat + kick on 3, two snare sixteenths and floor tom on 4.",
+ "focus": [
+  "High tom on the 'and' of 3",
+  "Floor tom on the 'and' of 4",
+  "Sixteenth snares between kicks"
+ ],
+ "tempo": {
+  "bpm": 136,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 s",
+    "8 hh",
+    "8 r",
+    "8 t1",
+    "8 s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "High tom (bar 85)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 hh",
+    "8 s",
+    "8 hh",
+    "8 r",
+    "8 t1",
+    "8 s",
+    "8 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "High and floor tom (bar 86)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 hh",
+    "8 s",
+    "8 hh",
+    "8 r",
+    "8 t1",
+    "8 s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "High tom (bar 87)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 hh s",
+    "4 r",
+    "16 s",
+    "16 s",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare fill (bar 88)"
+  }
+ ],
+ "song": {
+  "title": "Still Into You",
+  "artist": "Paramore",
+  "video": "https://www.youtube.com/watch?v=qp8etdQjHPo",
+  "part": "The end of the bridge"
+ }
+}

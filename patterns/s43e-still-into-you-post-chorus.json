@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "id": "still-into-you-post-chorus",
+ "title": "Still Into You · Crash Groove & Flams",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "The chorus groove played on the crash: crash eighths, kick on every beat, snare on 2 and 4. Bar 2 moves notes off the beat: snare on 2, kick on its 'and', kick on 3, snare on its 'and' and on 4, kick on the 'and' of 4. Bar 4: crash on 1 and its 'and', snare on 2, kick on its 'and', then snare flam, kick, snare flam, kick in eighths.",
+ "focus": [
+  "The chorus groove on the crash",
+  "Snare on the 'and' of 3",
+  "Flams between kicks"
+ ],
+ "tempo": {
+  "bpm": 136,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Crash groove (bar 69)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr s",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash pushes (bar 70)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Crash groove (bar 71)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 r",
+    "8 s:fl",
+    "8 r",
+    "8 s:fl",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Flams and kicks (bar 72)"
+  }
+ ],
+ "song": {
+  "title": "Still Into You",
+  "artist": "Paramore",
+  "video": "https://www.youtube.com/watch?v=qp8etdQjHPo",
+  "part": "The end of the second post-chorus, into the bridge"
+ }
+}

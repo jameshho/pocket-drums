@@ -1185,12 +1185,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count through a silence and come back in on time, and play written hits, stabs and pushes.
 - **Coming from:** Dynamics and accents, and five songs.
-- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then four songs that use them.
+- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then five songs that use them.
 - **Watch out for:** Coming back in early after a stop, and restarting the count on a pushed crash.
 - **Ready when:** You come back in on time after a stop, every time.
 - **Next:** Songbook I: two songs to finish Part 2.
 
-> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come four songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin' and You Belong With Me.
+> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come five songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You and You Belong With Me.
 
 ### 8.1 · Hits and stops
 
@@ -1419,7 +1419,96 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > The full score starts where the drums come in and runs 88 bars. The kick stays on every beat almost all the way, so your foot needs stamina as well as your hands. The longest stretch is the chorus phrase, eight times. Start with Play with song at 75%.
 
-### 8.6 · Song: You Belong With Me
+### 8.6 · Song: Still Into You
+
+- **Why this song:** The first pre-chorus stops dead for almost three bars, and the bridge ends its phrases on hits with rests after them.
+- **How to approach:** The nine lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** Coming back in early after the stop, and rushing the sixteenth fills at this fast tempo.
+- **Ready when:** You come back in on time after the stop, and every fill lands on the next beat 1.
+
+> Still Into You is quick, about 136 beats a minute, and full of this chapter's moments. The first pre-chorus hits one crash and then stops for almost three bars, and the bridge ends its phrases on hits with rests after them. In between come short sixteenth fills with flams and toms. Take the nine lessons in order, then the full score with Play with song at 75%.
+
+#### 8.6a · Still Into You · Verse & Flam Fill (`still-into-you-verse`)
+
+- **New:** The verse groove: hi-hat eighths, kick on 1, the "and" of 2, 3 and the "and" of 3, then a flam and tom fill.
+- **Tip:** Count "1 and 2 and" out loud; the two kicks around beat 3 are the ones to place carefully.
+- **Ready when:** The groove loops evenly and the fill ends with the mid tom right on the "and" of 4.
+
+> The verse groove has a busy kick: 1, the "and" of 2, 3 and the "and" of 3, under steady hi-hat eighths. Bar 3 swaps one kick for a snare and leaves a gap at the end. Bar 4 is a short fill: a flam on the "and" of 3, then high and mid tom.
+
+#### 8.6b · Still Into You · Stop & Fill (`still-into-you-pre-chorus`)
+
+- **New:** One crash, almost three bars of silence, then a fill of snare and high tom sixteenths.
+- **Tip:** Count every beat of the rests out loud, "1 2 3 4", and nod on each 1.
+- **Ready when:** Your fill starts on the "and" of 1 in bar 4, not early and not late.
+
+> This is the chapter's stop in a real song. After the crash on 1 the band goes quiet for almost three bars, and you have to keep counting at 136. The fill starts after an eighth rest, so the first snare is on the "and". Say the rests out loud until the entry feels sure.
+
+#### 8.6c · Still Into You · Chorus & Flam Fill (`still-into-you-chorus`)
+
+- **New:** The chorus groove with the kick on every beat, then a fill of flams, snare sixteenths and toms.
+- **Tip:** Practise the fill alone, slowly: each of beats 1 to 3 is an eighth and two sixteenths.
+- **Ready when:** The fill is even and the next bar starts right on 1.
+
+> The chorus is simpler than the verse: hi-hat eighths, kick on every beat, snare on 2 and 4. Bar 4 is the fill. Beats 1 to 3 are each an eighth and two sixteenths, the second one with a flam, then two high and two mid tom sixteenths. Keep them even; they come fast at this tempo.
+
+#### 8.6d · Still Into You · Interlude Fill (`still-into-you-interlude`)
+
+- **New:** Three bars of the verse groove, then a syncopated fill with notes between the beats.
+- **Tip:** Play the fill at half speed, counting "1 e and a", and name where each note lands.
+- **Ready when:** The fill feels steady and the four sixteenths on 4 run evenly around the toms.
+
+> The interlude is the verse groove with a harder fill. In bar 4 many of the notes land on the "e" and the "a", with rests between them, so count in sixteenths. Beat 2 starts with a rest. Learn it slowly, then end with snare, high tom, mid tom and floor tom on 4.
+
+#### 8.6e · Still Into You · Crash Groove & Flams (`still-into-you-post-chorus`)
+
+- **New:** The chorus groove on the crash, then pushes off the beat and a bar of flams between kicks.
+- **Tip:** Play the crash with the tip of the stick so the eighths don't turn into a roar.
+- **Ready when:** The pushes in bar 2 sit with the click and the flams in bar 4 stay clean.
+
+> After each chorus the right hand moves to the crash. Bar 2 moves the kick and snare off the beat to match the band. Bar 4 is a bar of snare flams and kicks in eighths into the bridge. Keep the crash light with the tip of the stick.
+
+#### 8.6f · Still Into You · Bridge Hits (`still-into-you-bridge`)
+
+- **New:** The bridge groove, hi-hat on the "and"s only, and phrases that end on a hit and a rest.
+- **Tip:** Say the rest after each hit out loud: "4 and" with nothing on the "and".
+- **Ready when:** Each hit lands on 4 and you come back in on 1 without hurrying.
+
+> In the bridge the hi-hat plays only on the "and"s, between kicks on every beat, so hands and feet alternate. Bars 2 and 4 end on a hit on 4 followed by a rest. That short silence is easy to cut; keep counting and come back in on 1.
+
+#### 8.6g · Still Into You · Bridge Toms & Fill (`still-into-you-bridge-toms`)
+
+- **New:** The bridge groove with the high tom on the "and" of 3, the floor tom on the "and" of 4, and a snare fill.
+- **Tip:** Loop bars 1 and 2 until the move from high tom to floor tom feels easy.
+- **Ready when:** The toms land on their "and"s and the fill's sixteenths stay even.
+
+> Later in the bridge the high tom takes the place of the hi-hat on the "and" of 3, and every other bar adds the floor tom on the "and" of 4. Bar 4 is the fill into the build: kicks and pairs of snare sixteenths, ending on the floor tom.
+
+#### 8.6h · Still Into You · Build & Tom Fill (`still-into-you-build`)
+
+- **New:** Kick quarters alone, snare and floor tom eighths, then a sixteenth fill around the kit.
+- **Tip:** In bars 1 and 2 count out loud; only the kick is playing, so it's easy to drift.
+- **Ready when:** The kick stays steady and the fill lands with a crash on 1 of the chorus.
+
+> The build before the last chorus starts with bars of only the kick on every beat. Keep them steady; it's easy to drift with nothing else playing. Bar 3 plays snare and floor tom together on every eighth. Bar 4 is a sixteenth fill around the kit, the longest in the song.
+
+#### 8.6i · Still Into You · Outro (`still-into-you-outro`)
+
+- **New:** The chorus groove with a crash quarter on 1, then the snare on every beat and the kick on the "and"s.
+- **Tip:** In bars 3 and 4 let the kick sit exactly between the snares.
+- **Ready when:** The snare and kick alternate evenly to the last note.
+
+> The song ends with two bars of the chorus groove, each starting with a crash quarter, then two bars where the snare plays every beat and the kick fills each "and". Snare and kick take turns, so keep them evenly spaced to the end.
+
+#### 8.6j · Still Into You · Full Score (`still-into-you-full`)
+
+- **New:** The whole song from where the drums come in, 114 bars.
+- **Tip:** Start with Play with song at 75%, and count through the stop in the first pre-chorus.
+- **Ready when:** You come back in on time after the stop and reach the last bar with the recording.
+
+> The full score starts with the drums and runs 114 bars at about 136 beats a minute. It moves between the verse, chorus and crash grooves, with a stop, bars of kick quarters and a bridge of hits. Start with Play with song at 75% and keep counting through every rest.
+
+### 8.7 · Song: You Belong With Me
 
 - **Why this song:** A bright pop groove at 130 with every kind of stop in the chapter: a crash and silence, a seven-beat rest, a pickup back in, and crash pushes.
 - **How to approach:** Take the ten short lessons in song order, then play the full score with Play with song at 75%.
@@ -1428,7 +1517,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > You Belong With Me rounds off the chapter with a fast, bright pop groove and a stop of every kind: a crash and silence, a pickup back in on beats 3 and 4, a seven-beat rest before the last chorus, and crash pushes in the bridge. The ten short lessons walk through it in order. Then play the full score at 75%. At 130 the gaps go by fast, so count them out loud.
 
-#### 8.6a · You Belong With Me · Intro Groove (`you-belong-with-me-intro`)
+#### 8.7a · You Belong With Me · Intro Groove (`you-belong-with-me-intro`)
 
 - **New:** The song's main groove: hi-hat eighths, a kick on every beat, the snare with it on 2 and 4.
 - **Tip:** Let the kick sit under the hi-hat; don't let four kicks a bar pull you ahead.
@@ -1436,7 +1525,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > This is the groove for most of the song. The kick plays every beat and joins the snare on 2 and 4. Every other bar adds a kick on the "and" of 4 that leans into the next bar. At 130 it moves quickly, so start slower and keep the hi-hat even.
 
-#### 8.6b · You Belong With Me · Pre-chorus & Break (`you-belong-with-me-pre-chorus`)
+#### 8.7b · You Belong With Me · Pre-chorus & Break (`you-belong-with-me-pre-chorus`)
 
 - **New:** A hi-hat that leaves out the "and" of 2 and 4, then a break on the cowbell, played on the ride bell.
 - **Tip:** In the break, say "1 and 2 and" so the kick on the "and" of 2 lands between the bells.
@@ -1444,7 +1533,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > The pre-chorus drops two hi-hat notes so the snare stands alone. Then the band breaks: crash on 1, cowbell on 2, 3 and 4, played here on the ride bell, with the kick between. The last bar ends with a flam on 3 and crash with snare on 4, pushing into the chorus.
 
-#### 8.6c · You Belong With Me · Tom Fill & Stop (`you-belong-with-me-chorus-stop`)
+#### 8.7c · You Belong With Me · Tom Fill & Stop (`you-belong-with-me-chorus-stop`)
 
 - **New:** A short high-tom fill, a crash stop, and a pickup on the hi-hat and snare that brings the band back in.
 - **Tip:** In bar 3 count "1 2" out loud and keep your hands still before the pickup.
@@ -1452,7 +1541,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > End of chorus 1. Bar 1 slips two high-tom sixteenths and the mid tom into beats 3 and 4. Then one crash and silence. The hard part is bar 3: two silent beats, then hi-hat on 3 and snare on 4 to count the band back in. You practised this in Hits and stops.
 
-#### 8.6d · You Belong With Me · Verse 2 Groove (`you-belong-with-me-verse-2`)
+#### 8.7d · You Belong With Me · Verse 2 Groove (`you-belong-with-me-verse-2`)
 
 - **New:** Verse 2 drops the kick to 1 and 3, then breaks up the groove with snares on 2 and its "and".
 - **Tip:** Feel the space where the kick used to be on 2 and 4; don't fill it.
@@ -1460,7 +1549,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > After a chorus of kicks on every beat, verse 2 thins them to 1 and 3. Your foot will want to keep going, so listen for the gap. Bar 3 is a little break with two kicks and two snares, and bar 4 crashes into pre-chorus 2, with no hi-hat on the "and" of 3.
 
-#### 8.6e · You Belong With Me · Cowbell Break & Snare Fill (`you-belong-with-me-snare-fill`)
+#### 8.7e · You Belong With Me · Cowbell Break & Snare Fill (`you-belong-with-me-snare-fill`)
 
 - **New:** Kick moves to the "and" of 2, a cowbell break, then a snare sixteenth fill into chorus 2.
 - **Tip:** Play the fill slowly first with a kick on every beat; the snare starts on the "e" of 2.
@@ -1468,7 +1557,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > Pre-chorus 2 moves things around. Bar 2 puts a kick on the "and" of 2. Bar 3 is a cowbell break with a snare on the "and" of 4. Bar 4 is the fill: snare sixteenths with the kick on each beat. Keep it even, as the crash comes straight after.
 
-#### 8.6f · You Belong With Me · Fill into the Cowbell (`you-belong-with-me-cowbell-chorus`)
+#### 8.7f · You Belong With Me · Fill into the Cowbell (`you-belong-with-me-cowbell-chorus`)
 
 - **New:** A syncopated kick, a snare fill around the hi-hat, then the cowbell (ride bell) eighths of the second half of chorus 2.
 - **Tip:** Move your right hand to the ride bell during the fill's last beat.
@@ -1476,7 +1565,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > Bar 1 moves the kick off the beat, to the "and" of 2 and 3. Bar 2 is a fill that mixes snare and kick under the hi-hat, with two pairs of snare sixteenths. Then the right hand moves to the cowbell, played on the ride bell, for the second half of the chorus.
 
-#### 8.6g · You Belong With Me · Bridge Groove (`you-belong-with-me-bridge`)
+#### 8.7g · You Belong With Me · Bridge Groove (`you-belong-with-me-bridge`)
 
 - **New:** The bridge groove on the drums alone: a flam on 2, two high-tom sixteenths, mid tom, floor tom, kick on every beat.
 - **Tip:** Learn the hands first without the kick, using the sticking under the notes.
@@ -1484,7 +1573,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > The bridge leaves the hi-hat for the drums, and it's the busiest part of the song for your hands. Follow the sticking: flam on 2, two fast high toms, then mid tom, floor tom, snare and floor tom. Keep the kick on every beat underneath. Bar 4 ends with two crash hits.
 
-#### 8.6h · You Belong With Me · Bridge Push & Stop (`you-belong-with-me-bridge-stop`)
+#### 8.7h · You Belong With Me · Bridge Push & Stop (`you-belong-with-me-bridge-stop`)
 
 - **New:** The bridge ends with a crash push on the "and" of 4 into a stop.
 - **Tip:** Say "4 and" out loud as you play the crash, then count the rest of the stop bar.
@@ -1492,7 +1581,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > Two more bars of the bridge groove, then bar 3 changes: snare, snare, floor tom, and a crash with the kick on the "and" of 4. It's early, the push you met in Stabs and pushes. Then one crash and the band stops.
 
-#### 8.6i · You Belong With Me · Stop & Build (`you-belong-with-me-build`)
+#### 8.7i · You Belong With Me · Stop & Build (`you-belong-with-me-build`)
 
 - **New:** A crash and seven beats of silence, then the cowbell and a snare sixteenth build into the last chorus.
 - **Tip:** Count "2 3 4, 1 2 3 4" out loud through the rest.
@@ -1500,7 +1589,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > This is the longest silence in the song: one crash, then seven empty beats. Count every one out loud and keep your sticks still. Bar 3 brings back the groove on the cowbell. Bar 4 builds with snare sixteenths from the "e" of 3, right then left, into the last chorus.
 
-#### 8.6j · You Belong With Me · Ending (`you-belong-with-me-ending`)
+#### 8.7j · You Belong With Me · Ending (`you-belong-with-me-ending`)
 
 - **New:** A syncopated push under the cowbell, then crash and snare hits to end the song.
 - **Tip:** Play bars 3 and 4 slowly with the recording until the hits feel placed, not guessed.
@@ -1508,7 +1597,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > The song ends with hits. Bar 2 pushes: the kick on the "and" of 2, the snare on the "and" of 3. Bar 3 puts crash and snare on 1 and the "and" of 3, with kicks between. Bar 4 has two snare and floor tom hits, then the last crash.
 
-#### 8.6k · You Belong With Me · Full Score (`you-belong-with-me-full`)
+#### 8.7k · You Belong With Me · Full Score (`you-belong-with-me-full`)
 
 - **New:** The whole song, 120 bars, with stops, pickups, cowbell choruses and the tom bridge.
 - **Tip:** Start with Play with song at 75%, and count every rest out loud.

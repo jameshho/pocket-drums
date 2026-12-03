@@ -831,16 +831,16 @@
         "Reading",
         "Timing"
       ],
-      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin' and You Belong With Me.",
+      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You and You Belong With Me.",
       "brief": {
         "goal": "Count through a silence and come back in on time, and play written hits, stabs and pushes.",
         "from": "Dynamics and accents, and five songs.",
-        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then four songs that use them.",
+        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then five songs that use them.",
         "watch": "Coming back in early after a stop, and restarting the count on a pushed crash.",
         "ready": "You come back in on time after a stop, every time.",
         "next": "Songbook I: two songs to finish Part 2."
       },
-      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come four songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin' and You Belong With Me.",
+      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come five songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You and You Belong With Me.",
       "concepts": [
         {
           "term": "Stops",
@@ -946,6 +946,29 @@
             "s31c-dont-stop-believin-bell-groove.json",
             "s31d-dont-stop-believin-chorus.json",
             "s31e-dont-stop-believin-full.json"
+          ]
+        },
+        {
+          "song": "Still Into You",
+          "title": "Still Into You",
+          "brief": {
+            "why": "The first pre-chorus stops dead for almost three bars, and the bridge ends its phrases on hits with rests after them.",
+            "how": "The nine lessons in order, then the full score with Play with song at 75%.",
+            "watch": "Coming back in early after the stop, and rushing the sixteenth fills at this fast tempo.",
+            "ready": "You come back in on time after the stop, and every fill lands on the next beat 1."
+          },
+          "note": "Still Into You is quick, about 136 beats a minute, and full of this chapter's moments. The first pre-chorus hits one crash and then stops for almost three bars, and the bridge ends its phrases on hits with rests after them. In between come short sixteenth fills with flams and toms. Take the nine lessons in order, then the full score with Play with song at 75%.",
+          "patterns": [
+            "s43a-still-into-you-verse.json",
+            "s43b-still-into-you-pre-chorus.json",
+            "s43c-still-into-you-chorus.json",
+            "s43d-still-into-you-interlude.json",
+            "s43e-still-into-you-post-chorus.json",
+            "s43f-still-into-you-bridge.json",
+            "s43g-still-into-you-bridge-toms.json",
+            "s43h-still-into-you-build.json",
+            "s43i-still-into-you-outro.json",
+            "s43j-still-into-you-full.json"
           ]
         },
         {
