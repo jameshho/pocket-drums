@@ -330,7 +330,12 @@ h1, h2, h3 { margin: 0; }
 .btn-soft svg { width: 18px; height: 18px; }
 
 /* ---------- Practice header ---------- */
-.p-title { min-width: 0; flex: 1; margin: 0 4px; display: flex; flex-direction: column; justify-content: center; }
+.p-title { min-width: 0; flex: 0 1 auto; margin: 0 0 0 4px; display: flex; flex-direction: column; justify-content: center; }
+.info-btn { margin-right: auto; color: var(--muted); }
+.info-btn svg { width: 18px; height: 18px; }
+.info-btn:hover { color: var(--ink); }
+/* A header button whose panel is open */
+.p-top .icon-btn[aria-expanded="true"] { color: var(--gold); background: var(--gold-soft); }
 .p-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .p-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; line-height: 1.3; color: var(--muted); white-space: nowrap; min-width: 0; }
 .pm-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -342,13 +347,33 @@ h1, h2, h3 { margin: 0; }
 .view-seg button { width: var(--hit); height: var(--hit); padding: 0; display: grid; place-items: center; }
 .view-seg button svg { width: 20px; height: 20px; }
 
-/* Settings: one overlay over the practice screen (a sheet from the bottom on phones) */
-.sheet-scrim { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .35); }
-.settings {
-  position: fixed; z-index: 60; right: 12px; top: calc(var(--top-h) + env(safe-area-inset-top) + 4px); width: 320px;
-  max-height: calc(100dvh - var(--top-h) - env(safe-area-inset-top) - 16px); overflow-y: auto; overscroll-behavior: contain;
-  background: var(--surface); border-radius: 16px; box-shadow: 0 16px 48px rgba(0, 0, 0, .35); padding: 4px 8px 10px;
+/* Lesson info and Settings: panels that drop from the header, a notch pointing at their
+   button. They stop above the playback controls, which stay usable, and scroll inside. */
+.sheet-scrim {
+  position: fixed; z-index: 55; left: 0; right: 0;
+  top: calc(env(safe-area-inset-top) + var(--top-h)); bottom: var(--transport-h, 84px);
 }
+.pop-panel {
+  position: fixed; z-index: 60; top: calc(env(safe-area-inset-top) + var(--top-h) + 8px);
+  max-height: calc(100dvh - env(safe-area-inset-top) - var(--top-h) - var(--transport-h, 84px) - 16px);
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 16px 48px rgba(0, 0, 0, .35);
+  padding: 4px 0 0; animation: panel-in .18s var(--ease);
+}
+.pop-panel > .set-head { flex: none; padding: 0 8px 0 18px; }
+.pop-panel > .set-body, .pop-panel > .info-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 10px; }
+.pop-panel::before {
+  content: ''; position: absolute; top: -7px; left: var(--notch, 50%); width: 12px; height: 12px; margin-left: -6px;
+  background: var(--surface); border: 1px solid var(--line); border-right: 0; border-bottom: 0; transform: rotate(45deg);
+}
+@keyframes panel-in { from { opacity: 0; transform: translateY(-6px); } }
+.settings { right: max(12px, env(safe-area-inset-right)); width: 320px; }
+.info-panel { left: var(--x, 12px); width: min(400px, calc(100vw - 24px)); }
+.pop-panel > .info-body { padding: 0 18px 16px; }
+.info-note { margin: 0 0 12px; font-size: 14px; line-height: 1.55; color: var(--ink); }
+.info-list { margin: 0; display: grid; gap: 10px; }
+.info-list dt { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.info-list dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .set-head { display: flex; align-items: center; justify-content: space-between; padding-left: 10px; }
 .set-head h2 { font-size: 16px; font-weight: 600; }
 .set-h { padding: 10px 10px 2px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -514,10 +539,14 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 @keyframes hint-in { from { opacity: 0; transform: translate(-50%, 8px); } }
 
 /* ---------- Transport (persistent toolbar) ---------- */
+/* Play/Pause sits at the exact centre: the side columns are equal (each at least as wide as
+   its content), the padding is the same on both sides, and inside .t-main the play button
+   is the middle of three columns, restart and loop to its left, the metronome to its right. */
 .transport {
-  flex: none; position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
-  padding: 10px 16px calc(8px + env(safe-area-inset-bottom));
-  padding-right: max(16px, env(safe-area-inset-right));
+  flex: none; position: relative; display: grid; align-items: center; column-gap: 8px;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); grid-template-areas: "tempo main tools";
+  --pad-x: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  padding: 10px var(--pad-x) calc(8px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line); background: var(--bg);
 }
 /* Progress through the whole piece, with the loop range; tap or drag to move */
@@ -529,11 +558,28 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .t-head { width: 10px; height: 10px; top: -3px; margin-left: -5px; border-radius: 50%; background: var(--gold); opacity: 0; transition: opacity .15s; }
 .t-prog:hover .t-head, .app.playing .t-head { opacity: 1; }
 
-.t-main, .t-tools { display: flex; align-items: center; gap: 4px; }
-.t-tools { justify-self: end; }
+.t-main { grid-area: main; display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; column-gap: 8px; }
+.t-left, .t-right, .t-tools { display: flex; align-items: center; gap: 4px; }
+.t-left { justify-self: end; }
+.t-right { justify-self: start; }
+.t-tools { grid-area: tools; justify-self: end; }
+/* One row on a narrow practice column (a tablet, or a laptop with the sidebar open): the
+   phone's tempo sizes and slimmer buttons, so both sides still fit and Play stays centred. */
+.practice { container: practice / inline-size; }
+@media (min-width: 761px) {
+  @container practice (max-width: 880px) {
+    .t-tempo .tog { min-width: var(--hit); width: var(--hit); padding: 0; }
+    .tempo-core { min-width: 84px; }
+    .bpm-in { font-size: 28px; }
+    .t-main .tog { min-width: var(--hit); padding: 0 6px; }
+    .t-main { column-gap: 4px; }
+    .t-left, .t-tools { gap: 0; }
+    .transport { column-gap: 4px; --pad-x: max(12px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  }
+}
 .play {
   width: 60px; height: 60px; border-radius: 50%; background: var(--gold); color: var(--on-gold);
-  display: grid; place-items: center; position: relative; margin-right: 8px; flex: none;
+  display: grid; place-items: center; position: relative; flex: none;
   box-shadow: 0 4px 16px rgba(201, 165, 76, .25);
 }
 .play .ico { width: 28px; height: 28px; }
@@ -553,7 +599,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .tog.muted svg { opacity: .45; }
 .tog.muted::after { content: ''; position: absolute; left: calc(50% - 13px); top: 50%; width: 26px; height: 2px; border-radius: 1px; background: currentColor; transform: rotate(-45deg); }
 
-.t-tempo { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.t-tempo { grid-area: tempo; justify-self: start; display: flex; align-items: center; gap: 4px; min-width: 0; }
 .tempo-core { display: flex; flex-direction: column; align-items: center; min-width: 96px; }
 .bpm-box { display: flex; align-items: baseline; gap: 4px; }
 .bpm-in {
@@ -638,18 +684,16 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .sheet-wrap { padding: 0 4px 8px; }
   .transport {
     grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main main" "tempo tools";
-    gap: 2px 8px; padding: 8px 8px calc(6px + env(safe-area-inset-bottom));
+    gap: 2px 8px; --pad-x: max(8px, env(safe-area-inset-left), env(safe-area-inset-right));
+    padding: 8px var(--pad-x) calc(6px + env(safe-area-inset-bottom));
   }
-  .t-main { grid-area: main; }
-  .t-tools { grid-area: tools; }
-  .t-tempo { grid-area: tempo; }
   .t-tempo .tog { min-width: var(--hit); width: var(--hit); padding: 0; }
   .tempo-core { min-width: 84px; }
   .bpm-in { font-size: 28px; }
   .play { width: 52px; height: 52px; }
   .play .ring { width: 60px; height: 60px; }
-  /* Settings: a sheet from the bottom, over the playback controls */
-  .settings { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 82dvh; border-radius: 18px 18px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  /* Panels: the width of the screen, less a margin */
+  .pop-panel { left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); width: auto; }
   .mixer { left: 8px; right: 8px; width: auto; max-width: none; }
   .lib-tools { position: static; grid-template-columns: 1fr; grid-template-areas: "search" "chips" "selects"; padding: 10px 12px; gap: 8px; }
   .lib-tools .selects { overflow-x: auto; scrollbar-width: none; flex-wrap: wrap; }
@@ -672,17 +716,22 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 }
 /* Narrow phones (iPhone SE / mini): tighten the transport so everything fits */
 @media (max-width: 380px) {
-  .transport { padding-left: 6px; padding-right: 6px; }
-  .t-main, .t-tools { gap: 0; }
+  .transport { --pad-x: max(6px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .t-left, .t-right, .t-tools { gap: 0; }
+  .t-main { column-gap: 4px; }
   .tog { min-width: 44px; padding: 0 6px; }
-  .play { margin-right: 4px; }
   .tempo-core { min-width: 72px; }
 }
 /* Short landscape phones: keep the score visible */
 @media (max-height: 500px) and (orientation: landscape) {
   :root { --top-h: 44px; }
-  .transport { grid-template-columns: auto 1fr auto; grid-template-areas: none !important; padding-top: 8px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
-  .t-tempo, .t-main, .t-tools { grid-area: auto; }
+  .transport {
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); grid-template-areas: "tempo main tools";
+    --pad-x: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+    padding-top: 8px; padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  }
+  .t-main { column-gap: 4px; }
+  .t-left, .t-right, .t-tools { gap: 0; }
   .tempo-core { flex-direction: column; }
   .bpm-in { font-size: 26px; }
   .play { width: 46px; height: 46px; }
@@ -691,7 +740,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .countin { font-size: 64px; }
   .countin > div { min-width: 120px; padding: 6px 20px 12px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .pop-panel { animation: none; } }
 
 .group.chapter-group { scroll-margin-top: 12px; }
 .chapter-group > .g-head.is-recent { margin: 0 -8px 12px; padding: 4px 10px 10px; border-radius: var(--r); background: var(--surface); }
@@ -770,7 +819,6 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .ch-part-h small { font-size: 13px; color: var(--muted); }
 .ch-part-h .cover { width: 56px; height: 56px; flex: none; }
 .ch-note { margin: 10px 0 8px; max-width: 66ch; font-size: 14px; line-height: 1.55; color: var(--ink); opacity: .9; }
-.set-note { margin: 0 4px 12px; font-size: 14px; line-height: 1.5; color: var(--ink); opacity: .9; }
 .ch-head .u-goal + .u-goal { margin-top: 4px; }
 .ch-part.is-recent { margin-left: -10px; margin-right: -10px; padding: 20px 10px 10px; border-top-color: transparent; border-radius: var(--r); background: var(--surface); }
 .ch-part.is-recent .ch-sec:hover { background: var(--surface-2); }

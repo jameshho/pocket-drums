@@ -66,6 +66,7 @@
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-gear" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 17h1M10 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.9" r="1.15" fill="currentColor"/></symbol>
       <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4.5 9V5.5a1 1 0 0 1 1-1H9M15 4.5h3.5a1 1 0 0 1 1 1V9M19.5 15v3.5a1 1 0 0 1-1 1H15M9 19.5H5.5a1 1 0 0 1-1-1V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-focus-exit" viewBox="0 0 24 24"><path d="M9 4.5V8a1 1 0 0 1-1 1H4.5M19.5 9H16a1 1 0 0 1-1-1V4.5M15 19.5V16a1 1 0 0 1 1-1h3.5M4.5 15H8a1 1 0 0 1 1 1v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
@@ -108,6 +109,7 @@
             <div class="p-meta" id="pMeta"></div>
             <h1 class="p-name" id="pTitle"></h1>
           </div>
+          <button class="icon-btn info-btn" id="infoBtn" aria-label="Lesson info" title="Lesson info" aria-expanded="false" aria-controls="info"><svg><use href="#i-info"/></svg></button>
           <button class="icon-btn share-btn" id="shareBtn" aria-label="Share this song" title="Share this song" hidden><svg><use href="#i-share"/></svg></button>
           <button class="icon-btn fav-btn" id="favBtn" aria-pressed="false" aria-label="Add to favorites"><svg><use href="#i-heart"/></svg></button>
           <div class="pager">
@@ -139,17 +141,22 @@
           <div class="t-prog" id="progress" role="slider" aria-label="Playback position" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" tabindex="-1">
             <div class="t-loop" id="progLoop"></div><div class="t-fill" id="progFill"></div><div class="t-head" id="progHead"></div>
           </div>
+          <!-- Play/Pause sits at the exact centre: loop and restart on its left, the metronome on its right -->
           <div class="t-main">
+            <div class="t-left">
+              <span class="loop-wrap">
+                <button class="tog" id="loopBtn" aria-pressed="true" aria-label="Loop" title="Loop (L)"><svg><use href="#i-loop"/></svg><span id="loopLabel">All</span></button>
+                <button class="loop-clear" id="loopClear" aria-label="Clear the loop range (play all)" title="Play all bars" hidden><svg><use href="#i-close"/></svg></button>
+              </span>
+              <button class="tog" id="restartBtn" aria-label="Restart" title="Restart (R)"><svg><use href="#i-restart"/></svg></button>
+            </div>
             <button class="play" id="playBtn" aria-label="Play" title="Play (Space)" disabled>
               <svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26.5" pathLength="100" id="loadRing"/></svg>
               <svg class="ico"><use href="#i-play" id="playIcon"/></svg>
             </button>
-            <button class="tog" id="restartBtn" aria-label="Restart" title="Restart (R)"><svg><use href="#i-restart"/></svg></button>
-            <span class="loop-wrap">
-              <button class="tog" id="loopBtn" aria-pressed="true" aria-label="Loop" title="Loop (L)"><svg><use href="#i-loop"/></svg><span id="loopLabel">All</span></button>
-              <button class="loop-clear" id="loopClear" aria-label="Clear the loop range (play all)" title="Play all bars" hidden><svg><use href="#i-close"/></svg></button>
-            </span>
-            <button class="tog" id="metroBtn" aria-pressed="false" aria-label="Metronome" title="Metronome (M)"><svg><use href="#i-metro"/></svg></button>
+            <div class="t-right">
+              <button class="tog" id="metroBtn" aria-pressed="false" aria-label="Metronome" title="Metronome (M)"><svg><use href="#i-metro"/></svg></button>
+            </div>
           </div>
           <div class="t-tempo">
             <button class="tog" id="tempoDown" aria-label="Slower" title="Slower (−)"><svg><use href="#i-minus"/></svg></button>
@@ -174,17 +181,25 @@
       </section>
     </main>
 
-    <!-- Settings: one overlay for display and audio preferences. It floats over the
-         practice screen, so the layout, playback and scroll position stay as they are. -->
+    <!-- Lesson info and Settings: panels that drop from the header over the practice screen,
+         so the layout, playback and scroll position stay as they are. Only one is open at a
+         time. The scrim is clear: it only catches a tap on the notation to close the panel. -->
     <div class="sheet-scrim" id="setScrim" hidden></div>
-    <div class="settings" id="settings" role="dialog" aria-modal="false" aria-labelledby="setTitle" hidden>
+    <div class="pop-panel info-panel" id="info" role="dialog" aria-modal="false" aria-labelledby="infoTitle" hidden>
+      <div class="set-head">
+        <h2 id="infoTitle">Lesson info</h2>
+        <button class="icon-btn" id="infoClose" aria-label="Close lesson info"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="info-body" id="infoBody"></div>
+    </div>
+    <div class="pop-panel settings" id="settings" role="dialog" aria-modal="false" aria-labelledby="setTitle" hidden>
       <div class="set-head">
         <h2 id="setTitle">Settings</h2>
         <button class="icon-btn" id="setClose" aria-label="Close settings"><svg><use href="#i-close"/></svg></button>
       </div>
       <div class="set-body">
-        <p class="set-note" id="setNote" hidden></p>
         <div class="set-group" id="setLesson">
+          <div class="set-h">General</div>
           <button class="set-row" id="setFav" aria-pressed="false"><svg><use href="#i-heart"/></svg><span>Favorite</span><span class="sw" aria-hidden="true"></span></button>
           <button class="set-row" id="setShare" hidden><svg><use href="#i-share"/></svg><span>Share this song</span></button>
           <a class="set-row" id="fullScoreLink" hidden><svg><use href="#i-note"/></svg><span>Full song score</span><svg class="chev"><use href="#i-next"/></svg></a>
