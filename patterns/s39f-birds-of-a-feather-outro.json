@@ -1,0 +1,133 @@
+{
+ "format": 1,
+ "id": "birds-of-a-feather-outro",
+ "title": "BIRDS OF A FEATHER · Into the Outro",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "Two bars of the groove, then the outro: the hi-hat drops to eighth notes plus the 'e' of 3, the snare stops, and the kick keeps its pattern (1, the 'a' of 1, the 'and' of 2 and 3). Keep the hi-hat as even as before while the snare drops out.",
+ "focus": [
+  "Hi-hat sixteenths to hi-hat eighths",
+  "The 'e' of 3 on the hi-hat",
+  "The same kick, no snare"
+ ],
+ "tempo": {
+  "bpm": 105,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Post-chorus groove (bar 81)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Post-chorus groove (bar 82)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 83)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 84)"
+  }
+ ],
+ "song": {
+  "title": "BIRDS OF A FEATHER",
+  "artist": "Billie Eilish",
+  "video": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
+  "part": "The end of the post-chorus and the start of the outro"
+ }
+}

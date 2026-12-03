@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 245
+scaling up to iPads and desktops. It works as an interactive reference book: 252
 patterns organised into 17 chapters, each split into named sections, with engraved
 drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
 240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
@@ -252,6 +252,7 @@ numbers in a lesson's labels are the full score's.
 | Circles | 89 bars | groove & snare fill, verse 1, chorus fill, verse 2, fill after a rest, bridge & pickup |
 | Hysteria | 83 bars | intro & riff groove, verse groove & flam fill, syncopated chorus, snare build, ending |
 | From The Start | 98 bars | bossa nova verse with cross-stick, chorus push & stop, hi-hat break, ending |
+| BIRDS OF A FEATHER | 90 bars | verse groove, chorus & tom pickup, chorus pickups, breakdown, breakdown fill, into the outro |
 
 ### Play with song
 

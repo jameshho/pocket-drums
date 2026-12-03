@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "id": "birds-of-a-feather-breakdown",
+ "title": "BIRDS OF A FEATHER · Breakdown",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "Bar 1 is a crash and kick on 1, then rest. Bar 2 plays the kick's rhythm on the hi-hat (1, the 'a' of 1, the 'and' of 2 and 3) and 4, with no feet. Bar 3 has one hi-hat, on the 'e' of 1, and bar 4 rests until two hi-hat sixteenths at the very end. Count every beat out loud.",
+ "focus": [
+  "One crash and kick, then nothing",
+  "The kick's rhythm on the hi-hat",
+  "Counting through the rests"
+ ],
+ "tempo": {
+  "bpm": 105,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "1 cr"
+   ],
+   "feet": [
+    "1 k"
+   ],
+   "label": "Crash + kick (bar 59)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8. hh",
+    "16 hh",
+    "8 r",
+    "8 hh",
+    "8 r",
+    "8 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on the kick's rhythm (bar 60)"
+  },
+  {
+   "hands": [
+    "16 r",
+    "8. hh",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on the 'e' of 1 (bar 61)"
+  },
+  {
+   "hands": [
+    "2. r",
+    "8 r",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Two hi-hats into the next bar (bar 62)"
+  }
+ ],
+ "song": {
+  "title": "BIRDS OF A FEATHER",
+  "artist": "Billie Eilish",
+  "video": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
+  "part": "The start of the breakdown"
+ }
+}

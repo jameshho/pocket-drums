@@ -1958,5 +1958,61 @@
    "ready": "You get through every stop and break and come back in on time."
   },
   "note": "Now the whole song. The groove rarely changes, so the challenge is keeping it steady and relaxed at a quick tempo. Every section ends with a push and a stop, and the first stop is followed by two empty bars. Start at 75% and count every rest."
+ },
+ "birds-of-a-feather-verse": {
+  "brief": {
+   "new": "The main groove: hi-hat sixteenths with a gap for the snare on 2 and 4, kick on 1, the 'a' of 1 and the 'and' of 2 and 3.",
+   "tip": "Play the kick with the snare alone first, then add the hi-hat.",
+   "ready": "Bar 4's two snares come out even and the hi-hat picks up again on the 'and'."
+  },
+  "note": "This is the groove for nearly the whole song. The hi-hat plays every sixteenth except where the snare lands on 2 and 4, and the kick on the 'a' of 1 comes just before 2. At the end of the verse, two quick snares on 4 lead into the chorus."
+ },
+ "birds-of-a-feather-chorus": {
+  "brief": {
+   "new": "Three bars of groove, then a pickup: three beats of rest and four sixteenths on the high and floor toms.",
+   "tip": "Keep counting through the three silent beats and start the toms exactly on 4.",
+   "ready": "The toms start on 4 and the crash after them lands on 1."
+  },
+  "note": "Halfway through the chorus, the drums stop for three beats, then two high-tom and two floor-tom sixteenths lead into the second half. Keep counting through the silence so the toms start exactly on 4, and go straight back to the groove after them."
+ },
+ "birds-of-a-feather-pickups": {
+  "brief": {
+   "new": "An extra kick on the 'a' of 4, then a bar of hi-hat eighths with the kick on the 'ands' and a snare-and-tom pickup.",
+   "tip": "In bar 4, feel the snare move onto 1, 2 and 3 while the kick plays in between.",
+   "ready": "Bar 4 changes feel without the tempo moving, and the high tom lands on the 'and' of 4."
+  },
+  "note": "These bars lead out of the chorus. Bar 3 adds a kick on the 'a' of 4. Bar 4 switches to hi-hat eighths with the snare on 1, 2 and 3 and the kick in between, then two quick snares and the high tom on the 'and' of 4."
+ },
+ "birds-of-a-feather-breakdown": {
+  "brief": {
+   "new": "The breakdown: a crash and kick, then the hi-hat alone plays the kick's rhythm and nearly stops.",
+   "tip": "Count out loud through bars 3 and 4, where only three hi-hat notes are played.",
+   "ready": "The two hi-hats at the end of bar 4 lead straight into the next bar."
+  },
+  "note": "In the breakdown the drums almost disappear, so your count carries you. After one crash and kick, the hi-hat plays the kick's rhythm for a bar, then one note, then two sixteenths at the very end. Count every beat out loud."
+ },
+ "birds-of-a-feather-breakdown-fill": {
+  "brief": {
+   "new": "Three bars of hi-hat quarter notes, then a fill of snares around two kicks into the last chorus.",
+   "tip": "Play the fill slowly, counting sixteenths, until the snares sit evenly around the kicks.",
+   "ready": "The fill ends with snare, high tom and floor tom on 4, and the crash after it lands on 1."
+  },
+  "note": "The breakdown ends with three quiet bars of hi-hat quarters, then the fill into the last chorus: pairs of snares around kicks on 2 and the 'and' of 3, then snare, high tom and floor tom on 4. Keep the quarters steady so the fill starts on time."
+ },
+ "birds-of-a-feather-outro": {
+  "brief": {
+   "new": "Two bars of the groove, then the outro: hi-hat eighths plus the 'e' of 3, the same kick and no snare.",
+   "tip": "Keep the kick pattern going while the hands change.",
+   "ready": "The hi-hat stays even as it drops to eighths and the snare stops."
+  },
+  "note": "The song ends with the snare dropping out. The hi-hat goes from sixteenths to eighths with one extra note on the 'e' of 3, and the kick keeps its pattern. Changing the hands while the feet stay the same is the whole lesson."
+ },
+ "birds-of-a-feather-full": {
+  "brief": {
+   "new": "The whole song, 90 bars: one groove, a crash for each chorus, pickups at the ends of phrases, a breakdown and an outro without snare.",
+   "tip": "Start with Play with song at 75% and count the phrases in eights so the pickups arrive on time.",
+   "ready": "The hi-hat stays even for all 90 bars and you come out of the breakdown in the right bar."
+  },
+  "note": "The full song is 90 bars of one groove, so the challenge is staying relaxed and even. Each section is eight or sixteen bars, and some end with a pickup. Count the phrases, start at 75%, and keep counting through the breakdown."
  }
 }

@@ -547,12 +547,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.
 - **Coming from:** Eighth-note grooves and fills, open hi-hats, three songs.
-- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky.
+- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky and BIRDS OF A FEATHER.
 - **Watch out for:** Playing faster than you can play evenly.
 - **Ready when:** Encore runs top to bottom without the tempo wobbling.
 - **Next:** Chapter 6 trains your hands with rudiments.
 
-> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, and then Get Lucky.
+> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then two songs: Get Lucky and BIRDS OF A FEATHER.
 
 ### 5.1 · Counting sixteenths
 
@@ -746,6 +746,71 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You reach the fade-out with a steady groove and most of the pickups in place.
 
 > The full Get Lucky is a test of stamina and attention. The groove barely changes for 118 bars, so stay loose and save your arms. Each phrase ends with one of the pickups you've practised. Start at 75%, count the phrases, and read ahead for the next pickup.
+
+### 5.8 · Song: BIRDS OF A FEATHER
+
+- **Why this song:** One sixteenth-note hi-hat groove with the kick on the 'a' of 1, held almost the whole way through: this chapter's kicks between the hats, in a quiet song.
+- **How to approach:** Play the six short lessons, then the full score with Play with song at 75%.
+- **Watch out for:** The breakdown, where the hi-hat plays the kick's rhythm and then almost stops for two bars.
+- **Ready when:** The hi-hat stays even from start to end with the recording at 75%, and every pickup arrives in the right bar.
+
+> BIRDS OF A FEATHER is quiet and steady, which makes it a good test of evenness. The hi-hat plays sixteenths almost all the way through, and the kick falls between them on the 'a' of 1. Learn the groove and the pickups in the six short lessons, then play the full score at 75%. In the breakdown the drums nearly stop, so keep counting.
+
+#### 5.8a · BIRDS OF A FEATHER · Verse Groove (`birds-of-a-feather-verse`)
+
+- **New:** The main groove: hi-hat sixteenths with a gap for the snare on 2 and 4, kick on 1, the 'a' of 1 and the 'and' of 2 and 3.
+- **Tip:** Play the kick with the snare alone first, then add the hi-hat.
+- **Ready when:** Bar 4's two snares come out even and the hi-hat picks up again on the 'and'.
+
+> This is the groove for nearly the whole song. The hi-hat plays every sixteenth except where the snare lands on 2 and 4, and the kick on the 'a' of 1 comes just before 2. At the end of the verse, two quick snares on 4 lead into the chorus.
+
+#### 5.8b · BIRDS OF A FEATHER · Chorus & Tom Pickup (`birds-of-a-feather-chorus`)
+
+- **New:** Three bars of groove, then a pickup: three beats of rest and four sixteenths on the high and floor toms.
+- **Tip:** Keep counting through the three silent beats and start the toms exactly on 4.
+- **Ready when:** The toms start on 4 and the crash after them lands on 1.
+
+> Halfway through the chorus, the drums stop for three beats, then two high-tom and two floor-tom sixteenths lead into the second half. Keep counting through the silence so the toms start exactly on 4, and go straight back to the groove after them.
+
+#### 5.8c · BIRDS OF A FEATHER · Chorus Pickups (`birds-of-a-feather-pickups`)
+
+- **New:** An extra kick on the 'a' of 4, then a bar of hi-hat eighths with the kick on the 'ands' and a snare-and-tom pickup.
+- **Tip:** In bar 4, feel the snare move onto 1, 2 and 3 while the kick plays in between.
+- **Ready when:** Bar 4 changes feel without the tempo moving, and the high tom lands on the 'and' of 4.
+
+> These bars lead out of the chorus. Bar 3 adds a kick on the 'a' of 4. Bar 4 switches to hi-hat eighths with the snare on 1, 2 and 3 and the kick in between, then two quick snares and the high tom on the 'and' of 4.
+
+#### 5.8d · BIRDS OF A FEATHER · Breakdown (`birds-of-a-feather-breakdown`)
+
+- **New:** The breakdown: a crash and kick, then the hi-hat alone plays the kick's rhythm and nearly stops.
+- **Tip:** Count out loud through bars 3 and 4, where only three hi-hat notes are played.
+- **Ready when:** The two hi-hats at the end of bar 4 lead straight into the next bar.
+
+> In the breakdown the drums almost disappear, so your count carries you. After one crash and kick, the hi-hat plays the kick's rhythm for a bar, then one note, then two sixteenths at the very end. Count every beat out loud.
+
+#### 5.8e · BIRDS OF A FEATHER · Breakdown Fill (`birds-of-a-feather-breakdown-fill`)
+
+- **New:** Three bars of hi-hat quarter notes, then a fill of snares around two kicks into the last chorus.
+- **Tip:** Play the fill slowly, counting sixteenths, until the snares sit evenly around the kicks.
+- **Ready when:** The fill ends with snare, high tom and floor tom on 4, and the crash after it lands on 1.
+
+> The breakdown ends with three quiet bars of hi-hat quarters, then the fill into the last chorus: pairs of snares around kicks on 2 and the 'and' of 3, then snare, high tom and floor tom on 4. Keep the quarters steady so the fill starts on time.
+
+#### 5.8f · BIRDS OF A FEATHER · Into the Outro (`birds-of-a-feather-outro`)
+
+- **New:** Two bars of the groove, then the outro: hi-hat eighths plus the 'e' of 3, the same kick and no snare.
+- **Tip:** Keep the kick pattern going while the hands change.
+- **Ready when:** The hi-hat stays even as it drops to eighths and the snare stops.
+
+> The song ends with the snare dropping out. The hi-hat goes from sixteenths to eighths with one extra note on the 'e' of 3, and the kick keeps its pattern. Changing the hands while the feet stay the same is the whole lesson.
+
+#### 5.8g · BIRDS OF A FEATHER · Full Score (`birds-of-a-feather-full`)
+
+- **New:** The whole song, 90 bars: one groove, a crash for each chorus, pickups at the ends of phrases, a breakdown and an outro without snare.
+- **Tip:** Start with Play with song at 75% and count the phrases in eights so the pickups arrive on time.
+- **Ready when:** The hi-hat stays even for all 90 bars and you come out of the breakdown in the right bar.
+
+> The full song is 90 bars of one groove, so the challenge is staying relaxed and even. Each section is eight or sixteen bars, and some end with a pickup. Count the phrases, start at 75%, and keep counting through the breakdown.
 
 ## Chapter 6 · Sticking & Rudiments
 
