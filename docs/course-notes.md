@@ -547,12 +547,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.
 - **Coming from:** Eighth-note grooves and fills, open hi-hats, three songs.
-- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky and BIRDS OF A FEATHER.
+- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER and Just The Way You Are.
 - **Watch out for:** Playing faster than you can play evenly.
 - **Ready when:** Encore runs top to bottom without the tempo wobbling.
 - **Next:** Chapter 6 trains your hands with rudiments.
 
-> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then two songs: Get Lucky and BIRDS OF A FEATHER.
+> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then three songs: Get Lucky, BIRDS OF A FEATHER and Just The Way You Are.
 
 ### 5.1 · Counting sixteenths
 
@@ -811,6 +811,63 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** The hi-hat stays even for all 90 bars and you come out of the breakdown in the right bar.
 
 > The full song is 90 bars of one groove, so the challenge is staying relaxed and even. Each section is eight or sixteen bars, and some end with a pickup. Count the phrases, start at 75%, and keep counting through the breakdown.
+
+### 5.9 · Song: Just The Way You Are
+
+- **Why this song:** Kicks and snares on the 'e' and 'a' between eighth hi-hats in the verse, a chorus hi-hat of an eighth and two sixteenths, and sixteenth tom fills: the whole chapter in one song.
+- **How to approach:** Play the five short lessons, then the full score with Play with song at 75%.
+- **Watch out for:** The verse's snare on the 'e' of 3, which comes straight after the hi-hat on 3 and likes to land late.
+- **Ready when:** The full score runs with the recording at full speed, and every tom fill ends in time for the crash.
+
+> Just The Way You Are puts this chapter's sixteenths to work. In the verse the kick and snare fall between eighth hi-hats, on the 'a' of 1, the 'e' of 3 and the 'a' of 2 and 4. The chorus hi-hat plays an eighth and two sixteenths on every beat. Learn the five lessons, then play the full score at 75%. Watch the snare on the 'e' of 3: it comes right after the hi-hat and likes to land late.
+
+#### 5.9a · Just The Way You Are · Intro into the Verse (`just-the-way-you-are-intro`)
+
+- **New:** The kick alone on the quarters, a snare pickup, then the verse: kick on the 'a' of 1, snare on the 'e' of 3 and the 'a' of 2 and 4.
+- **Tip:** Learn the verse bar with kick and snare alone, counting "1 e and a", then add the hi-hat.
+- **Ready when:** The crash in bar 3 lands on 1 and the hi-hat stays even through the verse bars.
+
+> The intro is just the kick on every beat, then a high tom and three snares lead into the verse. The verse groove fills the gaps between eighth hi-hats: kick on the 'a' of 1, snare on the 'e' of 3 and on the 'a' of 2 and 4. Learn it with kick and snare first.
+
+#### 5.9b · Just The Way You Are · Fill into the Chorus (`just-the-way-you-are-verse-fill`)
+
+- **New:** A fill of two snare sixteenths and a high tom on 3, then mid and floor toms in sixteenths on 4, into a chorus with no snare.
+- **Tip:** Lead the fill with the right hand, so it moves from tom to tom without crossing.
+- **Ready when:** The toms stay even and the crash in bar 4 lands on 1.
+
+> Two bars of verse, then the fill: snare, snare, high tom on 3 and mid, mid, floor, floor on 4. Bar 4 is the start of the chorus, where the snare drops out and the kick plays every beat. Keep the fill even so the crash lands on 1.
+
+#### 5.9c · Just The Way You Are · Chorus (`just-the-way-you-are-chorus`)
+
+- **New:** The chorus hi-hat: an eighth with the kick, then two sixteenths, on every beat, then the snare comes back on 2 and 4.
+- **Tip:** Say "1 and a, 2 and a" with the hi-hat to keep the two sixteenths even.
+- **Ready when:** The two sixteenths sound even, not rushed, and the snare in bar 4 lands with the kick.
+
+> The chorus starts with no snare: every beat is a kick and an eighth on the hi-hat, then two sixteenths. Bar 3 ends with a snare and two high toms, and bar 4 brings the snare back on 2 and 4 over the same hi-hat.
+
+#### 5.9d · Just The Way You Are · Chorus Fill (`just-the-way-you-are-chorus-fill`)
+
+- **New:** The second half of the chorus, then a fill that moves from high tom to mid tom to floor tom with the kick on 4.
+- **Tip:** Play the fill on its own with the kick on 3 and 4 until the toms fit evenly around it.
+- **Ready when:** The floor tom on the 'and' of 4 leaves room for the crash on 1.
+
+> Three bars of the chorus groove with the snare on 2 and 4, then the fill into verse 2. After the kick on 3, two high toms; then the mid tom with the kick on 4, another mid tom and the floor tom. Practise the fill alone until it feels even.
+
+#### 5.9e · Just The Way You Are · Bridge Fill (`just-the-way-you-are-bridge-fill`)
+
+- **New:** A fill across the whole bar: each beat steps one drum down, snare to high tom to mid tom to floor tom, with the kick on every beat.
+- **Tip:** Play the kick on each beat first, then hang the drums on it.
+- **Ready when:** The fill keeps the tempo of the groove and the two crashes come out even.
+
+> This is the longest fill in the song. After three bars of chorus groove, each beat plays one drum with the kick and two sixteenths on the next drum down, ending on the floor tom and two crashes. Keep the kick on every beat to hold it together.
+
+#### 5.9f · Just The Way You Are · Full Score (`just-the-way-you-are-full`)
+
+- **New:** The whole song as far as the video goes: verse, chorus in two halves, verse 2, chorus 2 and the bridge.
+- **Tip:** Start at 75% with Play with song and only speed up when every fill lands on time.
+- **Ready when:** You play it start to end with the recording at full speed.
+
+> Here's the whole song. Each verse and chorus repeats, so once you know the five lessons there's little new. Start at 75% with Play with song, and listen for the verse snares landing between the hi-hats. The video ends on the bridge fill, so the score does too.
 
 ## Chapter 6 · Sticking & Rudiments
 
