@@ -18,18 +18,30 @@ First check the video allows embedding:
 or Play with song can't play it. Then read the score video with
 `tools/score-capture.js`:
 
-1. Open the video in the browser pane (`preview_start` with the watch URL),
-   paste the whole of `tools/score-capture.js` with `javascript_tool`, then run
+1. Open the video in the browser pane (`preview_start` with the watch URL).
+   Load the tool: `node tools/sc-load.mjs` prints one line; run it with
+   `javascript_tool`. If it answers `paste`, paste the whole of
+   `tools/score-capture.js` once instead: it saves itself in the page's
+   storage, so the short line works after that (a reload, the next song) until
+   the file changes. YouTube blocks loading it from the local server. Then run
    `await sc.setup()`. If it reports an ad, `find("Skip")`, click it, and run
    setup again.
 2. Time the downbeats: `sc.timeDownbeats(); await sc.wait(40)`, repeating
    `await sc.wait(40)` until it returns (1–4 min). Check `odd` and `dropped`,
    then copy `downbeats` into `.captures/<slug>/downbeats.json` (git-ignored).
-3. Read the score: `resize_window` to 1600x1000, then in one `browser_batch`
-   alternate `sc.show(next)` and a screenshot until `next` is null. Red numbers
-   are video bars; check one against a number printed on the score and rerun
-   with `{bar: N}` if they differ. Reset the viewport (preset "desktop") after.
-4. Fit the sync:
+3. Check for a count-in before numbering anything: `sc.bars(1)` and a
+   screenshot. `countIn` in the timing result names bars that look sparse
+   (clicks or rests only). If bar 1 is a count-in, our bar 1 is the next video
+   bar: pass that to `--first` below and number every bar from it.
+4. Read the score: in one `browser_batch` alternate `sc.bars(n, n + 7)` and a
+   screenshot, then `sc.bars(next, next + 7)`, until `next` is null at the last
+   bar. Each bar is drawn large with its video bar number in red, so one
+   screenshot is readable at the pane's own size. Check one number against a
+   number printed on the score and rerun timing with `{bar: N}` if they differ.
+   `sc.show(i)` draws whole pages (page `same` = an exact repeat of an earlier
+   page) and `sc.zoom(i, {x0, x1, y0, y1})` enlarges part of one, for bars the
+   cursor never reached.
+5. Fit the sync:
    `python3 tools/fit-sync.py .captures/<slug>/downbeats.json --first <video bar of our bar 1>`.
    Use `--from`/`--to` to leave out count-ins or bars after the drums stop.
    Paste the printed `sync`; if the max residual is over 0.15 s it also prints
@@ -102,3 +114,11 @@ the song. Re-run it after adding or changing a cover.
 check it lands on the right bar early and late, then open the lessons and
 check Play with song starts each one at its bars.
 No console errors.
+
+In a worktree, serve that worktree on a port of its own, or you test another
+checkout: `preview_start` by name always runs the main checkout's
+`.claude/launch.json` and reuses a server of that name. Start
+`python3 <absolute path to the worktree>/tools/serve.py <port>` with Bash in the
+background (pick a free port, not 8173), open
+`preview_start` with `url: http://localhost:<port>/#/p/<slug>-full`, and stop
+the server when done. Don't add a launch.json entry for it.

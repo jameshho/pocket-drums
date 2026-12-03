@@ -1,14 +1,17 @@
 // Score capture and downbeat timing for drum-score videos on a YouTube watch page.
-// See docs/adding-a-song.md. Paste the whole file into the browser pane's JavaScript tool
-// on the watch page; it defines window.sc. The pane can't save files or reach the local
-// server from YouTube, so pages stay in memory: sc.show() draws them for a screenshot, and
-// results come back as JSON to paste into .captures/<slug>/.
+// See docs/adding-a-song.md. Load it on the watch page with the one line that
+// `node tools/sc-load.mjs` prints; if that says to paste, paste the whole file into the
+// browser pane's JavaScript tool once (it saves itself in youtube.com's storage, so the short
+// line works after that, until this file changes). It defines window.sc. The pane can't save
+// files or reach the local server from YouTube (CSP and the pane block it), so pages stay in
+// memory: sc.show() and sc.bars() draw them for a screenshot, and results come back as JSON
+// to paste into .captures/<slug>/.
 //
 //   await sc.setup()          wait out ads (a JS click can't skip one: find("Skip") and click
 //                             it, then call again), 1080p, pause, hide captions and controls
 //   await sc.findScore()      score box, staves and barlines; or findScore({t}) / ({box})
 //   sc.timeDownbeats({start, end, bar, step, cursor})      background job, then sc.wait()
-//                             -> {downbeats: '[[videoBar, s], ...]', odd, dropped, pages}
+//                             -> {downbeats: '[[videoBar, s], ...]', odd, dropped, pages, countIn}
 //                             bar: video bar the cursor is in at `start` (default 1)
 //                             cursor: {hue, tol} if the auto-detected colour is wrong
 //   sc.captureAll({start, end, step})   pages only, no cursor needed; then sc.wait()
@@ -16,14 +19,18 @@
 //   sc.stop()                 stop the running job
 //   sc.show(i, {n, x0, x1})   draw pages i.. over the page (as many as fit, bar numbers in
 //                             red); take one screenshot per call. x0/x1 crop (zoom) 0..1
+//   sc.bars(from, to, {perRow, scale})   video bars enlarged, perRow (default 2) to a row,
+//                             as many as fit; one screenshot reads the notes. -> {shown, next}
+//   sc.zoom(i, {x0, x1, y0, y1})  part of page i (fractions 0..1) enlarged to the pane width
 //   sc.hide(), sc.index()     remove the overlay; pages, times and staff/barline geometry
 //   await sc.frame(t), sc.crop(canvas, box)   a 1920x1080 frame canvas, or part of one
 //   await sc.load(id)         open another video in the same page, keeping sc
 //   sc._                      internals (classify, staves, cursorIn ...) to replace for odd layouts
-(() => {
-  const W = 1920, H = 1080, CELL = 8, PAGE_DIFF = 0.4;
+(function scInit() {
+  const W = 1920, H = 1080, CELL = 8, PAGE_DIFF = 0.4, SAME_DIFF = 0.02;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const r3 = x => Math.round(x * 1000) / 1000;
+  const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193); return (h >>> 0).toString(16); };
   const player = () => document.getElementById('movie_player');
   const vid = () => document.querySelector('#movie_player video') || document.querySelector('video');
   const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -149,6 +156,48 @@
       for (let x = 0; x < F.w; x++) if (F.cls[o + x] & 1) cnt[r + ((x / CELL) | 0)]++;
     }
     return cnt.map(c => c >= 3 ? 1 : 0);
+  }
+  // Fine signature for "same page": ink on 4 px cells (staff lines left out), kept with the
+  // page. Two pages are the same only when nearly every inked cell has ink within one cell in
+  // the other; a cursor or a coloured note differs a little, a different bar a lot.
+  I.fine = function (F) {
+    const C = 4, cw = Math.ceil(F.w / C), ch = Math.ceil(F.h / C), cnt = new Uint8Array(cw * ch);
+    for (let y = 0; y < F.h; y++) {
+      const o = y * F.w, r = ((y / C) | 0) * cw;
+      let n = 0; for (let x = 0; x < F.w; x += 4) n += F.cls[o + x] & 1;
+      if (n > 0.3 * F.w / 4) continue;
+      for (let x = 0; x < F.w; x++) if (F.cls[o + x] & 1) cnt[r + ((x / C) | 0)]++;
+    }
+    return { cw, ch, m: cnt.map(c => c >= 2 ? 1 : 0) };
+  }
+  I.fineDiff = function (a, b) {
+    if (a.cw !== b.cw || a.ch !== b.ch) return 1;
+    const { cw, ch } = a;
+    let miss = 0, ink = 0;
+    const near = (m, x, y) => {
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const X = x + dx, Y = y + dy;
+        if (X >= 0 && Y >= 0 && X < cw && Y < ch && m[Y * cw + X]) return true;
+      }
+      return false;
+    };
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const i = y * cw + x;
+      if (a.m[i]) { ink++; if (!near(b.m, x, y)) miss++; }
+      if (b.m[i]) { ink++; if (!near(a.m, x, y)) miss++; }
+    }
+    return ink ? miss / ink : 0;
+  }
+  // Is page q a repeat of page p? Same staves, same barlines and the same notes. Strict: a
+  // false "different" only costs a screenshot, a false "same" loses music.
+  I.samePage = function (p, q) {
+    if (I.diff(p.sig, q.sig) >= 0.2 || p.staves.length !== q.staves.length) return false;
+    const layout = p.staves.every((P, k) => {
+      const Q = q.staves[k];
+      return Math.abs(P.top - Q.top) < P.gap / 2 && P.bounds.length === Q.bounds.length &&
+        P.bounds.every((x, j) => Math.abs(x - Q.bounds[j]) < P.gap);
+    });
+    return layout && I.fineDiff(p.fine, q.fine) < SAME_DIFF;
   }
   I.diff = function (a, b) {
     let x = 0, o = 0;
@@ -342,7 +391,7 @@
     return j.done ? (j.error ? { error: j.error } : j.result) : { running: j.name, progress: j.progress };
   };
 
-  const SNAP_W = 1600;
+  const SNAP_W = W;   // full resolution, so sc.bars() can enlarge a bar and stay sharp
   I.snap = function (F0) { // keep a copy of the current frame's box, at most SNAP_W wide
     const b = sc.box, k = Math.min(1, SNAP_W / b.w), c = mk(Math.round(b.w * k), Math.round(b.h * k));
     c.getContext('2d').drawImage(cv, b.x, b.y, b.w, b.h, 0, 0, c.width, c.height); c.k = k; return c;
@@ -388,8 +437,8 @@
       else if (cand && I.onPage(s, S, cand)) {
         // a new page: keep only barlines seen in both frames (drops one-frame artefacts)
         S.forEach((q, k) => { q.barlines = q.barlines.filter(x => cand.staves[k].barlines.some(y => Math.abs(x - y) < q.gap)); q.bounds = [q.left, ...q.barlines, q.right]; });
-        cur = { i: pages.length, t: cand.t, sig: s, staves: S, img: I.snap() };
-        const same = pages.findIndex(p => I.diff(p.sig, s) < 0.2);
+        cur = { i: pages.length, t: cand.t, sig: s, staves: S, img: I.snap(), fine: I.fine(F) };
+        const same = pages.findIndex(p => I.samePage(p, cur));
         if (same >= 0) cur.same = same;
         pages.push(cur); pg = cur;
         samples.forEach(x => { if (x.cand === cand) x.page = cur; });
@@ -479,8 +528,53 @@
     // 4. sanity: bar lengths far from the median usually mean a missed or extra bar
     const d = sc.downbeats.slice(1).map((x, i) => x[1] - sc.downbeats[i][1]), med = [...d].sort((a, b) => a - b)[d.length >> 1];
     const odd = d.map((x, i) => [sc.downbeats[i][0], r3(x)]).filter(([, x]) => x > 1.5 * med || x < 0.6 * med);
-    return { cursor: C, pages: sc.pages.length, bars: sc.downbeats.length, secPerBar: r3(med), odd, dropped, downbeats: JSON.stringify(sc.downbeats) };
+    return { cursor: C, pages: sc.pages.length, bars: sc.downbeats.length, secPerBar: r3(med), odd, dropped,
+      countIn: I.countIn(), downbeats: JSON.stringify(sc.downbeats) };
   });
+
+  // ---- bars ----------------------------------------------------------------------------
+  // Where video bar n is: {p: page, s: staff, b: bar index on the staff}, from the timing.
+  I.where = function (n) {
+    const e = n === sc.firstKey?.bar ? sc.firstKey : sc.events.find(x => x.bar === n);
+    if (!e) return null;
+    const [pi, si, bi] = e.key.split('.').map(Number);
+    return { p: sc.pages[pi], s: si, b: bi };
+  }
+  // A bar's box on its page image (img px): barline to barline, and up and down halfway to the
+  // next staff (at most 4 spaces), so notes above and below the staff are in it.
+  I.barBox = function ({ p, s, b }) {
+    const S = p.staves, st = S[s], k = p.img.k, g = st.gap;
+    const up = s > 0 ? (st.top - S[s - 1].bottom) / 2 : 4 * g, dn = s < S.length - 1 ? (S[s + 1].top - st.bottom) / 2 : 4 * g;
+    const y0 = Math.max(0, st.top - Math.min(4 * g, up)), y1 = Math.min(p.img.height / k, st.bottom + Math.min(4 * g, dn));
+    const x0 = st.bounds[b] - 2, x1 = st.bounds[Math.min(b + 1, st.bounds.length - 1)] + 2;
+    return { x: x0 * k, y: y0 * k, w: (x1 - x0) * k, h: (y1 - y0) * k, g: g * k, first: b === 0 };
+  }
+  // Ink in a bar, per pixel of its area, leaving out staff lines and (first bar on a staff)
+  // the clef and time signature.
+  I.barInk = function (w) {
+    const B = I.barBox(w), sx = B.first ? 6 * B.g : 0.5 * B.g, bw = Math.round(B.w - sx - 0.5 * B.g), bh = Math.round(B.h);
+    if (bw < 4 || bh < 4) return 0;
+    const c = mk(bw, bh), g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(w.p.img, B.x + sx, B.y, bw, bh, 0, 0, bw, bh);
+    const F = I.classify(g.getImageData(0, 0, bw, bh));
+    let n = 0;
+    for (let y = 0; y < bh; y++) {
+      let r = 0; for (let x = 0, o = y * bw; x < bw; x++) r += F.cls[o + x] & 1;
+      if (r < 0.5 * bw) n += r;
+    }
+    return n / (bw * bh);
+  }
+  // Likely count-in: leading bars with under half a typical bar's ink (clicks or rests only).
+  I.countIn = function () {
+    const bars = [sc.firstKey?.bar, ...sc.events.map(e => e.bar)].filter(x => x != null);
+    const ink = bars.map(n => { const w = I.where(n); return w ? I.barInk(w) : 0; });
+    const med = [...ink].sort((a, b) => a - b)[ink.length >> 1];
+    const lead = [];
+    for (let i = 0; i < Math.min(4, bars.length) && ink[i] < 0.5 * med; i++) lead.push(bars[i]);
+    return lead.length
+      ? { bars: lead, ink: lead.map((_, i) => r3(ink[i] / med)), hint: `bars ${lead.join(', ')} look sparse (a count-in or rests?): look with sc.bars(${lead[0]}) before numbering` }
+      : { bars: [], hint: `bar ${bars[0]} is not sparse; still look at it with sc.bars(${bars[0]}) before numbering` };
+  }
 
   // ---- viewing --------------------------------------------------------------------------
   sc.hide = () => document.getElementById('sc-overlay')?.remove();
@@ -518,7 +612,65 @@
     const rest = list.slice(shown.length);
     return { shown, next: rest.length ? rest[0].i : null };
   };
+  // Video bars from..to, enlarged: perRow bars side by side in each row, rows down the pane
+  // as many as fit, all at one scale (scale: pane px per video px; default fits perRow
+  // typical bars across). Needs timeDownbeats. Then take one screenshot.
+  sc.bars = (from, to = from + 3, { perRow = 2, scale } = {}) => {
+    if (!sc.events.length) return 'no bar timing yet: run sc.timeDownbeats(), or use sc.zoom(page, {x0, x1, y0, y1})';
+    sc.hide();
+    const vw = innerWidth, gap = 20, ov = overlay(), shown = [];
+    const ws = [];
+    for (let m = from; m <= to; m++) { const w = I.where(m); if (w) ws.push(I.barBox(w).w); }
+    ws.sort((a, b) => a - b);
+    const k0 = scale ?? (ws.length ? (vw - 4 * (perRow - 1)) / (perRow * ws[ws.length >> 1]) : 1);
+    let y = 0, n = from;
+    while (n <= to) {
+      const row = [], n0 = n;
+      for (; n <= to && row.length < perRow; n++) { const w = I.where(n); if (w) row.push([n, w, I.barBox(w)]); }
+      if (!row.length) continue;
+      const bw = row.reduce((s, r) => s + r[2].w, 0), hh = Math.max(...row.map(r => r[2].h));
+      const k = Math.min(k0, (vw - 4 * (row.length - 1)) / bw);
+      const c = mk(vw, Math.round(hh * k) + gap), g = c.getContext('2d');
+      if (shown.length && y + c.height > innerHeight) { n = n0; break; }
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      let x = 0;
+      for (const [bar, w, B] of row) {
+        g.drawImage(w.p.img, B.x, B.y, B.w, B.h, x, gap, B.w * k, B.h * k);
+        g.fillStyle = '#d00'; g.font = 'bold 16px sans-serif';
+        g.fillText(`${bar}`, x + 3, 15);
+        g.fillStyle = '#888'; g.font = '12px sans-serif';
+        g.fillText(`page ${w.p.i}${w.p.same != null ? ` = ${w.p.same}` : ''}`, x + 40, 15);
+        x += B.w * k + 4;
+        shown.push(bar);
+      }
+      put(ov, c, y); y += c.height;
+    }
+    document.body.appendChild(ov);
+    return { shown, next: n <= to ? n : null };
+  };
+  // Part of page i (x0..x1, y0..y1 as fractions) scaled to the pane width. One screenshot.
+  sc.zoom = (i, { x0 = 0, x1 = 0.5, y0 = 0, y1 = 1 } = {}) => {
+    const p = sc.pages[i]; if (!p) return 'no page ' + i;
+    sc.hide();
+    const W0 = p.img.width, H0 = p.img.height, sw = (x1 - x0) * W0, sh = (y1 - y0) * H0, k = innerWidth / sw;
+    const c = mk(innerWidth, Math.round(sh * k)), ov = overlay();
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(p.img, x0 * W0, y0 * H0, sw, sh, 0, 0, c.width, c.height);
+    put(ov, c, 0); document.body.appendChild(ov);
+    return { page: i, shown: { x0, x1, y0, y1 } };
+  };
+  const overlay = () => {
+    const ov = Object.assign(document.createElement('div'), { id: 'sc-overlay' });
+    Object.assign(ov.style, { position: 'fixed', inset: 0, background: '#fff', zIndex: 2147483647, overflow: 'hidden' });
+    return ov;
+  };
+  const put = (ov, c, y) => { Object.assign(c.style, { display: 'block', position: 'absolute', left: 0, top: y + 'px' }); ov.appendChild(c); };
+
   sc.index = I.index;
   sc._ = I;
-  return 'sc ready: await sc.setup()';
+  // keep this code in youtube.com's storage, so the short line from tools/sc-load.mjs loads it
+  // next time (the hash matches the one sc-load.mjs works out from the file)
+  sc.version = fnv(String(scInit));
+  try { localStorage.setItem('scCapture', JSON.stringify({ h: sc.version, s: `(${scInit})()` })); } catch {}
+  return `sc ${sc.version} ready: await sc.setup()`;
 })();
