@@ -59,6 +59,7 @@ export async function loadRepository() {
     const json = await fetch(`patterns/${file}`, NC).then((r) => r.json());
     const p = toEntry(json, drumMap, { file, order: i, chapter, section });
     p.note = notes[p.id]?.note || ''; // the teacher's note for this pattern (data/lesson-notes.json)
+    p.brief = notes[p.id]?.brief || null; // the lines it was written from: new, tip, ready (shown in Lesson info)
     return p;
   }));
   patterns.forEach((p, i) => (p.number = i + 1));

@@ -134,7 +134,7 @@ function showLibrary(sec, chapter = null, secNo = null) {
   sync.disable();
   transport.stop();
   closeMixer();
-  closeSettings();
+  closePanels();
   setFocus(false);
   app.dataset.screen = 'library';
   const id = chapter?.id || null;
@@ -237,12 +237,11 @@ function openPattern(p) {
   store.set('lastPattern', p.id);
   app.dataset.screen = 'practice';
   app.dataset.kind = p.songRef?.full === p ? 'song' : p.song ? 'lesson' : 'pattern';
-  if (switching) closeSettings();
+  if (switching) closePanels();
   renderNavs();
   renderHeader(p);
   renderContext(p);
-  $('setNote').textContent = p.note || p.description || '';
-  $('setNote').hidden = !$('setNote').textContent;
+  renderInfo(p);
   document.title = `${p.title} — Pocket`;
   updatePager();
   $('sheetWrap').scrollTop = 0;
@@ -289,6 +288,18 @@ function renderHeader(p) {
   back.setAttribute('aria-label', label);
   back.title = label;
   updateFavBtn();
+}
+
+// Lesson info: the pattern's teaching note and the lines it was written from
+// (data/lesson-notes.json), or the score's own description when it has no note.
+const INFO_LINES = [['new', 'What you play'], ['tip', 'Tip'], ['ready', 'Ready when']];
+function renderInfo(p) {
+  const text = p.note || p.description || '';
+  const lines = INFO_LINES.filter(([k]) => p.brief?.[k]);
+  $('infoBody').innerHTML = (text ? `<p class="info-note">${escapeHTML(text)}</p>` : '')
+    + (lines.length ? `<dl class="info-list">${lines.map(([k, label]) => `<div><dt>${label}</dt><dd>${escapeHTML(p.brief[k])}</dd></div>`).join('')}</dl>` : '');
+  $('infoBtn').hidden = !text && !lines.length;
+  if ($('infoBtn').hidden) closeInfo();
 }
 
 function updateFavBtn() {
@@ -555,7 +566,17 @@ function bindUI() {
   document.querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => setView(b.dataset.view)));
   $('setBtn').onclick = () => ($('settings').hidden ? openSettings() : closeSettings());
   $('setClose').onclick = closeSettings;
-  $('setScrim').onclick = closeSettings;
+  $('infoBtn').onclick = () => ($('info').hidden ? openInfo() : closeInfo());
+  $('infoClose').onclick = closeInfo;
+  $('setScrim').onclick = closePanels;
+  // A tap anywhere else closes an open panel too (the header, the sidebar), but the
+  // playback controls stay usable with a panel open, and the mixer opens from Settings.
+  document.addEventListener('pointerdown', (e) => {
+    if ($('settings').hidden && $('info').hidden) return;
+    if (e.target.closest?.('.pop-panel, #setBtn, #infoBtn, #setScrim, .transport, .mixer')) return;
+    closePanels();
+  }, true);
+  addEventListener('resize', () => { for (const id of ['settings', 'info']) if (!$(id).hidden) placePanel(id); });
   $('fullScoreLink').addEventListener('click', closeSettings);
   $('shareBtn').onclick = () => shareSong(current);
   $('setShare').onclick = () => { closeSettings(); shareSong(current); };
@@ -599,7 +620,7 @@ function bindUI() {
     else if (k === '+' || k === '=') setTempo(transport.bpm + 1);
     else if (k === '-' || k === '_') setTempo(transport.bpm - 1);
     else if (k === 'Escape') {
-      if (!$('settings').hidden || mixer.open) { closeMixer(); closeSettings(); }
+      if (!$('settings').hidden || !$('info').hidden || mixer.open) { closeMixer(); closePanels(); }
       else if (app.classList.contains('focus')) setFocus(false);
       closeDrawer();
     }
@@ -611,23 +632,51 @@ function bindUI() {
 const NARROW = '(max-width: 760px)';
 const narrow = () => matchMedia(NARROW).matches;
 
-// Settings float over the practice screen: nothing underneath moves, stops or scrolls.
-function openSettings() {
+// Lesson info and Settings drop from the header over the practice screen: nothing
+// underneath moves, stops or scrolls. One at a time; each points at its header button.
+const PANEL_BTN = { settings: 'setBtn', info: 'infoBtn' };
+function openPanel(id) {
   closeMixer();
-  $('settings').hidden = false;
+  for (const other of Object.keys(PANEL_BTN)) if (other !== id) closePanel(other, false);
+  $(id).hidden = false;
   $('setScrim').hidden = false;
-  $('setBtn').setAttribute('aria-expanded', 'true');
-  $('setLesson').hidden = !current;
-  updateMixState();
-  requestAnimationFrame(() => $('setClose').focus({ preventScroll: true }));
+  $(PANEL_BTN[id]).setAttribute('aria-expanded', 'true');
+  placePanel(id);
+  requestAnimationFrame(() => $(id).querySelector('.set-head .icon-btn').focus({ preventScroll: true }));
 }
 
-function closeSettings() {
-  if ($('settings').hidden) return;
-  $('settings').hidden = true;
-  $('setScrim').hidden = true;
-  $('setBtn').setAttribute('aria-expanded', 'false');
+function closePanel(id, refocus = true) {
+  const panel = $(id);
+  if (panel.hidden) return;
+  const hadFocus = panel.contains(document.activeElement);
+  panel.hidden = true;
+  $('setScrim').hidden = $('settings').hidden && $('info').hidden;
+  const btn = $(PANEL_BTN[id]);
+  btn.setAttribute('aria-expanded', 'false');
+  if (refocus && hadFocus) btn.focus({ preventScroll: true });
 }
+
+// Wide screens: the info panel starts under its button. Both panels aim a small notch at
+// their button, wherever the header has put it.
+function placePanel(id) {
+  const panel = $(id), b = $(PANEL_BTN[id]).getBoundingClientRect();
+  if (id === 'info') {
+    const x = Math.min(b.left - 8, document.documentElement.clientWidth - panel.offsetWidth - 12);
+    panel.style.setProperty('--x', `${Math.max(12, Math.round(x))}px`);
+  }
+  const r = panel.getBoundingClientRect();
+  panel.style.setProperty('--notch', `${Math.round(Math.min(r.width - 22, Math.max(22, b.left + b.width / 2 - r.left)))}px`);
+}
+
+function openSettings() {
+  openPanel('settings');
+  $('setLesson').hidden = !current;
+  updateMixState();
+}
+const closeSettings = () => closePanel('settings');
+const openInfo = () => openPanel('info');
+const closeInfo = () => closePanel('info');
+const closePanels = () => { closePanel('settings'); closePanel('info'); };
 
 function updateMixState() {
   $('mixState').textContent = engine.allMuted ? 'Muted' : '';
@@ -658,7 +707,7 @@ function setFocus(on) {
   $('focusBtn').setAttribute('aria-label', on ? 'Exit focus mode' : 'Focus mode');
   $('focusBtn').title = on ? 'Exit focus mode (F or Esc)' : 'Focus mode (F)';
   $('focusIcon').setAttribute('href', on ? '#i-focus-exit' : '#i-focus');
-  closeSettings();
+  closePanels();
   closeMixer();
   updateWakeLock();
   visualsDirty = true;
