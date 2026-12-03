@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "believer-intro",
+ "title": "Believer · Intro Groove",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The groove the whole song is built on. Kick and floor tom together on 1 (bar 1 adds the snare), nothing on 2, snare on 3, and an eighth-note triplet on the floor tom on 4 that leads back to 1. Bar 4 leaves the triplet out and rests on 4.",
+ "focus": [
+  "Snare on 3 (half-time feel)",
+  "Floor-tom triplet on 4",
+  "Leaving space on 2"
+ ],
+ "tempo": {
+  "bpm": 125,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 t3 s",
+    "4 r",
+    "4 s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Kick + floor tom + snare (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 t3",
+    "4 r",
+    "4 s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Intro groove (bar 2)"
+  },
+  {
+   "hands": [
+    "4 t3",
+    "4 r",
+    "4 s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Intro groove (bar 3)"
+  },
+  {
+   "hands": [
+    "4 t3",
+    "4 r",
+    "4 s",
+    "4 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "No triplet (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "Believer",
+  "artist": "Imagine Dragons",
+  "video": "https://www.youtube.com/watch?v=nNkWuiILCaw",
+  "part": "The intro"
+ }
+}

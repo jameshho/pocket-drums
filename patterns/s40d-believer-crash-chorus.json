@@ -1,0 +1,160 @@
+{
+ "format": 1,
+ "id": "believer-crash-chorus",
+ "title": "Believer · Crash Chorus & Flam Fill",
+ "difficulty": 5,
+ "style": "Pop",
+ "description": "The chorus moves to the crash, and the kick adds the 'and' of 1 and 2 (bars 1 and 3) or the 'and' of 3 (bar 2). Bar 1 starts on the open hi-hat. Bar 4 is the fill: crash + kick on 1, a crash and two kicks in triplets on 2, a snare flam, kick and high-tom flam on 3, then kick and two floor toms on 4.",
+ "focus": [
+  "Kick on the 'and' of 1 and 2",
+  "Crash on every beat",
+  "Flams inside a triplet fill"
+ ],
+ "tempo": {
+  "bpm": 125,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 ho",
+    "8 r",
+    "8 cr",
+    "8 r",
+    "4 cr s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 cr",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Crash with kicks on the 'ands' (bar 37)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 cr",
+    "8 cr s",
+    "8 r",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 cr",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 3 (bar 38)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 r",
+    "8 cr",
+    "8 r",
+    "4 cr s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 cr",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Kicks on the 'ands' (bar 39)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 cr",
+      "8 r",
+      "8 r"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s:fl",
+      "8 r",
+      "8 t1:fl"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 k",
+      "8 k"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 k",
+      "8 r"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 k",
+      "8 r",
+      "8 r"
+     ]
+    }
+   ],
+   "label": "Triplet flam fill (bar 40)"
+  }
+ ],
+ "song": {
+  "title": "Believer",
+  "artist": "Imagine Dragons",
+  "video": "https://www.youtube.com/watch?v=nNkWuiILCaw",
+  "part": "The second half of the chorus and its fill"
+ }
+}

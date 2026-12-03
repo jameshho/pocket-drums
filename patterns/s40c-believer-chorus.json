@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "believer-chorus",
+ "title": "Believer · Chorus",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "Bar 1 is the \"Pain!\" bar: kick on 1, rest on 2, snare and open hi-hat on 3, then a triplet of hi-hat and two floor-tom notes on 4. From bar 2 the hi-hat plays quarter notes with the kick on 1 and the snare on 3, and the triplet comes back on 4. Bar 4 plays a plain hi-hat on 4.",
+ "focus": [
+  "Open hi-hat with the snare on 3",
+  "Hi-hat + floor-tom triplet on 4",
+  "Hi-hat quarter notes"
+ ],
+ "tempo": {
+  "bpm": 125,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 r",
+    "4 s ho",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "\"Pain!\" (bar 29)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 30)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 31)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh s",
+    "4 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Hi-hat on 4 (bar 32)"
+  }
+ ],
+ "song": {
+  "title": "Believer",
+  "artist": "Imagine Dragons",
+  "video": "https://www.youtube.com/watch?v=nNkWuiILCaw",
+  "part": "The start of the chorus"
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "format": 1,
+ "id": "believer-verse-2",
+ "title": "Believer · Triplet Verse",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "Verse 2 fills every beat with an eighth-note triplet. The kick (beat 1) or snare (beat 3) plays the first note of the triplet and the hi-hat the other two; on 2 the first note is a rest. Beat 4 is a floor-tom triplet, and in bar 4 it goes back to the hi-hat.",
+ "focus": [
+  "Eighth-note triplets on the hi-hat",
+  "Kick and snare on the first note of the triplet",
+  "Floor-tom triplet on 4"
+ ],
+ "tempo": {
+  "bpm": 125,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 k",
+      "8 r",
+      "8 r"
+     ]
+    },
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Hi-hat triplets (bar 45)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 k",
+      "8 r",
+      "8 r"
+     ]
+    },
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Hi-hat triplets (bar 46)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 k",
+      "8 r",
+      "8 r"
+     ]
+    },
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Hi-hat triplets (bar 47)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 k",
+      "8 r",
+      "8 r"
+     ]
+    },
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Hi-hat on 4 (bar 48)"
+  }
+ ],
+ "song": {
+  "title": "Believer",
+  "artist": "Imagine Dragons",
+  "video": "https://www.youtube.com/watch?v=nNkWuiILCaw",
+  "part": "The first half of verse 2"
+ }
+}

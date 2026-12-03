@@ -1,0 +1,213 @@
+{
+ "format": 1,
+ "id": "believer-pre-chorus-2",
+ "title": "Believer · Pre-chorus 2",
+ "difficulty": 5,
+ "style": "Pop",
+ "description": "Like verse 2, but the hi-hat plays all three notes of the triplet on 2. Bar 1 opens the hi-hat on 1. Bar 4 (\"it rained down\") is a short fill: kick and two floor toms on 1, high and mid tom on 2, one snare on 3, and a rest on 4 before \"Pain!\".",
+ "focus": [
+  "Hi-hat triplets on all of beat 2",
+  "Floor-tom triplet on 4",
+  "Tom fill into a stop"
+ ],
+ "tempo": {
+  "bpm": 125,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 ho",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 k",
+      "8 r",
+      "8 r"
+     ]
+    },
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat + triplets (bar 57)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 k",
+      "8 r",
+      "8 r"
+     ]
+    },
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Hi-hat triplets (bar 58)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 hh",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 k",
+      "8 r",
+      "8 r"
+     ]
+    },
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Hi-hat triplets (bar 59)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 t3",
+      "8 t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t1",
+      "8 t1",
+      "8 t2"
+     ]
+    },
+    "4 s",
+    "4 r"
+   ],
+   "feet": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 k",
+      "8 r",
+      "8 r"
+     ]
+    },
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "\"It rained down\" (bar 60)"
+  }
+ ],
+ "song": {
+  "title": "Believer",
+  "artist": "Imagine Dragons",
+  "video": "https://www.youtube.com/watch?v=nNkWuiILCaw",
+  "part": "The end of the second pre-chorus"
+ }
+}

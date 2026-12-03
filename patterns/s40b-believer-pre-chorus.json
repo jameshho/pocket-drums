@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "believer-pre-chorus",
+ "title": "Believer · Pre-chorus",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "Kick on 1, crash on 2, snare on 3, and the floor-tom triplet on 4 now starts with a crash. Bar 1 opens the hi-hat with the kick on 1. Bar 4 rests on 4, ready for the next four bars.",
+ "focus": [
+  "Crash on 2",
+  "Crash on the first note of the triplet",
+  "Kick on 1 only"
+ ],
+ "tempo": {
+  "bpm": 125,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 ho",
+    "4 cr",
+    "4 s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 cr t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat + crash (bar 21)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 cr",
+    "4 s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 cr t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Pre-chorus groove (bar 22)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 cr",
+    "4 s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 cr t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Pre-chorus groove (bar 23)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 cr",
+    "4 s",
+    "4 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "No triplet (bar 24)"
+  }
+ ],
+ "song": {
+  "title": "Believer",
+  "artist": "Imagine Dragons",
+  "video": "https://www.youtube.com/watch?v=nNkWuiILCaw",
+  "part": "The first half of the pre-chorus"
+ }
+}
