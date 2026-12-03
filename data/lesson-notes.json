@@ -1918,5 +1918,85 @@
    "ready": "The crash beats stay even and the fill ends on the high tom in time for the outro."
   },
   "note": "This is the loudest moment in Zombie: crash and snare on every beat, with the kick still on every eighth. Keep your leg low and loose and let the cymbals ring. Aim for a fill that finishes on the high tom in time, ready for the quiet outro."
+ },
+ "still-into-you-verse": {
+  "brief": {
+   "new": "The verse groove: hi-hat eighths, kick on 1, the \"and\" of 2, 3 and the \"and\" of 3, then a flam and tom fill.",
+   "tip": "Count \"1 and 2 and\" out loud; the two kicks around beat 3 are the ones to place carefully.",
+   "ready": "The groove loops evenly and the fill ends with the mid tom right on the \"and\" of 4."
+  },
+  "note": "The verse groove has a busy kick: 1, the \"and\" of 2, 3 and the \"and\" of 3, under steady hi-hat eighths. Bar 3 swaps one kick for a snare and leaves a gap at the end. Bar 4 is a short fill: a flam on the \"and\" of 3, then high and mid tom."
+ },
+ "still-into-you-pre-chorus": {
+  "brief": {
+   "new": "One crash, almost three bars of silence, then a fill of snare and high tom sixteenths.",
+   "tip": "Count every beat of the rests out loud, \"1 2 3 4\", and nod on each 1.",
+   "ready": "Your fill starts on the \"and\" of 1 in bar 4, not early and not late."
+  },
+  "note": "This is the chapter's stop in a real song. After the crash on 1 the band goes quiet for almost three bars, and you have to keep counting at 136. The fill starts after an eighth rest, so the first snare is on the \"and\". Say the rests out loud until the entry feels sure."
+ },
+ "still-into-you-chorus": {
+  "brief": {
+   "new": "The chorus groove with the kick on every beat, then a fill of flams, snare sixteenths and toms.",
+   "tip": "Practise the fill alone, slowly: each of beats 1 to 3 is an eighth and two sixteenths.",
+   "ready": "The fill is even and the next bar starts right on 1."
+  },
+  "note": "The chorus is simpler than the verse: hi-hat eighths, kick on every beat, snare on 2 and 4. Bar 4 is the fill. Beats 1 to 3 are each an eighth and two sixteenths, the second one with a flam, then two high and two mid tom sixteenths. Keep them even; they come fast at this tempo."
+ },
+ "still-into-you-interlude": {
+  "brief": {
+   "new": "Three bars of the verse groove, then a syncopated fill with notes between the beats.",
+   "tip": "Play the fill at half speed, counting \"1 e and a\", and name where each note lands.",
+   "ready": "The fill feels steady and the four sixteenths on 4 run evenly around the toms."
+  },
+  "note": "The interlude is the verse groove with a harder fill. In bar 4 many of the notes land on the \"e\" and the \"a\", with rests between them, so count in sixteenths. Beat 2 starts with a rest. Learn it slowly, then end with snare, high tom, mid tom and floor tom on 4."
+ },
+ "still-into-you-post-chorus": {
+  "brief": {
+   "new": "The chorus groove on the crash, then pushes off the beat and a bar of flams between kicks.",
+   "tip": "Play the crash with the tip of the stick so the eighths don't turn into a roar.",
+   "ready": "The pushes in bar 2 sit with the click and the flams in bar 4 stay clean."
+  },
+  "note": "After each chorus the right hand moves to the crash. Bar 2 moves the kick and snare off the beat to match the band. Bar 4 is a bar of snare flams and kicks in eighths into the bridge. Keep the crash light with the tip of the stick."
+ },
+ "still-into-you-bridge": {
+  "brief": {
+   "new": "The bridge groove, hi-hat on the \"and\"s only, and phrases that end on a hit and a rest.",
+   "tip": "Say the rest after each hit out loud: \"4 and\" with nothing on the \"and\".",
+   "ready": "Each hit lands on 4 and you come back in on 1 without hurrying."
+  },
+  "note": "In the bridge the hi-hat plays only on the \"and\"s, between kicks on every beat, so hands and feet alternate. Bars 2 and 4 end on a hit on 4 followed by a rest. That short silence is easy to cut; keep counting and come back in on 1."
+ },
+ "still-into-you-bridge-toms": {
+  "brief": {
+   "new": "The bridge groove with the high tom on the \"and\" of 3, the floor tom on the \"and\" of 4, and a snare fill.",
+   "tip": "Loop bars 1 and 2 until the move from high tom to floor tom feels easy.",
+   "ready": "The toms land on their \"and\"s and the fill's sixteenths stay even."
+  },
+  "note": "Later in the bridge the high tom takes the place of the hi-hat on the \"and\" of 3, and every other bar adds the floor tom on the \"and\" of 4. Bar 4 is the fill into the build: kicks and pairs of snare sixteenths, ending on the floor tom."
+ },
+ "still-into-you-build": {
+  "brief": {
+   "new": "Kick quarters alone, snare and floor tom eighths, then a sixteenth fill around the kit.",
+   "tip": "In bars 1 and 2 count out loud; only the kick is playing, so it's easy to drift.",
+   "ready": "The kick stays steady and the fill lands with a crash on 1 of the chorus."
+  },
+  "note": "The build before the last chorus starts with bars of only the kick on every beat. Keep them steady; it's easy to drift with nothing else playing. Bar 3 plays snare and floor tom together on every eighth. Bar 4 is a sixteenth fill around the kit, the longest in the song."
+ },
+ "still-into-you-outro": {
+  "brief": {
+   "new": "The chorus groove with a crash quarter on 1, then the snare on every beat and the kick on the \"and\"s.",
+   "tip": "In bars 3 and 4 let the kick sit exactly between the snares.",
+   "ready": "The snare and kick alternate evenly to the last note."
+  },
+  "note": "The song ends with two bars of the chorus groove, each starting with a crash quarter, then two bars where the snare plays every beat and the kick fills each \"and\". Snare and kick take turns, so keep them evenly spaced to the end."
+ },
+ "still-into-you-full": {
+  "brief": {
+   "new": "The whole song from where the drums come in, 114 bars.",
+   "tip": "Start with Play with song at 75%, and count through the stop in the first pre-chorus.",
+   "ready": "You come back in on time after the stop and reach the last bar with the recording."
+  },
+  "note": "The full score starts with the drums and runs 114 bars at about 136 beats a minute. It moves between the verse, chorus and crash grooves, with a stop, bars of kick quarters and a bridge of hits. Start with Play with song at 75% and keep counting through every rest."
  }
 }

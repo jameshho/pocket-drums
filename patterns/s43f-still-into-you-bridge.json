@@ -1,0 +1,120 @@
+{
+ "format": 1,
+ "id": "still-into-you-bridge",
+ "title": "Still Into You · Bridge Hits",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "The bridge groove has the hi-hat on the 'ands' only, the kick on every beat and the snare on 2 and 4; bars 1 and 3 start with a crash. Bar 2 ends with crash, snare and kick together on 4 and a rest on its 'and'. Bar 4 plays kick, hi-hat, snare in an eighth and two sixteenths on 3, then snare + kick on 4 and stops.",
+ "focus": [
+  "Hi-hat on the 'ands' only",
+  "Kick on every beat",
+  "Stopping on the beat"
+ ],
+ "tempo": {
+  "bpm": 136,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 s",
+    "8 hh",
+    "8 r",
+    "8 hh",
+    "8 s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Crash + bridge groove (bar 77)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 hh",
+    "8 s",
+    "8 hh",
+    "8 r",
+    "8 hh",
+    "8 cr s",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Hit and rest (bar 78)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 s",
+    "8 hh",
+    "8 r",
+    "8 hh",
+    "8 s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Crash + bridge groove (bar 79)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 hh",
+    "8 s",
+    "8 hh",
+    "8 r",
+    "16 hh",
+    "16 s",
+    "8 s",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Hit and rest (bar 80)"
+  }
+ ],
+ "song": {
+  "title": "Still Into You",
+  "artist": "Paramore",
+  "video": "https://www.youtube.com/watch?v=qp8etdQjHPo",
+  "part": "The second half of the bridge's first part"
+ }
+}

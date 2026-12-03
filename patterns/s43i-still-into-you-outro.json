@@ -1,0 +1,118 @@
+{
+ "format": 1,
+ "id": "still-into-you-outro",
+ "title": "Still Into You · Outro",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "Bars 1 and 2 are the chorus groove with a crash + kick quarter on 1; bar 2 ends with the kick on the 'and' of 4. In bars 3 and 4 the snare plays every beat, with the hi-hat (a crash on 1) on top, and the kick plays every 'and'; the last 'and' is hi-hat + snare instead of the kick.",
+ "focus": [
+  "A crash quarter on 1",
+  "Kick on every 'and'",
+  "Snare on every beat"
+ ],
+ "tempo": {
+  "bpm": 136,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 r",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Crash + chorus groove (bar 111)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 r",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash + chorus groove (bar 112)"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "8 r",
+    "8 hh s",
+    "8 r",
+    "8 hh s",
+    "8 r",
+    "8 hh s",
+    "8 r"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare on every beat (bar 113)"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "8 r",
+    "8 hh s",
+    "8 r",
+    "8 hh s",
+    "8 r",
+    "8 hh s",
+    "8 hh s"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare on every beat (bar 114)"
+  }
+ ],
+ "song": {
+  "title": "Still Into You",
+  "artist": "Paramore",
+  "video": "https://www.youtube.com/watch?v=qp8etdQjHPo",
+  "part": "The last four bars"
+ }
+}
