@@ -1,0 +1,130 @@
+{
+ "format": 1,
+ "id": "birds-of-a-feather-chorus",
+ "title": "BIRDS OF A FEATHER · Chorus & Tom Pickup",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The chorus starts with a crash on 1 in place of the first hi-hat, then the groove: hi-hat sixteenths, snare 2 and 4, kick 1, the 'a' of 1 and the 'and' of 2 and 3. Bar 4 is the pickup at the end of the first half of the chorus: the drums stop for three beats, then two high-tom and two floor-tom sixteenths on 4.",
+ "focus": [
+  "Crash on 1 in place of the hi-hat",
+  "Three bars of rest, then the toms",
+  "High tom, then floor tom, in sixteenths"
+ ],
+ "tempo": {
+  "bpm": 105,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 cr",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 19)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 20)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 25)"
+  },
+  {
+   "hands": [
+    "2. r",
+    "16 t1",
+    "16 t1",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Tom pickup (bar 26)"
+  }
+ ],
+ "song": {
+  "title": "BIRDS OF A FEATHER",
+  "artist": "Billie Eilish",
+  "video": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
+  "part": "Chorus groove and the tom pickup"
+ }
+}

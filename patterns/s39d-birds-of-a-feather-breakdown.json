@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "id": "birds-of-a-feather-breakdown",
+ "title": "BIRDS OF A FEATHER · Breakdown & Outro",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "Bar 1 is the breakdown: the hi-hat plays the kick's rhythm (1, the 'a' of 1, the 'and' of 2 and 3) and 4, with no feet. Bar 2 rests until two hi-hat sixteenths at the end. Bar 3 is the fill into the last chorus: snare on 1 and its 'e', kick on 2, snare on the 'and' and 'a' of 2, hi-hat with the kick on the 'and' of 3, then snare, high tom and floor tom on 4. Bar 4 is the outro: hi-hat eighths plus the 'e' of 3, the groove's kick and no snare.",
+ "focus": [
+  "The kick's rhythm on the hi-hat",
+  "Snares between the kicks",
+  "An outro groove without snare"
+ ],
+ "tempo": {
+  "bpm": 105,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8. hh",
+    "16 hh",
+    "8 r",
+    "8 hh",
+    "8 r",
+    "8 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on the kick rhythm (bar 60)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "2. r",
+    "8 r",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Two hi-hats into the next bar (bar 62)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "8. s",
+    "8 r",
+    "16 s",
+    "16 s",
+    "8 r",
+    "8 hh",
+    "16 s",
+    "16 t1",
+    "8 t3"
+   ],
+   "feet": [
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare and tom fill (bar 66)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "16 hh",
+    "16 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 83)"
+  }
+ ],
+ "song": {
+  "title": "BIRDS OF A FEATHER",
+  "artist": "Billie Eilish",
+  "video": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
+  "part": "The breakdown, its fill and the outro"
+ }
+}

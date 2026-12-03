@@ -430,16 +430,16 @@
         "Fills",
         "Grooves"
       ],
-      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky.",
+      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky and BIRDS OF A FEATHER.",
       "brief": {
         "goal": "Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.",
         "from": "Eighth-note grooves and fills, open hi-hats, three songs.",
-        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky.",
+        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky and BIRDS OF A FEATHER.",
         "watch": "Playing faster than you can play evenly.",
         "ready": "Encore runs top to bottom without the tempo wobbling.",
         "next": "Chapter 6 trains your hands with rudiments."
       },
-      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, and then Get Lucky.",
+      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then two songs: Get Lucky and BIRDS OF A FEATHER.",
       "concepts": [
         {
           "term": "Sixteenth notes",
@@ -553,6 +553,24 @@
             "s05d-get-lucky-tom-pickups.json",
             "s05e-get-lucky-breakdown.json",
             "s05f-get-lucky-full.json"
+          ]
+        },
+        {
+          "song": "BIRDS OF A FEATHER",
+          "title": "BIRDS OF A FEATHER",
+          "brief": {
+            "why": "One sixteenth-note hi-hat groove with the kick on the 'a' of 1, held almost the whole way through: this chapter's kicks between the hats, in a quiet song.",
+            "how": "Play the four short lessons, then the full score with Play with song at 75%.",
+            "watch": "The breakdown, where the hi-hat plays the kick's rhythm and then almost stops for two bars.",
+            "ready": "The hi-hat stays even from start to end with the recording at 75%, and every pickup arrives in the right bar."
+          },
+          "note": "BIRDS OF A FEATHER is quiet and steady, which makes it a good test of evenness. The hi-hat plays sixteenths almost all the way through, and the kick falls between them on the 'a' of 1. Learn the groove and the pickups in the four short lessons, then play the full score at 75%. In the breakdown the drums nearly stop, so keep counting.",
+          "patterns": [
+            "s39a-birds-of-a-feather-groove.json",
+            "s39b-birds-of-a-feather-chorus.json",
+            "s39c-birds-of-a-feather-pickups.json",
+            "s39d-birds-of-a-feather-breakdown.json",
+            "s39e-birds-of-a-feather-full.json"
           ]
         }
       ]

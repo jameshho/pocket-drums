@@ -1,0 +1,146 @@
+{
+ "format": 1,
+ "id": "birds-of-a-feather-groove",
+ "title": "BIRDS OF A FEATHER · Verse Groove",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The right hand plays hi-hat sixteenths and leaves them out where the snare plays on 2 and 4; the kick plays 1, the 'a' of 1, the 'and' of 2 and the 'and' of 3. The song keeps this groove for most of its length. Bar 4 is the end of the verse: snare on 4 and its 'e', then the hi-hat on the 'and'.",
+ "focus": [
+  "Kick on 1, the 'a' of 1 and the 'and' of 2 and 3",
+  "Hi-hat sixteenths that stop for the snare",
+  "Two snares on 4 and its 'e'"
+ ],
+ "tempo": {
+  "bpm": 105,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Main groove (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Main groove (bar 2)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 17)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 s",
+    "8 hh"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare on 4 and its e (bar 18)"
+  }
+ ],
+ "song": {
+  "title": "BIRDS OF A FEATHER",
+  "artist": "Billie Eilish",
+  "video": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
+  "part": "The main groove and the end of the verse"
+ }
+}

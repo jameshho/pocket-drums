@@ -1710,5 +1710,45 @@
    "ready": "Every flam is on the beat and the triplets stay even, starting with either hand."
   },
   "note": "Flams from chapter 6 meet triplets from this chapter. Each flam starts a beat and the taps fill the rest, so the lead hand swaps every beat. Bar 3 puts the flams on the toms. In bar 4, two beats of it become a fill in a shuffle."
+ },
+ "birds-of-a-feather-groove": {
+  "brief": {
+   "new": "The main groove: hi-hat sixteenths with a gap for the snare on 2 and 4, kick on 1, the 'a' of 1 and the 'and' of 2 and 3.",
+   "tip": "Play the kick with the snare alone first, then add the hi-hat.",
+   "ready": "Bar 4's two snares come out even and the hi-hat picks up again on the 'and'."
+  },
+  "note": "This groove runs through nearly the whole song. The hi-hat plays every sixteenth except under the snare on 2 and 4, and the kick on the 'a' of 1 comes just before 2. At the end of the verse, two quick snares on 4 lead on."
+ },
+ "birds-of-a-feather-chorus": {
+  "brief": {
+   "new": "A crash on 1 in place of the hi-hat, then a pickup: three beats of rest and four sixteenths on the high and floor toms.",
+   "tip": "Keep counting through the three silent beats and start the toms exactly on 4.",
+   "ready": "The toms start on 4 and the next crash lands on 1."
+  },
+  "note": "The chorus starts with a crash in place of the first hi-hat. Halfway through, the drums stop for three beats, then two high-tom and two floor-tom sixteenths lead into the second half. Keep counting through the silence so the toms start exactly on 4."
+ },
+ "birds-of-a-feather-pickups": {
+  "brief": {
+   "new": "An extra kick on the 'a' of 4, a bar of hi-hat eighths with the kick on the 'ands', and two snare-and-tom pickups.",
+   "tip": "In bar 3, feel the snare move onto 1, 2 and 3 while the kick plays in between.",
+   "ready": "Bar 3 changes feel without the tempo moving, and the high tom lands on the 'and' of 4."
+  },
+  "note": "These bars lead out of the chorus. Bar 2 adds a kick on the 'a' of 4. Bar 3 switches to hi-hat eighths, snare on 1, 2 and 3, kick in between, then two quick snares and the high tom. Bar 4 is the last chorus's version."
+ },
+ "birds-of-a-feather-breakdown": {
+  "brief": {
+   "new": "The breakdown: the hi-hat alone plays the kick's rhythm, then nearly stops; a fill of snares around two kicks; then the outro groove without snare.",
+   "tip": "Count out loud through bar 2, where only the last two sixteenths are played.",
+   "ready": "The fill's snares sit evenly around the kicks, and the outro keeps the groove's kick without the snare."
+  },
+  "note": "In the breakdown the hi-hat takes over the kick's rhythm and then almost disappears, so your count carries you. The fill puts pairs of snares around kicks on 2 and the 'and' of 3. The outro drops the snare: hi-hat eighths, kick as before."
+ },
+ "birds-of-a-feather-full": {
+  "brief": {
+   "new": "The whole song, 90 bars: one groove, a crash for each chorus, pickups at the ends of phrases, a breakdown and an outro without snare.",
+   "tip": "Start with Play with song at 75% and count the phrases in eights so the pickups arrive on time.",
+   "ready": "The hi-hat stays even for all 90 bars and you come out of the breakdown in the right bar."
+  },
+  "note": "The full song is 90 bars of one groove, so the challenge is staying relaxed and even. Each section is eight or sixteen bars, and some end with a pickup. Count the phrases, start at 75%, and keep counting through the breakdown."
  }
 }
