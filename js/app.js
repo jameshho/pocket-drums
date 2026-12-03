@@ -1071,16 +1071,30 @@ function scoreRows() {
 // on screen (or below it, or above the top after a loop), that line moves to the top,
 // so the next lines are already visible before they are needed. In focus mode the
 // line playing is always kept at the top.
+// With a loop range chosen: if all its lines fit on screen, show them all and stay put;
+// if not, follow as above but never past the range's last line.
 function autoScroll(mi, force = false) {
   const wrap = $('sheetWrap');
   const rows = scoreRows();
   const k = rows.findIndex((r) => mi >= r.start && mi <= r.end);
   if (k < 0) return;
   const row = rows[k];
-  const target = Math.max(0, Math.min(row.top - 6, wrap.scrollHeight - wrap.clientHeight));
+  const top = wrap.scrollTop, bottom = top + wrap.clientHeight;
+  const { start, end, enabled } = transport.loop;
+  const range = enabled && !(start === 0 && end === barCount() - 1)
+    ? { first: rows.find((r) => start <= r.end), last: rows.findLast((r) => end >= r.start) } : null;
+  let target = row.top - 6;
+  if (range?.first && range.last) {
+    const rTop = range.first.top - 6, rBottom = range.last.bottom + 8;
+    if (rBottom - rTop <= wrap.clientHeight) {
+      if (rTop < top - 1 || rBottom > bottom + 1) wrap.scrollTo({ top: Math.max(0, Math.min(rTop, wrap.scrollHeight - wrap.clientHeight)), behavior: 'smooth' });
+      return;
+    }
+    target = Math.min(target, rBottom - wrap.clientHeight);
+  }
+  target = Math.max(0, Math.min(target, wrap.scrollHeight - wrap.clientHeight));
   const go = () => { if (Math.abs(wrap.scrollTop - target) > 2) wrap.scrollTo({ top: target, behavior: 'smooth' }); };
   if (force || app.classList.contains('focus')) return go();
-  const top = wrap.scrollTop, bottom = top + wrap.clientHeight;
   if (row.top < top - 1 || row.bottom > bottom + 1) return go(); // off screen
   const visible = rows.filter((r) => r.top >= top - 1 && r.bottom <= bottom + 1);
   const lastVisible = rows.indexOf(visible[visible.length - 1]);
