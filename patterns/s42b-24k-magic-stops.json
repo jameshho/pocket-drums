@@ -1,0 +1,136 @@
+{
+ "format": 1,
+ "id": "24k-magic-stops",
+ "title": "24K Magic · Hook Stops",
+ "difficulty": 3,
+ "style": "Funk",
+ "description": "The second half of the hook ends every hook and verse. Bars 1 to 3 are the groove, with the open hi-hat on 1 of bars 1 and 3. Bar 4 is the stops: an open hi-hat + kick on 1, 3 and 4 as eighth notes, each closed with the foot on its 'and', and nothing on 2. Count the rest so the next bar starts on time.",
+ "focus": [
+  "Open hi-hat closed with the foot",
+  "Stops",
+  "Counting through rests"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 ho",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "16 hp",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat, foot on 2 (bar 6)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8. r",
+    "16 k",
+    "16 k",
+    "8. r",
+    "4 r"
+   ],
+   "label": "Kick on the 'a' of 2 (bar 7)"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "16 hp",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat again (bar 8)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 r",
+    "4 r",
+    "8 ho",
+    "8 r",
+    "8 ho",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 hp",
+    "4 r",
+    "8 k",
+    "8 hp",
+    "8 k",
+    "8 hp"
+   ],
+   "label": "Stops (bar 9)"
+  }
+ ],
+ "song": {
+  "title": "24K Magic",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=alwsITVslys",
+  "part": "End of the hook: the stops"
+ }
+}

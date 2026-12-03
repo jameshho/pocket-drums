@@ -1493,12 +1493,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Recognise and play the basic groove of six styles, and say what makes each one sound like itself.
 - **Coming from:** Rock and pop grooves, fills, dynamics and song form.
-- **What to expect:** Six short grooves, each with one new idea, then a funk-pop song and a punk song.
+- **What to expect:** Six short grooves, each with one new idea, then two funk-pop songs and a punk song.
 - **Watch out for:** Playing every style with a rock feel.
 - **Ready when:** Each groove sounds like its style without the score in front of you.
 - **Next:** Chapter 11 splits the beat in three.
 
-> So far you've mostly played rock and pop. Drummers get asked for much more, so here's a quick trip through other styles: hip-hop, a waltz, house, reggae, a tom groove and punk. Each has a signature, usually where the kick and snare fall. Listen to a song or two in each style before you practise; it helps more than you'd think. The chapter ends with Uptown Funk and the fast punk of Basket Case.
+> So far you've mostly played rock and pop. Drummers get asked for much more, so here's a quick trip through other styles: hip-hop, a waltz, house, reggae, a tom groove and punk. Each has a signature, usually where the kick and snare fall. Listen to a song or two in each style before you practise; it helps more than you'd think. The chapter ends with Uptown Funk, the fast punk of Basket Case and 24K Magic.
 
 ### 10.1 · Hip-hop and a waltz
 
@@ -1701,6 +1701,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You finish the song at full speed without your arms tightening.
 
 > Basket Case is 108 bars at 175 BPM, and stamina is the real test. The first chorus is only the hi-hat pedal, a calm start before the band comes in. From there it rarely lets up. Start at 50%, and move to 75% when your arms stay loose.
+
+### 10.6 · Song: 24K Magic
+
+- **Why this song:** A second funk-pop song, with sixteenth hi-hats, kicks between the hats and the hi-hat foot closing an open hi-hat.
+- **How to approach:** Learn the seven lessons in order, then play the full score with Play with song at 75%.
+- **Watch out for:** The open hi-hat on 1 is closed by your foot on 2, and every hook ends with stops you have to count through.
+- **Ready when:** You play the full score at 75% with the stops and fills in the right bars and the hi-hat never stumbles.
+
+> 24K Magic is funk like Uptown Funk, with a different engine: sixteenth hi-hats, the snare on 2 and 4, and kicks that fall between the hats. On beat 1 the hi-hat opens and your foot closes it on 2. Every hook ends with stops, so keep counting through the gaps. Take the seven lessons in order, then the full score with Play with song at 75%.
+
+#### 10.6a · 24K Magic · Hook Groove (`24k-magic-hook`)
+
+- **New:** The hook groove: sixteenth hi-hats, kicks on the "and" and "a" of 2, and an open hi-hat closed by the foot.
+- **Tip:** Practise bar 3 alone: open the hi-hat with the kick on 1, then press the foot down with the snare on 2.
+- **Ready when:** The kicks between the hats land without the hi-hat hand stumbling.
+
+> This is the groove of the whole song. The hi-hat plays sixteenths and the kick falls between them, on the "and" of 2 in bar 1 and the "a" of 2 in bar 2. In bar 3 the hi-hat opens on 1 and your foot shuts it with the snare on 2.
+
+#### 10.6b · 24K Magic · Hook Stops (`24k-magic-stops`)
+
+- **New:** The stops at the end of each hook: open hi-hat + kick on 1, 3 and 4, each closed by the foot.
+- **Tip:** Count "2" out loud in the stops bar so beat 3 doesn't come early.
+- **Ready when:** The stops are short and together, and the next bar starts on time.
+
+> Every hook and verse ends this way. Three bars of groove, then the stops: open hi-hat and kick on 1, 3 and 4, each closed by your foot on the "and", with nothing on 2. Keep counting through the gap so you come back in on time.
+
+#### 10.6c · 24K Magic · Pre-Chorus Fill (`24k-magic-fill`)
+
+- **New:** A sixteenth fill where the hands play two notes and the kick plays two, moving from snare to high tom to the lower toms.
+- **Tip:** Say "hand hand foot foot" for each beat until the pattern plays itself.
+- **Ready when:** The four notes in each beat are even and the crash on 4 lands on time.
+
+> This fill takes the sixteenths around the kit and through your foot. Each beat is two hand notes and then two kicks: snare on 1, high tom on 2, the middle and floor toms on 3. The kicks keep it even, so don't rush them. Crash and snare end it on 4.
+
+#### 10.6d · 24K Magic · Second Verse (`24k-magic-verse-2`)
+
+- **New:** The start of the second verse: a ride hit and a few hi-hats with long rests, then the groove comes back.
+- **Tip:** Count every beat of the rests, quietly, and come back in with the open hi-hat in bar 3.
+- **Ready when:** Bar 3 starts exactly on 1 after the two nearly empty bars.
+
+> After the hook the band drops out. Bar 1 is a ride on 1 and the hi-hat on 2 and 4; bar 2 is the hi-hat on 2 and the snare on 4. Count through all of it. The groove returns in bar 3, and bar 4 ends with two snares.
+
+#### 10.6e · 24K Magic · Second Verse Stops (`24k-magic-drop`)
+
+- **New:** The end of the second verse: a bar that stops on 4, a bar that starts on 2, then the stops.
+- **Tip:** In bar 3, count "1" in your head and come in with the snare on 2.
+- **Ready when:** Both gaps are counted and nothing lands early.
+
+> Two short gaps in a row. Bar 2 ends on a single snare on 4, and bar 3 leaves out beat 1 and comes in with the snare on 2. Then the stops. Don't let the gaps rush you: the beat keeps going even when you don't play.
+
+#### 10.6f · 24K Magic · Bridge (`24k-magic-bridge`)
+
+- **New:** The bridge groove: sixteenth hi-hats with the snare on 3 and kicks around it.
+- **Tip:** Say "3" out loud as you hit the snare so it doesn't slide back to 2 or 4.
+- **Ready when:** The snare sits on 3 in every bar and the hi-hat stays even.
+
+> In the bridge the snare moves to beat 3. Bar 1 rests for two beats and comes in on 3. The kick plays the "and" of 3 in every bar and moves around it. Bar 4 opens the hi-hat on the "and" of 4.
+
+#### 10.6g · 24K Magic · Bridge Fills (`24k-magic-bridge-fill`)
+
+- **New:** Two fills: snare and tom eighths and sixteenths in bar 2, and the hands-and-kick fill in bar 4.
+- **Tip:** In bar 2, keep counting through the eighth rest on 4 before the two floor toms.
+- **Ready when:** Both fills stay in time and the crash lands on 1 of bar 3.
+
+> The end of the bridge has two fills. Bar 1 closes the hi-hat with your foot on 1. Bar 2 ends with a snare and two high toms, a short rest and two floor toms. Bar 4 is the hands-and-kick fill again, with the high tom inside each beat.
+
+#### 10.6h · 24K Magic · Full Score (`24k-magic-full`)
+
+- **New:** The whole song, 89 bars: the hook groove, stops, two kinds of fill, a second verse that drops out and a bridge with the snare on 3.
+- **Tip:** Start with Play with song at 75% and read a bar ahead so you see the stops coming.
+- **Ready when:** You reach the last stops with the groove steady and the fills in the right bars.
+
+> The full 24K Magic is mostly the hook groove, so the work is staying relaxed for four minutes. Watch for the stops at the end of each hook, the fills before each hook, the quiet start of the second verse and the bridge. Start at 75% and count the bars.
 
 ## Chapter 11 · Triplets & Shuffle
 

@@ -1,0 +1,137 @@
+{
+ "format": 1,
+ "id": "24k-magic-bridge",
+ "title": "24K Magic · Bridge",
+ "difficulty": 4,
+ "style": "Funk",
+ "description": "The bridge moves the snare to beat 3 and keeps the sixteenth hi-hat. Bar 1 rests for two beats and comes in with the snare on 3. In the next bars the kick plays the 'and' of 3 and a beat around it: on 2 in bars 2 and 4, on 4 in bar 3. Bar 4 opens the hi-hat on the 'and' of 4.",
+ "focus": [
+  "Snare on 3",
+  "Sixteenth-note hi-hat",
+  "Kicks between the hats"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "2 r",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "2 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Snare on 3 (bar 66)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 r",
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "4 r"
+   ],
+   "label": "Hi-hat + snare on 3 (bar 67)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "2 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Kick on the 'and' of 3 and on 4 (bar 68)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "4 r",
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat on the 'and' of 4 (bar 69)"
+  }
+ ],
+ "song": {
+  "title": "24K Magic",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=alwsITVslys",
+  "part": "Bridge: the snare moves to 3"
+ }
+}

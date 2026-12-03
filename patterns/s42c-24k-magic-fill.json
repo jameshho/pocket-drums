@@ -1,0 +1,142 @@
+{
+ "format": 1,
+ "id": "24k-magic-fill",
+ "title": "24K Magic · Pre-Chorus Fill",
+ "difficulty": 4,
+ "style": "Funk",
+ "description": "Three bars of groove, then the fill. Each beat of the fill is two hand notes and then the kick: snare, snare, kick, kick on 1; high tom, high tom, kick, kick on 2; middle tom, middle tom, floor tom, kick on 3. Crash + snare on 4 ends it.",
+ "focus": [
+  "Hands-and-kick sixteenth fill",
+  "High, middle and floor tom",
+  "Crash + snare on 4"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 ho",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "16 hp",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat, foot on 2 (bar 22)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8. r",
+    "16 k",
+    "16 k",
+    "8. r",
+    "4 r"
+   ],
+   "label": "Kick on the 'a' of 2 (bar 23)"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "16 hp",
+    "16 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat again (bar 24)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "8 r",
+    "16 t1",
+    "16 t1",
+    "8 r",
+    "16 t2",
+    "16 t2",
+    "16 t3",
+    "16 r",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "16 k",
+    "16 k",
+    "8. r",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Fill down the toms (bar 25)"
+  }
+ ],
+ "song": {
+  "title": "24K Magic",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=alwsITVslys",
+  "part": "End of the pre-chorus: the fill into the hook"
+ }
+}

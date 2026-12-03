@@ -1,0 +1,135 @@
+{
+ "format": 1,
+ "id": "24k-magic-bridge-fill",
+ "title": "24K Magic · Bridge Fills",
+ "difficulty": 4,
+ "style": "Funk",
+ "description": "Bar 1 closes the hi-hat with the foot on 1 and plays the snare on 2 and 3. Bar 2 ends with an eighth-note snare and two high toms on 3, then an eighth rest and two floor toms on 4. Bar 3 crashes on 1. Bar 4 is the fill into the last hook: snare, high tom, kick, kick on 1 and 2; snare, high tom, floor tom, kick on 3; crash + snare on 4.",
+ "focus": [
+  "Hi-hat foot on 1",
+  "Snare and tom fills",
+  "Hands-and-kick sixteenth fill"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 hp",
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "8. r"
+   ],
+   "label": "Foot closes on 1 (bar 70)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "16 t1",
+    "16 t1",
+    "8 r",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "8 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "8. r",
+    "2 r"
+   ],
+   "label": "Snare and tom fill (bar 71)"
+  },
+  {
+   "hands": [
+    "16 cr",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash (bar 72)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 t1",
+    "8 r",
+    "16 s",
+    "16 t1",
+    "8 r",
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 r",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 r",
+    "16 k",
+    "16 k",
+    "8 r",
+    "16 k",
+    "16 k",
+    "8. r",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Fill into the last hook (bar 73)"
+  }
+ ],
+ "song": {
+  "title": "24K Magic",
+  "artist": "Bruno Mars",
+  "video": "https://www.youtube.com/watch?v=alwsITVslys",
+  "part": "End of the bridge: two fills"
+ }
+}
