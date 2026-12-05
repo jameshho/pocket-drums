@@ -57,7 +57,9 @@ async function boot() {
   bindProgress();
   applySettings();
   setView(store.get('view') || 'score');
+  seedHistory();
   window.addEventListener('hashchange', route);
+  document.addEventListener('click', onLinkClick);
   route();
   loadKit();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -102,9 +104,107 @@ function markPracticed(id) {
   store.set('practiced', Object.fromEntries(Object.entries(all).sort((a, b) => b[1] - a[1]).slice(0, 60)));
 }
 
+// ---------------- History ----------------
+// The pages form a tree: the top-level pages (Home, Patterns, Songs, Course, My Scores)
+// are siblings; a chapter's overview sits under Course; a lesson under its chapter's
+// overview (an imported score under My Scores). Back (the in-app button, the browser's
+// back, the iPhone swipe) goes up the tree:
+// - going down (Course → chapter, chapter → lesson) adds a history entry;
+// - moving sideways (previous / next lesson, a sidebar lesson, a lesson's full score,
+//   another top-level page, the next chapter) replaces the current entry;
+// - the in-app Back steps back in history when the entry behind is the parent, else it
+//   replaces the current entry with the parent.
+// Each entry's state is { pocket, key, prev }: prev is the address of the entry behind it
+// (null when there is none of ours), key names it for the scroll position kept below.
+const LEVEL = (h) => (/^#\/p\//.test(h) ? 2 : /^#\/c\//.test(h) ? 1 : 0);
+const normHash = (h) => (!h || h === '#' ? '#/' : h);
+const chapterOf = (h) => /^#\/c\/([^/]+)/.exec(h)?.[1] ?? null;
+// The same page, give or take the section a chapter's overview opens at.
+const samePage = (a, b) => !!a && !!b && (normHash(a) === normHash(b) || (chapterOf(a) !== null && chapterOf(a) === chapterOf(b)));
+function parentOf(h) {
+  h = normHash(h);
+  const m = /^#\/p\/(.+)$/.exec(h);
+  if (m) { const p = findPattern(decodeURIComponent(m[1])); return p ? overviewHref(p) : '#/'; }
+  return LEVEL(h) === 1 ? '#/course' : null;
+}
+const newKey = () => Math.random().toString(36).slice(2, 10);
+const entry = (prev) => ({ pocket: 1, key: newKey(), prev: prev ?? null });
+const scrollByKey = new Map(); // the library's scroll position per history entry
+let entryKey = null; // the entry on show
+let lastHash = null; // its address
+let pendingHash = null; // where to go once a history.back() lands (see goBeside)
+let restoreScroll = null; // coming back to an entry: the library scroll position it had
+
+function pushTo(h) {
+  if (normHash(h) === normHash(location.hash)) return;
+  history.pushState(entry(normHash(location.hash)), '', h);
+  route();
+}
+function replaceTo(h) {
+  history.replaceState(entry(history.state?.prev), '', h);
+  route();
+}
+/** Up to the parent page: back in history when the entry behind is the parent, else in place. */
+function goUp() {
+  const parent = parentOf(location.hash);
+  if (!parent) return;
+  if (samePage(history.state?.prev, parent)) history.back();
+  else replaceTo(parent);
+}
+/** To a page beside the parent (a lesson's Next chapter): back to the parent's place, then replace it. */
+function goBeside(h) {
+  if (samePage(history.state?.prev, parentOf(location.hash))) { pendingHash = h; history.back(); }
+  else replaceTo(h);
+}
+/** How an in-app link moves through the tree (see above). */
+function follow(h) {
+  const from = normHash(location.hash);
+  if (normHash(h) === from) return;
+  const a = LEVEL(from), b = LEVEL(h);
+  if (b > a) pushTo(h);
+  else if (b === a) replaceTo(h);
+  else if (samePage(h, parentOf(from)) && samePage(history.state?.prev, h)) history.back();
+  else pushTo(h);
+}
+
+// A direct link (#/p/…, #/c/… opened fresh, or a share page) has nothing of ours behind it:
+// put its parents behind it so Back stays in the app. A reload keeps its entries' state.
+function seedHistory() {
+  if (history.state?.pocket) return;
+  const h = normHash(location.hash);
+  const chain = [];
+  for (let p = parentOf(h); p; p = parentOf(p)) chain.unshift(p);
+  if (!chain.length) return;
+  history.replaceState(entry(null), '', chain[0]);
+  for (let i = 1; i < chain.length; i++) history.pushState(entry(chain[i - 1]), '', chain[i]);
+  history.pushState(entry(chain.at(-1)), '', h);
+}
+
+// In-app links go through follow() instead of adding an entry each.
+function onLinkClick(e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest?.('a[href^="#/"]');
+  if (!a || a.target) return;
+  e.preventDefault();
+  if (a.id === 'backBtn' || a.id === 'libBack') goUp();
+  else follow(a.getAttribute('href'));
+}
+
 // ---------------- Routing ----------------
 // #/ home · #/patterns · #/songs · #/course · #/c/<chapter id>[/<section>] · #/mine · #/p/<id>
 function route() {
+  // An address typed or followed outside the app: a new entry after the one on show.
+  if (!history.state?.pocket) history.replaceState(entry(lastHash), '');
+  if (entryKey && app.dataset.screen === 'library') scrollByKey.set(entryKey, $('libScroll').scrollTop);
+  if (pendingHash) { // goBeside's history.back() has landed on the parent
+    const h = pendingHash;
+    pendingHash = null;
+    entryKey = history.state.key;
+    return replaceTo(h);
+  }
+  entryKey = history.state.key;
+  lastHash = normHash(location.hash);
+  restoreScroll = scrollByKey.get(entryKey) ?? null;
   preview.stop(); // opening a pattern or re-showing the library ends any card preview
   closeDrawer();
   const h = location.hash;
@@ -122,7 +222,7 @@ function route() {
   const old = /^#\/paths(?:\/(.+))?$/.exec(h);
   if (old) {
     const ch = old[1] && repo.chapters.find((x) => x.id === decodeURIComponent(old[1]));
-    location.replace(ch ? `#/c/${encodeURIComponent(ch.id)}` : '#/course'); // routes again on hashchange
+    replaceTo(ch ? `#/c/${encodeURIComponent(ch.id)}` : '#/course');
     return;
   }
   const s = /^#\/(patterns|songs|course|mine)(?:\/.*)?$/.exec(h);
@@ -156,9 +256,13 @@ function showLibrary(sec, chapter = null, secNo = null) {
     $('libTools').hidden = !$('libTools').innerHTML;
     $('libScroll').scrollTop = 0;
   }
-  renderResults();
+  // Coming back to a page puts it back where it was; otherwise it shows where the user came from.
+  const back = restoreScroll;
+  restoreScroll = null;
+  renderResults(back === null);
+  if (back !== null) $('libScroll').scrollTop = back;
   // #/c/<chapter>/<n> opens the overview at that section (also where Back returns to).
-  if (chapter && secNo) requestAnimationFrame(() => document.getElementById(`sec-${secNo}`)?.scrollIntoView({ block: 'start' }));
+  else if (chapter && secNo) requestAnimationFrame(() => document.getElementById(`sec-${secNo}`)?.scrollIntoView({ block: 'start' }));
 }
 
 const qs = {}; // search text per page (not persisted)
@@ -172,16 +276,16 @@ function setLibState(sec, patch) {
   }
 }
 
-function renderResults() {
+function renderResults(reveal = true) {
   if (section === 'chapter') {
     const c = repo.chapters.find((x) => x.id === chapterId);
     renderChapter($('grid'), c, repo, viewCtx());
   } else renderPage($('grid'), section, libState(section), repo, viewCtx());
-  markRecent();
+  markRecent(reveal);
 }
 
-/** Marks where the user just came from (see `recent`) and brings it into view if it is off-screen. */
-function markRecent() {
+/** Marks where the user just came from (see `recent`) and, if `reveal`, brings it into view when off-screen. */
+function markRecent(reveal = true) {
   const grid = $('grid');
   let els = [];
   if (recentMark?.section && section === 'chapter') els = [document.getElementById(`sec-${recentMark.section}`)];
@@ -192,7 +296,7 @@ function markRecent() {
   els = els.filter(Boolean);
   els.forEach((el) => el.classList.add('is-recent'));
   const first = els[0];
-  if (!first) return;
+  if (!first || !reveal) return;
   requestAnimationFrame(() => {
     const box = $('libScroll').getBoundingClientRect(), r = first.getBoundingClientRect();
     if (r.bottom <= box.top || r.top >= box.bottom) first.scrollIntoView({ block: section === 'chapter' ? 'start' : 'nearest' });
@@ -399,10 +503,10 @@ function step(dir) {
   if (!current) return;
   const list = navItems();
   const p = list[list.indexOf(current) + dir];
-  if (p) location.hash = `#/p/${encodeURIComponent(p.id)}`;
+  if (p) replaceTo(`#/p/${encodeURIComponent(p.id)}`); // sideways: no new history entry
   else if (dir > 0 && list.indexOf(current) === list.length - 1) {
     const nc = nextChapter();
-    if (nc) location.hash = `#/c/${encodeURIComponent(nc.id)}`;
+    if (nc) goBeside(`#/c/${encodeURIComponent(nc.id)}`); // takes the place of this chapter's overview
   }
 }
 
@@ -427,8 +531,9 @@ async function importScore(file) {
     return;
   }
   refreshMine();
-  location.hash = `#/p/${encodeURIComponent(id)}`;
+  const h = `#/p/${encodeURIComponent(id)}`;
   if (current?.id === id) route(); // re-importing the open score: redraw it
+  else follow(h);
 }
 
 // ---------------- Library ----------------
