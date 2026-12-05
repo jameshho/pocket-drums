@@ -161,7 +161,7 @@ function goBeside(h) {
   else replaceTo(h);
 }
 /** How an in-app link moves through the tree (see above). */
-function follow(h) {
+function navigate(h) {
   const from = normHash(location.hash);
   if (normHash(h) === from) return;
   const a = LEVEL(from), b = LEVEL(h);
@@ -184,14 +184,14 @@ function seedHistory() {
   history.pushState(entry(chain.at(-1)), '', h);
 }
 
-// In-app links go through follow() instead of adding an entry each.
+// In-app links go through navigate() instead of adding an entry each.
 function onLinkClick(e) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest?.('a[href^="#/"]');
   if (!a || a.target) return;
   e.preventDefault();
   if (a.id === 'backBtn' || a.id === 'libBack') goUp();
-  else follow(a.getAttribute('href'));
+  else navigate(a.getAttribute('href'));
 }
 
 // ---------------- Routing ----------------
@@ -553,7 +553,7 @@ async function importScore(file) {
   refreshMine();
   const h = `#/p/${encodeURIComponent(id)}`;
   if (current?.id === id) route(); // re-importing the open score: redraw it
-  else follow(h);
+  else navigate(h);
 }
 
 // ---------------- Library ----------------
