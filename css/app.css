@@ -62,14 +62,14 @@
     --kit-cym-line: #3d3d3a;
     --kit-label: #8a8a85;
     /* The same eight hues, deep enough for 3:1 against white: teal, royal
-       blue, violet; crimson, dark gold, amber, hot pink; green kick. */
+       blue, violet; hot pink, dark gold, amber, crimson; green kick. */
     --c-hihat: #0b9b98;
     --c-crash: #1d4ed8;
     --c-ride: #b366f5;
-    --c-snare: #8a1031;
+    --c-snare: #f0157f;
     --c-tom1: #7d6200;
     --c-tom2: #ba7a34;
-    --c-floor: #f0157f;
+    --c-floor: #8a1031;
     --c-kick: #16775a;
     color-scheme: light;
   }
