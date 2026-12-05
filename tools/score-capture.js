@@ -14,15 +14,18 @@
 //                             -> {..., saved} when this video has a capture saved
 //   await sc.findScore()      score box, staves and barlines; or findScore({t}) / ({box})
 //   sc.timeDownbeats({start, end, bar, step, cursor, fix})      background job, then sc.wait()
-//                             -> {downbeats: '[[videoBar, s], ...]', odd, dropped, flips, added, pages,
-//                                 countIn, cursorCandidates}
+//                             -> {downbeats: '[[videoBar, s], ...]', odd, dropped, flips, added, ended,
+//                                 pages, countIn, cursorCandidates}
 //                             bar: video bar the cursor is in at `start` (default 1)
 //                             cursor: {hue, tol} if the auto-detected colour is wrong; the
 //                             result's cursorCandidates lists the next best colours to try
 //                             flips / dropped: steps merged into the bar before them because
 //                             with it they make one bar (a page turn or scroll; a stem taken
 //                             for a barline). added: steps added where a step of two or
-//                             more bars hid a barline the scan missed. fix: false does neither
+//                             more bars hid a barline the scan missed. fix: false does neither.
+//                             ended: steps cut at the end, after the score went or far shorter
+//                             than a bar (an outro or end card). A page also turns when the
+//                             cursor jumps back on a page that looks the same (a repeated line)
 //   sc.captureAll({start, end, step})   pages only, no cursor needed; then sc.wait()
 //   sc.timeDownbeats({resume: true}), sc.captureAll({resume: true})
 //                             carry on a job cut short (tab closed) from its last checkpoint
@@ -33,7 +36,9 @@
 //   sc.show(i, {n, x0, x1})   draw pages i.. over the page (as many as fit, bar numbers in
 //                             red); take one screenshot per call. x0/x1 crop (zoom) 0..1
 //   sc.bars(from, to, {perRow, scale})   video bars enlarged, perRow (default 2) to a row,
-//                             as many as fit; one screenshot reads the notes. -> {shown, next}
+//                             as many as fit, with the marks above and below the staff; one
+//                             screenshot reads the notes. -> {shown, next}; next is null only
+//                             after the song's last bar
 //   sc.zoom(i, {x0, x1, y0, y1})  part of page i (fractions 0..1) enlarged to the pane width
 //   sc.hide(), sc.index()     remove the overlay; pages, times and staff/barline geometry
 //   await sc.frame(t), sc.crop(canvas, box)   a 1920x1080 frame canvas, or part of one
@@ -357,9 +362,17 @@
         const paperRow = y => { let c = 0; const x0 = Math.min(...S.map(s => s.left)), x1 = Math.max(...S.map(s => s.right));
           for (let x = x0; x <= x1; x += 2) if (F.cls[y * W + x] & 2) c++; return c / ((x1 - x0) / 2 + 1) > 0.6; };
         let y0 = Math.min(...S.map(s => s.top)) - g / 2, y1 = Math.max(...S.map(s => s.bottom)) + g / 2;
-        const lim0 = Math.max(0, y0 - 5 * g), lim1 = Math.min(H - 1, y1 + 4 * g);   // stop at the video above/below
-        while (y0 > lim0 && paperRow(Math.round(y0) - 1)) y0--;
-        while (y1 < lim1 && paperRow(Math.round(y1) + 1)) y1++;
+        const lim0 = Math.max(0, y0 - 8 * g), lim1 = Math.min(H - 1, y1 + 6 * g);   // stop at the video above/below
+        // out to the last paper row, across rows of beams, noteheads or text (up to a space of
+        // rows that are not mostly paper), so marks above and below the staff stay in the box
+        const out = (y, dir, lim) => {
+          let last = y;
+          for (let z = Math.round(y) + dir, run = 0; dir < 0 ? z >= lim : z <= lim; z += dir) {
+            if (paperRow(z)) { last = z; run = 0; } else if (++run > g) break;
+          }
+          return last;
+        };
+        y0 = Math.min(y0, out(y0, -1, lim0)); y1 = Math.max(y1, out(y1, 1, lim1));
         y0 = Math.max(0, Math.min(y0, Math.min(...S.map(s => s.top)) - 1.5 * g));
         y1 = Math.min(H - 1, Math.max(y1, Math.max(...S.map(s => s.bottom)) + 1.5 * g));
         // sideways: as far as the paper goes (later pages can be wider than this one)
@@ -613,14 +626,18 @@
 
   // Step through [start, end]; a page is a score image that stays for 2+ samples. With
   // `resume` ({n, cur, samples} from a checkpoint) it carries on after sample n.
-  I.pagesScan = async function (j, { start, end, step, onSample, resume, onCheck }) {
+  // With a cursor colour it also turns the page when the cursor jumps back (to an earlier staff,
+  // or well to the left on its staff) on a frame that looks like the current page: the next line
+  // can differ from the last by a few notes, too little for the page signature to see.
+  I.pagesScan = async function (j, { start, end, step, onSample, resume, onCheck, cursor }) {
     const pages = sc.pages = resume ? sc.pages : [], samples = resume ? resume.samples : [];
-    let cand = null, cur = resume?.cur ?? null;
+    let cand = null, cur = resume?.cur ?? null, lastC = null;
     for (let n = resume ? resume.n + 1 : 0, t; (t = start + n * step) <= end + 1e-6; n++) {
       const { F, s, S } = await I.look(t);
       j.progress = `t=${t.toFixed(1)}/${end} pages=${pages.length}`;
       let pg = null;
-      if (I.onPage(s, S, cur)) { pg = cur; cand = null; }
+      const on = I.onPage(s, S, cur), c = on && cursor ? I.cursorIn(F, cur.staves, cursor) : null;
+      if (on && !I.jumpedBack(cur, c)) { pg = cur; cand = null; I.reach(cur, c, lastC); lastC = c; }
       else if (cand && I.onPage(s, S, cand)) {
         // a new page: keep only barlines seen in both frames (drops one-frame artefacts)
         S.forEach((q, k) => { q.barlines = q.barlines.filter(x => cand.staves[k].barlines.some(y => Math.abs(x - y) < q.gap)); q.bounds = [q.left, ...q.barlines, q.right]; });
@@ -631,13 +648,29 @@
         I.savePage(cur);
         samples.forEach(x => { if (x.cand === cand) x.page = cur; });
         cand = null;
-      } else cand = S.length ? { t, sig: s, staves: S } : null;
+        lastC = cursor ? I.cursorIn(F, cur.staves, cursor) : null;
+      } else { cand = S.length ? { t, sig: s, staves: S } : null; lastC = null; }
       const x = { t, page: pg, cand: pg ? null : cand, F: onSample ? F : null };
       samples.push(x);
       if (onSample) { await onSample(x); x.F = null; }
       if (onCheck && n % CHECK === CHECK - 1) await onCheck(n, t, cur, samples);
     }
     return samples;
+  }
+
+  // How far the cursor has got on page p (staff * 1e5 + x), from two samples in a row, so one
+  // stray reading can't move it on. jumpedBack: cursor c is on an earlier staff, or 40% of the
+  // staff's width or more to the left on the same one.
+  const cpos = c => c.staff * 1e5 + c.x;
+  I.reach = function (p, c, prev) {
+    if (!p || !c || !prev) return;
+    const v = Math.min(cpos(c), cpos(prev));
+    if (p.reached == null || v > p.reached) p.reached = v;
+  }
+  I.jumpedBack = function (p, c) {
+    if (!p || !c || p.reached == null) return false;
+    const rs = Math.floor(p.reached / 1e5), rx = p.reached - rs * 1e5, st = p.staves[c.staff];
+    return c.staff < rs || (c.staff === rs && c.x < rx - 0.4 * (st.right - st.left));
   }
 
   sc.captureAll = (o = {}) => I.bg('captureAll', async j => {
@@ -688,20 +721,27 @@
     }
     const C = sc.cursor;
     // 2. coarse scan: page + cursor position per sample, saved every CHECK samples
-    const samples = await I.pagesScan(j, { start, end, step, resume, onSample: async x => {
+    const samples = await I.pagesScan(j, { start, end, step, resume, cursor: C, onSample: async x => {
       x.c = x.page && I.cursorIn(x.F, x.page.staves, C);
     }, onCheck: (n, t, cur, samples) => I.checkpoint('timeDownbeats', o, n, t, cur, samples) });
     samples.forEach(x => x.key = I.keyOf(x.page, x.c));   // with each page's final barlines
     // 3. bisect each change of (page, staff, bar) to ~1 frame
     const pageOf = key => sc.pages[+key.split('.')[0]];
     // the key at time t; MOVING for a frame on neither page while the page changes (a strip
-    // mid-scroll, a page mid-fade): the change has begun, so it counts as after it
+    // mid-scroll, a page mid-fade): the change has begun, so it counts as after it. When the
+    // frame looks like both pages (the next line differs by a few notes), the cursor decides:
+    // behind where it was (ka) on page pa, it is on pb.
     const MOVING = 'moving';
-    async function keyAt(t, pa, pb) {
+    const before = (k, ka) => { const a = k.split('.').map(Number), b = ka.split('.').map(Number);
+      return a[0] === b[0] && (a[1] < b[1] || (a[1] === b[1] && a[2] < b[2])); };
+    async function keyAt(t, pa, pb, ka) {
       const { F, s, S } = await I.look(t);
-      const p = I.onPage(s, S, pa) ? pa : I.onPage(s, S, pb) ? pb : null;
+      const onA = I.onPage(s, S, pa), onB = pa !== pb && I.onPage(s, S, pb);
+      const p = onA ? pa : onB ? pb : null;
       if (!p) return pa !== pb ? MOVING : null;
-      return I.keyOf(p, I.cursorIn(F, p.staves, C));
+      const k = I.keyOf(p, I.cursorIn(F, p.staves, C));
+      if (onA && onB && k && ka && before(k, ka)) return I.keyOf(pb, I.cursorIn(F, pb.staves, C));
+      return k;
     }
     const ev = [];
     let prev = null;
@@ -713,7 +753,7 @@
         for (let guard = 0; guard < 8 && !I.sameKey(ka, x.key); guard++) {
           let lo = ta, hi = x.t, khi = x.key;
           while (hi - lo > eps) {
-            const m = (lo + hi) / 2, k = await keyAt(m, pa(), pb);
+            const m = (lo + hi) / 2, k = await keyAt(m, pa(), pb, ka);
             if (k === MOVING) hi = m;
             else if (k && !I.sameKey(k, ka)) { hi = m; khi = k; } else lo = m;
           }
@@ -770,6 +810,22 @@
       }
       merge();   // a short step beside a missed barline only adds up to a bar once that is found
     }
+    // The end: once the score is gone (no staff or cursor for two bars or more, with at most a
+    // few steps after it) or the last steps are far shorter than a bar (an outro or end card
+    // cut in), the timing ends; those steps are listed in `ended`, not added as bars.
+    const ended = [];
+    if (ev.length > 2) {
+      const L = I.barLen(ev);
+      let gone = null, cut = null;
+      for (const x of samples) {
+        if (x.t <= ev[0].t) continue;
+        if (x.key) { gone = null; continue; }
+        gone ??= x.t;
+        if (x.t - gone >= 2 * L && ev.filter(e => e.t > gone).length <= 4) { cut = gone; break; }
+      }
+      if (cut != null) while (ev.length > 1 && ev[ev.length - 1].t > cut) ended.unshift(ev.pop().t);
+      while (ev.length > 2 && ev[ev.length - 1].t - ev[ev.length - 2].t < 0.5 * L) ended.unshift(ev.pop().t);
+    }
     const bar0 = o.bar ?? 1;
     sc.events = ev.map((e, i) => ({ bar: bar0 + i + 1, ...e }));
     sc.downbeats = sc.events.map(e => [e.bar, e.t]);
@@ -778,7 +834,7 @@
     const d = sc.downbeats.slice(1).map((x, i) => x[1] - sc.downbeats[i][1]), med = I.barLen(sc.events);
     const odd = d.map((x, i) => [sc.downbeats[i][0], r3(x)]).filter(([, x]) => x > 1.5 * med || x < 0.6 * med);
     sc.result = { cursor: C, ...(cands ? { cursorCandidates: cands.slice(0, 3) } : {}), pages: sc.pages.length, bars: sc.downbeats.length,
-      secPerBar: r3(med), odd, flips, dropped, added, countIn: I.countIn(), downbeats: JSON.stringify(sc.downbeats) };
+      secPerBar: r3(med), odd, flips, dropped, added, ended, countIn: I.countIn(), downbeats: JSON.stringify(sc.downbeats) };
     await I.saveState();
     return sc.result;
   });
@@ -799,13 +855,50 @@
     const [pi, si, bi] = e.key.split('.').map(Number);
     return { p: sc.pages[pi], s: si, b: bi };
   }
-  // A bar's box on its page image (img px): barline to barline, and up and down halfway to the
-  // next staff (at most 4 spaces), so notes above and below the staff are in it.
+  // A bar's box on its page image (img px): barline to barline, and up and down as far as the
+  // marks that belong to this staff go (accents, open hi-hats and crashes above it, kick stems
+  // below), from the ink in the bar's columns. Between two staves the box ends in the middle of
+  // the widest blank band of rows (the white between this line's marks and the next line's);
+  // above the first staff and below the last it ends half a space past the last mark before a
+  // blank band of 1.5 spaces. Never more than 6 spaces from the staff.
+  I.pageF = p => p.F ??= I.classify(p.img.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, p.img.width, p.img.height));
   I.barBox = function ({ p, s, b }) {
-    const S = p.staves, st = S[s], k = p.img.k, g = st.gap;
-    const up = s > 0 ? (st.top - S[s - 1].bottom) / 2 : 4 * g, dn = s < S.length - 1 ? (S[s + 1].top - st.bottom) / 2 : 4 * g;
-    const y0 = Math.max(0, st.top - Math.min(4 * g, up)), y1 = Math.min(p.img.height / k, st.bottom + Math.min(4 * g, dn));
+    const S = p.staves, st = S[s], k = p.img.k ?? 1, g = st.gap, F = I.pageF(p), Hp = F.h / k - 1;
     const x0 = st.bounds[b] - 2, x1 = st.bounds[Math.min(b + 1, st.bounds.length - 1)] + 2;
+    const X0 = Math.max(0, Math.round(x0 * k)), X1 = Math.min(F.w - 1, Math.round(x1 * k));
+    const ink = y => { const Y = Math.round(y * k); if (Y < 0 || Y >= F.h) return 0;
+      let n = 0; for (let x = X0, o = Y * F.w; x <= X1; x++) n += (F.cls[o + x] & 9) ? 1 : 0; return n; };
+    const blank = y => ink(y) <= 1;
+    const MAX = 6 * g;
+    // outward from the staff edge `from` (dir -1 up, +1 down) until `lim`
+    const edge = (from, dir, lim) => {
+      let last = from, run = 0;
+      for (let y = from + dir; dir < 0 ? y >= lim : y <= lim; y += dir) {
+        if (blank(y)) { if (++run >= 1.5 * g) break; } else { last = y; run = 0; }
+      }
+      const e = last + dir * 0.5 * g;
+      return dir < 0 ? Math.max(lim, e) : Math.min(lim, e);
+    };
+    // between staff edges a (above) and c (below): the middle of the longest blank run, or the
+    // emptiest row nearest the middle when nothing is blank
+    const split = (a, c) => {
+      let best = null, st0 = -1;
+      for (let y = a + 1; y <= c; y++) {
+        const bl = y < c && blank(y);
+        if (bl && st0 < 0) st0 = y;
+        if (!bl && st0 >= 0) { if (!best || y - st0 > best[1] - best[0]) best = [st0, y]; st0 = -1; }
+      }
+      if (best && best[1] - best[0] >= 2) return (best[0] + best[1] - 1) / 2;
+      let m = (a + c) / 2, bi = Infinity;
+      for (let y = a + 1; y < c; y++) { const v = ink(y) + Math.abs(y - (a + c) / 2) / g; if (v < bi) { bi = v; m = y; } }
+      return m;
+    };
+    const near = (o, e) => o != null && Math.abs(o - e) <= 2 * MAX;   // the neighbour shares the band
+    const pv = S[s - 1], nx = S[s + 1];
+    let y0 = near(pv?.bottom, st.top) ? split(pv.bottom, st.top) : edge(st.top, -1, Math.max(0, st.top - MAX));
+    let y1 = near(nx?.top, st.bottom) ? split(st.bottom, nx.top) : edge(st.bottom, 1, Math.min(Hp, st.bottom + MAX));
+    y0 = Math.max(0, st.top - MAX, Math.min(y0, st.top - 1.5 * g));
+    y1 = Math.min(Hp, st.bottom + MAX, Math.max(y1, st.bottom + 1.5 * g));
     return { x: x0 * k, y: y0 * k, w: (x1 - x0) * k, h: (y1 - y0) * k, g: g * k, first: b === 0 };
   }
   // Ink in a bar, per pixel of its area, leaving out staff lines and (first bar on a staff)
@@ -905,7 +998,9 @@
       put(ov, c, y); y += c.height;
     }
     document.body.appendChild(ov);
-    return { shown, next: n <= to ? n : null };
+    // the next bar to ask for: null only past the song's last bar
+    const last = Math.max(sc.firstKey?.bar ?? -Infinity, ...sc.events.map(e => e.bar));
+    return { shown, next: n <= last ? n : null };
   };
   // Part of page i (x0..x1, y0..y1 as fractions) scaled to the pane width. One screenshot.
   sc.zoom = (i, { x0 = 0, x1 = 0.5, y0 = 0, y1 = 1 } = {}) => {
