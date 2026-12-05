@@ -9,6 +9,12 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 const LETTERS = 'cdefgab';
 const DYN_GLYPHS = { p: 'dynamicPiano', m: 'dynamicMezzo', f: 'dynamicForte' };
 
+// Gestures on the score.
+export const DOUBLE_TAP_MS = 300; // a second tap on the same bar within this is a double-tap
+const DOUBLE_TAP_PX = 30; // …and within this distance of the first
+const TAP_PX = 12; // a press that moves further than this is not a tap
+const DRAG_PX = 10; // a drag across bars starts after this much movement
+
 function keyLine(key) {
   const [l, o] = key.split('/');
   return Number(o) * 7 + LETTERS.indexOf(l.toLowerCase());
@@ -24,13 +30,17 @@ function el(tag, attrs = {}, parent) {
 export class NotationRenderer {
   /**
    * onMeasureTap(index, tick): a bar was tapped; tick is the nearest beat to the tap.
+   * onMeasureDoubleTap(index, tick): a second tap on the same bar, straight after a first
+   * (which was reported to onMeasureTap).
    * onMeasureDrag(from, to, done): a press dragged across bars from `from` to `to`.
    */
-  constructor(container, drumMap, { onMeasureTap, onMeasureDrag } = {}) {
+  constructor(container, drumMap, { onMeasureTap, onMeasureDoubleTap, onMeasureDrag } = {}) {
     this.container = container;
     this.drumMap = drumMap;
     this.onMeasureTap = onMeasureTap;
+    this.onMeasureDoubleTap = onMeasureDoubleTap;
     this.onMeasureDrag = onMeasureDrag;
+    this.lastTap = null; // { at, x, y, m }: for double-taps (kept across redraws)
     this.model = null;
     this.opts = { counting: true, sticking: true };
     this.active = new Set();
@@ -487,21 +497,31 @@ export class NotationRenderer {
   }
 
   // A press on a bar is a tap unless it moves across into other bars, which drags a range.
-  // On touch the sheet keeps vertical scrolling; a drag starts with a sideways move.
+  // On touch the sheet keeps vertical scrolling: a drag must start with a sideways move,
+  // and a press that moves up or down first is a scroll (never a tap or a selection).
+  // A second tap on the same bar straight after the first is a double-tap.
   _bindPointer(svg) {
     let press = null;
     svg.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || !e.target.classList?.contains('hit')) return;
-      press = { id: e.pointerId, from: Number(e.target.dataset.m), to: null, x: e.clientX, y: e.clientY };
+      if (!e.isPrimary || e.button !== 0 || !e.target.classList?.contains('hit')) { press = null; return; }
+      press = { id: e.pointerId, touch: e.pointerType !== 'mouse', from: Number(e.target.dataset.m), to: null, x: e.clientX, y: e.clientY, scroll: false };
     });
     svg.addEventListener('pointermove', (e) => {
-      if (!press || e.pointerId !== press.id) return;
-      if (press.to == null && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8) return;
+      if (!press || e.pointerId !== press.id || press.scroll) return;
+      const dx = e.clientX - press.x, dy = e.clientY - press.y;
+      if (press.to == null) {
+        if (Math.hypot(dx, dy) < DRAG_PX) return;
+        if (press.touch && Math.abs(dy) > Math.abs(dx)) {
+          press.scroll = true; // up or down first: the page scrolls, nothing is selected
+          return;
+        }
+      }
       const i = this._measureAt(e.clientX, e.clientY);
       if (press.to == null) {
         if (i === press.from || i < 0) return;
         try { svg.setPointerCapture(e.pointerId); } catch {}
         svg.classList.add('dragging');
+        this.lastTap = null;
       }
       if (i < 0 || i === press.to) return;
       press.to = i;
@@ -512,11 +532,23 @@ export class NotationRenderer {
       const p = press;
       press = null;
       svg.classList.remove('dragging');
-      if (p.to != null) this.onMeasureDrag?.(p.from, p.to, true);
-      else if (!cancel && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 12) this.onMeasureTap?.(p.from, this._beatAt(p.from, p.x));
+      if (p.to != null) { this.onMeasureDrag?.(p.from, p.to, true); return; }
+      if (cancel || p.scroll || Math.hypot(e.clientX - p.x, e.clientY - p.y) >= TAP_PX) { this.lastTap = null; return; }
+      const now = performance.now();
+      const last = this.lastTap;
+      const tick = this._beatAt(p.from, p.x);
+      if (last && last.m === p.from && now - last.at <= DOUBLE_TAP_MS && Math.hypot(p.x - last.x, p.y - last.y) <= DOUBLE_TAP_PX) {
+        this.lastTap = null;
+        this.onMeasureDoubleTap?.(p.from, tick);
+      } else {
+        this.lastTap = { at: now, x: p.x, y: p.y, m: p.from };
+        this.onMeasureTap?.(p.from, tick);
+      }
     };
     svg.addEventListener('pointerup', (e) => end(e, false));
     svg.addEventListener('pointercancel', (e) => end(e, true));
+    svg.addEventListener('lostpointercapture', (e) => { if (press?.to != null) end(e, false); });
+    svg.addEventListener('dblclick', (e) => e.preventDefault()); // no word selection or zoom
   }
 
   /** Count row: every beat number plus the subdivisions the beat uses, carried through rests. */
