@@ -21,16 +21,17 @@
   --kit-cym: #262624;
   --kit-cym-line: #383835;
   --kit-label: #6e6e69;
-  /* Color-coded notes (opt-in). One hue per instrument, grouped by family:
-     cymbals cool, snare pink, toms light-to-deep orange, kick neutral. */
-  --c-hihat: #38bdf8;
-  --c-crash: #2dd4bf;
-  --c-ride: #818cf8;
-  --c-snare: #f472b6;
-  --c-tom1: #fdba74;
+  /* Color-coded notes (opt-in). Eight separate hues, cymbals cool and drums
+     warm, spread in lightness too so they stay apart with red-green color
+     blindness: cyan, blue, lavender; red, yellow, orange, pink; green kick. */
+  --c-hihat: #67e8f9;
+  --c-crash: #3b6cf6;
+  --c-ride: #b4a0f5;
+  --c-snare: #dc2626;
+  --c-tom1: #fde047;
   --c-tom2: #f97316;
-  --c-floor: #c2410c;
-  --c-kick: #94a3b8;
+  --c-floor: #c0628f;
+  --c-kick: #34c77b;
   /* One scale for corners, icons and touch targets */
   --r-sm: 8px;
   --r: 12px;
@@ -60,15 +61,16 @@
     --kit-cym: #2a2a28;
     --kit-cym-line: #3d3d3a;
     --kit-label: #8a8a85;
-    /* Deeper shades of the same hues: at least 3:1 against white. */
-    --c-hihat: #0284c7;
-    --c-crash: #0d9488;
-    --c-ride: #6366f1;
-    --c-snare: #db2777;
-    --c-tom1: #d97706;
-    --c-tom2: #ea580c;
-    --c-floor: #9a3412;
-    --c-kick: #64748b;
+    /* The same eight hues, deep enough for 3:1 against white: teal, royal
+       blue, violet; crimson, dark gold, amber, hot pink; green kick. */
+    --c-hihat: #0b9b98;
+    --c-crash: #1d4ed8;
+    --c-ride: #b366f5;
+    --c-snare: #8a1031;
+    --c-tom1: #7d6200;
+    --c-tom2: #ba7a34;
+    --c-floor: #f0157f;
+    --c-kick: #16775a;
     color-scheme: light;
   }
 }
@@ -472,7 +474,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .notes-colored .score .vf-notehead > path:first-child { fill: var(--nc, currentColor); }
 .notes-colored .score .vf-stavenote.on .vf-notehead > path:first-child { filter: brightness(1.25) drop-shadow(0 0 3px var(--nc, var(--gold))); }
 .menu-k.swatch { display: flex; align-items: center; justify-content: center; }
-.menu-k.swatch::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(var(--c-hihat) 0 25%, var(--c-snare) 0 50%, var(--c-tom2) 0 75%, var(--c-ride) 0); }
+.menu-k.swatch::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(var(--c-crash) 0 25%, var(--c-snare) 0 50%, var(--c-tom1) 0 75%, var(--c-kick) 0); }
 
 .sheet-wrap { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; position: relative; padding: 0 12px 8px; -webkit-overflow-scrolling: touch; }
 .sheet { color: var(--ink); min-height: 120px; }
