@@ -1,6 +1,8 @@
 // Transport: look-ahead scheduler that plays a compiled pattern model through
 // the AudioEngine. Handles tempo, measure looping, count-in and metronome.
 // Emits 'wrap' each time playback reaches the end of the loop range and repeats.
+// A new loop range chosen while playing, away from where playback is, takes over at
+// the next bar line: the notes already queued finish, then the new range starts.
 //
 // Time model: a monotonically increasing "linear tick" L. L < 0 is the
 // count-in; L >= 0 maps onto pattern ticks via posOf(), which wraps inside the
@@ -42,19 +44,20 @@ export class Transport extends EventTarget {
     this.model = model;
     this.loop = { enabled: this.loop.enabled, start: 0, end: model.measures.length - 1 };
     this.pausedPos = null;
+    this._clearSwitch();
   }
 
   get secPerTick() { return 60 / (this.bpm * this.model.unitTicks); }
 
-  region() {
+  /** The range playing now: the chosen loop, or the previous one until a pending change takes over. */
+  region(loop = this._live || this.loop) {
     const ms = this.model.measures;
-    if (!this.loop.enabled) return { start: 0, end: this.model.totalTicks, loop: false };
-    const a = ms[this.loop.start], b = ms[this.loop.end];
+    if (!loop.enabled) return { start: 0, end: this.model.totalTicks, loop: false };
+    const a = ms[loop.start], b = ms[loop.end];
     return { start: a.startTick, end: b.startTick + b.ticks, loop: !this.stopAtEnd };
   }
 
-  _wrap(raw) {
-    const r = this.region();
+  _wrap(raw, r = this.region()) {
     if (r.loop) {
       if (raw >= r.end) raw = r.start + ((raw - r.end) % (r.end - r.start));
       return raw;
@@ -62,7 +65,12 @@ export class Transport extends EventTarget {
     return raw < r.end ? raw : null;
   }
 
-  posOf(L) { return L < 0 ? null : this._wrap(this.basePos + (L - this.baseL)); }
+  posOf(L) {
+    if (L < 0) return null;
+    const p = this._prev; // just before a loop change took over: the old mapping
+    if (p && L < p.L) return this._wrap(p.basePos + (L - p.baseL), this.region(p.loop));
+    return this._wrap(this.basePos + (L - this.baseL));
+  }
   timeOfL(L) { return this.anchorTime + (L - this.anchorL) * this._spt; }
   LAt(time) { return this.anchorL + (time - this.anchorTime) / this._spt; }
 
@@ -80,19 +88,42 @@ export class Transport extends EventTarget {
     this._emit('tempo');
   }
 
+  /**
+   * Change the loop range. While playing: if playback is inside the new range it carries
+   * on and simply wraps at the new end; if not, the new range starts at the next bar line
+   * (the queued notes play out, nothing overlaps). Calls before then (a drag still moving)
+   * just update the range that will take over.
+   */
   setLoop(patch) {
     const ms = this.model.measures.length;
     const next = { ...this.loop, ...patch };
     const moved = next.start !== this.loop.start || next.enabled !== this.loop.enabled;
     next.start = Math.max(0, Math.min(ms - 1, next.start));
     next.end = Math.max(next.start, Math.min(ms - 1, next.end));
-    if (this.playing && this.cursorL >= 0 && Number.isFinite(this.cursorL)) {
-      // Rebase at the cursor; jump into the new region if we're outside it.
-      const pos = this.posOf(this.cursorL);
+    if (this.playing && this.cursorL < 0) {
+      // During the count-in: start inside the new range.
       this.loop = next;
+      this._clearSwitch();
       const r = this.region();
-      this.baseL = this.cursorL;
-      this.basePos = pos != null && pos >= r.start && pos < r.end ? pos : r.start;
+      if (this.basePos < r.start || this.basePos >= r.end) this.basePos = r.start;
+    } else if (this.playing && Number.isFinite(this.cursorL)) {
+      const pos = this.posOf(this.cursorL); // under the range playing now
+      const live = this._live || this.loop;
+      this.loop = next;
+      const r = this.region(next);
+      if (pos != null && pos >= r.start && pos < r.end) {
+        const prev = { L: this.cursorL, baseL: this.baseL, basePos: this.basePos, loop: live };
+        this._clearSwitch();
+        this._prev = prev; // audio already queued before the cursor follows the old range
+        this.baseL = this.cursorL;
+        this.basePos = pos;
+      } else if (this._switchL == null) {
+        const m = this.model.measures.find((x) => pos >= x.startTick && pos < x.startTick + x.ticks);
+        const into = m ? pos - m.startTick : 0;
+        this._live = live;
+        this._switchL = this.cursorL + (m && into > 1e-6 ? m.ticks - into : 0);
+        this._prev = null;
+      }
     } else {
       this.loop = next;
       if (this.pausedPos != null) {
@@ -127,6 +158,7 @@ export class Transport extends EventTarget {
     this.cursorL = Math.max(this.anchorL, this.LAt(ctx.currentTime));
     this.baseL = 0;
     this.basePos = startPos;
+    this._clearSwitch();
     this.endL = null;
     this.wrapL = -Infinity;
     this.playing = true;
@@ -145,6 +177,7 @@ export class Transport extends EventTarget {
     if (!this.playing) { this.pausedPos = tick; this._emit('seek'); return; }
     this.engine.stopAll(0.02);
     const L = Math.max(0, this.LAt(this.engine.ctx.currentTime + 0.04));
+    this._clearSwitch();
     this.baseL = L;
     this.basePos = tick;
     this.cursorL = L;
@@ -176,6 +209,13 @@ export class Transport extends EventTarget {
   toggle() { return this.playing ? this.pause() : this.play(); }
 
   _halt() {
+    if (this._live) {
+      // Paused before a new range took over: it starts from its first bar.
+      this._clearSwitch();
+      const r = this.region();
+      if (this.pausedPos != null && (this.pausedPos < r.start || this.pausedPos >= r.end)) this.pausedPos = null;
+    }
+    this._clearSwitch();
     this.playing = false;
     this.ticker.stop();
     this.engine.stopAll();
@@ -203,8 +243,9 @@ export class Transport extends EventTarget {
       m.groups.forEach((g, i) => { if (within >= g.start) beat = i; });
       return { playing: true, tick: null, countIn: { beat: beat + 1, bar: bar + 1, bars: this.countIn.bars, beats: m.groups.length } };
     }
-    // Just after a jump or loop change the audible time can still be before the new base: show the base.
-    return { playing: true, tick: this.posOf(Math.max(L, this.baseL)), countIn: null };
+    // Just after a jump the audible time can still be before the new base: show the base.
+    // (Just after a loop change took over, posOf still knows the old range.)
+    return { playing: true, tick: this.posOf(this._prev && L < this.baseL ? L : Math.max(L, this.baseL)), countIn: null };
   }
 
   /**
@@ -227,12 +268,22 @@ export class Transport extends EventTarget {
     const events = [], beats = [];
     let l = Math.max(Lnow - pastSec / spt, 0);
     const L1 = Lnow + aheadSec / spt;
-    const r = this.region();
+    // Mappings from linear ticks to pattern ticks, in order: before a loop change took
+    // over (just played), now, and after a pending change takes over.
+    const maps = [];
+    const prev = playing && this._prev;
+    if (prev) maps.push({ until: prev.L, baseL: prev.baseL, basePos: prev.basePos, r: this.region(prev.loop) });
+    const sw = playing ? this._switchL : null;
+    maps.push({ until: sw ?? Infinity, baseL, basePos, r: this.region() });
+    if (sw != null) maps.push({ until: Infinity, baseL: sw, basePos: this.region(this.loop).start, r: this.region(this.loop) });
+    let r = this.region();
     let guard = 0;
     while (l < L1 && guard++ < 64) {
-      const pos = this._wrap(basePos + (l - baseL));
+      const mp = maps.find((x) => l < x.until - 1e-6) || maps[maps.length - 1];
+      r = mp.r;
+      const pos = this._wrap(mp.basePos + (l - mp.baseL), r);
       if (pos == null) break;
-      const chunk = Math.min(L1 - l, r.end - pos);
+      const chunk = Math.min(L1 - l, r.end - pos, mp.until - l);
       const hi = pos + chunk;
       for (const e of model.events) if (e.tick >= pos && e.tick < hi) events.push({ dt: (l + e.tick - pos - Lnow) * spt, e });
       for (const b of model.beats) if (b.tick >= pos && b.tick < hi) beats.push({ dt: (l + b.tick - pos - Lnow) * spt, b });
@@ -249,6 +300,7 @@ export class Transport extends EventTarget {
     let l = this.cursorL;
     const model = this.model;
     while (l < horizonL) {
+      if (this._switchL != null && l >= this._switchL - 1e-6) this._takeOver(this._switchL);
       if (l < 0) {
         const end = Math.min(0, horizonL);
         const m = this.countIn.measure;
@@ -264,7 +316,7 @@ export class Transport extends EventTarget {
       const pos = this.posOf(l);
       if (pos == null) break;
       const r = this.region();
-      const chunk = Math.min(horizonL - l, r.end - pos);
+      const chunk = Math.min(horizonL - l, r.end - pos, this._switchL != null ? this._switchL - l : Infinity);
       const hi = pos + chunk;
       for (const e of model.events) {
         if (e.tick < pos || e.tick >= hi) continue;
@@ -305,6 +357,19 @@ export class Transport extends EventTarget {
     this.cursorL = Math.max(this.cursorL, Math.min(l, horizonL));
     if (l === Infinity) this.cursorL = Infinity;
   }
+
+  /** A pending loop change takes over at linear tick L: the new range plays from its first bar. */
+  _takeOver(L) {
+    this._prev = { L, baseL: this.baseL, basePos: this.basePos, loop: this._live };
+    this._live = null;
+    this._switchL = null;
+    this.baseL = L;
+    this.basePos = this.region().start;
+    this.wrapL = L;
+    this._emit('loop');
+  }
+
+  _clearSwitch() { this._live = null; this._switchL = null; this._prev = null; }
 
   _emit(type) { this.dispatchEvent(new Event(type)); }
 }

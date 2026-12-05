@@ -5,7 +5,8 @@ import { saveMyScore, removeMyScore } from './core/my-scores.js';
 import { compilePattern } from './core/pattern.js';
 import { AudioEngine } from './audio/engine.js';
 import { Transport } from './audio/transport.js';
-import { NotationRenderer } from './notation/renderer.js';
+import { NotationRenderer, DOUBLE_TAP_MS } from './notation/renderer.js';
+import { ScoreFollow } from './ui/score-follow.js';
 import { MixerPanel } from './ui/mixer.js';
 import { SongSync } from './ui/song-sync.js';
 import { CardPreview } from './ui/preview.js';
@@ -32,6 +33,7 @@ let renderer = null;
 let mixer = null;
 let kit = null;
 let lanes = null;
+let follow = null; // keeps the bar playing in view (ui/score-follow.js)
 let visualsDirty = true;
 let section = 'home'; // the library page last shown
 let navList = null; // { title, ids, chapter }: the sections previous / next and the sidebar walk through
@@ -46,7 +48,9 @@ window.pocket = { engine, transport, sync, preview, get renderer() { return rend
 // ---------------- Boot ----------------
 async function boot() {
   repo = await loadRepository();
-  renderer = new NotationRenderer($('sheet'), repo.drumMap, { onMeasureTap, onMeasureDrag });
+  renderer = new NotationRenderer($('sheet'), repo.drumMap, { onMeasureTap, onMeasureDoubleTap, onMeasureDrag });
+  follow = new ScoreFollow($('sheetWrap'), { rows: scoreRows, button: $('followBtn'), overlays: () => [$('loopHint'), $('songNote')] });
+  follow.onResume = () => followBar(playingBar(), { reveal: true });
   kit = new KitView($('kitWrap'), repo.drumMap);
   lanes = new LanesView($('lanes'), repo.drumMap);
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
@@ -244,16 +248,21 @@ function openPattern(p) {
   renderInfo(p);
   document.title = `${p.title} — Pocket`;
   updatePager();
-  $('sheetWrap').scrollTop = 0;
+  // Opening the lesson already open (the address read again) keeps its loop and place.
+  const fresh = !p.model || transport.model !== p.model;
+  if (fresh) follow.reset();
 
   if (!p.model) {
+    drawnKey = '';
     $('sheet').innerHTML = `<div class="err">This lesson could not be loaded: ${p.error}</div>`;
     return;
   }
-  transport.setModel(p.model);
-  lanes.setModel(p.model);
+  if (fresh) {
+    transport.setModel(p.model);
+    lanes.setModel(p.model);
+    transport.setLoop({ enabled: store.get('loop'), start: 0, end: p.model.measures.length - 1 });
+  }
   visualsDirty = true;
-  transport.setLoop({ enabled: store.get('loop'), start: 0, end: p.model.measures.length - 1 });
   setTempo(store.get('tempos')[p.id] ?? p.model.tempo.bpm, false);
   renderParts(p);
   showTempoRef();
@@ -383,16 +392,27 @@ function renderContext(p) {
 }
 const updateCtx = () => { $('ctx').hidden = $('parts').hidden && $('songPlayBtn').hidden; };
 
-// Redrawing (new size, counting on/off…) keeps the reader's place in the score.
+// The score is drawn again only when its width or what it shows changes (not when only
+// its height does, as when Safari's toolbar comes and goes). A redraw keeps the loop and
+// the reader's place: the bar at the top of the view stays there.
+let drawnKey = '';
 function drawScore() {
   if (!current?.model || !$('sheetWrap').offsetParent) return;
   const wrap = $('sheetWrap');
-  const had = wrap.scrollHeight > wrap.clientHeight + 1;
-  const ratio = had ? wrap.scrollTop / (wrap.scrollHeight - wrap.clientHeight) : 0;
-  renderer.render(current.model, { counting: store.get('counting'), sticking: store.get('sticking'), size: store.get('notationSize') });
+  const opts = { counting: store.get('counting'), sticking: store.get('sticking'), size: store.get('notationSize') };
+  const key = JSON.stringify([current.id, wrap.clientWidth, opts]);
+  const place = follow.saved;
+  if (key === drawnKey && renderer.model === current.model && $('sheet').querySelector('svg')) {
+    follow.restore(place); // shown again after being hidden: back to the same place
+    return;
+  }
+  drawnKey = key;
+  follow.ignore();
+  renderer.render(current.model, opts);
   renderer.setLoop(transport.loop);
-  if (had) wrap.scrollTop = ratio * Math.max(0, wrap.scrollHeight - wrap.clientHeight);
+  if (!transport.playing) renderer.highlight(transport.position().tick);
   rowCache = null;
+  follow.restore(place);
 }
 
 function step(dir) {
@@ -588,13 +608,15 @@ function bindUI() {
   sync.addEventListener('state', () => ($('setSong').hidden = !sync.active)); // song settings, under Audio
   sync.addEventListener('rate', () => showTempo(transport.bpm));
   transport.addEventListener('ended', () => renderer.highlight(null));
+  // A new loop range taking over while playing is drawn when it does.
+  transport.addEventListener('loop', () => { if (transport.playing) lastMeasure = -1; });
 
   new ResizeObserver(([e]) => {
     document.documentElement.style.setProperty('--transport-h', `${Math.round(e.target.getBoundingClientRect().height)}px`);
   }).observe($('transport'));
 
   let rt;
-  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(drawScore, 120); }).observe($('sheetWrap'));
+  new ResizeObserver(() => { follow.ignore(400); clearTimeout(rt); rt = setTimeout(drawScore, 120); }).observe($('sheetWrap'));
   new ResizeObserver(() => { visualsDirty = true; rowCache = null; }).observe($('stage'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { lanes.readColors(); visualsDirty = true; });
   transport.addEventListener('loop', () => (visualsDirty = true));
@@ -714,7 +736,7 @@ function setFocus(on) {
   lastMeasure = -1;
   if (on && current?.model) {
     // After the layout settles (the score redraws for the new width).
-    setTimeout(() => autoScroll(barOf(transport.position().tick ?? transport.region().start).index, true), 260);
+    setTimeout(() => followBar(playingBar(), { force: true }), 260);
   }
 }
 
@@ -808,27 +830,49 @@ const isPlaying = () => (sync.active ? sync.isPlaying() : transport.playing);
 const barCount = () => current.model.measures.length;
 const barOf = (tick) => current.model.measures.find((m) => tick >= m.startTick && tick < m.startTick + m.ticks) || current.model.measures[0];
 
-// Tap a bar while playing: jump to the nearest beat. While stopped: choose bars to loop,
-// always forwards — the first tap picks the start, a tap on a later bar sets the end,
-// a tap on an earlier bar starts again from there, tapping the only selected bar resets.
+/** The loop range chosen ({ start, end } bars), or null when every bar plays. */
+function selection() {
+  const { start, end, enabled } = transport.loop;
+  return enabled && !(start === 0 && end === barCount() - 1) ? { start, end } : null;
+}
+
+// Tapping bars. There is one loop range at a time, and a new one simply replaces it.
+// Stopped: a tap on a bar outside the range selects that bar, except a bar after a
+// range, which extends the range to it. Playing: a tap jumps to the nearest beat (outside
+// the range, the range is cleared first). A tap inside the range moves the start (stopped)
+// or jumps (playing), and waits a moment in case it is the first of a double-tap, which
+// clears the range instead. Drag across bars to select a range.
+let tapTimer = 0;
 function onMeasureTap(i, tick) {
   hideLoopHint();
+  clearTimeout(tapTimer);
+  tapTimer = 0;
+  const sel = selection();
+  if (sel && i >= sel.start && i <= sel.end) {
+    tapTimer = setTimeout(() => { tapTimer = 0; jumpTo(tick); }, DOUBLE_TAP_MS);
+    return;
+  }
   if (isPlaying()) { jumpTo(tick); return; }
-  const n = barCount();
-  const { start, end, enabled } = transport.loop;
-  const all = start === 0 && end === n - 1;
-  let next;
-  if (!enabled || all || i < start) next = { enabled: true, start: i, end: i };
-  else if (i === start) next = start === end ? { start: 0, end: n - 1 } : { start: i, end: i };
-  else next = { start, end: i };
-  if (next.enabled) store.set('loop', true);
-  transport.setLoop(next);
+  store.set('loop', true);
+  transport.setLoop(sel && i > sel.end ? { enabled: true, end: i } : { enabled: true, start: i, end: i });
   updateLoopUI();
 }
 
-// Drag across bars: select that continuous range (follows the finger as it moves).
+// A double-tap inside the range clears it (playback carries on). Elsewhere its first tap
+// has already done what a tap does, and the second is ignored.
+function onMeasureDoubleTap() {
+  if (!tapTimer) return;
+  clearTimeout(tapTimer);
+  tapTimer = 0;
+  clearLoop();
+}
+
+// Drag across bars: select that continuous range (follows the finger as it moves). While
+// playing, a range away from the bar playing starts at the next bar line.
 function onMeasureDrag(a, b) {
   hideLoopHint();
+  clearTimeout(tapTimer);
+  tapTimer = 0;
   store.set('loop', true);
   transport.setLoop({ enabled: true, start: Math.min(a, b), end: Math.max(a, b) });
   updateLoopUI();
@@ -844,7 +888,8 @@ function jumpTo(tick) {
   }
   if (sync.active) sync.seek(tick); else transport.seek(tick);
   lastMeasure = -1;
-  if (!isPlaying()) autoScroll(i);
+  follow.lastRow = -1; // a jump never turns the page by itself
+  if (!isPlaying()) followBar(i, { reveal: true, force: true });
 }
 
 function clearLoop() {
@@ -996,6 +1041,7 @@ function updatePlayUI() {
   $('playBtn').setAttribute('aria-label', playing ? 'Pause' : 'Play');
   $('playBtn').title = playing ? 'Pause (Space)' : 'Play (Space)';
   app.classList.toggle('playing', playing);
+  follow?.setPlaying(playing);
   if (!transport.playing && current?.model) {
     $('countin').classList.remove('show');
     const pos = transport.position();
@@ -1076,7 +1122,7 @@ function frame() {
     const m = current.model.measures.find((x) => pos.tick >= x.startTick && pos.tick < x.startTick + x.ticks);
     if (m && m.index !== lastMeasure) {
       lastMeasure = m.index;
-      autoScroll(m.index);
+      followBar(m.index);
       markParts();
     }
   }
@@ -1116,39 +1162,15 @@ function scoreRows() {
   return (rowCache = rows);
 }
 
-// Keep the music ahead in view. When the line playing is the second-to-last line fully
-// on screen (or below it, or above the top after a loop), that line moves to the top,
-// so the next lines are already visible before they are needed. In focus mode the
-// line playing is always kept at the top.
-// With a loop range chosen: if all its lines fit on screen, show them all and stay put;
-// if not, follow as above but never past the range's last line.
-function autoScroll(mi, force = false) {
-  const wrap = $('sheetWrap');
-  const rows = scoreRows();
-  const k = rows.findIndex((r) => mi >= r.start && mi <= r.end);
-  if (k < 0) return;
-  const row = rows[k];
-  const top = wrap.scrollTop, bottom = top + wrap.clientHeight;
-  const { start, end, enabled } = transport.loop;
-  const range = enabled && !(start === 0 && end === barCount() - 1)
-    ? { first: rows.find((r) => start <= r.end), last: rows.findLast((r) => end >= r.start) } : null;
-  let target = row.top - 6;
-  if (range?.first && range.last) {
-    const rTop = range.first.top - 6, rBottom = range.last.bottom + 8;
-    if (rBottom - rTop <= wrap.clientHeight) {
-      if (rTop < top - 1 || rBottom > bottom + 1) wrap.scrollTo({ top: Math.max(0, Math.min(rTop, wrap.scrollHeight - wrap.clientHeight)), behavior: 'smooth' });
-      return;
-    }
-    target = Math.min(target, rBottom - wrap.clientHeight);
-  }
-  target = Math.max(0, Math.min(target, wrap.scrollHeight - wrap.clientHeight));
-  const go = () => { if (Math.abs(wrap.scrollTop - target) > 2) wrap.scrollTo({ top: target, behavior: 'smooth' }); };
-  if (force || app.classList.contains('focus')) return go();
-  if (row.top < top - 1 || row.bottom > bottom + 1) return go(); // off screen
-  const visible = rows.filter((r) => r.top >= top - 1 && r.bottom <= bottom + 1);
-  const lastVisible = rows.indexOf(visible[visible.length - 1]);
-  if (lastVisible < rows.length - 1 && k >= lastVisible - 1) go();
+// Keep the bar playing in view (see ui/score-follow.js), within the loop range if one is
+// chosen. In focus mode the line playing is always kept at the top.
+function followBar(mi, opts = {}) {
+  if (!current?.model || !$('sheetWrap').offsetParent) return;
+  follow.follow(mi, { loop: selection(), pin: app.classList.contains('focus'), ...opts });
 }
+
+/** The bar playing, or where playback will start. */
+const playingBar = () => (current?.model ? barOf(transport.position().tick ?? transport.region().start).index : 0);
 
 requestAnimationFrame(frame);
 boot().catch((e) => {
