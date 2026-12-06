@@ -134,6 +134,7 @@
     "Blank Space": { "genre": "Pop", "cover": "covers/blank-space.jpg" },
     "I Just Might": { "genre": "Funk & Disco", "cover": "covers/i-just-might.jpg" },
     "Just The Way You Are": { "genre": "Pop", "cover": "covers/just-the-way-you-are.jpg" },
-    "Love Story": { "genre": "Pop" }
+    "Love Story": { "genre": "Pop" },
+    "The Reason": { "genre": "Rock" }
   }
 }

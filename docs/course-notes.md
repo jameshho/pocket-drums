@@ -1802,14 +1802,14 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 ## Chapter 9 · Songbook I
 
-- **Goal:** Play two full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.
+- **Goal:** Play three full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.
 - **Coming from:** All of Parts 1 and 2.
 - **What to expect:** Nothing new to learn; longer songs with more sections.
 - **Watch out for:** Skipping the short lessons and going straight to the full score.
-- **Ready when:** You can play both with the recordings at full speed.
+- **Ready when:** You can play all three with the recordings at full speed.
 - **Next:** Part 3: other styles, triplets and independence.
 
-> You've finished Part 2, and that deserves some music. These two songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.
+> You've finished Part 2, and that deserves some music. These three songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.
 
 ### 9.1 · Song: Boulevard of Broken Dreams
 
@@ -1932,6 +1932,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play the intro stabs and every section ending with the recording at full speed.
 
 > The whole song is 99 bars. After the stabs it's one groove with the kick on every beat, so the work is stamina and remembering which fill ends which section. The intro is still the hardest moment. Start with Play with song at 75%.
+
+### 9.3 · Song: The Reason
+
+- **Why this song:** A rock ballad that uses Parts 1 and 2: an open hi-hat before each chorus, a ride chorus, sixteenth kicks, crash hits on 4 and a flam and tom fill.
+- **How to approach:** The seven short lessons first, then the full score with Play with song at 75%.
+- **Watch out for:** The tom fill in bar 51 and the three bars of rest after it: keep counting until the hi-hat comes back.
+- **Ready when:** You play the whole song with the recording and come back in after the break on time.
+
+> The Reason is a slow rock ballad at 83 BPM. The verses use the groove you've known since Part 1, and before each chorus the hi-hat opens and a sixteenth kick slips in on the "a" of 3. The second chorus moves to the ride and gets busier, then ends with a flam and tom fill and three bars of silence. Count through them. After the seven lessons, play the full score at 75%.
+
+#### 9.3a · The Reason · Pre-chorus (`the-reason-pre-chorus`)
+
+- **New:** The hi-hat opens from beat 2 of the last bar, with a sixteenth kick on the "a" of 3.
+- **Tip:** Count "3 e and a" in bar 4 and put the kick on the "a", right after the open hi-hat on the "and".
+- **Ready when:** The open hi-hat sounds the same on every note and the kick on the "a" isn't early.
+
+> Three bars of the eighth-note groove you know from Part 1. In bar 4 your left foot lifts on beat 2 so the hi-hat rings open to the end of the bar. Under it, the kick adds a sixteenth on the "a" of 3, just before the snare on 4.
+
+#### 9.3b · The Reason · First Chorus (`the-reason-chorus-1`)
+
+- **New:** A two-bar shape: a crash on 1, then an open hi-hat on beat 4 of the next bar.
+- **Tip:** Close the hi-hat firmly on the next 1 so the crash bar starts clean.
+- **Ready when:** The four bars loop with the crash and the open hi-hat always in the right bar.
+
+> The first chorus keeps the verse groove and gives it a two-bar shape. The first bar starts with a crash and the kick. The second opens the hi-hat on 4 and its "and", and your foot closes it again on the next 1, under the crash.
+
+#### 9.3c · The Reason · Ride Chorus (`the-reason-ride-chorus`)
+
+- **New:** The groove on the ride, with a kick on the "and" of 4 in every other bar.
+- **Tip:** Play the ride on its top, not the edge, so the eighths stay clear under the crash.
+- **Ready when:** The kick on the "and" of 4 leads into the crash without rushing.
+
+> In the second chorus your right hand moves from the hi-hat to the ride. The kick and snare stay the same. Every other bar starts with a crash, and the bar before it adds a kick on the "and" of 4 that pushes into it.
+
+#### 9.3d · The Reason · Chorus Kicks (`the-reason-chorus-kicks`)
+
+- **New:** Kicks on the "and" of 2 and of 4, a sixteenth kick on the "a" of 3 and crash + snare on 4.
+- **Tip:** Practise beats 3 and 4 of bar 2 alone first: ride and kick, kick, crash and snare, two snares.
+- **Ready when:** The sixteenth kick sits just before 4 and the ride keeps going over it.
+
+> The chorus gets busier. The kick now plays on the "and" of 2 and of 4 as well as 1 and 3. In bars 2 and 4 it adds a sixteenth on the "a" of 3, leading into a crash with the snare on 4. Bar 2 follows that with two quick snares.
+
+#### 9.3e · The Reason · Tom Fill & Stop (`the-reason-fill-and-stop`)
+
+- **New:** Two crashes on 4 and its "and", a fill with a flam and three toms, and a stop.
+- **Tip:** Loop bar 3 slowly: flam on 3, high tom, mid tom, then two floor toms.
+- **Ready when:** The fill ends in time for the crash on 1, and you stay silent for the rest of bar 4.
+
+> The end of the second chorus. Bar 1 ends with two crashes, one with the snare and one with the kick. Bar 3 is the fill: a flam on 3, then down the toms from high to floor. Bar 4 is one crash with the kick, then silence. Keep counting.
+
+#### 9.3f · The Reason · Into the Last Chorus (`the-reason-build`)
+
+- **New:** Coming back in after the break, a bar of open hi-hat, then the ride chorus.
+- **Tip:** Let the left foot rest lightly on the pedal in bar 3 so the hi-hat rings but doesn't splash.
+- **Ready when:** You move from the open hi-hat to the crash and ride without a gap.
+
+> After the three silent bars the groove comes back on the hi-hat. Bar 3 opens it for the whole bar with a kick on the "a" of 3. Bar 4 starts the last chorus: crash on 1, then your right hand moves to the ride.
+
+#### 9.3g · The Reason · Ending (`the-reason-ending`)
+
+- **New:** The last chorus ending: a held open hi-hat and snare on 4, then one last crash.
+- **Tip:** Hold the open hi-hat on 4 for its full beat before the final crash.
+- **Ready when:** Both last notes land with the recording and ring out.
+
+> Two bars of the ride chorus. Bar 3 adds kicks on the "and" of 2 and the "a" of 3, then ends with the snare and an open hi-hat on 4, left to ring. Bar 4 is the last crash with the kick. Let it ring.
+
+#### 9.3h · The Reason · Full Score (`the-reason-full`)
+
+- **New:** The whole song, 76 bars: hi-hat verses, open hi-hat lead-ins, a crash chorus, ride choruses, a tom fill, a break and the ending.
+- **Tip:** Start at 75% with Play with song and count out loud through the three bars of rest.
+- **Ready when:** You play it through with the recording and come back in after the break on time.
+
+> The whole of The Reason. The verses are easy, so use them to read ahead: the hi-hat opens before each chorus, and the second chorus moves to the ride. After the tom fill there are three bars of rest. Count them out loud. Start at 75%, then go to full speed.
 
 # Part 3 · Styles & Coordination
 

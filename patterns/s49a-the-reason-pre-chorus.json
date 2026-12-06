@@ -1,0 +1,113 @@
+{
+ "format": 1,
+ "id": "the-reason-pre-chorus",
+ "title": "The Reason · Pre-chorus",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "Three bars of the verse groove: eighth notes on the hi-hat, kick on 1 and 3, snare on 2 and 4. Bar 4 opens the hi-hat from beat 2 to the end of the bar and adds a kick on the 'a' of 3, a sixteenth after the hi-hat on the 'and'.",
+ "focus": [
+  "Eighth-note groove",
+  "Opening the hi-hat",
+  "Kick on the 'a' of 3"
+ ],
+ "tempo": {
+  "bpm": 83,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 12)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 13)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 14)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "16 ho",
+    "16 r",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat lead-in (bar 15)"
+  }
+ ],
+ "song": {
+  "title": "The Reason",
+  "artist": "Hoobastank",
+  "video": "https://www.youtube.com/watch?v=HKqHlIwaO6c",
+  "part": "Pre-chorus: the groove and its open hi-hat lead-in"
+ }
+}

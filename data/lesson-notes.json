@@ -2542,5 +2542,69 @@
    "ready": "You play it start to end with the recording at full speed."
   },
   "note": "Here's the whole song. Each verse and chorus repeats, so once you know the five lessons there's little new. Start at 75% with Play with song, and listen for the verse snares landing between the hi-hats. The video ends on the bridge fill, so the score does too."
+ },
+ "the-reason-pre-chorus": {
+  "brief": {
+   "new": "The hi-hat opens from beat 2 of the last bar, with a sixteenth kick on the \"a\" of 3.",
+   "tip": "Count \"3 e and a\" in bar 4 and put the kick on the \"a\", right after the open hi-hat on the \"and\".",
+   "ready": "The open hi-hat sounds the same on every note and the kick on the \"a\" isn't early."
+  },
+  "note": "Three bars of the eighth-note groove you know from Part 1. In bar 4 your left foot lifts on beat 2 so the hi-hat rings open to the end of the bar. Under it, the kick adds a sixteenth on the \"a\" of 3, just before the snare on 4."
+ },
+ "the-reason-chorus-1": {
+  "brief": {
+   "new": "A two-bar shape: a crash on 1, then an open hi-hat on beat 4 of the next bar.",
+   "tip": "Close the hi-hat firmly on the next 1 so the crash bar starts clean.",
+   "ready": "The four bars loop with the crash and the open hi-hat always in the right bar."
+  },
+  "note": "The first chorus keeps the verse groove and gives it a two-bar shape. The first bar starts with a crash and the kick. The second opens the hi-hat on 4 and its \"and\", and your foot closes it again on the next 1, under the crash."
+ },
+ "the-reason-ride-chorus": {
+  "brief": {
+   "new": "The groove on the ride, with a kick on the \"and\" of 4 in every other bar.",
+   "tip": "Play the ride on its top, not the edge, so the eighths stay clear under the crash.",
+   "ready": "The kick on the \"and\" of 4 leads into the crash without rushing."
+  },
+  "note": "In the second chorus your right hand moves from the hi-hat to the ride. The kick and snare stay the same. Every other bar starts with a crash, and the bar before it adds a kick on the \"and\" of 4 that pushes into it."
+ },
+ "the-reason-chorus-kicks": {
+  "brief": {
+   "new": "Kicks on the \"and\" of 2 and of 4, a sixteenth kick on the \"a\" of 3 and crash + snare on 4.",
+   "tip": "Practise beats 3 and 4 of bar 2 alone first: ride and kick, kick, crash and snare, two snares.",
+   "ready": "The sixteenth kick sits just before 4 and the ride keeps going over it."
+  },
+  "note": "The chorus gets busier. The kick now plays on the \"and\" of 2 and of 4 as well as 1 and 3. In bars 2 and 4 it adds a sixteenth on the \"a\" of 3, leading into a crash with the snare on 4. Bar 2 follows that with two quick snares."
+ },
+ "the-reason-fill-and-stop": {
+  "brief": {
+   "new": "Two crashes on 4 and its \"and\", a fill with a flam and three toms, and a stop.",
+   "tip": "Loop bar 3 slowly: flam on 3, high tom, mid tom, then two floor toms.",
+   "ready": "The fill ends in time for the crash on 1, and you stay silent for the rest of bar 4."
+  },
+  "note": "The end of the second chorus. Bar 1 ends with two crashes, one with the snare and one with the kick. Bar 3 is the fill: a flam on 3, then down the toms from high to floor. Bar 4 is one crash with the kick, then silence. Keep counting."
+ },
+ "the-reason-build": {
+  "brief": {
+   "new": "Coming back in after the break, a bar of open hi-hat, then the ride chorus.",
+   "tip": "Let the left foot rest lightly on the pedal in bar 3 so the hi-hat rings but doesn't splash.",
+   "ready": "You move from the open hi-hat to the crash and ride without a gap."
+  },
+  "note": "After the three silent bars the groove comes back on the hi-hat. Bar 3 opens it for the whole bar with a kick on the \"a\" of 3. Bar 4 starts the last chorus: crash on 1, then your right hand moves to the ride."
+ },
+ "the-reason-ending": {
+  "brief": {
+   "new": "The last chorus ending: a held open hi-hat and snare on 4, then one last crash.",
+   "tip": "Hold the open hi-hat on 4 for its full beat before the final crash.",
+   "ready": "Both last notes land with the recording and ring out."
+  },
+  "note": "Two bars of the ride chorus. Bar 3 adds kicks on the \"and\" of 2 and the \"a\" of 3, then ends with the snare and an open hi-hat on 4, left to ring. Bar 4 is the last crash with the kick. Let it ring."
+ },
+ "the-reason-full": {
+  "brief": {
+   "new": "The whole song, 76 bars: hi-hat verses, open hi-hat lead-ins, a crash chorus, ride choruses, a tom fill, a break and the ending.",
+   "tip": "Start at 75% with Play with song and count out loud through the three bars of rest.",
+   "ready": "You play it through with the recording and come back in after the break on time."
+  },
+  "note": "The whole of The Reason. The verses are easy, so use them to read ahead: the hi-hat opens before each chorus, and the second chorus moves to the ride. After the tom fill there are three bars of rest. Count them out loud. Start at 75%, then go to full speed."
  }
 }

@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "the-reason-fill-and-stop",
+ "title": "The Reason · Tom Fill & Stop",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "Bar 1 ends with two crashes, on 4 (with the snare) and on its 'and' (with the kick). Bar 3 is the fill: crash and kick on 1, a sixteenth kick on the 'a' of 1, open hi-hat and snare on 2 with a kick on its 'a', a flam on 3, the high tom on its 'and', the mid tom on 4 and two floor-tom sixteenths. Bar 4 is one crash with the kick, then silence.",
+ "focus": [
+  "Crashes on 4 and its \"and\"",
+  "A flam then high, mid and floor tom",
+  "Holding the stop"
+ ],
+ "tempo": {
+  "bpm": 83,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "16 rd",
+    "16 r",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Two crashes (bar 49)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kicks on the 'ands' (bar 50)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 rd",
+    "16 r",
+    "8 ho s",
+    "16 ho",
+    "16 r",
+    "8 s:fl",
+    "8 t1",
+    "8 t2",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "8 k",
+    "16 r",
+    "16 k",
+    "8. r",
+    "16 k",
+    "2 r"
+   ],
+   "label": "Flam and tom fill (bar 51)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash and stop (bar 52)"
+  }
+ ],
+ "song": {
+  "title": "The Reason",
+  "artist": "Hoobastank",
+  "video": "https://www.youtube.com/watch?v=HKqHlIwaO6c",
+  "part": "End of the second chorus: the tom fill and the stop"
+ }
+}
