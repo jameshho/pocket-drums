@@ -1245,7 +1245,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then seven songs that use them.
 - **Watch out for:** Coming back in early after a stop, and restarting the count on a pushed crash.
 - **Ready when:** You come back in on time after a stop, every time.
-- **Next:** Songbook I: two songs to finish Part 2.
+- **Next:** Songbook I: three songs to finish Part 2.
 
 > Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come seven songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me and Love Story.
 
@@ -2692,7 +2692,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **What to expect:** The left foot as timekeeper, a snare that moves over steady feet, swing, bossa nova, a four-limb song section, then a swing song and a bossa nova song.
 - **Watch out for:** The steady limbs changing whenever another limb does something new.
 - **Ready when:** Your feet keep going while you think about your hands.
-- **Next:** Songbook II: three bigger songs to finish Part 3.
+- **Next:** Songbook II: four bigger songs to finish Part 3.
 
 > Up to now your limbs have mostly moved together. Independence means each one can hold its own part while another changes. It isn't a talent you're born with; it comes from slow, patient practice of how the limbs line up. You'll bring in your left foot as a timekeeper, free up the kick and the snare, then use it all in swing and bossa nova. Expect to feel like a beginner again for a little while. Fly Me to the Moon and From The Start are your reward.
 
@@ -2892,14 +2892,14 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 ## Chapter 13 · Songbook II
 
-- **Goal:** Play three longer songs with several sections, keeping verse, chorus and bridge at different volumes.
+- **Goal:** Play four longer songs with several sections, keeping verse, chorus and bridge at different volumes.
 - **Coming from:** All of Parts 1 to 3.
 - **What to expect:** More stamina and more detail than any song so far.
 - **Watch out for:** Starting at full speed.
 - **Ready when:** You can play each one through with the recording.
 - **Next:** Part 4 starts with ghost notes.
 
-> Part 3 is done, and you now have styles, triplets and four working limbs. These three songs are a step up in stamina and detail: Viva la Vida, Mr. Brightside and Smells Like Teen Spirit. They're longer and busier than anything so far, so use the slower song speeds and learn each one section by section. Play the verses softer than the choruses.
+> Part 3 is done, and you now have styles, triplets and four working limbs. These four songs are a step up in stamina and detail: Viva la Vida, Mr. Brightside, Smells Like Teen Spirit and How To Save A Life. They're longer and busier than anything so far, so use the slower song speeds and learn each one section by section. Play the verses softer than the choruses.
 
 ### 13.1 · Song: Viva la Vida
 
