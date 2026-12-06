@@ -1,0 +1,113 @@
+{
+ "format": 1,
+ "id": "the-reason-ride-chorus",
+ "title": "The Reason · Ride Chorus",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The second chorus moves the right hand to the ride: eighth notes, kick on 1 and 3, snare on 2 and 4. Every other bar starts with a crash, and the bar in between adds a kick on the 'and' of 4 that pushes into the next crash.",
+ "focus": [
+  "Eighth notes on the ride",
+  "Kick on the 'and' of 4",
+  "Crash on 1 every other bar"
+ ],
+ "tempo": {
+  "bpm": 83,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash + ride (bar 36)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 37)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash + ride (bar 38)"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 39)"
+  }
+ ],
+ "song": {
+  "title": "The Reason",
+  "artist": "Hoobastank",
+  "video": "https://www.youtube.com/watch?v=HKqHlIwaO6c",
+  "part": "Second chorus: the ride groove"
+ }
+}

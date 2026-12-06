@@ -1,0 +1,106 @@
+{
+ "format": 1,
+ "id": "the-reason-ending",
+ "title": "The Reason · Ending",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "Two bars of the ride chorus. Bar 3 adds kicks on the 'and' of 2 and the 'a' of 3, then ends with an open hi-hat and snare on 4, held for the whole beat. Bar 4 is the last crash with the kick on 1, left to ring.",
+ "focus": [
+  "Kick on the 'and' of 4",
+  "Sixteenth kick on the 'a' of 3",
+  "Letting the last notes ring"
+ ],
+ "tempo": {
+  "bpm": 83,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 73)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash + ride (bar 74)"
+  },
+  {
+   "hands": [
+    "8 rd",
+    "8 rd",
+    "8 rd s",
+    "8 rd",
+    "8 rd",
+    "16 rd",
+    "16 r",
+    "4 ho s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "16 r",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Held last note (bar 75)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Last crash (bar 76)"
+  }
+ ],
+ "song": {
+  "title": "The Reason",
+  "artist": "Hoobastank",
+  "video": "https://www.youtube.com/watch?v=HKqHlIwaO6c",
+  "part": "End of the last chorus and the last crash"
+ }
+}

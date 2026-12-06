@@ -1044,16 +1044,16 @@
       "skills": [
         "Songs"
       ],
-      "intro": "Two songs to finish Part 2: Boulevard of Broken Dreams and Eye of the Tiger.",
+      "intro": "Three songs to finish Part 2: Boulevard of Broken Dreams, Eye of the Tiger and The Reason.",
       "brief": {
-        "goal": "Play two full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.",
+        "goal": "Play three full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.",
         "from": "All of Parts 1 and 2.",
         "expect": "Nothing new to learn; longer songs with more sections.",
         "watch": "Skipping the short lessons and going straight to the full score.",
-        "ready": "You can play both with the recordings at full speed.",
+        "ready": "You can play all three with the recordings at full speed.",
         "next": "Part 3: other styles, triplets and independence."
       },
-      "note": "You've finished Part 2, and that deserves some music. These two songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.",
+      "note": "You've finished Part 2, and that deserves some music. These three songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.",
       "concepts": [
         {
           "term": "Learn the hard bars first",
@@ -1106,6 +1106,27 @@
             "s15f-eye-of-the-tiger-last-chorus.json",
             "s15g-eye-of-the-tiger-outro.json",
             "s15h-eye-of-the-tiger-full.json"
+          ]
+        },
+        {
+          "song": "The Reason",
+          "title": "The Reason",
+          "brief": {
+            "why": "A rock ballad that uses Parts 1 and 2: an open hi-hat before each chorus, a ride chorus, sixteenth kicks, crash hits on 4 and a flam and tom fill.",
+            "how": "The seven short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The tom fill in bar 51 and the three bars of rest after it: keep counting until the hi-hat comes back.",
+            "ready": "You play the whole song with the recording and come back in after the break on time."
+          },
+          "note": "The Reason is a slow rock ballad at 83 BPM. The verses use the groove you've known since Part 1, and before each chorus the hi-hat opens and a sixteenth kick slips in on the \"a\" of 3. The second chorus moves to the ride and gets busier, then ends with a flam and tom fill and three bars of silence. Count through them. After the seven lessons, play the full score at 75%.",
+          "patterns": [
+            "s49a-the-reason-pre-chorus.json",
+            "s49b-the-reason-chorus-1.json",
+            "s49c-the-reason-ride-chorus.json",
+            "s49d-the-reason-chorus-kicks.json",
+            "s49e-the-reason-fill-and-stop.json",
+            "s49f-the-reason-build.json",
+            "s49g-the-reason-ending.json",
+            "s49h-the-reason-full.json"
           ]
         }
       ]
