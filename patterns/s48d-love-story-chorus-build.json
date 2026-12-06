@@ -1,0 +1,106 @@
+{
+ "format": 1,
+ "id": "love-story-chorus-build",
+ "title": "Love Story · Chorus Build",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "Two bars of the chorus groove, then the build: snare and floor tom on every eighth. Bar 4 crashes back into the groove for chorus 3.",
+ "focus": [
+  "Kick on 3 and its 'and'",
+  "Build in the middle of the chorus",
+  "Back to the groove"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 64)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 65)"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare and floor tom (bar 66)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 67)"
+  }
+ ],
+ "song": {
+  "title": "Love Story",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=xNPv5ESnmgg",
+  "part": "End of chorus 2: the build into chorus 3"
+ }
+}

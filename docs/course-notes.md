@@ -1242,12 +1242,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count through a silence and come back in on time, and play written hits, stabs and pushes.
 - **Coming from:** Dynamics and accents, and five songs.
-- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then six songs that use them.
+- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then seven songs that use them.
 - **Watch out for:** Coming back in early after a stop, and restarting the count on a pushed crash.
 - **Ready when:** You come back in on time after a stop, every time.
 - **Next:** Songbook I: two songs to finish Part 2.
 
-> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come six songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space and You Belong With Me.
+> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come seven songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me and Love Story.
 
 ### 8.1 · Hits and stops
 
@@ -1734,6 +1734,71 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You come back in on time after every stop at full speed without watching the cursor.
 
 > The full You Belong With Me puts all ten lessons in order. The grooves come back often, so the test is the moments between them: the stops, the pickup, the pushes and the long rest before the last chorus. Start at 75%, then go to full speed.
+
+### 8.9 · Song: Love Story
+
+- **Why this song:** A long pop song at 119 built from sections: the hi-hat alone on 2 and 4, a pre-chorus of kicks, a one-hit break, and snare and floor-tom builds.
+- **How to approach:** Take the six short lessons in song order, then play the full score with Play with song at 75%.
+- **Watch out for:** Losing count in the quiet sections, where the hi-hat plays only 2 and 4 for twelve bars at a time.
+- **Ready when:** You play the whole song with the recording and start every build and every chorus on the right bar.
+
+> Love Story ends the chapter with simple parts and a long road. The hi-hat plays alone on 2 and 4 for whole sections, a pre-chorus brings in the kick, and every chorus is set up by a build of snare and floor tom on every eighth. Nothing here is hard to play. The test is counting the bars, so you know where you are. Take the six lessons, then the full score at 75%.
+
+#### 8.9a · Love Story · Into the Pre-chorus (`love-story-pre-chorus`)
+
+- **New:** The verse's hi-hat on 2 and 4 with the kick on 1, then the pre-chorus: no hi-hat, kicks on 1, the "and" of 2 and 3, a high tom or snare on 4.
+- **Tip:** Count "1 2 and 3 4" out loud so the kick on the "and" of 2 has its place.
+- **Ready when:** The kick on the "and" of 2 sits exactly between 2 and 3, and the tom and snare on 4 are even.
+
+> The verse is very quiet: hi-hat on 2 and 4 and the kick on 1. Then the pre-chorus leaves the hi-hat for the drums. Kick on 1, the "and" of 2 and 3, and a high tom on 4. In bar 4 the snare takes beat 4 instead.
+
+#### 8.9b · Love Story · Build into the Chorus (`love-story-build`)
+
+- **New:** A build of snare and floor tom together on every eighth, into a crash and the chorus groove.
+- **Tip:** Play the build with both hands at the same height, so the two drums sound as one.
+- **Ready when:** The eighths stay even and the crash lands on 1 of the chorus.
+
+> Two bars of the pre-chorus kicks, then the build: snare and floor tom together on all eight eighths. Keep it steady; it's tempting to rush into the chorus. Bar 4 crashes into the chorus groove: eighth hi-hats, snare on 2 and 4, kick on 1, 3 and the "and" of 3.
+
+#### 8.9c · Love Story · Break into Verse 2 (`love-story-break`)
+
+- **New:** One hit and three beats of silence, then the hi-hat alone on 2 and 4 before verse 2.
+- **Tip:** Count "2 3 4" out loud after the hit and keep your sticks still.
+- **Ready when:** The hi-hat on 2 of bar 3 and the groove on 1 of bar 4 come in on time.
+
+> Chorus 1 ends on one hit: hi-hat and kick on 1, then silence. Count through it like you did in Hits and stops. Bar 3 is the hi-hat alone on 2 and 4, and bar 4 brings back the whole groove for verse 2.
+
+#### 8.9d · Love Story · Chorus Build (`love-story-chorus-build`)
+
+- **New:** The build comes in the middle of the chorus, between chorus 2 and chorus 3.
+- **Tip:** Count the chorus bars: the build is bar 8 of each chorus.
+- **Ready when:** You move from the groove to the build and back without a gap.
+
+> The chorus groove, then the same snare and floor-tom build as before, this time between two choruses. Know where it comes: on the eighth bar. Bar 4 crashes straight back into the groove.
+
+#### 8.9e · Love Story · Bridge Build (`love-story-bridge-build`)
+
+- **New:** Three bars of snare and floor tom on every eighth, the end of the bridge's four-bar build.
+- **Tip:** Play it with the metronome first: three bars of eighths is long enough to speed up without noticing.
+- **Ready when:** The build stays at 119 to the end and the crash lands on 1 of the last chorus.
+
+> The bridge drops back to the hi-hat on 2 and 4 for twelve bars, then builds for four. These are its last three bars: snare and floor tom on every eighth. Hold the tempo steady and keep it even. Bar 4 crashes into the last chorus.
+
+#### 8.9f · Love Story · Ending (`love-story-ending`)
+
+- **New:** The song ends on a single crash and kick, with three beats of rest.
+- **Tip:** Count the last bar out to 4 before you stop the cymbal.
+- **Ready when:** The last crash lands with the band on 1.
+
+> Three bars of the chorus groove, then the end: one crash with the kick on 1, and three beats of rest while it rings.
+
+#### 8.9g · Love Story · Full Score (`love-story-full`)
+
+- **New:** The whole song, 115 bars, with every repeat written out.
+- **Tip:** Start with Play with song at 75%, and say the section names as they come.
+- **Ready when:** You start every build and every chorus on the right bar at full speed.
+
+> The full Love Story puts the six lessons in order. Each part is easy to play; the test is keeping your place through long quiet sections and coming in with every build. Start at 75%, then go to full speed.
 
 ## Chapter 9 · Songbook I
 

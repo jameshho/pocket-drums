@@ -1,0 +1,94 @@
+{
+ "format": 1,
+ "id": "love-story-break",
+ "title": "Love Story · Break into Verse 2",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "One bar of the chorus groove, then a single hi-hat and kick on 1 and three beats of rest. Bar 3 is the hi-hat alone on 2 and 4, and bar 4 brings back the full groove for verse 2.",
+ "focus": [
+  "Chorus groove",
+  "Stop after one hit",
+  "Count the rests back in"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 40)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "One hit (bar 41)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hat on 2 and 4 (bar 42)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse 2 groove (bar 43)"
+  }
+ ],
+ "song": {
+  "title": "Love Story",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=xNPv5ESnmgg",
+  "part": "End of chorus 1: the break into verse 2"
+ }
+}

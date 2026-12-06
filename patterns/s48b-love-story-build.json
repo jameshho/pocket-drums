@@ -1,0 +1,92 @@
+{
+ "format": 1,
+ "id": "love-story-build",
+ "title": "Love Story · Build into the Chorus",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "Two bars of the pre-chorus, then the build: snare and floor tom together on every eighth. Bar 4 is the first bar of the chorus: crash with the kick on 1, eighth hi-hats, snare on 2 and 4, kick on 3 and its 'and'.",
+ "focus": [
+  "Pre-chorus kicks",
+  "Snare and floor tom on every eighth",
+  "Crash into the chorus groove"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "2. r",
+    "4 t1"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus (bar 30)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "2. r",
+    "4 t1"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus (bar 31)"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare and floor tom (bar 32)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 33)"
+  }
+ ],
+ "song": {
+  "title": "Love Story",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=xNPv5ESnmgg",
+  "part": "End of the pre-chorus: the build into chorus 1"
+ }
+}

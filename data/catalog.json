@@ -133,6 +133,7 @@
     "Still Into You": { "genre": "Pop", "cover": "covers/still-into-you.jpg" },
     "Blank Space": { "genre": "Pop", "cover": "covers/blank-space.jpg" },
     "I Just Might": { "genre": "Funk & Disco", "cover": "covers/i-just-might.jpg" },
-    "Just The Way You Are": { "genre": "Pop", "cover": "covers/just-the-way-you-are.jpg" }
+    "Just The Way You Are": { "genre": "Pop", "cover": "covers/just-the-way-you-are.jpg" },
+    "Love Story": { "genre": "Pop" }
   }
 }

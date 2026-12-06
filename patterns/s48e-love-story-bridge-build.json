@@ -1,0 +1,96 @@
+{
+ "format": 1,
+ "id": "love-story-bridge-build",
+ "title": "Love Story · Bridge Build",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "After the quiet bridge, the build runs for four bars; these are its last three: snare and floor tom together on every eighth. Keep the eighths even and don't rush. Bar 4 crashes into the last chorus.",
+ "focus": [
+  "Three bars of eighths",
+  "Steady time through the build",
+  "Crash into the last chorus"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare and floor tom (bar 96)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare and floor tom (bar 97)"
+  },
+  {
+   "hands": [
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3",
+    "8 s t3"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare and floor tom (bar 98)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Last chorus crash (bar 99)"
+  }
+ ],
+ "song": {
+  "title": "Love Story",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=xNPv5ESnmgg",
+  "part": "End of the bridge: the long build"
+ }
+}

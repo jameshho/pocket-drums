@@ -1,0 +1,83 @@
+{
+ "format": 1,
+ "id": "love-story-pre-chorus",
+ "title": "Love Story · Into the Pre-chorus",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The verse is the hi-hat alone on 2 and 4 with the kick on 1. The pre-chorus drops the hi-hat: kick on 1, the 'and' of 2 and 3, then a high tom on 4. Bar 4 plays the snare on 4 instead.",
+ "focus": [
+  "Hi-hat on 2 and 4",
+  "Kick on the 'and' of 2",
+  "High tom or snare on 4"
+ ],
+ "tempo": {
+  "bpm": 119,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Kick on 1 (bar 23)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 r",
+    "4 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Kick on 1 (bar 24)"
+  },
+  {
+   "hands": [
+    "2. r",
+    "4 t1"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "High tom on 4 (bar 25)"
+  },
+  {
+   "hands": [
+    "2. r",
+    "4 s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare on 4 (bar 26)"
+  }
+ ],
+ "song": {
+  "title": "Love Story",
+  "artist": "Taylor Swift",
+  "video": "https://www.youtube.com/watch?v=xNPv5ESnmgg",
+  "part": "End of verse 1 into the pre-chorus"
+ }
+}
