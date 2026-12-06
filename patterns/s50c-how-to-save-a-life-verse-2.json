@@ -1,0 +1,115 @@
+{
+ "format": 1,
+ "id": "how-to-save-a-life-verse-2",
+ "title": "How To Save A Life · Verse 2 and its Pickup",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "Verse 2 swaps its kick pattern every bar: the full verse groove with the kick on the 'a' of 2, then a plainer bar with the kick only on 1 and the 'and' of 3. Bar 4 is the pickup: a snare on the 'e' of 3 between the hi-hats, then a snare eighth and two sixteenths on 4.",
+ "focus": [
+  "Two kick patterns in turn",
+  "Snare sixteenths inside the groove",
+  "Into the chorus"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 33)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 3 (bar 34)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 35)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 s hh",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Snare pickup (bar 36)"
+  }
+ ],
+ "song": {
+  "title": "How To Save A Life",
+  "artist": "The Fray",
+  "video": "https://www.youtube.com/watch?v=CsJ2ARyUQYE",
+  "part": "End of verse 2: the pickup into chorus 2"
+ }
+}

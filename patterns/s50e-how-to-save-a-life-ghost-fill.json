@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "how-to-save-a-life-ghost-fill",
+ "title": "How To Save A Life · Fill and Stop",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "Two bars of chorus groove, then a fill bar: snare on the 'and' of 1 and the 'e' of 2, the kick on 3, then on 4 a hi-hat, a quiet ghost snare and two snare sixteenths. Bar 4 is a crash and kick on 1, then silence: the drums stay out for the bridge.",
+ "focus": [
+  "Snares off the beat",
+  "A ghost note in a sixteenth run",
+  "Stopping dead"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 ho",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 78)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 ho",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 79)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "16 hh",
+    "16 (s)",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Fill with a ghost note (bar 80)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash and stop (bar 81)"
+  }
+ ],
+ "song": {
+  "title": "How To Save A Life",
+  "artist": "The Fray",
+  "video": "https://www.youtube.com/watch?v=CsJ2ARyUQYE",
+  "part": "End of chorus 3: the fill and the stop before the bridge"
+ }
+}

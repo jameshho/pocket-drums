@@ -1,0 +1,120 @@
+{
+ "format": 1,
+ "id": "how-to-save-a-life-ending",
+ "title": "How To Save A Life · Ending",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "Three bars of the verse groove, then the last bar: two snare sixteenths on 3 and a hi-hat on its 'and', an open hi-hat on 4, then a snare with the hi-hat foot on its 'and' and a last snare on the 'a'.",
+ "focus": [
+  "Verse groove to the end",
+  "Snare sixteenths on 3",
+  "Hi-hat foot in the last beat"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 117)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 118)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 119)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 hh",
+    "8 ho",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "4 r",
+    "8 r",
+    "16 hp",
+    "16 r"
+   ],
+   "label": "Last bar (bar 120)"
+  }
+ ],
+ "song": {
+  "title": "How To Save A Life",
+  "artist": "The Fray",
+  "video": "https://www.youtube.com/watch?v=CsJ2ARyUQYE",
+  "part": "Outro: the last four bars"
+ }
+}

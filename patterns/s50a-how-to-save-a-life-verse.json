@@ -1,0 +1,120 @@
+{
+ "format": 1,
+ "id": "how-to-save-a-life-verse",
+ "title": "How To Save A Life · Verse into the Chorus",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The verse groove: eighth hi-hats, snare on 2 and 4, and the kick on 1, the 'a' of 2 and the 'and' of 3. The kick on the 'a' of 2 falls between two hi-hats, just before 3. Bar 3 ends with a snare eighth and two sixteenths on 4. Bar 4 is the chorus: a crash on 1 and the hi-hat opening with the kick on the 'and' of 3.",
+ "focus": [
+  "Kick on the 'a' of 2",
+  "Snare pickup on 4",
+  "Open hi-hat on the 'and' of 3"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 6)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 7)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare pickup (bar 8)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 ho",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 9)"
+  }
+ ],
+ "song": {
+  "title": "How To Save A Life",
+  "artist": "The Fray",
+  "video": "https://www.youtube.com/watch?v=CsJ2ARyUQYE",
+  "part": "End of verse 1 and the start of the chorus"
+ }
+}

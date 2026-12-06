@@ -135,6 +135,7 @@
     "I Just Might": { "genre": "Funk & Disco", "cover": "covers/i-just-might.jpg" },
     "Just The Way You Are": { "genre": "Pop", "cover": "covers/just-the-way-you-are.jpg" },
     "Love Story": { "genre": "Pop" },
-    "The Reason": { "genre": "Rock" }
+    "The Reason": { "genre": "Rock" },
+    "How To Save A Life": { "genre": "Rock" }
   }
 }

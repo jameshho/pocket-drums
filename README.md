@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 326
+scaling up to iPads and desktops. It works as an interactive reference book: 334
 patterns organised into 17 chapters, each split into named sections, with engraved
 drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
 240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
@@ -262,6 +262,7 @@ numbers in a lesson's labels are the full score's.
 | Just The Way You Are | 76 bars | intro into the verse, fill into the chorus, chorus hi-hats & pickup, chorus tom fill, bridge fill |
 | Love Story | 115 bars | into the pre-chorus, build into the chorus, break into verse 2, chorus build, bridge build, ending |
 | The Reason | 76 bars | pre-chorus open hi-hat lead-in, first chorus crashes & open hi-hats, ride chorus, chorus kicks & hits on 4, flam-and-tom fill & stop, build into the last chorus, ending |
+| How To Save A Life | 120 bars | verse into the chorus, the break, verse 2 pickup, chorus stop, ghost-note fill and stop, sixteenth fill, ending |
 
 ### Play with song
 
