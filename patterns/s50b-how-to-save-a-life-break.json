@@ -1,0 +1,80 @@
+{
+ "format": 1,
+ "id": "how-to-save-a-life-break",
+ "title": "How To Save A Life · The Break",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "Two bars of silence while you keep counting, then a snare eighth and two sixteenths on 4 of bar 3, and verse 2 starts on 1 of bar 4 with the verse groove.",
+ "focus": [
+  "Counting rest bars",
+  "Snare pickup after silence",
+  "Back into the groove"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Drums out (bar 18)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Drums out (bar 19)"
+  },
+  {
+   "hands": [
+    "2. r",
+    "8 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare pickup (bar 20)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse 2 (bar 21)"
+  }
+ ],
+ "song": {
+  "title": "How To Save A Life",
+  "artist": "The Fray",
+  "video": "https://www.youtube.com/watch?v=CsJ2ARyUQYE",
+  "part": "The break after chorus 1, into verse 2"
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "format": 1,
+ "id": "how-to-save-a-life-sixteenth-fill",
+ "title": "How To Save A Life · Sixteenth Fill",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "Three bars of chorus groove, then the fill: kick on the 'and' of 2, two snare sixteenths on 3, the hi-hat open on its 'and' and a kick on its 'a', then a snare eighth and two sixteenths on 4.",
+ "focus": [
+  "Chorus groove after the bridge",
+  "Snare, open hi-hat and kick in sixteenths",
+  "Kick on the off-beats"
+ ],
+ "tempo": {
+  "bpm": 122,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 ho",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 93)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 ho",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 94)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 ho",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8. r",
+    "16 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 95)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "16 ho",
+    "16 r",
+    "8 s hh",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8. r",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Sixteenth fill (bar 96)"
+  }
+ ],
+ "song": {
+  "title": "How To Save A Life",
+  "artist": "The Fray",
+  "video": "https://www.youtube.com/watch?v=CsJ2ARyUQYE",
+  "part": "Chorus 4: the sixteenth fill"
+ }
+}

@@ -2918,6 +2918,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > This song is built on contrast: quiet verses on the closed hi-hat, a pre-chorus that builds, and loud choruses on the open hi-hat and crash. Use the verses to relax. The breaks at bars 43 and 79 are the hardest spots. Start at 75%.
 
+### 13.4 · Song: How To Save A Life
+
+- **Why this song:** One steady groove carries the whole song: the kick on the 'a' of 2, and an open hi-hat with the kick in the chorus.
+- **How to approach:** Work through the seven short lessons, then the full score with Play with song at 75%.
+- **Watch out for:** The two stretches where the drums drop out, and the crash stops.
+- **Ready when:** You come back in on time after both breaks with the recording at full speed.
+
+> How To Save A Life sits on one groove: eighth hi-hats, snare on 2 and 4, and a kick on 1, the 'a' of 2 and the 'and' of 3. The chorus opens the hi-hat with that last kick. The hard part is the space: the drums drop out twice and stop dead on crashes, so keep counting through every silence. Take the seven lessons, then the full score at 75%.
+
+#### 13.4a · How To Save A Life · Verse into the Chorus (`how-to-save-a-life-verse`)
+
+- **New:** The kick on the 'a' of 2, between two hi-hats, and a chorus hi-hat that opens with the kick on the 'and' of 3.
+- **Tip:** Count "2 e and a" and put the kick on the "a", right before 3.
+- **Ready when:** The hi-hat stays even around the kick and the open note closes on 4.
+
+> The kick plays 1, the 'a' of 2 and the 'and' of 3, so the second kick sits just before beat 3. After a snare pickup, the chorus opens the hi-hat with the kick on the 'and' of 3. Close it again on the snare on 4.
+
+#### 13.4b · How To Save A Life · The Break (`how-to-save-a-life-break`)
+
+- **New:** Two bars of silence, then a snare pickup on 4 back into the verse.
+- **Tip:** Count every beat of the rests out loud, and keep your sticks moving in the air.
+- **Ready when:** The pickup lands on 4 and the verse starts right on 1.
+
+> After the first chorus the drums drop out. Two bars of silence feel long, so count them out loud. Then a snare eighth and two sixteenths on 4 bring you back into the verse groove. If the pickup comes in early, you lost a beat in the rests.
+
+#### 13.4c · How To Save A Life · Verse 2 and its Pickup (`how-to-save-a-life-verse-2`)
+
+- **New:** Verse 2 swaps the kick pattern every bar, and the pickup adds a snare on the 'e' of 3.
+- **Tip:** Play the two kick patterns slowly in turn until your foot knows which bar is which.
+- **Ready when:** You switch kick patterns every bar without thinking, and the pickup leads into the chorus.
+
+> Verse 2 alternates two bars: the full groove with the kick on the 'a' of 2, then a plainer one with the kick only on 1 and the 'and' of 3. The last bar slips a snare between the hi-hats on 3 and plays a snare pickup on 4.
+
+#### 13.4d · How To Save A Life · Chorus Stop (`how-to-save-a-life-stop`)
+
+- **New:** A crash and kick on 1, three beats of silence, then the chorus groove again.
+- **Tip:** Let the crash ring and count "2, 3, 4" so the next crash lands on 1.
+- **Ready when:** The stop is clean and you come back in on 1 every time.
+
+> Chorus 2 ends with a stop: crash and kick on 1, then nothing. Keep counting through the silence and come back in with a crash on 1. Bar 4 drops into the verse groove with the hi-hat closed.
+
+#### 13.4e · How To Save A Life · Fill and Stop (`how-to-save-a-life-ghost-fill`)
+
+- **New:** A fill with snares off the beat and a quiet ghost note on the 'e' of 4, then a stop before the bridge.
+- **Tip:** Play the ghost note just above the head, much softer than the snares around it.
+- **Ready when:** You hear soft, loud, loud on 4, and the stop is clean.
+
+> Two bars of chorus, then a fill: snares on the 'and' of 1 and the 'e' of 2, a kick on 3, and on 4 a hi-hat, a ghost note and two snares. Then crash, kick and silence: the drums sit out the bridge.
+
+#### 13.4f · How To Save A Life · Sixteenth Fill (`how-to-save-a-life-sixteenth-fill`)
+
+- **New:** A sixteenth fill on 3 of snare, snare, open hi-hat and kick, after a kick on the 'and' of 2.
+- **Tip:** Play beat 3 slowly as "s s o k" until hands and foot alternate evenly.
+- **Ready when:** The fill keeps the tempo and the snare pickup on 4 lands in time.
+
+> Three bars of chorus groove, then a fill. The kick moves to the 'and' of 2, and beat 3 is four sixteenths: snare, snare, open hi-hat, kick. A snare pickup on 4 finishes it. Learn beat 3 alone first.
+
+#### 13.4g · How To Save A Life · Ending (`how-to-save-a-life-ending`)
+
+- **New:** The last bar: snare sixteenths on 3, an open hi-hat on 4, and the hi-hat foot with a snare on its 'and'.
+- **Tip:** Close the hi-hat with your foot on the "and" of 4 as you play the snare.
+- **Ready when:** You play the verse groove to the end and the last bar comes out even.
+
+> The outro is the verse groove to the end. The last bar breaks it up: two snare sixteenths on 3, an open hi-hat on 4, then the foot closes the hi-hat with a snare on the 'and' and one more snare.
+
+#### 13.4h · How To Save A Life · Full Score (`how-to-save-a-life-full`)
+
+- **New:** The whole song, 120 bars: verse and chorus grooves, two breaks, crash stops and short fills.
+- **Tip:** Start at 75% with Play with song and look ahead for the breaks and stops.
+- **Ready when:** You play it start to end with the recording at full speed.
+
+> Here's the whole song. Once you know the lessons there's little new: the verse groove, the chorus with its open hi-hat, two breaks and a few stops. Start at 75% with Play with song and keep counting through every silence.
+
 # Part 4 · Intermediate & Beyond
 
 ## Chapter 14 · Ghost Notes & Funk

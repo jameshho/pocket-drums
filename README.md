@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 311
+scaling up to iPads and desktops. It works as an interactive reference book: 319
 patterns organised into 17 chapters, each split into named sections, with engraved
 drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
 240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
@@ -260,6 +260,7 @@ numbers in a lesson's labels are the full score's.
 | Blank Space | 92 bars | verse with no hi-hat, pre-chorus, flam fill into the chorus, chorus fill, chorus pickups & stop, bridge flams, bridge floor-tom groove & fill |
 | I Just Might | 89 bars | intro groove with accents, open hi-hats & stop into the chorus, disco chorus, chorus hits & fills, verse-2 break, bridge with no snare, chorus snare fill & stop |
 | Just The Way You Are | 76 bars | intro into the verse, fill into the chorus, chorus hi-hats & pickup, chorus tom fill, bridge fill |
+| How To Save A Life | 120 bars | verse into the chorus, the break, verse 2 pickup, chorus stop, ghost-note fill and stop, sixteenth fill, ending |
 
 ### Play with song
 

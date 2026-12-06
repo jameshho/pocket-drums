@@ -1674,6 +1674,27 @@
             "s30d-smells-like-teen-spirit-break.json",
             "s30e-smells-like-teen-spirit-full.json"
           ]
+        },
+        {
+          "song": "How To Save A Life",
+          "title": "How To Save A Life",
+          "brief": {
+            "why": "One steady groove carries the whole song: the kick on the 'a' of 2, and an open hi-hat with the kick in the chorus.",
+            "how": "Work through the seven short lessons, then the full score with Play with song at 75%.",
+            "watch": "The two stretches where the drums drop out, and the crash stops.",
+            "ready": "You come back in on time after both breaks with the recording at full speed."
+          },
+          "note": "How To Save A Life sits on one groove: eighth hi-hats, snare on 2 and 4, and a kick on 1, the 'a' of 2 and the 'and' of 3. The chorus opens the hi-hat with that last kick. The hard part is the space: the drums drop out twice and stop dead on crashes, so keep counting through every silence. Take the seven lessons, then the full score at 75%.",
+          "patterns": [
+            "s50a-how-to-save-a-life-verse.json",
+            "s50b-how-to-save-a-life-break.json",
+            "s50c-how-to-save-a-life-verse-2.json",
+            "s50d-how-to-save-a-life-stop.json",
+            "s50e-how-to-save-a-life-ghost-fill.json",
+            "s50f-how-to-save-a-life-sixteenth-fill.json",
+            "s50g-how-to-save-a-life-ending.json",
+            "s50h-how-to-save-a-life-full.json"
+          ]
         }
       ]
     },
