@@ -1,0 +1,129 @@
+{
+ "format": 1,
+ "id": "sunflower-intro",
+ "title": "Sunflower · Intro",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The first two bars play sixteenth hi-hats on beat 1 and eighths after it, with the kick on 1 and the 'and' of 2 and the snare on 2 and 4. Bar 2 ends with two snare sixteenths and a high tom on 4. From bar 3 the hi-hat plays sixteenths all the way, and the right hand leaves it for the snare on 2 and 4.",
+ "focus": [
+  "Switching between sixteenth and eighth hi-hats",
+  "Kick on the 'and' of 2",
+  "Snare in place of the hi-hat on 2 and 4"
+ ],
+ "tempo": {
+  "bpm": 90,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s hh",
+    "8 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Sixteenths, then eighths (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "8 s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Snare and tom pickup (bar 2)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "Crash + groove (bar 3)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "The groove (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "Sunflower",
+  "artist": "Post Malone & Swae Lee",
+  "video": "https://www.youtube.com/watch?v=vjX4Ve8yXgc",
+  "part": "Intro: the drums' first bars"
+ }
+}

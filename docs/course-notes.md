@@ -547,12 +547,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.
 - **Coming from:** Eighth-note grooves and fills, open hi-hats, three songs.
-- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER and Just The Way You Are.
+- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.
 - **Watch out for:** Playing faster than you can play evenly.
 - **Ready when:** Encore runs top to bottom without the tempo wobbling.
 - **Next:** Chapter 6 trains your hands with rudiments.
 
-> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then three songs: Get Lucky, BIRDS OF A FEATHER and Just The Way You Are.
+> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then four songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.
 
 ### 5.1 · Counting sixteenths
 
@@ -868,6 +868,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play it start to end with the recording at full speed.
 
 > Here's the whole song. Each verse and chorus repeats, so once you know the five lessons there's little new. Start at 75% with Play with song, and listen for the verse snares landing between the hi-hats. The video ends on the bridge fill, so the score does too.
+
+### 5.10 · Song: Sunflower
+
+- **Why this song:** Sixteenth hi-hats with one hand all the way through, a kick on the 'and' of 2 and short sixteenth fills on the snare and toms: the chapter's hi-hats and fills at an easy 90 BPM.
+- **How to approach:** Play the seven short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** The pre-chorus, where the kick and snare drop out, then the drums stop for whole bars and come back with one snare on 4.
+- **Ready when:** The hi-hat stays even from start to end with the recording at full speed, and you come back in on time after every rest.
+
+> Sunflower is a relaxed groove that suits your new sixteenth hi-hats. One hand plays all four notes of every beat, leaving the hi-hat for the snare on 2 and 4, while the kick lands on 1 and the 'and' of 2. The fills are short runs on the snare and toms. Learn the seven lessons, then play the full score at 75%. In the pre-chorus the drums thin out and then stop, so keep counting until the snare on 4.
+
+#### 5.10a · Sunflower · Intro (`sunflower-intro`)
+
+- **New:** Sixteenth hi-hats on beat 1, then eighths, with the kick on 1 and the 'and' of 2.
+- **Tip:** Count "1 e and a" out loud so you hear where the hi-hat changes speed.
+- **Ready when:** You switch between sixteenth and eighth hi-hats without the tempo moving.
+
+> The song's first bars. The hi-hat plays four sixteenths on beat 1 and eighths after that, then bar 2 ends with two snares and a high tom. From bar 3 it's the groove: sixteenth hi-hats with one hand, the snare taking their place on 2 and 4.
+
+#### 5.10b · Sunflower · Snare on the 'e' of 3 (`sunflower-intro-fill`)
+
+- **New:** A snare on the 'e' of 3, right after the hi-hat on 3.
+- **Tip:** Play beat 3 slowly as hi-hat, snare, kick and hi-hat, then put it in the bar.
+- **Ready when:** The snare on the 'e' lands between the hats and the pickup on 4 stays in time.
+
+> Three bars of groove, then the last bar moves the snare onto the 'e' of 3, straight after the hi-hat. Beat 4 is a pickup: two snare sixteenths and a high tom. Keep your hand moving in sixteenths so the snare fits into the gap.
+
+#### 5.10c · Sunflower · Verse Tom Fill (`sunflower-verse-fill`)
+
+- **New:** A fill of snare, high tom and floor tom in sixteenths, with a crash alone on the 'a' of 4.
+- **Tip:** Count the fill in sixteenths; the crash is the fourth note of beat 4, not the next 1.
+- **Ready when:** The crash lands on the 'a' and the next bar starts on time.
+
+> The end of verse 1. After three bars of groove, beat 3 plays a hi-hat and two snares, and beat 4 runs snare, high tom, floor tom, then a crash on the 'a'. The crash comes a sixteenth early, before the next bar, so don't wait for the kick.
+
+#### 5.10d · Sunflower · Pre-chorus Hi-Hats (`sunflower-pre-chorus`)
+
+- **New:** Sixteenth hi-hats alone, accented on 2 and 4, and an open hi-hat on the 'a' of 4.
+- **Tip:** Play the accent where the snare would be, and keep the other notes soft.
+- **Ready when:** The hi-hat stays even with no kick or snare under it.
+
+> In the pre-chorus the kick and snare drop out and only the hi-hat plays, in sixteenths with an accent on 2 and 4. Without the drums under it, any uneven note shows. The last bar opens the hi-hat on its final sixteenth.
+
+#### 5.10e · Sunflower · Back into the Chorus (`sunflower-back-in`)
+
+- **New:** A bar of rest, then one snare on 4 and the crash on 1 of the chorus.
+- **Tip:** Count every beat of the rest bar out loud, and the snare on 4 will feel easy.
+- **Ready when:** The snare lands on 4 and the crash on the next 1, both on time.
+
+> The drums stop for a whole bar, play a single snare on 4, then come back with a crash and kick for the chorus. Keep counting through the silence. The last bar is the groove with an open hi-hat on the 'and' of 4.
+
+#### 5.10f · Sunflower · Chorus Break (`sunflower-chorus-break`)
+
+- **New:** A break: a high tom inside the hi-hats, two snares, then a kick and open hi-hat on the 'and' of 2.
+- **Tip:** After the open hi-hat, count beats 3 and 4 out loud before the next bar.
+- **Ready when:** The break stops cleanly and you come back in on the next 1.
+
+> The second half of the chorus, then the break. Beat 1 has the high tom on its 'and', beat 2 plays two snare sixteenths and a kick with an open hi-hat, and then beats 3 and 4 are silent. Count the silence so you come back in on time.
+
+#### 5.10g · Sunflower · Ending Fill (`sunflower-ending`)
+
+- **New:** The song's longest fill: snares, a kick with an open hi-hat, and a run down all three toms.
+- **Tip:** Practise beat 4 alone: snare, high tom, mid tom, floor tom, evenly.
+- **Ready when:** The fill runs from beat 2 to the end of the bar without speeding up.
+
+> The end of the song. After three bars of chorus groove, the last bar plays two snares and a kick with an open hi-hat on 2, a snare and a high tom on 3, and snare, high tom, mid tom and floor tom on 4. Keep the sixteenths even all the way down.
+
+#### 5.10h · Sunflower · Full Score (`sunflower-full`)
+
+- **New:** The whole song, 54 bars, with every fill and rest from the lessons in place.
+- **Tip:** Start at 75% with Play with song and count through the bars where the drums stop.
+- **Ready when:** You play all 54 bars with the recording at full speed and come back in after every rest.
+
+> Here's the whole song from the drums' first bar. The groove barely changes; what changes are the open hi-hats, the short fills and the pre-chorus, where the drums thin out and stop. Start at 75% with Play with song and keep counting through the rests.
 
 ## Chapter 6 · Sticking & Rudiments
 

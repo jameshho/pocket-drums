@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "sunflower-back-in",
+ "title": "Sunflower · Back into the Chorus",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The drums stop for a bar, then play a single snare on 4 and come back with a crash and kick on 1 for the chorus. Bar 4 is the groove with an open hi-hat on the 'and' of 4, after a snare and a hi-hat sixteenth.",
+ "focus": [
+  "Counting a bar of rest",
+  "One snare on 4",
+  "Landing the crash on 1"
+ ],
+ "tempo": {
+  "bpm": 90,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Rest (bar 25)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "2. r",
+    "4 s"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare on 4 (bar 26)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "Crash + groove (bar 27)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "Open hi-hat on the and (bar 28)"
+  }
+ ],
+ "song": {
+  "title": "Sunflower",
+  "artist": "Post Malone & Swae Lee",
+  "video": "https://www.youtube.com/watch?v=vjX4Ve8yXgc",
+  "part": "End of the pre-chorus: the rest and the snare into the chorus"
+ }
+}

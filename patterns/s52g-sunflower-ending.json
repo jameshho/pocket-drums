@@ -1,0 +1,138 @@
+{
+ "format": 1,
+ "id": "sunflower-ending",
+ "title": "Sunflower · Ending Fill",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The end of the last chorus and the song's longest fill. After beat 1 on the hi-hat, two snare sixteenths and a kick with an open hi-hat on 2; on 3 a snare eighth, a snare and a high tom; on 4 snare, high tom, mid tom and floor tom.",
+ "focus": [
+  "Snares and toms in sixteenths",
+  "Kick and open hi-hat on the \"and\" of 2",
+  "Moving down the toms"
+ ],
+ "tempo": {
+  "bpm": 90,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "Crash + groove (bar 51)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "8 ho"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "Open hi-hat on the and (bar 52)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "The groove (bar 53)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 s",
+    "8 ho",
+    "8 s",
+    "16 s",
+    "16 t1",
+    "16 s",
+    "16 t1",
+    "16 t2",
+    "16 t3"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Last fill (bar 54)"
+  }
+ ],
+ "song": {
+  "title": "Sunflower",
+  "artist": "Post Malone & Swae Lee",
+  "video": "https://www.youtube.com/watch?v=vjX4Ve8yXgc",
+  "part": "End of the last chorus: the final fill"
+ }
+}

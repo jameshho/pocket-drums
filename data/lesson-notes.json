@@ -2742,5 +2742,69 @@
    "ready": "You play all 113 bars with the recording and every crash lands on 1."
   },
   "note": "Here's the whole song from the first drum fill. The groove hardly changes; the fills do, nearly every four or eight bars, and each one is from the lessons. Start at 75% with Play with song and look ahead to the next fill."
+ },
+ "sunflower-intro": {
+  "brief": {
+   "new": "Sixteenth hi-hats on beat 1, then eighths, with the kick on 1 and the 'and' of 2.",
+   "tip": "Count \"1 e and a\" out loud so you hear where the hi-hat changes speed.",
+   "ready": "You switch between sixteenth and eighth hi-hats without the tempo moving."
+  },
+  "note": "The song's first bars. The hi-hat plays four sixteenths on beat 1 and eighths after that, then bar 2 ends with two snares and a high tom. From bar 3 it's the groove: sixteenth hi-hats with one hand, the snare taking their place on 2 and 4."
+ },
+ "sunflower-intro-fill": {
+  "brief": {
+   "new": "A snare on the 'e' of 3, right after the hi-hat on 3.",
+   "tip": "Play beat 3 slowly as hi-hat, snare, kick and hi-hat, then put it in the bar.",
+   "ready": "The snare on the 'e' lands between the hats and the pickup on 4 stays in time."
+  },
+  "note": "Three bars of groove, then the last bar moves the snare onto the 'e' of 3, straight after the hi-hat. Beat 4 is a pickup: two snare sixteenths and a high tom. Keep your hand moving in sixteenths so the snare fits into the gap."
+ },
+ "sunflower-verse-fill": {
+  "brief": {
+   "new": "A fill of snare, high tom and floor tom in sixteenths, with a crash alone on the 'a' of 4.",
+   "tip": "Count the fill in sixteenths; the crash is the fourth note of beat 4, not the next 1.",
+   "ready": "The crash lands on the 'a' and the next bar starts on time."
+  },
+  "note": "The end of verse 1. After three bars of groove, beat 3 plays a hi-hat and two snares, and beat 4 runs snare, high tom, floor tom, then a crash on the 'a'. The crash comes a sixteenth early, before the next bar, so don't wait for the kick."
+ },
+ "sunflower-pre-chorus": {
+  "brief": {
+   "new": "Sixteenth hi-hats alone, accented on 2 and 4, and an open hi-hat on the 'a' of 4.",
+   "tip": "Play the accent where the snare would be, and keep the other notes soft.",
+   "ready": "The hi-hat stays even with no kick or snare under it."
+  },
+  "note": "In the pre-chorus the kick and snare drop out and only the hi-hat plays, in sixteenths with an accent on 2 and 4. Without the drums under it, any uneven note shows. The last bar opens the hi-hat on its final sixteenth."
+ },
+ "sunflower-back-in": {
+  "brief": {
+   "new": "A bar of rest, then one snare on 4 and the crash on 1 of the chorus.",
+   "tip": "Count every beat of the rest bar out loud, and the snare on 4 will feel easy.",
+   "ready": "The snare lands on 4 and the crash on the next 1, both on time."
+  },
+  "note": "The drums stop for a whole bar, play a single snare on 4, then come back with a crash and kick for the chorus. Keep counting through the silence. The last bar is the groove with an open hi-hat on the 'and' of 4."
+ },
+ "sunflower-chorus-break": {
+  "brief": {
+   "new": "A break: a high tom inside the hi-hats, two snares, then a kick and open hi-hat on the 'and' of 2.",
+   "tip": "After the open hi-hat, count beats 3 and 4 out loud before the next bar.",
+   "ready": "The break stops cleanly and you come back in on the next 1."
+  },
+  "note": "The second half of the chorus, then the break. Beat 1 has the high tom on its 'and', beat 2 plays two snare sixteenths and a kick with an open hi-hat, and then beats 3 and 4 are silent. Count the silence so you come back in on time."
+ },
+ "sunflower-ending": {
+  "brief": {
+   "new": "The song's longest fill: snares, a kick with an open hi-hat, and a run down all three toms.",
+   "tip": "Practise beat 4 alone: snare, high tom, mid tom, floor tom, evenly.",
+   "ready": "The fill runs from beat 2 to the end of the bar without speeding up."
+  },
+  "note": "The end of the song. After three bars of chorus groove, the last bar plays two snares and a kick with an open hi-hat on 2, a snare and a high tom on 3, and snare, high tom, mid tom and floor tom on 4. Keep the sixteenths even all the way down."
+ },
+ "sunflower-full": {
+  "brief": {
+   "new": "The whole song, 54 bars, with every fill and rest from the lessons in place.",
+   "tip": "Start at 75% with Play with song and count through the bars where the drums stop.",
+   "ready": "You play all 54 bars with the recording at full speed and come back in after every rest."
+  },
+  "note": "Here's the whole song from the drums' first bar. The groove barely changes; what changes are the open hi-hats, the short fills and the pre-chorus, where the drums thin out and stop. Start at 75% with Play with song and keep counting through the rests."
  }
 }

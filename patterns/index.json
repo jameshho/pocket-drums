@@ -433,16 +433,16 @@
         "Fills",
         "Grooves"
       ],
-      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky, BIRDS OF A FEATHER and Just The Way You Are.",
+      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.",
       "brief": {
         "goal": "Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.",
         "from": "Eighth-note grooves and fills, open hi-hats, three songs.",
-        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER and Just The Way You Are.",
+        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.",
         "watch": "Playing faster than you can play evenly.",
         "ready": "Encore runs top to bottom without the tempo wobbling.",
         "next": "Chapter 6 trains your hands with rudiments."
       },
-      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then three songs: Get Lucky, BIRDS OF A FEATHER and Just The Way You Are.",
+      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then four songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.",
       "concepts": [
         {
           "term": "Sixteenth notes",
@@ -595,6 +595,27 @@
             "s47d-just-the-way-you-are-chorus-fill.json",
             "s47e-just-the-way-you-are-bridge-fill.json",
             "s47f-just-the-way-you-are-full.json"
+          ]
+        },
+        {
+          "song": "Sunflower",
+          "title": "Sunflower",
+          "brief": {
+            "why": "Sixteenth hi-hats with one hand all the way through, a kick on the 'and' of 2 and short sixteenth fills on the snare and toms: the chapter's hi-hats and fills at an easy 90 BPM.",
+            "how": "Play the seven short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "The pre-chorus, where the kick and snare drop out, then the drums stop for whole bars and come back with one snare on 4.",
+            "ready": "The hi-hat stays even from start to end with the recording at full speed, and you come back in on time after every rest."
+          },
+          "note": "Sunflower is a relaxed groove that suits your new sixteenth hi-hats. One hand plays all four notes of every beat, leaving the hi-hat for the snare on 2 and 4, while the kick lands on 1 and the 'and' of 2. The fills are short runs on the snare and toms. Learn the seven lessons, then play the full score at 75%. In the pre-chorus the drums thin out and then stop, so keep counting until the snare on 4.",
+          "patterns": [
+            "s52a-sunflower-intro.json",
+            "s52b-sunflower-intro-fill.json",
+            "s52c-sunflower-verse-fill.json",
+            "s52d-sunflower-pre-chorus.json",
+            "s52e-sunflower-back-in.json",
+            "s52f-sunflower-chorus-break.json",
+            "s52g-sunflower-ending.json",
+            "s52h-sunflower-full.json"
           ]
         }
       ]

@@ -1,0 +1,122 @@
+{
+ "format": 1,
+ "id": "sunflower-pre-chorus",
+ "title": "Sunflower · Pre-chorus Hi-Hats",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The kick and snare drop out: only sixteenth hi-hats, with an accent on 2 and 4 where the snare would be. Bar 1 starts with a crash, and bar 4 opens the hi-hat on its last sixteenth, the 'a' of 4.",
+ "focus": [
+  "Sixteenth hi-hats with no kick or snare",
+  "Accents on 2 and 4",
+  "Open hi-hat on the 'a' of 4"
+ ],
+ "tempo": {
+  "bpm": 90,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Crash + hi-hats (bar 19)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hats, accents on 2 and 4 (bar 20)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Hi-hats, accents on 2 and 4 (bar 21)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh>",
+    "16 hh",
+    "16 hh",
+    "16 ho"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Open hi-hat on the a (bar 22)"
+  }
+ ],
+ "song": {
+  "title": "Sunflower",
+  "artist": "Post Malone & Swae Lee",
+  "video": "https://www.youtube.com/watch?v=vjX4Ve8yXgc",
+  "part": "Pre-chorus: hi-hats alone"
+ }
+}

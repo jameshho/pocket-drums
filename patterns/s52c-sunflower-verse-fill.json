@@ -1,0 +1,142 @@
+{
+ "format": 1,
+ "id": "sunflower-verse-fill",
+ "title": "Sunflower · Verse Tom Fill",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "Three bars of the groove, then the fill: a hi-hat on 3, snares on its 'e' and 'and', then snare, high tom and floor tom in sixteenths on 4 and a crash alone on the 'a' of 4. The crash comes a sixteenth before the next bar, so land it with the hand, not the kick.",
+ "focus": [
+  "Snare on the 'e' and 'and' of 3",
+  "Snare, high tom, floor tom in sixteenths",
+  "A crash alone on the 'a' of 4"
+ ],
+ "tempo": {
+  "bpm": 90,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "The groove (bar 15)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "The groove (bar 16)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "The groove (bar 17)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "8 s",
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 cr"
+   ],
+   "feet": [
+    "16 k",
+    "8. r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "2 r"
+   ],
+   "label": "Tom fill + crash on the a (bar 18)"
+  }
+ ],
+ "song": {
+  "title": "Sunflower",
+  "artist": "Post Malone & Swae Lee",
+  "video": "https://www.youtube.com/watch?v=vjX4Ve8yXgc",
+  "part": "End of verse 1: the fill into the pre-chorus"
+ }
+}
