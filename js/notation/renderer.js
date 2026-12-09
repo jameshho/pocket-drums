@@ -64,8 +64,8 @@ export class NotationRenderer {
 
   /**
    * Display list for one voice: consecutive rests inside a beat group are
-   * merged into the fewest conventional rests, and a lower-voice rest that
-   * exactly mirrors an upper-voice rest is hidden (one rest is enough).
+   * merged into the fewest conventional rests. Which rests are then hidden is
+   * decided in _buildMeasure.
    * Tuplet members are never merged so tuplet indices stay valid via `map`.
    */
   _displayItems(m, voiceName) {
@@ -132,9 +132,22 @@ export class NotationRenderer {
     const VF = this.VF;
     const res = { voices: [], beams: [], tuplets: [], noteObjs: [], itemNote: new Map() };
     const disp = { hands: this._displayItems(m, 'hands'), feet: this._displayItems(m, 'feet') };
-    // Hide lower-voice rests that duplicate an upper-voice rest of the same span.
+    // Drum-chart convention, to keep sparse grooves readable:
+    // - the feet voice shows no rests (a gap under the hands needs no symbol);
+    //   silence in both voices still shows as the hands rest (a whole-bar one too);
+    // - a hands rest is hidden when a kick (or any foot note) starts with it and
+    //   no foot rest falls inside it, since the foot note already marks that spot.
+    // Tuplet rests stay, so their brackets keep their shape.
+    const feetItems = m.voices.feet.items;
     for (const d of disp.feet.list) {
-      if (d.rest && !d.wholeRest && d.item.tuplet == null && disp.hands.list.some((h) => h.rest && !h.wholeRest && h.item.tuplet == null && h.offset === d.offset && h.ticks === d.ticks)) d.hidden = true;
+      if (d.rest && d.item.tuplet == null) d.hidden = true;
+    }
+    for (const d of disp.hands.list) {
+      if (!d.rest || d.wholeRest || d.item.tuplet != null) continue;
+      const end = d.offset + d.ticks;
+      const footAtStart = feetItems.some((f) => !f.rest && f.offset === d.offset);
+      const footRestInside = feetItems.some((f) => f.rest && f.offset < end && f.offset + f.ticks > d.offset);
+      if (footAtStart && !footRestInside) d.hidden = true;
     }
     for (const voiceName of ['hands', 'feet']) {
       const stem = voiceName === 'hands' ? VF.Stem.UP : VF.Stem.DOWN;
@@ -155,23 +168,33 @@ export class NotationRenderer {
       const voice = new VF.Voice({ num_beats: m.ts.num, beat_value: m.ts.den }).setMode(VF.Voice.Mode.SOFT);
       voice.addTickables(notes);
       res.voices.push(voice);
-      const groups = m.groups.map((g) => new VF.Fraction(g.length, TPQ * 4).simplify());
-      // Beam per beat group so hidden rests and merged rests never bridge groups.
-      const beamable = notes.filter((n, i) => !items[i].wholeRest && !items[i].hidden);
-      try {
-        res.beams.push(...VF.Beam.generateBeams(beamable, {
-          groups, stem_direction: stem, beam_rests: true, beam_middle_only: true, maintain_stem_directions: true,
-        }));
-      } catch (e) { console.warn('beam', e); }
+      // Beam each beat group on its own: hidden rests leave gaps, so VexFlow
+      // can't tell the beats apart from the remaining notes' lengths alone.
+      for (const g of m.groups) {
+        const beamable = notes.filter((n, i) => !items[i].wholeRest && !items[i].hidden && list[i].offset >= g.start && list[i].offset < g.start + g.length);
+        if (beamable.length < 2) continue;
+        try {
+          res.beams.push(...VF.Beam.generateBeams(beamable, {
+            groups: [new VF.Fraction(g.length, TPQ * 4).simplify()], stem_direction: stem, beam_rests: true, beam_middle_only: true, maintain_stem_directions: true,
+          }));
+        } catch (e) { console.warn('beam', e); }
+      }
       notes.forEach((n, i) => res.noteObjs.push({ note: n, item: list[i].item, disp: items[i], offset: list[i].offset, ticks: list[i].ticks }));
     }
     return res;
+  }
+
+  /** A note value spanning the whole bar, for an invisible whole-bar rest. */
+  _barDuration(m) {
+    const fits = [['1', TPQ * 4], ['2d', TPQ * 3], ['2', TPQ * 2], ['4d', TPQ * 1.5], ['4', TPQ]];
+    return (fits.find(([, t]) => Math.abs(t - m.ticks) <= 1) || fits[0])[0];
   }
 
   _makeNote(it, voiceName, stem, m) {
     const VF = this.VF;
     const dots = 'd'.repeat(it.dots);
     if (it.rest && it.hidden) {
+      if (it.wholeRest) return new VF.GhostNote({ duration: this._barDuration(m) });
       return new VF.GhostNote({ duration: it.duration + dots });
     }
     if (it.rest) {
