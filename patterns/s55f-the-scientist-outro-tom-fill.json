@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "the-scientist-outro-tom-fill",
+ "title": "The Scientist · Outro Tom Fill",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "Three bars of the outro groove, then the fill. The kick and crash play on 3, the high tom on its 'and'. Beat 4 is a snare and a high-tom sixteenth, then a mid-tom eighth.",
+ "focus": [
+  "Outro groove",
+  "High tom on the 'and' of 3",
+  "Snare, high tom, mid tom on 4"
+ ],
+ "tempo": {
+  "bpm": 73,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 31)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 32)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 33)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 t1",
+    "16 s",
+    "16 t1",
+    "8 t2"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Tom fill (bar 34)"
+  }
+ ],
+ "song": {
+  "title": "The Scientist",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=9wgOzA90qs4",
+  "part": "Outro: the tom fill"
+ }
+}

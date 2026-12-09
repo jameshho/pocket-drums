@@ -1,0 +1,113 @@
+{
+ "format": 1,
+ "id": "the-scientist-outro-sixteenths",
+ "title": "The Scientist · Outro Sixteenth Fill",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "Three bars of the outro groove, then four sixteenths on beat 4: snare, snare, high tom, high tom. The kick plays 3 and its 'and' under the crash before the fill.",
+ "focus": [
+  "Outro groove",
+  "Four sixteenths on beat 4",
+  "Snare to high tom"
+ ],
+ "tempo": {
+  "bpm": 73,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 39)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 40)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 41)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Sixteenths on 4 (bar 42)"
+  }
+ ],
+ "song": {
+  "title": "The Scientist",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=9wgOzA90qs4",
+  "part": "Outro: the sixteenth fill"
+ }
+}

@@ -309,7 +309,7 @@
    "tip": "Start with Play with song at 75% and follow the section labels so you know when a rest is coming.",
    "ready": "You come back in on time after each rest, including the four silent bars near the end."
   },
-  "note": "Here is the complete Levitating, and it finishes Part 1. The groove is steady, so what it asks for is attention: builds into each chorus, a ride section, half time and a chorus with no drums. Start at 75% and follow the section labels so every rest is expected."
+  "note": "Here is the complete Levitating. The groove is steady, so what it asks for is attention: builds into each chorus, a ride section, half time and a chorus with no drums. Start at 75% and follow the section labels so every rest is expected."
  },
  "gear-shift": {
   "brief": {
@@ -2742,5 +2742,77 @@
    "ready": "You play all 113 bars with the recording and every crash lands on 1."
   },
   "note": "Here's the whole song from the first drum fill. The groove hardly changes; the fills do, nearly every four or eight bars, and each one is from the lessons. Start at 75% with Play with song and look ahead to the next fill."
+ },
+ "the-scientist-verse": {
+  "brief": {
+   "new": "The verse groove at 73 BPM: kick on 1, 3 and the \"and\" of 3, and an open hi-hat on the \"and\" of 4.",
+   "tip": "Count the eighths out loud; slow grooves pull you ahead.",
+   "ready": "The two kicks on beat 3 are even and the open note closes on the next 1."
+  },
+  "note": "This is where the drums come in, with a crash. The groove is the eighth-note beat you know, with a second kick on the \"and\" of 3. Bar 4 opens the hi-hat on the \"and\" of 4. Close it exactly on the next 1, and count out loud so the slow tempo doesn't pull you ahead."
+ },
+ "the-scientist-verse-fill": {
+  "brief": {
+   "new": "An open hi-hat on the \"and\" of 3, then two snare sixteenths and a high tom on beat 4.",
+   "tip": "Close the hi-hat as your right hand moves to the snare on 4.",
+   "ready": "The fill fits inside beat 4 and the next bar starts on time."
+  },
+  "note": "Three bars of the verse, then a short fill. The hi-hat opens on the \"and\" of 3, and beat 4 is snare, snare, high tom: two quick notes and a longer one. Close the hi-hat as you move to the snare, and keep the fill inside beat 4."
+ },
+ "the-scientist-chorus": {
+  "brief": {
+   "new": "Two grooves in turn: every other bar adds a kick on the \"and\" of 1.",
+   "tip": "Say \"1 and\" with the two kicks so you know which bar you are in.",
+   "ready": "You switch between the two grooves without thinking about it."
+  },
+  "note": "The chorus swaps two grooves. Bars 1 and 3 are the verse groove. Bars 2 and 4 add a kick on the \"and\" of 1, so the kick plays pairs on 1 and on 3. Bar 4 also opens the hi-hat on the \"and\" of 4. Keep the pairs even."
+ },
+ "the-scientist-chorus-stop": {
+  "brief": {
+   "new": "The end of the chorus: the snare and tom fill, then one crash and three beats of rest.",
+   "tip": "Keep counting \"2 3 4\" out loud through the stop.",
+   "ready": "You let the crash ring and play nothing until the next bar."
+  },
+  "note": "Here the chorus ends. Bar 3 is the fill you learned in the verse, and bar 4 is one crash with the kick on 1, then silence. Let the crash ring and keep counting through beats 2, 3 and 4. When this loops, come back in on the next 1."
+ },
+ "the-scientist-outro": {
+  "brief": {
+   "new": "The outro groove on the crash: eighth notes, kick on 1, its \"and\", 3 and its \"and\".",
+   "tip": "Play the crash a little softer than in a fill so the snare still stands out.",
+   "ready": "The kick pairs are even and the snare sixteenths on beat 4 stay in time."
+  },
+  "note": "After the stop, the outro moves your right hand to the crash for every eighth note. The kick plays pairs on 1 and on 3, as in the chorus. Bar 4 ends with a snare on 4 and two quick snare sixteenths. Keep the crash steady and a little softer than the snare."
+ },
+ "the-scientist-outro-tom-fill": {
+  "brief": {
+   "new": "A high tom on the \"and\" of 3, then snare, high tom and mid tom on beat 4.",
+   "tip": "Practise beats 3 and 4 of bar 4 on their own, then put them back in the bar.",
+   "ready": "The fill moves down the toms evenly and the crash returns on the next 1."
+  },
+  "note": "Three bars of the outro, then a fill that walks down the toms. The high tom comes in on the \"and\" of 3, then beat 4 is snare, high tom, mid tom. Practise the last two beats on their own first, then play the whole bar."
+ },
+ "the-scientist-outro-sixteenths": {
+  "brief": {
+   "new": "Four sixteenths on beat 4: snare, snare, high tom, high tom.",
+   "tip": "Play the fill with alternating hands, right hand first.",
+   "ready": "The four notes are even and the crash lands on the next 1."
+  },
+  "note": "Three bars of the outro, then four sixteenths on beat 4: two on the snare and two on the high tom. Alternate your hands, starting with the right, and keep the four notes even. The crash on the next 1 should land right in time."
+ },
+ "the-scientist-ending": {
+  "brief": {
+   "new": "A flam on the high tom, two mid-tom sixteenths and a floor tom, then one last crash.",
+   "tip": "For the flam, let one stick land just before the other.",
+   "ready": "The flam sounds as one thick note and the final crash comes in on time."
+  },
+  "note": "This is how the song ends. After two bars of the outro, the flam on the high tom is one note with a quiet grace note just before it. Then two mid-tom sixteenths and a floor tom lead into the last crash. Let it ring."
+ },
+ "the-scientist-full": {
+  "brief": {
+   "new": "The whole song from where the drums come in, 47 bars: two verses, a chorus with a stop and the outro.",
+   "tip": "Start with Play with song at 75%; the drums wait about two minutes before they come in.",
+   "ready": "You come in on the crash, count through the stop and play the outro to the last crash."
+  },
+  "note": "Here's all of The Scientist. The drums wait out the first verse and chorus, so count along and come in on the crash. The tempo is slow, so keep the eighths steady and don't rush the fills. Start at 75%, and move up once the chorus stop and the outro feel easy."
  }
 }

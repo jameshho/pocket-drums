@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 343
+scaling up to iPads and desktops. It works as an interactive reference book: 352
 patterns organised into 17 chapters, each split into named sections, with engraved
 drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
 240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
@@ -264,6 +264,7 @@ numbers in a lesson's labels are the full score's.
 | The Reason | 76 bars | pre-chorus open hi-hat lead-in, first chorus crashes & open hi-hats, ride chorus, chorus kicks & hits on 4, flam-and-tom fill & stop, build into the last chorus, ending |
 | How To Save A Life | 120 bars | verse into the chorus, the break, verse 2 pickup, chorus stop, ghost-note fill and stop, sixteenth fill, ending |
 | All I Want For Christmas Is You | 113 bars | intro fills and groove, verse fill, chorus half-bar fill, shuffle fill, three-beat fill, two-bar fill, break and build, ending |
+| The Scientist | 47 bars | verse, verse fill, chorus, chorus stop, outro, outro tom fill, outro sixteenth fill, ending |
 
 ### Play with song
 

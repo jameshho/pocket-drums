@@ -316,16 +316,16 @@
         "Feel",
         "Syncopation"
       ],
-      "intro": "Open hi-hats, half time, a snare on every beat and the first off-beat snares. Ends with Yellow and Levitating.",
+      "intro": "Open hi-hats, half time, a snare on every beat and the first off-beat snares. Ends with Yellow, Levitating and The Scientist.",
       "brief": {
         "goal": "Open and close the hi-hat in time, and change the feel of a groove by moving the snare.",
         "from": "Grooves, fills and a first full song.",
-        "expect": "The left foot opening the hi-hat, half time, and snare notes off the beat, then two songs.",
+        "expect": "The left foot opening the hi-hat, half time, and snare notes off the beat, then three songs.",
         "watch": "Open hi-hats that ring too long, and extra snares as loud as the backbeat.",
-        "ready": "You can play Yellow and Levitating with the recordings at 75% speed.",
+        "ready": "You can play Yellow, Levitating and The Scientist with the recordings at 75% speed.",
         "next": "Part 2 starts with sixteenth notes."
       },
-      "note": "You can play a groove, add a fill and get through a song. This chapter is about making the same beat feel different. You'll open the hi-hat with your left foot for that \"tss\" sound, drop into half time so the groove feels twice as heavy, and place snare notes off the beat. Your left foot is new to all this, so give it time. Two songs close the chapter, Yellow and Levitating, and that completes Part 1.",
+      "note": "You can play a groove, add a fill and get through a song. This chapter is about making the same beat feel different. You'll open the hi-hat with your left foot for that \"tss\" sound, drop into half time so the groove feels twice as heavy, and place snare notes off the beat. Your left foot is new to all this, so give it time. Three songs close the chapter, Yellow, Levitating and The Scientist, and that completes Part 1.",
       "concepts": [
         {
           "term": "Open hi-hat",
@@ -407,7 +407,7 @@
           "song": "Levitating",
           "title": "Levitating",
           "brief": {
-            "why": "It finishes Part 1 with the chapter's other two ideas: an extra snare off the beat on the 'and' of 3, and a half-time section, with the fills and ride from earlier chapters.",
+            "why": "It brings in the chapter's other two ideas: an extra snare off the beat on the 'and' of 3, and a half-time section, with the fills and ride from earlier chapters.",
             "how": "Take the five short lessons one at a time, then the full score with Play with song at 75%.",
             "watch": "The places where the drums stop for whole bars, and the pickup that brings you back in.",
             "ready": "You play the half-time pre-chorus and come back in after every rest with the recording at 75%."
@@ -420,6 +420,28 @@
             "s02d-levitating-bridge-build.json",
             "s02e-levitating-half-time.json",
             "s02f-levitating-full.json"
+          ]
+        },
+        {
+          "song": "The Scientist",
+          "title": "The Scientist",
+          "brief": {
+            "why": "A slow, easy song built on the chapter's open hi-hat: an open note on the 'and' of 4, short fills, and a chorus that adds a kick on the 'and' of 1.",
+            "how": "Work through the eight short lessons, then play the full score with Play with song at 75%.",
+            "watch": "Rushing at 73 BPM, and the crash stop at the end of the chorus.",
+            "ready": "You come in on the crash, count through the stop and finish the outro with the recording at 75%."
+          },
+          "note": "The Scientist is the slowest song in Part 1, and that is the hard part. The drums wait out the first verse and chorus, then come in with a crash. The groove is one you know, with an open hi-hat on the \"and\" of 4 and short snare and tom fills. The chorus ends on one crash and silence, then the outro moves to the crash. Do the eight lessons, then the full score at 75%.",
+          "patterns": [
+            "s55a-the-scientist-verse.json",
+            "s55b-the-scientist-verse-fill.json",
+            "s55c-the-scientist-chorus.json",
+            "s55d-the-scientist-chorus-stop.json",
+            "s55e-the-scientist-outro.json",
+            "s55f-the-scientist-outro-tom-fill.json",
+            "s55g-the-scientist-outro-sixteenths.json",
+            "s55h-the-scientist-ending.json",
+            "s55i-the-scientist-full.json"
           ]
         }
       ]
