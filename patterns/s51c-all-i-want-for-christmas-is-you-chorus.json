@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "id": "all-i-want-for-christmas-is-you-chorus",
+ "title": "All I Want For Christmas Is You · Chorus Groove & Half-Bar Fill",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The chorus groove and the short fill it uses most. Three bars of groove: kick and hi-hat on every beat, snare on 2 and 4. In bar 4 the hi-hat on 3 starts a triplet with two snares, then beat 4 is snare, mid tom, floor tom, with the kick still on every beat.",
+ "focus": [
+  "Four on the floor at 150",
+  "Triplets on 3 and 4",
+  "Snare, mid tom, floor tom"
+ ],
+ "tempo": {
+  "bpm": 150,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Chorus groove (bar 23)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Chorus groove (bar 24)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Chorus groove (bar 25)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 s",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 t2",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Fill on 3 and 4 (bar 26)"
+  }
+ ],
+ "song": {
+  "title": "All I Want For Christmas Is You",
+  "artist": "Mariah Carey",
+  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "part": "The middle of chorus 1"
+ }
+}

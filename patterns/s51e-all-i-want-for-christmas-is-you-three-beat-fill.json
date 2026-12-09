@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "all-i-want-for-christmas-is-you-three-beat-fill",
+ "title": "All I Want For Christmas Is You · Three-Beat Fill",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The end of verse 2. Three bars of groove, then a fill that starts on beat 2: snare with the hi-hat, a rest and a snare on 2, three snares on 3, then snare, mid tom, floor tom on 4. The kick stays on every beat, and chorus 2 starts without a crash.",
+ "focus": [
+  "Starting a fill on beat 2",
+  "Shuffle then full triplets",
+  "Kick on every beat"
+ ],
+ "tempo": {
+  "bpm": 150,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Verse groove (bar 43)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Verse groove (bar 44)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Verse groove (bar 45)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 t2",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Fill from beat 2 (bar 46)"
+  }
+ ],
+ "song": {
+  "title": "All I Want For Christmas Is You",
+  "artist": "Mariah Carey",
+  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "part": "The end of verse 2"
+ }
+}

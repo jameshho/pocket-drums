@@ -1,0 +1,143 @@
+{
+ "format": 1,
+ "id": "all-i-want-for-christmas-is-you-intro",
+ "title": "All I Want For Christmas Is You · Intro Fills & Groove",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The two fills that bring the drums in, then the groove. Bar 1 is eighth-note triplets: high tom, mid tom, floor tom, with rests on the last partial of beat 1 and the middle of beat 2 and a ghost note on the mid tom. Bar 2 is a shuffle: the first and last note of each triplet, floor tom first, then the snare. Bar 3 crashes into the verse groove: kick and hi-hat on every beat, snare on 2 and 4.",
+ "focus": [
+  "Eighth-note triplets around the toms",
+  "Shuffle on the snare",
+  "Kick on every beat"
+ ],
+ "tempo": {
+  "bpm": 150,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t1",
+      "8 t1",
+      "8 r"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t1",
+      "8 r",
+      "8 t1"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t2",
+      "8 t2",
+      "8 (t2)"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t2",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Tom triplets (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t3",
+      "8 r",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 r",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 r",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 r",
+      "8 s"
+     ]
+    }
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Snare shuffle (bar 2)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Verse crash (bar 3)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Four on the floor (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "All I Want For Christmas Is You",
+  "artist": "Mariah Carey",
+  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "part": "The intro fills into verse 1"
+ }
+}

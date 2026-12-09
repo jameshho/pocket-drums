@@ -1,0 +1,151 @@
+{
+ "format": 1,
+ "id": "all-i-want-for-christmas-is-you-build",
+ "title": "All I Want For Christmas Is You · Break & Build",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "The break before the last chorus. Bar 1: hi-hat and kick on 1, crash with snare and kick on 2, then hi-hat only on 3 and 4, with no kick. Bar 2 is snare triplets getting louder, still with no kick. Bar 3 starts with a flam and shuffles on the mid and floor tom together, then two floor toms. Bar 4 brings the kick back with a crash.",
+ "focus": [
+  "Hands without the kick",
+  "A crescendo on the snare",
+  "Flam into two toms together"
+ ],
+ "tempo": {
+  "bpm": 150,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 cr s",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Break (bar 90)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 r",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    }
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 11,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare build (bar 91)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s:fl",
+      "8 r",
+      "8 t2 t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t2 t3",
+      "8 r",
+      "8 t2 t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t2 t3",
+      "8 r",
+      "8 t2 t3"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 t2 t3",
+      "8 t3",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Flam and toms (bar 92)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Last chorus crash (bar 93)"
+  }
+ ],
+ "song": {
+  "title": "All I Want For Christmas Is You",
+  "artist": "Mariah Carey",
+  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "part": "The break before the last chorus"
+ }
+}

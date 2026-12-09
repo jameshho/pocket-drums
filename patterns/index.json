@@ -1320,16 +1320,16 @@
         "Feel",
         "Styles"
       ],
-      "intro": "The beat split in three: triplets, the shuffle, 12/8 and 6/8, quarter-note triplets and the flam accent. Ends with Perfect, Livin' On A Prayer and Believer.",
+      "intro": "The beat split in three: triplets, the shuffle, 12/8 and 6/8, quarter-note triplets and the flam accent. Ends with Perfect, Livin' On A Prayer, Believer and All I Want For Christmas Is You.",
       "brief": {
         "goal": "Count and play eighth-note triplets, hold a shuffle with a triplet fill, play in 12/8, and play quarter-note triplets over a steady kick.",
         "from": "Straight eighths and sixteenths in several styles.",
-        "expect": "Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then three songs.",
+        "expect": "Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then four songs.",
         "watch": "Uneven triplets: two quick notes and a gap.",
         "ready": "Your shuffle bounces, and your fills swing with it.",
         "next": "Chapter 12 brings in the left foot and four-limb independence."
       },
-      "note": "Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to \"1 trip let\". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with three songs: Perfect, a slow 12/8 ballad, Livin' On A Prayer and Believer.",
+      "note": "Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to \"1 trip let\". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with four songs: Perfect, a slow 12/8 ballad, Livin' On A Prayer, Believer and All I Want For Christmas Is You.",
       "concepts": [
         {
           "term": "Triplets",
@@ -1493,6 +1493,28 @@
             "s40f-believer-pre-chorus-2.json",
             "s40g-believer-last-chorus.json",
             "s40h-believer-full.json"
+          ]
+        },
+        {
+          "song": "All I Want For Christmas Is You",
+          "title": "All I Want For Christmas Is You",
+          "brief": {
+            "why": "A fast four-on-the-floor groove with eighth-note triplet fills, from one triplet on 4 to whole bars of shuffle, all in straight 4/4.",
+            "how": "The eight short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "Rushing the triplets at 150, and the kick stopping when a fill starts.",
+            "ready": "You play the whole song with the recording, your fills stay even and every crash lands on 1."
+          },
+          "note": "All I Want For Christmas Is You takes this chapter's triplets to a fast pop song. The groove is simple: kick and hi-hat on every beat, snare on 2 and 4. The fills are the lesson: eighth-note triplets on snare and toms, some a single beat, some whole bars of shuffle, with the kick still on every beat. At 150 they're easy to rush. Take the eight lessons in order, then the full score at 75%.",
+          "patterns": [
+            "s51a-all-i-want-for-christmas-is-you-intro.json",
+            "s51b-all-i-want-for-christmas-is-you-verse-fill.json",
+            "s51c-all-i-want-for-christmas-is-you-chorus.json",
+            "s51d-all-i-want-for-christmas-is-you-shuffle-fill.json",
+            "s51e-all-i-want-for-christmas-is-you-three-beat-fill.json",
+            "s51f-all-i-want-for-christmas-is-you-two-bar-fill.json",
+            "s51g-all-i-want-for-christmas-is-you-build.json",
+            "s51h-all-i-want-for-christmas-is-you-ending.json",
+            "s51i-all-i-want-for-christmas-is-you-full.json"
           ]
         }
       ]

@@ -1,0 +1,145 @@
+{
+ "format": 1,
+ "id": "all-i-want-for-christmas-is-you-two-bar-fill",
+ "title": "All I Want For Christmas Is You · Two-Bar Fill",
+ "difficulty": 4,
+ "style": "Pop",
+ "description": "The longest fill in the song, across two bars and getting louder. Bar 2 crashes on 1, plays the snare on 2, then triplets from beat 3: hi-hat, rest, snare, then three snares. Bar 3 is snare triplets on beats 1, 2 and 3 with the kick on every beat, then a kick alone and mid tom, floor tom on 4. Bar 4 crashes into chorus 3.",
+ "focus": [
+  "A fill across the barline",
+  "Getting louder",
+  "Snare and kick together"
+ ],
+ "tempo": {
+  "bpm": 150,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Verse groove (bar 72)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 hh s",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 r",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 5,
+     "to": 7,
+     "voice": "hands"
+    }
+   ],
+   "label": "Crash, fill on 3 (bar 73)"
+  },
+  {
+   "hands": [
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 t2",
+      "8 t3"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 8,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare triplets (bar 74)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Chorus 3 crash (bar 75)"
+  }
+ ],
+ "song": {
+  "title": "All I Want For Christmas Is You",
+  "artist": "Mariah Carey",
+  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "part": "The end of verse 3 into chorus 3"
+ }
+}

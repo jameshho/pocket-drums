@@ -2371,12 +2371,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count and play eighth-note triplets, hold a shuffle with a triplet fill, play in 12/8, and play quarter-note triplets over a steady kick.
 - **Coming from:** Straight eighths and sixteenths in several styles.
-- **What to expect:** Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then three songs.
+- **What to expect:** Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then four songs.
 - **Watch out for:** Uneven triplets: two quick notes and a gap.
 - **Ready when:** Your shuffle bounces, and your fills swing with it.
 - **Next:** Chapter 12 brings in the left foot and four-limb independence.
 
-> Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to "1 trip let". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with three songs: Perfect, a slow 12/8 ballad, Livin' On A Prayer and Believer.
+> Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to "1 trip let". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with four songs: Perfect, a slow 12/8 ballad, Livin' On A Prayer, Believer and All I Want For Christmas Is You.
 
 ### 11.1 · Counting triplets
 
@@ -2684,6 +2684,87 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play all 104 bars with the recording and come back in after the bridge on time.
 
 > The whole song is 104 bars and uses everything from the lessons: the half-time groove with its triplet on 4, the crash and open-hi-hat choruses, the triplet verse and the flam fills. The bridge has seven empty bars, so count them. Begin at 75%.
+
+### 11.10 · Song: All I Want For Christmas Is You
+
+- **Why this song:** A fast four-on-the-floor groove with eighth-note triplet fills, from one triplet on 4 to whole bars of shuffle, all in straight 4/4.
+- **How to approach:** The eight short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** Rushing the triplets at 150, and the kick stopping when a fill starts.
+- **Ready when:** You play the whole song with the recording, your fills stay even and every crash lands on 1.
+
+> All I Want For Christmas Is You takes this chapter's triplets to a fast pop song. The groove is simple: kick and hi-hat on every beat, snare on 2 and 4. The fills are the lesson: eighth-note triplets on snare and toms, some a single beat, some whole bars of shuffle, with the kick still on every beat. At 150 they're easy to rush. Take the eight lessons in order, then the full score at 75%.
+
+#### 11.10a · All I Want For Christmas Is You · Intro Fills & Groove (`all-i-want-for-christmas-is-you-intro`)
+
+- **New:** Eighth-note triplets around the toms, then a snare shuffle, then the four-on-the-floor groove.
+- **Tip:** Count "1 trip let" out loud; in the shuffle bar play only the 1 and the let.
+- **Ready when:** Both fills are even and the crash in bar 3 lands on 1.
+
+> The drums come in with two fills. Bar 1 is triplets from the high tom down to the floor tom, with two rests and a ghost note. Bar 2 is the shuffle: only the first and last note of each triplet. Count "1 trip let" out loud, then crash into the groove.
+
+#### 11.10b · All I Want For Christmas Is You · Verse Fill (`all-i-want-for-christmas-is-you-verse-fill`)
+
+- **New:** A one-bar triplet fill around the toms while the kick stays on every beat.
+- **Tip:** Let the kick keep the beat; the hands fit three notes into each kick.
+- **Ready when:** The kick never stops in the fill and the crash lands on 1.
+
+> The end of verse 1 and its fill. Your kick stays on every beat while the hands play triplets: a snare after the hi-hat, three snares, two high toms after a rest, then down the toms. Lean on the kick to keep your place.
+
+#### 11.10c · All I Want For Christmas Is You · Chorus Groove & Half-Bar Fill (`all-i-want-for-christmas-is-you-chorus`)
+
+- **New:** The chorus groove and the song's most common fill, triplets on 3 and 4.
+- **Tip:** Keep the groove relaxed at 150; the fill only starts on 3.
+- **Ready when:** Three bars of groove at full speed, and the fill doesn't rush.
+
+> The fill you'll play most in this song. Three bars of groove, then triplets on 3 and 4: hi-hat and two snares, then snare, mid tom, floor tom. It's short, so it's easy to rush. Keep the kick steady and let the triplets sit on it.
+
+#### 11.10d · All I Want For Christmas Is You · Shuffle Fill (`all-i-want-for-christmas-is-you-shuffle-fill`)
+
+- **New:** A whole bar of shuffle on the snare over the kick.
+- **Tip:** Say "1 trip let" and play the 1 and the let; the trip is silent.
+- **Ready when:** The shuffle bounces evenly and beat 4 fills in all three notes.
+
+> A whole bar of shuffle, like the shuffle section earlier in the chapter, but now with the kick on every beat underneath. Play the first and last note of each triplet, then all three on beat 4, and crash into verse 2.
+
+#### 11.10e · All I Want For Christmas Is You · Three-Beat Fill (`all-i-want-for-christmas-is-you-three-beat-fill`)
+
+- **New:** A fill that starts on beat 2, with a shuffle beat before the full triplets.
+- **Tip:** Play beat 1 as the groove, then start the fill with the snare on 2.
+- **Ready when:** You start the fill on 2, not on 1, and chorus 2 starts on time with no crash.
+
+> This fill starts on beat 2, so play beat 1 as the groove first. Then a shuffle beat, three snares, and snare, mid tom, floor tom. Chorus 2 starts without a crash, so go straight back to the hi-hat.
+
+#### 11.10f · All I Want For Christmas Is You · Two-Bar Fill (`all-i-want-for-christmas-is-you-two-bar-fill`)
+
+- **New:** The longest fill in the song, across two bars and getting louder.
+- **Tip:** Start the crescendo quietly so you have room to grow.
+- **Ready when:** Both bars of triplets stay even as you get louder, and you land on the crash.
+
+> The song's longest fill, across the barline into chorus 3. It starts on beat 3 of bar 2 and grows through bar 3, with the kick on every beat. Begin quietly so you have room to get louder, and don't let the volume push the tempo.
+
+#### 11.10g · All I Want For Christmas Is You · Break & Build (`all-i-want-for-christmas-is-you-build`)
+
+- **New:** A break where the kick stops, a snare build, then a flam into mid and floor tom together.
+- **Tip:** Keep counting when the kick stops; the hi-hat on 3 and 4 holds the time.
+- **Ready when:** The build gets louder without speeding up and the kick comes back on 1 of bar 4.
+
+> The break before the last chorus. After the crash on 2 the kick stops, and your hands carry the time alone: hi-hat, then snare triplets that get louder, then a flam and a shuffle on two toms at once. Count every beat so the kick comes back exactly on 1.
+
+#### 11.10h · All I Want For Christmas Is You · Ending (`all-i-want-for-christmas-is-you-ending`)
+
+- **New:** The last fill, triplets from the high tom down, and the final crash.
+- **Tip:** Count the last bar through to the end after the crash.
+- **Ready when:** The fill is even and the last crash and kick land together.
+
+> The end of the song. Two bars of groove, then triplets on 3 and 4 that start on the high tom and finish on the floor tom. Crash with the kick on 1 and let it ring.
+
+#### 11.10i · All I Want For Christmas Is You · Full Score (`all-i-want-for-christmas-is-you-full`)
+
+- **New:** The whole song, 113 bars, with every fill from the lessons in place.
+- **Tip:** Start at 75% with Play with song and look ahead to each fill.
+- **Ready when:** You play all 113 bars with the recording and every crash lands on 1.
+
+> Here's the whole song from the first drum fill. The groove hardly changes; the fills do, nearly every four or eight bars, and each one is from the lessons. Start at 75% with Play with song and look ahead to the next fill.
 
 ## Chapter 12 · Four-Limb Independence
 
