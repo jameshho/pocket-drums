@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 376
+scaling up to iPads and desktops. It works as an interactive reference book: 384
 scaling up to iPads and desktops. It works as an interactive reference book: 351
 scaling up to iPads and desktops. It works as an interactive reference book: 352
 patterns organised into 17 chapters, each split into named sections, with engraved
@@ -270,6 +270,7 @@ numbers in a lesson's labels are the full score's.
 | Back in Black | 94 bars | intro riff, verse ending, chorus pushes, chorus end and break, flams and stop, solo groove and fill, stabs, stop and flam fill |
 | Wonderwall | 74 bars | drums in & verse groove, verse fill, pre-chorus crashes & fill, 2/4 bar & break, second pre-chorus fill, chorus tom fill, outro & last hit |
 | The Scientist | 47 bars | verse, verse fill, chorus, chorus stop, outro, outro tom fill, outro sixteenth fill, ending |
+| Last Christmas | 113 bars | intro, intro fill, chorus, chorus fill, verse on the ride bell, verse fill, ending |
 
 ### Play with song
 

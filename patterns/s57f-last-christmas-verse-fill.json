@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "last-christmas-verse-fill",
+ "title": "Last Christmas · Verse Fill",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The chorus bars on the ride bell: an extra snare on the 'and' of 3 in bar 2, and in bar 4 two snare sixteenths and a high tom on 4. The next bar is a crash with the hand back on the hi-hat.",
+ "focus": [
+  "Extra snare on the 'and' of 3 under the bell",
+  "Snare and tom fill",
+  "Ride bell back to the hi-hat"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash, then the ride bell (bar 29)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare on the 'and' of 3 (bar 30)"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Ride bell groove (bar 31)"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 s",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare and tom fill (bar 32)"
+  }
+ ],
+ "song": {
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "video": "https://www.youtube.com/watch?v=QAyuZnTLRjI",
+  "part": "End of the verse's ride bell half"
+ }
+}
