@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "id": "back-in-black-stop",
+ "title": "Back in Black · Flams & Stop",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The run into the solo. Bar 1 is the groove with two flams on 4 and the 'and' of 4, and kicks on 1, 3 and the 'and' of 3. Bar 2 is the stab bar. Bar 3 stops: crash and kick on 1, hi-hat quarters on 2, 3 and 4, and a flam on the 'and' of 4. Bar 4 is the riff's answer with crashes: crash on 1, hi-hat on 2 and snare on its 'a', crash and kick on 3, a snare on its 'and', crash and kick on the 'a' of 3, a snare on the 'e' of 4, then crash and kick on the 'and'.",
+ "focus": [
+  "Flams on 4 and its and",
+  "Quarter notes in a stop",
+  "Crash stabs between the snares"
+ ],
+ "tempo": {
+  "bpm": 94,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s:fl",
+    "8 s:fl"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Two flams (bar 64)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8. cr",
+    "16 cr",
+    "8 r",
+    "8 cr",
+    "4 ho",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Stab bar (bar 65)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 hh",
+    "4 hh",
+    "8 hh",
+    "8 s:fl"
+   ],
+   "feet": [
+    "4 k",
+    "2. r"
+   ],
+   "label": "Stop (bar 66)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8. hh",
+    "16 s",
+    "8 cr",
+    "16 s",
+    "16 cr",
+    "16 r",
+    "16 s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "The riff's answer (bar 67)"
+  }
+ ],
+ "song": {
+  "title": "Back in Black",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=G1itO-tQOco",
+  "part": "The end of verse 3 and the stop before the solo"
+ }
+}

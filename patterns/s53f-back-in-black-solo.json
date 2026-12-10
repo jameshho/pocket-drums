@@ -1,0 +1,109 @@
+{
+ "format": 1,
+ "id": "back-in-black-solo",
+ "title": "Back in Black · Solo Groove & Fill",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The guitar solo. The kick plays every beat plus the 'and' of 4, and the right hand crashes on 1, 2, 3 and the 'and' of 4 with the hi-hat between and the snare on 2 and 4. Bar 4 keeps the kick for three beats, plays snare on 3, then sixteenths: two snares on the 'and' and 'a' of 3, two snares and two floor toms on 4.",
+ "focus": [
+  "Kick on every beat",
+  "Crashes on 1, 2, 3 and the and of 4",
+  "Sixteenths down to the floor tom"
+ ],
+ "tempo": {
+  "bpm": 94,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 cr s",
+    "8 hh",
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Solo groove (bar 70)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 cr s",
+    "8 hh",
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Solo groove (bar 71)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 cr s",
+    "8 hh",
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Solo groove (bar 72)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Sixteenth fill (bar 73)"
+  }
+ ],
+ "song": {
+  "title": "Back in Black",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=G1itO-tQOco",
+  "part": "The end of the guitar solo"
+ }
+}

@@ -850,16 +850,16 @@
         "Reading",
         "Timing"
       ],
-      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me and Love Story.",
+      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story and Back in Black.",
       "brief": {
         "goal": "Count through a silence and come back in on time, and play written hits, stabs and pushes.",
         "from": "Dynamics and accents, and five songs.",
-        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then seven songs that use them.",
+        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then eight songs that use them.",
         "watch": "Coming back in early after a stop, and restarting the count on a pushed crash.",
         "ready": "You come back in on time after a stop, every time.",
         "next": "Songbook I: three songs to finish Part 2."
       },
-      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come seven songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me and Love Story.",
+      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come eight songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story and Back in Black.",
       "concepts": [
         {
           "term": "Stops",
@@ -1044,7 +1044,7 @@
             "watch": "Losing count in the quiet sections, where the hi-hat plays only 2 and 4 for twelve bars at a time.",
             "ready": "You play the whole song with the recording and start every build and every chorus on the right bar."
           },
-          "note": "Love Story ends the chapter with simple parts and a long road. The hi-hat plays alone on 2 and 4 for whole sections, a pre-chorus brings in the kick, and every chorus is set up by a build of snare and floor tom on every eighth. Nothing here is hard to play. The test is counting the bars, so you know where you are. Take the six lessons, then the full score at 75%.",
+          "note": "Love Story has simple parts and a long road. The hi-hat plays alone on 2 and 4 for whole sections, a pre-chorus brings in the kick, and every chorus is set up by a build of snare and floor tom on every eighth. Nothing here is hard to play. The test is counting the bars, so you know where you are. Take the six lessons, then the full score at 75%.",
           "patterns": [
             "s48a-love-story-pre-chorus.json",
             "s48b-love-story-build.json",
@@ -1053,6 +1053,27 @@
             "s48e-love-story-bridge-build.json",
             "s48f-love-story-ending.json",
             "s48g-love-story-full.json"
+          ]
+        },
+        {
+          "song": "Back in Black",
+          "title": "Back in Black",
+          "brief": {
+            "why": "A rock song at 94 where the drums play with the band: the riff's stabs every four bars, stab bars with flams, pushed crashes in the chorus and stops.",
+            "how": "Take the seven short lessons in song order, then play the full score with Play with song at 75%.",
+            "watch": "Rushing the sixteenth-note snares between the stabs, and coming in late after the stops.",
+            "ready": "You play the whole song with the recording and land every stab, push and stop with the band."
+          },
+          "note": "Back in Black ends the chapter with the band's hits in the drum part. Under the riff it's a plain rock groove, but every fourth bar answers the guitar with open hi-hats and kicks on the 'e' of 2, on 3 and on the 'a' of 3. The chorus pushes crashes onto the 'and' of 2 and 4, and the song stops twice. Take the seven lessons, then the full score at 75%.",
+          "patterns": [
+            "s53a-back-in-black-intro.json",
+            "s53b-back-in-black-verse-end.json",
+            "s53c-back-in-black-chorus.json",
+            "s53d-back-in-black-break.json",
+            "s53e-back-in-black-stop.json",
+            "s53f-back-in-black-solo.json",
+            "s53g-back-in-black-after-solo.json",
+            "s53h-back-in-black-full.json"
           ]
         }
       ]

@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "back-in-black-chorus",
+ "title": "Back in Black · Chorus Pushes",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The chorus. Three bars of groove, crashing on 1 of bars 1 and 3. Bar 4 pushes with the band: crash and kick on the 'and' of 2, crash and kick on 3, crash and kick on the 'and' of 4, with the snare still on 2 and 4 and the hi-hat in between.",
+ "focus": [
+  "Crashes on the and",
+  "Kick under every crash",
+  "Back to the groove on time"
+ ],
+ "tempo": {
+  "bpm": 94,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 42)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 43)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 44)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 cr",
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Pushes (bar 45)"
+  }
+ ],
+ "song": {
+  "title": "Back in Black",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=G1itO-tQOco",
+  "part": "The start of the chorus"
+ }
+}

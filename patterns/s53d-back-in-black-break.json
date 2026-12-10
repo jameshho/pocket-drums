@@ -1,0 +1,111 @@
+{
+ "format": 1,
+ "id": "back-in-black-break",
+ "title": "Back in Black · Chorus End & Break",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The end of the chorus. Bar 1 is the groove with an extra kick on the 'and' of 4. Bar 2 crashes on 1 and 3 over the push kick (1, the 'and' of 2, 3, the 'and' of 4). Then two bars of stabs: in bar 3, groove for two beats, then crash and kick on 3, the 'a' of 3 and the 'and' of 4. In bar 4, a flam on 1, crash and kick on the 'and' of 1, the 'e' of 2 and on 3, then hi-hat and snare to the end.",
+ "focus": [
+  "Two bars of stabs",
+  "A flam on 1",
+  "Counting through the gaps"
+ ],
+ "tempo": {
+  "bpm": 94,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the and of 4 (bar 55)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crashes on 1 and 3 (bar 56)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8. cr",
+    "16 cr",
+    "8 r",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Break (bar 57)"
+  },
+  {
+   "hands": [
+    "8 s:fl",
+    "8 cr",
+    "16 r",
+    "8. cr",
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "16 r",
+    "8. k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Break (bar 58)"
+  }
+ ],
+ "song": {
+  "title": "Back in Black",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=G1itO-tQOco",
+  "part": "The end of the chorus and the break into verse 3"
+ }
+}

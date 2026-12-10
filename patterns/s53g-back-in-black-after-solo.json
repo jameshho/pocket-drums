@@ -1,0 +1,93 @@
+{
+ "format": 1,
+ "id": "back-in-black-after-solo",
+ "title": "Back in Black · Stabs, Stop & Flam Fill",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The run into the last chorus. Bar 1 is the groove with snares on 4 and the 'and' of 4 and kicks on 1, 3 and the 'and' of 3. Bar 2 stabs with crash and kick on 1, the 'a' of 1 and the 'and' of 2, then flams on 3 and 4. Bar 3 stops: crash and kick on 1, then hi-hat quarters. Bar 4: two hi-hat quarters, a flam on 3 and a snare on its 'a', a snare on 4 and a kick on the 'and' of 4 into the last chorus.",
+ "focus": [
+  "Flams on 3 and 4",
+  "Keeping time in a stop",
+  "A flam fill into the last chorus"
+ ],
+ "tempo": {
+  "bpm": 94,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snares on 4 (bar 80)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8. cr",
+    "16 cr",
+    "8 r",
+    "8 cr",
+    "4 s:fl",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Stabs with flams (bar 81)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "4 k",
+    "2. r"
+   ],
+   "label": "Stop (bar 82)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "8. s:fl",
+    "16 s",
+    "4 s"
+   ],
+   "feet": [
+    "2. r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Flam fill (bar 83)"
+  }
+ ],
+ "song": {
+  "title": "Back in Black",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=G1itO-tQOco",
+  "part": "The end of the section after the solo"
+ }
+}

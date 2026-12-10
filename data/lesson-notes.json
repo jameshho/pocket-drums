@@ -2742,5 +2742,69 @@
    "ready": "You play all 113 bars with the recording and every crash lands on 1."
   },
   "note": "Here's the whole song from the first drum fill. The groove hardly changes; the fills do, nearly every four or eight bars, and each one is from the lessons. Start at 75% with Play with song and look ahead to the next fill."
+ },
+ "back-in-black-intro": {
+  "brief": {
+   "new": "The riff's answer: open hi-hat and kick on the \"e\" of 2, on 3 and on the \"a\" of 3, with snares in between.",
+   "tip": "Play bar 4 slowly with the count \"1 e and a\" out loud before you put it after the groove.",
+   "ready": "The answer bar fits in at 94 and the crash on 1 of the next bar lands on time."
+  },
+  "note": "Three bars of rock groove: crash on 1, eighth-note hi-hat, kick on 1 and 3, snare on 2 and 4. Bar 4 answers the guitar riff: sixteenths between snare and open hi-hat, with the kick under each open hi-hat, then snares on the \"e\" and \"and\" of 4."
+ },
+ "back-in-black-verse-end": {
+  "brief": {
+   "new": "The stab bar: crash and kick together on 1, the \"a\" of 1 and the \"and\" of 2, then an open hi-hat on 3 and a flam on 4.",
+   "tip": "Count the stab bar in sixteenths: \"1 e and a, 2 e and a\".",
+   "ready": "The three stabs land with the band and the flam on 4 is clean."
+  },
+  "note": "The verse crashes on every bar. Bar 3 adds kicks on the \"and\" of 3 and the \"and\" of 4 to lead into the stab bar. In bar 4, crash and kick play three short hits with the band, an open hi-hat sounds on 3, and a flam on 4 brings back the riff."
+ },
+ "back-in-black-chorus": {
+  "brief": {
+   "new": "Pushed crashes: crash and kick on the \"and\" of 2, on 3 and on the \"and\" of 4.",
+   "tip": "Keep the snare on 2 and 4 the same; only the right hand and the kick move.",
+   "ready": "The pushes land between the beats and the crash on 1 of the next bar comes in on time."
+  },
+  "note": "The chorus is the groove with a crash on 1 of bars 1 and 3. Bar 4 pushes with the band: crashes with the kick on the \"and\" of 2, on 3 and on the \"and\" of 4. Then the next bar crashes on 1 as usual."
+ },
+ "back-in-black-break": {
+  "brief": {
+   "new": "Two bars of stabs, the second starting with a flam on 1.",
+   "tip": "Count out loud through the gaps between the stabs; the rests are as long as the notes.",
+   "ready": "Every stab lands with the band and the hi-hat groove comes back in on the \"and\" of 3 of bar 4."
+  },
+  "note": "The chorus ends with an extra kick on the \"and\" of 4, then crashes on 1 and 3 over the push kick. Then two bars of stabs: crash and kick on 3, the \"a\" of 3 and the \"and\" of 4; then a flam on 1 and crashes on the \"and\" of 1, the \"e\" of 2 and 3."
+ },
+ "back-in-black-stop": {
+  "brief": {
+   "new": "Two flams in a row, a stop with quarter-note hi-hats, and the riff's answer with crashes.",
+   "tip": "In the stop, play the hi-hat quarters softly and count, so the flam on the \"and\" of 4 isn't early.",
+   "ready": "The flams are clean and the crash on 1 of bar 4 comes in on time."
+  },
+  "note": "Bar 1 ends verse 3 with flams on 4 and the \"and\" of 4. Bar 2 is the stab bar. Bar 3 stops: one crash, then the hi-hat alone on 2, 3 and 4, and a flam on the \"and\" of 4. Bar 4 plays the riff's answer with crashes instead of open hi-hats, into the solo."
+ },
+ "back-in-black-solo": {
+  "brief": {
+   "new": "The kick on every beat, with crashes on 1, 2, 3 and the \"and\" of 4, and a sixteenth-note fill.",
+   "tip": "Keep the kick quarters steady with the metronome before you add the crashes.",
+   "ready": "The kick stays on every beat and the fill ends on time."
+  },
+  "note": "The solo drives harder: four kicks a bar plus one on the \"and\" of 4, and the right hand moves between crash and hi-hat. Bar 4 is the fill: snare on 3, sixteenths on the snare, then two on the snare and two on the floor tom on 4."
+ },
+ "back-in-black-after-solo": {
+  "brief": {
+   "new": "The stab bar with flams on 3 and 4, a stop, and a flam fill into the last chorus.",
+   "tip": "Count all through the stop bar; the fill starts with two hi-hat quarters, not on 1.",
+   "ready": "The flam on 3 of bar 4 and the kick on the \"and\" of 4 lead straight into the chorus."
+  },
+  "note": "Bar 1 has snares on 4 and its \"and\". Bar 2 stabs, then flams on 3 and 4. Bar 3 stops: a crash, then hi-hat on 2, 3 and 4. Bar 4 is the fill: two hi-hat quarters, a flam on 3, snares on its \"a\" and on 4, and a kick on the \"and\" of 4."
+ },
+ "back-in-black-full": {
+  "brief": {
+   "new": "The whole song, 94 bars from the four hi-hat clicks, with every repeat written out.",
+   "tip": "Start with Play with song at 75%, and say the section names as they come.",
+   "ready": "You land every stab, push and stop with the band at full speed."
+  },
+  "note": "The full Back in Black puts the seven lessons in order. The groove is easy; the test is knowing when each stab, push and stop comes. Start at 75%, then go to full speed."
  }
 }

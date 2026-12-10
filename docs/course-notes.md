@@ -1242,12 +1242,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count through a silence and come back in on time, and play written hits, stabs and pushes.
 - **Coming from:** Dynamics and accents, and five songs.
-- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then seven songs that use them.
+- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then eight songs that use them.
 - **Watch out for:** Coming back in early after a stop, and restarting the count on a pushed crash.
 - **Ready when:** You come back in on time after a stop, every time.
 - **Next:** Songbook I: three songs to finish Part 2.
 
-> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come seven songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me and Love Story.
+> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come eight songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story and Back in Black.
 
 ### 8.1 · Hits and stops
 
@@ -1742,7 +1742,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Watch out for:** Losing count in the quiet sections, where the hi-hat plays only 2 and 4 for twelve bars at a time.
 - **Ready when:** You play the whole song with the recording and start every build and every chorus on the right bar.
 
-> Love Story ends the chapter with simple parts and a long road. The hi-hat plays alone on 2 and 4 for whole sections, a pre-chorus brings in the kick, and every chorus is set up by a build of snare and floor tom on every eighth. Nothing here is hard to play. The test is counting the bars, so you know where you are. Take the six lessons, then the full score at 75%.
+> Love Story has simple parts and a long road. The hi-hat plays alone on 2 and 4 for whole sections, a pre-chorus brings in the kick, and every chorus is set up by a build of snare and floor tom on every eighth. Nothing here is hard to play. The test is counting the bars, so you know where you are. Take the six lessons, then the full score at 75%.
 
 #### 8.9a · Love Story · Into the Pre-chorus (`love-story-pre-chorus`)
 
@@ -1799,6 +1799,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You start every build and every chorus on the right bar at full speed.
 
 > The full Love Story puts the six lessons in order. Each part is easy to play; the test is keeping your place through long quiet sections and coming in with every build. Start at 75%, then go to full speed.
+
+### 8.10 · Song: Back in Black
+
+- **Why this song:** A rock song at 94 where the drums play with the band: the riff's stabs every four bars, stab bars with flams, pushed crashes in the chorus and stops.
+- **How to approach:** Take the seven short lessons in song order, then play the full score with Play with song at 75%.
+- **Watch out for:** Rushing the sixteenth-note snares between the stabs, and coming in late after the stops.
+- **Ready when:** You play the whole song with the recording and land every stab, push and stop with the band.
+
+> Back in Black ends the chapter with the band's hits in the drum part. Under the riff it's a plain rock groove, but every fourth bar answers the guitar with open hi-hats and kicks on the 'e' of 2, on 3 and on the 'a' of 3. The chorus pushes crashes onto the 'and' of 2 and 4, and the song stops twice. Take the seven lessons, then the full score at 75%.
+
+#### 8.10a · Back in Black · Intro Riff (`back-in-black-intro`)
+
+- **New:** The riff's answer: open hi-hat and kick on the "e" of 2, on 3 and on the "a" of 3, with snares in between.
+- **Tip:** Play bar 4 slowly with the count "1 e and a" out loud before you put it after the groove.
+- **Ready when:** The answer bar fits in at 94 and the crash on 1 of the next bar lands on time.
+
+> Three bars of rock groove: crash on 1, eighth-note hi-hat, kick on 1 and 3, snare on 2 and 4. Bar 4 answers the guitar riff: sixteenths between snare and open hi-hat, with the kick under each open hi-hat, then snares on the "e" and "and" of 4.
+
+#### 8.10b · Back in Black · Verse Ending (`back-in-black-verse-end`)
+
+- **New:** The stab bar: crash and kick together on 1, the "a" of 1 and the "and" of 2, then an open hi-hat on 3 and a flam on 4.
+- **Tip:** Count the stab bar in sixteenths: "1 e and a, 2 e and a".
+- **Ready when:** The three stabs land with the band and the flam on 4 is clean.
+
+> The verse crashes on every bar. Bar 3 adds kicks on the "and" of 3 and the "and" of 4 to lead into the stab bar. In bar 4, crash and kick play three short hits with the band, an open hi-hat sounds on 3, and a flam on 4 brings back the riff.
+
+#### 8.10c · Back in Black · Chorus Pushes (`back-in-black-chorus`)
+
+- **New:** Pushed crashes: crash and kick on the "and" of 2, on 3 and on the "and" of 4.
+- **Tip:** Keep the snare on 2 and 4 the same; only the right hand and the kick move.
+- **Ready when:** The pushes land between the beats and the crash on 1 of the next bar comes in on time.
+
+> The chorus is the groove with a crash on 1 of bars 1 and 3. Bar 4 pushes with the band: crashes with the kick on the "and" of 2, on 3 and on the "and" of 4. Then the next bar crashes on 1 as usual.
+
+#### 8.10d · Back in Black · Chorus End & Break (`back-in-black-break`)
+
+- **New:** Two bars of stabs, the second starting with a flam on 1.
+- **Tip:** Count out loud through the gaps between the stabs; the rests are as long as the notes.
+- **Ready when:** Every stab lands with the band and the hi-hat groove comes back in on the "and" of 3 of bar 4.
+
+> The chorus ends with an extra kick on the "and" of 4, then crashes on 1 and 3 over the push kick. Then two bars of stabs: crash and kick on 3, the "a" of 3 and the "and" of 4; then a flam on 1 and crashes on the "and" of 1, the "e" of 2 and 3.
+
+#### 8.10e · Back in Black · Flams & Stop (`back-in-black-stop`)
+
+- **New:** Two flams in a row, a stop with quarter-note hi-hats, and the riff's answer with crashes.
+- **Tip:** In the stop, play the hi-hat quarters softly and count, so the flam on the "and" of 4 isn't early.
+- **Ready when:** The flams are clean and the crash on 1 of bar 4 comes in on time.
+
+> Bar 1 ends verse 3 with flams on 4 and the "and" of 4. Bar 2 is the stab bar. Bar 3 stops: one crash, then the hi-hat alone on 2, 3 and 4, and a flam on the "and" of 4. Bar 4 plays the riff's answer with crashes instead of open hi-hats, into the solo.
+
+#### 8.10f · Back in Black · Solo Groove & Fill (`back-in-black-solo`)
+
+- **New:** The kick on every beat, with crashes on 1, 2, 3 and the "and" of 4, and a sixteenth-note fill.
+- **Tip:** Keep the kick quarters steady with the metronome before you add the crashes.
+- **Ready when:** The kick stays on every beat and the fill ends on time.
+
+> The solo drives harder: four kicks a bar plus one on the "and" of 4, and the right hand moves between crash and hi-hat. Bar 4 is the fill: snare on 3, sixteenths on the snare, then two on the snare and two on the floor tom on 4.
+
+#### 8.10g · Back in Black · Stabs, Stop & Flam Fill (`back-in-black-after-solo`)
+
+- **New:** The stab bar with flams on 3 and 4, a stop, and a flam fill into the last chorus.
+- **Tip:** Count all through the stop bar; the fill starts with two hi-hat quarters, not on 1.
+- **Ready when:** The flam on 3 of bar 4 and the kick on the "and" of 4 lead straight into the chorus.
+
+> Bar 1 has snares on 4 and its "and". Bar 2 stabs, then flams on 3 and 4. Bar 3 stops: a crash, then hi-hat on 2, 3 and 4. Bar 4 is the fill: two hi-hat quarters, a flam on 3, snares on its "a" and on 4, and a kick on the "and" of 4.
+
+#### 8.10h · Back in Black · Full Score (`back-in-black-full`)
+
+- **New:** The whole song, 94 bars from the four hi-hat clicks, with every repeat written out.
+- **Tip:** Start with Play with song at 75%, and say the section names as they come.
+- **Ready when:** You land every stab, push and stop with the band at full speed.
+
+> The full Back in Black puts the seven lessons in order. The groove is easy; the test is knowing when each stab, push and stop comes. Start at 75%, then go to full speed.
 
 ## Chapter 9 · Songbook I
 
