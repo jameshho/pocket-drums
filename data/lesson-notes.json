@@ -2742,5 +2742,69 @@
    "ready": "You play all 113 bars with the recording and every crash lands on 1."
   },
   "note": "Here's the whole song from the first drum fill. The groove hardly changes; the fills do, nearly every four or eight bars, and each one is from the lessons. Start at 75% with Play with song and look ahead to the next fill."
+ },
+ "wonderwall-verse": {
+  "brief": {
+   "new": "A flam and two snare sixteenths as a pickup, then ghost notes on the 'e' of 1 and the 'a' of 4.",
+   "tip": "Keep the ghost notes low and let the snare on 2 and 4 speak.",
+   "ready": "The ghost double at the end of bar 4 stays quiet and even."
+  },
+  "note": "The drums come in with a flam and two quick snare notes. In the groove, the ghost notes on the \"e\" of 1 and the \"a\" of 4 should be barely there, under a full snare on 2 and 4. Bar 4 doubles the last ghost."
+ },
+ "wonderwall-verse-fill": {
+  "brief": {
+   "new": "A short snare fill on 3 and 4, with a double on the 'a' of 3.",
+   "tip": "Play the double from the wrist as two light bounces.",
+   "ready": "The four sixteenths on beat 4 stay even and land on the next bar."
+  },
+  "note": "Three bars of the verse groove, then a fill that starts on beat 3. After a hi-hat and a snare, the kick joins the hi-hat and the snare plays two quick notes. Then four even snare sixteenths take you into the pre-chorus."
+ },
+ "wonderwall-pre-chorus": {
+  "brief": {
+   "new": "A crash with the kick on every beat, with ghost notes in between, then a snare fill.",
+   "tip": "Keep the crashes full and the ghosts quiet, even though they sit right next to each other.",
+   "ready": "The fill in bar 4 keeps the kick in place under the snare."
+  },
+  "note": "Bar 2 crashes on every beat with the kick, and quiet snare notes fill the gaps. The contrast between loud and quiet is the point. Bar 4 is a snare fill with a double on the \"a\" of 1 and of 3 and four sixteenths to finish."
+ },
+ "wonderwall-break": {
+  "brief": {
+   "new": "A bar of only two beats, then a crash and a bar and a half of rest.",
+   "tip": "Count \"1 2\" for the short bar, then start again at 1 on the crash.",
+   "ready": "You come in on time after the rest, without rushing."
+  },
+  "note": "The end of the first chorus has a surprise: bar 2 is only two beats long, so the crash comes early. After it you rest for three beats and then a whole bar. Count every beat out loud until coming back in feels safe."
+ },
+ "wonderwall-pre-chorus-2": {
+  "brief": {
+   "new": "Crashes on 1, 2 and 3 with snare doubles on beat 4, and a high tom on the 'a' of 2.",
+   "tip": "Lead the doubles with a relaxed wrist and keep them even with the single notes.",
+   "ready": "The last bar's doubles stay in time and you land on the chorus crash."
+  },
+  "note": "This pre-chorus ends busier than the first. Bar 2 crashes on three beats and ends with snare doubles. Bar 4 adds one high tom on the \"a\" of 2, then runs snare sixteenths with every other one doubled."
+ },
+ "wonderwall-chorus-fill": {
+  "brief": {
+   "new": "Crashes on 1 and 2, kicks between the hi-hats, and a high tom and floor tom fill.",
+   "tip": "Move to the toms early so the floor tom notes are not late.",
+   "ready": "The tom fill stays in time and the next bar starts with a steady groove."
+  },
+  "note": "The chorus opens with a crash on 1 and on 2. In bar 3 the kick plays between the hi-hats after beat 3. Bar 4 has the song's only tom fill: two high toms and two floor toms on beat 4."
+ },
+ "wonderwall-ending": {
+  "brief": {
+   "new": "Three kick sixteenths on 1 and on 3, then a last crash on the 'and' of 2.",
+   "tip": "Keep the three kicks light and even so the hi-hat doesn't drag.",
+   "ready": "The final crash lands on the 'and' of 2 and you stop together with the band."
+  },
+  "note": "The outro puts three quick kicks on beats 1 and 3. Bar 2 moves the kick to beat 2 and the snare to its \"and\". The last bar is a short snare run, then a crash with the kick on the \"and\" of 2. Let it ring."
+ },
+ "wonderwall-full": {
+  "brief": {
+   "new": "The whole song from the drums coming in to the last crash, 74 bars at 87 BPM.",
+   "tip": "Start at 75% and keep the ghost notes quiet all the way through.",
+   "ready": "You get through the 2/4 bar and the rest without losing your place."
+  },
+  "note": "Here's the whole song. The drums rest through the intro and first verse, then come in with a flam. Watch for the bar of two beats after the first chorus, and the rest that follows. Start at 75% and let the ghost notes stay quiet."
  }
 }

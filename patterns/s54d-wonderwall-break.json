@@ -1,0 +1,96 @@
+{
+ "format": 1,
+ "id": "wonderwall-break",
+ "title": "Wonderwall · The 2/4 Bar and the Break",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The chorus groove with three kick sixteenths on beat 1. Bar 2 is only two beats long: beat 1 and the backbeat, then bar 3 starts straight away with a crash and the kick on 1. Then silence: three beats and a whole bar. Count every beat, so verse 3 comes in on time.",
+ "focus": [
+  "A single bar of two beats",
+  "Counting through a bar and a half of rest",
+  "Three kicks on beat 1"
+ ],
+ "tempo": {
+  "bpm": 87,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 cr",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "32 (s)",
+    "32 (s)"
+   ],
+   "feet": [
+    "16 k",
+    "16 k",
+    "8 k",
+    "4 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 23)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "16 k",
+    "16 k",
+    "8 k",
+    "4 r"
+   ],
+   "timeSignature": "2/4",
+   "label": "Bar of 2/4 (bar 24)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "timeSignature": "4/4",
+   "label": "Crash, then rest (bar 25)"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Bar of rest (bar 26)"
+  }
+ ],
+ "song": {
+  "title": "Wonderwall",
+  "artist": "Oasis",
+  "video": "https://www.youtube.com/watch?v=gdJzQ0hhOSU",
+  "part": "End of the first chorus: the 2/4 bar and the break before verse 3"
+ }
+}

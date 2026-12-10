@@ -1,0 +1,142 @@
+{
+ "format": 1,
+ "id": "wonderwall-pre-chorus-2",
+ "title": "Wonderwall · Second Pre-chorus Fill",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "One bar of groove, then crashes with the kick on 1, 2 and 3 and a fill on 4: a kick, a snare double, a snare and another double. Bar 3 ends with two snare eighths. Bar 4 has a high tom on the 'a' of 2 and ends with snare sixteenths, doubling every other one.",
+ "focus": [
+  "Snare doubles after a kick",
+  "A high tom on the 'a' of 2",
+  "Doubles on every other sixteenth"
+ ],
+ "tempo": {
+  "bpm": 87,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash on 1 (bar 39)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 cr",
+    "16 hh",
+    "16 s",
+    "8 cr",
+    "16 hh",
+    "16 s",
+    "16 r",
+    "32 s",
+    "32 s",
+    "16 s",
+    "32 s",
+    "32 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "16 r",
+    "8 r"
+   ],
+   "label": "Crashes and doubles (bar 40)"
+  },
+  {
+   "hands": [
+    "16 cr",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh s",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare eighths on 4 (bar 41)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 s",
+    "16 hh s",
+    "16 r",
+    "8 hh s",
+    "16 hh s",
+    "16 t1",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "32 s",
+    "32 s",
+    "16 s",
+    "32 s",
+    "32 s",
+    "16 s",
+    "32 s",
+    "32 s"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "16 r",
+    "16 k",
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "4 r"
+   ],
+   "label": "Tom pickup and doubles (bar 42)"
+  }
+ ],
+ "song": {
+  "title": "Wonderwall",
+  "artist": "Oasis",
+  "video": "https://www.youtube.com/watch?v=gdJzQ0hhOSU",
+  "part": "End of the second pre-chorus: the fill into the chorus"
+ }
+}
