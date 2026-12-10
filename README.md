@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 393
+scaling up to iPads and desktops. It works as an interactive reference book: 402
 scaling up to iPads and desktops. It works as an interactive reference book: 384
 scaling up to iPads and desktops. It works as an interactive reference book: 351
 scaling up to iPads and desktops. It works as an interactive reference book: 352
@@ -273,6 +273,7 @@ numbers in a lesson's labels are the full score's.
 | The Scientist | 47 bars | verse, verse fill, chorus, chorus stop, outro, outro tom fill, outro sixteenth fill, ending |
 | What I've Done | 94 bars | intro groove, break, chorus, tom fill, flam stop, bridge, build, ending |
 | Last Christmas | 113 bars | intro, intro fill, chorus, chorus fill, verse on the ride bell, verse fill, ending |
+| Numb | 76 bars | intro groove, cross-stick verse, chorus fill, verse fill, high-tom fill, bridge, bridge fill, ending |
 
 ### Play with song
 

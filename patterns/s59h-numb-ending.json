@@ -1,0 +1,125 @@
+{
+ "format": 1,
+ "id": "numb-ending",
+ "title": "Numb · Ending",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The outro plays the chorus groove with the right hand on the crash. The last bar ends with crash and snare together on 4 and on its 'and', and the song stops.",
+ "focus": [
+  "The groove on the crash",
+  "Kick on the 'e' of 4",
+  "Ending on 4"
+ ],
+ "tempo": {
+  "bpm": 110,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 cr",
+    "16 s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove on the crash (bar 73)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 cr",
+    "16 s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "16 cr s",
+    "16 r",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kick on the 'e' of 4 (bar 74)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 cr",
+    "16 s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "16 cr s",
+    "16 r",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kick on the 'e' of 4 (bar 75)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 cr",
+    "16 s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash and snare on 4 and its and (bar 76)"
+  }
+ ],
+ "song": {
+  "title": "Numb",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=TtJm8EwepzA",
+  "part": "The end of the outro"
+ }
+}

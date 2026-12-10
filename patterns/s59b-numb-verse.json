@@ -1,0 +1,123 @@
+{
+ "format": 1,
+ "id": "numb-verse",
+ "title": "Numb · Cross-Stick Verse",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The same groove on a closed hi-hat, with a cross-stick in place of the snare: on the 'a' of 1 and on 4. Bars 2 and 4 add a kick on the 'e' of 3, so beat 3 has a hi-hat, then two kicks a sixteenth apart.",
+ "focus": [
+  "Cross-stick",
+  "Cross-stick on the 'a' of 1 and on 4",
+  "Kick on the 'e' and the 'and' of 3"
+ ],
+ "tempo": {
+  "bpm": 110,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 sx",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash, cross-stick (bar 6)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 sx",
+    "8 hh",
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh sx",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'e' of 3 (bar 7)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 sx",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Cross-stick groove (bar 8)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 sx",
+    "8 hh",
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh sx",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'e' of 3 (bar 9)"
+  }
+ ],
+ "song": {
+  "title": "Numb",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=TtJm8EwepzA",
+  "part": "Verse 1: the cross-stick groove"
+ }
+}

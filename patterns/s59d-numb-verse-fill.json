@@ -1,0 +1,126 @@
+{
+ "format": 1,
+ "id": "numb-verse-fill",
+ "title": "Numb · Verse Fill",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "Verse 2 plays the groove with the snare instead of the cross-stick. Bars 2 to 4 add the kick on the 'e' of 3. Bar 4 ends with a snare eighth and two sixteenths on 4.",
+ "focus": [
+  "Snare on the 'a' of 1 and on 4",
+  "Kick on the 'e' and the 'and' of 3",
+  "A snare eighth and two sixteenths"
+ ],
+ "tempo": {
+  "bpm": 110,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare groove (bar 32)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'e' of 3 (bar 33)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'e' of 3 (bar 34)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare eighth and two sixteenths (bar 35)"
+  }
+ ],
+ "song": {
+  "title": "Numb",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=TtJm8EwepzA",
+  "part": "Verse 2: the snare groove and fill"
+ }
+}

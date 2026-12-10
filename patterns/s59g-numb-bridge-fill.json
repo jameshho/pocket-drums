@@ -1,0 +1,129 @@
+{
+ "format": 1,
+ "id": "numb-bridge-fill",
+ "title": "Numb · Bridge Fill",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "Three bars of the bridge groove on the crash, then the fill. Beat 3 is two crash-and-snare sixteenths and a crash; beat 4 runs snare, high tom, floor tom, floor tom in sixteenths, into the last chorus.",
+ "focus": [
+  "Crash eighths",
+  "Snare sixteenths on 3",
+  "Snare, high tom and two floor toms"
+ ],
+ "tempo": {
+  "bpm": 110,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 cr",
+    "16 s",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "16 cr s",
+    "16 r",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Bridge groove (bar 57)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 cr",
+    "16 s",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "16 cr s",
+    "16 r",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kick on the 'e' of 4 (bar 58)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 cr",
+    "16 s",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "16 cr s",
+    "16 r",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kick on the 'e' of 4 (bar 59)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 cr",
+    "16 s",
+    "8 cr s",
+    "8 cr",
+    "16 cr s",
+    "16 cr s",
+    "8 cr",
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Fill down the toms (bar 60)"
+  }
+ ],
+ "song": {
+  "title": "Numb",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=TtJm8EwepzA",
+  "part": "End of the bridge: the tom fill"
+ }
+}
