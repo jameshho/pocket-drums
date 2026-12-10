@@ -1,0 +1,109 @@
+{
+ "format": 1,
+ "id": "what-ive-done-bridge",
+ "title": "What I've Done · Bridge",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The bridge plays crash eighths with the kick on 1, 2 and the 'and' of 2 and the snare on 3 only. Bar 2 adds a snare on 4; bar 3 hits the snare and high tom together on 4. Bar 4 is a crash stop, and three bars of silence follow in the song.",
+ "focus": [
+  "Kick on 1, 2 and the 'and' of 2",
+  "Snare on 3 only",
+  "A crash stop"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r"
+   ],
+   "label": "Bridge groove (bar 66)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare on 3 and 4 (bar 67)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 r",
+    "8 s t1",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Snare and high tom on 4 (bar 68)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash stop (bar 69)"
+  }
+ ],
+ "song": {
+  "title": "What I've Done",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=ENfT6wm0d8A",
+  "part": "End of the bridge"
+ }
+}

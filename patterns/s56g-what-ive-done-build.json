@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "id": "what-ive-done-build",
+ "title": "What I've Done · Build",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "Snare and kick together on every eighth, starting quietly and getting louder bar by bar. Keep the eighths even as you get louder. The last bar ends with a flam on 4.",
+ "focus": [
+  "Snare and kick together",
+  "Getting louder evenly",
+  "A flam on 4"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Snare and kick eighths (bar 74)",
+   "dynamic": "mp"
+  },
+  {
+   "hands": [
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "dynamic": "mf",
+   "label": "Louder (bar 75)"
+  },
+  {
+   "hands": [
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Louder (bar 76)"
+  },
+  {
+   "hands": [
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "dynamic": "f",
+   "label": "Flam on 4 (bar 77)"
+  }
+ ],
+ "song": {
+  "title": "What I've Done",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=ENfT6wm0d8A",
+  "part": "The build into the last chorus"
+ }
+}

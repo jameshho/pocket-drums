@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "id": "what-ive-done-chorus",
+ "title": "What I've Done · Chorus",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The chorus plays the main groove with the right hand on the crash. The first two bars leave out the kick on the 'and' of 4; bar 3 puts it back. Bar 4 is one crash with the kick and three beats of rest.",
+ "focus": [
+  "Eighths on the crash",
+  "Kick on the 'and' of 4 only in bar 3",
+  "A crash stop"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Chorus on the crash (bar 27)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Chorus on the crash (bar 28)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 29)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash stop (bar 30)"
+  }
+ ],
+ "song": {
+  "title": "What I've Done",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=ENfT6wm0d8A",
+  "part": "Chorus 1: the crash and the stop"
+ }
+}

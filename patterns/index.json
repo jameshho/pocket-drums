@@ -893,16 +893,16 @@
         "Reading",
         "Timing"
       ],
-      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story and Back in Black.",
+      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black and What I've Done.",
       "brief": {
         "goal": "Count through a silence and come back in on time, and play written hits, stabs and pushes.",
         "from": "Dynamics and accents, and five songs.",
-        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then eight songs that use them.",
+        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then nine songs that use them.",
         "watch": "Coming back in early after a stop, and restarting the count on a pushed crash.",
         "ready": "You come back in on time after a stop, every time.",
         "next": "Songbook I: three songs to finish Part 2."
       },
-      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come eight songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story and Back in Black.",
+      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come nine songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black and What I've Done.",
       "concepts": [
         {
           "term": "Stops",
@@ -1107,7 +1107,7 @@
             "watch": "Rushing the sixteenth-note snares between the stabs, and coming in late after the stops.",
             "ready": "You play the whole song with the recording and land every stab, push and stop with the band."
           },
-          "note": "Back in Black ends the chapter with the band's hits in the drum part. Under the riff it's a plain rock groove, but every fourth bar answers the guitar with open hi-hats and kicks on the 'e' of 2, on 3 and on the 'a' of 3. The chorus pushes crashes onto the 'and' of 2 and 4, and the song stops twice. Take the seven lessons, then the full score at 75%.",
+          "note": "Back in Black puts the band's hits in the drum part. Under the riff it's a plain rock groove, but every fourth bar answers the guitar with open hi-hats and kicks on the 'e' of 2, on 3 and on the 'a' of 3. The chorus pushes crashes onto the 'and' of 2 and 4, and the song stops twice. Take the seven lessons, then the full score at 75%.",
           "patterns": [
             "s53a-back-in-black-intro.json",
             "s53b-back-in-black-verse-end.json",
@@ -1117,6 +1117,28 @@
             "s53f-back-in-black-solo.json",
             "s53g-back-in-black-after-solo.json",
             "s53h-back-in-black-full.json"
+          ]
+        },
+        {
+          "song": "What I've Done",
+          "title": "What I've Done",
+          "brief": {
+            "why": "A rock song at 120 with four stops, one of them three bars of silence, a snare on the 'and' of 3 in every groove bar, flams and a build.",
+            "how": "Take the eight short lessons in song order, then play the full score with Play with song at 75%.",
+            "watch": "Losing count in the stops and the three bars of silence, and rushing the build as it gets louder.",
+            "ready": "You play the whole song with the recording and come back in on time after every stop."
+          },
+          "note": "What I've Done ends the chapter with stops and silence. One groove runs through it, with the snare on 2 and the 'and' of 3, played on the hi-hat or the crash. The song stops four times, once for three whole bars, then builds back with snare and kick on every eighth. Take the eight lessons, then the full score at 75%.",
+          "patterns": [
+            "s56a-what-ive-done-intro.json",
+            "s56b-what-ive-done-break.json",
+            "s56c-what-ive-done-chorus.json",
+            "s56d-what-ive-done-tom-fill.json",
+            "s56e-what-ive-done-flam-stop.json",
+            "s56f-what-ive-done-bridge.json",
+            "s56g-what-ive-done-build.json",
+            "s56h-what-ive-done-ending.json",
+            "s56i-what-ive-done-full.json"
           ]
         }
       ]

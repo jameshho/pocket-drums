@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "id": "what-ive-done-tom-fill",
+ "title": "What I've Done · Tom Fill",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "Three bars of the groove on a loose hi-hat, then the fill. Snare on 3, high tom on its 'and'; beat 4 is a mid-tom eighth and two floor-tom sixteenths. The next verse starts with a crash.",
+ "focus": [
+  "Groove on a loose hi-hat",
+  "High tom on the 'and' of 3",
+  "Mid tom and two floor-tom sixteenths"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash, loose hi-hat (bar 35)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Loose hi-hat (bar 36)"
+  },
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Loose hi-hat (bar 37)"
+  },
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf s",
+    "8 t1",
+    "8 t2",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Tom fill (bar 38)"
+  }
+ ],
+ "song": {
+  "title": "What I've Done",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=ENfT6wm0d8A",
+  "part": "End of chorus 1: the tom fill"
+ }
+}

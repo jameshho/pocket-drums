@@ -1396,12 +1396,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count through a silence and come back in on time, and play written hits, stabs and pushes.
 - **Coming from:** Dynamics and accents, and five songs.
-- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then eight songs that use them.
+- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then nine songs that use them.
 - **Watch out for:** Coming back in early after a stop, and restarting the count on a pushed crash.
 - **Ready when:** You come back in on time after a stop, every time.
 - **Next:** Songbook I: three songs to finish Part 2.
 
-> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come eight songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story and Back in Black.
+> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come nine songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black and What I've Done.
 
 ### 8.1 · Hits and stops
 
@@ -1961,7 +1961,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Watch out for:** Rushing the sixteenth-note snares between the stabs, and coming in late after the stops.
 - **Ready when:** You play the whole song with the recording and land every stab, push and stop with the band.
 
-> Back in Black ends the chapter with the band's hits in the drum part. Under the riff it's a plain rock groove, but every fourth bar answers the guitar with open hi-hats and kicks on the 'e' of 2, on 3 and on the 'a' of 3. The chorus pushes crashes onto the 'and' of 2 and 4, and the song stops twice. Take the seven lessons, then the full score at 75%.
+> Back in Black puts the band's hits in the drum part. Under the riff it's a plain rock groove, but every fourth bar answers the guitar with open hi-hats and kicks on the 'e' of 2, on 3 and on the 'a' of 3. The chorus pushes crashes onto the 'and' of 2 and 4, and the song stops twice. Take the seven lessons, then the full score at 75%.
 
 #### 8.10a · Back in Black · Intro Riff (`back-in-black-intro`)
 
@@ -2026,6 +2026,87 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You land every stab, push and stop with the band at full speed.
 
 > The full Back in Black puts the seven lessons in order. The groove is easy; the test is knowing when each stab, push and stop comes. Start at 75%, then go to full speed.
+
+### 8.11 · Song: What I've Done
+
+- **Why this song:** A rock song at 120 with four stops, one of them three bars of silence, a snare on the 'and' of 3 in every groove bar, flams and a build.
+- **How to approach:** Take the eight short lessons in song order, then play the full score with Play with song at 75%.
+- **Watch out for:** Losing count in the stops and the three bars of silence, and rushing the build as it gets louder.
+- **Ready when:** You play the whole song with the recording and come back in on time after every stop.
+
+> What I've Done ends the chapter with stops and silence. One groove runs through it, with the snare on 2 and the 'and' of 3, played on the hi-hat or the crash. The song stops four times, once for three whole bars, then builds back with snare and kick on every eighth. Take the eight lessons, then the full score at 75%.
+
+#### 8.11a · What I've Done · Intro Groove (`what-ive-done-intro`)
+
+- **New:** The song's groove: kick on 1, the "and" of 2, 3 and the "and" of 4, snare on 2 and the "and" of 3.
+- **Tip:** Say "1 and 2 and 3 and 4 and" and play the snare on the "and" of 3 slowly until it sits.
+- **Ready when:** The groove repeats at 120 and bar 4 stops cleanly on 4.
+
+> This groove runs through the whole song. The snare plays 2 and then the "and" of 3, not 4. The kick fills the gaps on 1, the "and" of 2, 3 and the "and" of 4. Bars 1 and 3 open the hi-hat on 1. Bar 4 leaves beat 4 empty.
+
+#### 8.11b · What I've Done · Break (`what-ive-done-break`)
+
+- **New:** A crash stop, then a bar that is silent until a flam on the "and" of 3 and a kick on the "and" of 4.
+- **Tip:** Count the eighths out loud through the rests, so the flam lands on the "and" of 3.
+- **Ready when:** The flam and the kick come in on time after six beats of rest.
+
+> Two bars of the groove on a loose hi-hat, then a crash with the kick and three beats of rest. Keep counting: the next bar is quiet until a flam on the "and" of 3 and a kick on the "and" of 4. They lead into the verse.
+
+#### 8.11c · What I've Done · Chorus (`what-ive-done-chorus`)
+
+- **New:** The groove with your right hand on the crash, and a crash stop.
+- **Tip:** Leave out the kick on the "and" of 4 in the first two bars; it comes back in bar 3.
+- **Ready when:** The crash eighths stay even and the stop lands on 1 of bar 4.
+
+> The chorus plays the main groove on the crash. The first two bars leave out the kick on the "and" of 4; bar 3 puts it back. Bar 4 is one crash with the kick, then three beats of rest.
+
+#### 8.11d · What I've Done · Tom Fill (`what-ive-done-tom-fill`)
+
+- **New:** A fill from the snare to the high tom on 3, then a mid tom and two floor-tom sixteenths on 4.
+- **Tip:** Play the fill alone slowly, then put it after three bars of the groove.
+- **Ready when:** The fill ends in time for the crash on 1 of the next verse.
+
+> Three bars of the groove on a loose hi-hat, then the fill. The snare plays on 3 and the high tom on its "and". Beat 4 is a mid-tom eighth and two floor-tom sixteenths. Then crash on 1 of the next bar.
+
+#### 8.11e · What I've Done · Flam Stop (`what-ive-done-flam-stop`)
+
+- **New:** A crash and a rest, then flams on 3 and 4 with a kick on each "and".
+- **Tip:** Keep the flams' grace notes quiet and close to the main note.
+- **Ready when:** The flams land on 3 and 4 and the kicks fall between them.
+
+> Three bars of the chorus on the crash. Bar 4 plays a crash with the kick, rests on 2, then flams on the snare on 3 and 4. A kick plays on the "and" after each flam.
+
+#### 8.11f · What I've Done · Bridge (`what-ive-done-bridge`)
+
+- **New:** The bridge groove: crash eighths, kick on 1, 2 and the "and" of 2, snare on 3 only.
+- **Tip:** Feel the snare on 3 as the backbeat here; there is no snare on 2.
+- **Ready when:** You play the snare and high tom together on 4 of bar 3 and stop on 1 of bar 4.
+
+> The bridge moves the snare to beat 3 only, with crash eighths and the kick on 1, 2 and the "and" of 2. Bar 2 adds a snare on 4. Bar 3 hits the snare and the high tom together on 4. Bar 4 is a crash stop. In the song, three bars of silence come next.
+
+#### 8.11g · What I've Done · Build (`what-ive-done-build`)
+
+- **New:** Snare and kick together on every eighth, starting quiet and getting louder.
+- **Tip:** Get louder a little in each bar; don't jump to loud straight away.
+- **Ready when:** The eighths stay even and the flam on 4 is the loudest note.
+
+> After three bars of silence, the build plays the snare and the kick together on every eighth. Start quietly and get louder bar by bar without speeding up. The last bar ends with a flam on 4, into the last chorus.
+
+#### 8.11h · What I've Done · Ending (`what-ive-done-ending`)
+
+- **New:** Crash and snare together on every beat with a kick on every "and", then the final crash.
+- **Tip:** Keep the kick between the crashes; don't play it with them.
+- **Ready when:** The last crash lands on 1 and you let it ring.
+
+> Two bars of the groove on a loose hi-hat. Bar 3 plays the crash and the snare together on every beat, with the kick on every "and". Bar 4 is one crash with the kick to end the song.
+
+#### 8.11i · What I've Done · Full Score (`what-ive-done-full`)
+
+- **New:** The whole song, 94 bars from the first hi-hat, with the repeats written out.
+- **Tip:** Start with Play with song at 75%, and count through every stop and the three bars of silence.
+- **Ready when:** You come back in on time after every stop at full speed.
+
+> The full What I've Done puts the eight lessons in order. One groove runs through the song on the hi-hat, a loose hi-hat or the crash. The test is the stops: count through them, then come back in with the band. Start at 75%, then go to full speed.
 
 ## Chapter 9 · Songbook I
 

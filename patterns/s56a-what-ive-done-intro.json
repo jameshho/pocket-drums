@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "id": "what-ive-done-intro",
+ "title": "What I've Done · Intro Groove",
+ "difficulty": 1,
+ "style": "Rock",
+ "description": "The groove the whole song is built on. Eighth hi-hats, the kick on 1, the 'and' of 2, 3 and the 'and' of 4, and the snare on 2 and the 'and' of 3. Bars 1 and 3 open the hi-hat on 1. Bar 4 leaves beat 4 empty.",
+ "focus": [
+  "Snare on 2 and the 'and' of 3",
+  "Kick on the 'and' of 2 and the 'and' of 4",
+  "Open hi-hat on 1"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 ho",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Open hi-hat on 1 (bar 5)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Main groove (bar 6)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Open hi-hat on 1 (bar 7)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "4 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Stop on 4 (bar 8)"
+  }
+ ],
+ "song": {
+  "title": "What I've Done",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=ENfT6wm0d8A",
+  "part": "Intro: the main groove"
+ }
+}

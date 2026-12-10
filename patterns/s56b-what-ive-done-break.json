@@ -1,0 +1,100 @@
+{
+ "format": 1,
+ "id": "what-ive-done-break",
+ "title": "What I've Done · Break",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "Two bars of the groove on a loose hi-hat, then a crash with the kick and three beats of rest. The next bar is silent until a flam on the 'and' of 3 and a kick on the 'and' of 4. Count every eighth through the gap.",
+ "focus": [
+  "Groove on a loose hi-hat",
+  "A crash and three beats of rest",
+  "Flam on the 'and' of 3"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Loose hi-hat (bar 15)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Loose hi-hat (bar 16)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash stop (bar 17)"
+  },
+  {
+   "hands": [
+    "2 r",
+    "8 r",
+    "8 s:fl",
+    "4 r"
+   ],
+   "feet": [
+    "2. r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Flam and kick pickup (bar 18)"
+  }
+ ],
+ "song": {
+  "title": "What I've Done",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=ENfT6wm0d8A",
+  "part": "The break before the first verse"
+ }
+}

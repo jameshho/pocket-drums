@@ -1,0 +1,109 @@
+{
+ "format": 1,
+ "id": "what-ive-done-ending",
+ "title": "What I've Done · Ending",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "Two bars of the groove on a loose hi-hat, then a bar of crash and snare together on every beat with the kick on every 'and'. The last bar is one crash with the kick.",
+ "focus": [
+  "Groove on a loose hi-hat",
+  "Crash and snare on every beat",
+  "Kick on every 'and'"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Loose hi-hat (bar 91)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf",
+    "8 hf s",
+    "8 hf",
+    "8 hf"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Loose hi-hat (bar 92)"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "8 r",
+    "8 cr s",
+    "8 r",
+    "8 cr s",
+    "8 r",
+    "8 cr s",
+    "8 r"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crash and snare on every beat (bar 93)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Final crash (bar 94)"
+  }
+ ],
+ "song": {
+  "title": "What I've Done",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=ENfT6wm0d8A",
+  "part": "The end of the outro"
+ }
+}
