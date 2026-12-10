@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "back-in-black-intro",
+ "title": "Back in Black · Intro Riff",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The groove that runs under the riff, and the bar that answers it. Three bars: crash on 1, then eighth notes on the hi-hat, kick on 1 and 3, snare on 2 and 4. In bar 4 the drums play the band's stabs: snare on 2, open hi-hat and kick on the 'e' of 2, open hi-hat and kick on 3, snare on the 'and' of 3, open hi-hat and kick on the 'a' of 3, then snares on the 'e' and 'and' of 4.",
+ "focus": [
+  "Eighth-note rock groove at 94",
+  "Open hi-hats with the kick",
+  "Sixteenth-note snares between the stabs"
+ ],
+ "tempo": {
+  "bpm": 94,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash and groove (bar 2)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 3)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 4)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "8 ho",
+    "16 s",
+    "8 ho",
+    "16 s",
+    "16 ho",
+    "16 r",
+    "16 s",
+    "8 s"
+   ],
+   "feet": [
+    "4 k",
+    "16 r",
+    "8. k",
+    "8. k",
+    "16 k",
+    "4 r"
+   ],
+   "label": "The riff's answer (bar 5)"
+  }
+ ],
+ "song": {
+  "title": "Back in Black",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=G1itO-tQOco",
+  "part": "The first four bars of the intro"
+ }
+}

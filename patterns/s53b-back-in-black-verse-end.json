@@ -1,0 +1,104 @@
+{
+ "format": 1,
+ "id": "back-in-black-verse-end",
+ "title": "Back in Black · Verse Ending",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The end of verse 1. Two bars of groove with a crash on every 1. Bar 3 adds kicks on the 'and' of 3 and the 'and' of 4. Bar 4 is the stab bar: crash and kick together on 1, the 'a' of 1 and the 'and' of 2, an open hi-hat on 3 and a flam on 4.",
+ "focus": [
+  "A crash at the top of every bar",
+  "Kick on the and of 3 and 4",
+  "Stabs and a flam"
+ ],
+ "tempo": {
+  "bpm": 94,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash every bar (bar 22)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash every bar (bar 23)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Extra kicks (bar 24)"
+  },
+  {
+   "hands": [
+    "8. cr",
+    "16 cr",
+    "8 r",
+    "8 cr",
+    "4 ho",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8. k",
+    "16 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Stab bar (bar 25)"
+  }
+ ],
+ "song": {
+  "title": "Back in Black",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=G1itO-tQOco",
+  "part": "The end of verse 1"
+ }
+}

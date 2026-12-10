@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 351
+scaling up to iPads and desktops. It works as an interactive reference book: 359
 patterns organised into 17 chapters, each split into named sections, with engraved
 drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
 240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
@@ -265,6 +265,7 @@ numbers in a lesson's labels are the full score's.
 | How To Save A Life | 120 bars | verse into the chorus, the break, verse 2 pickup, chorus stop, ghost-note fill and stop, sixteenth fill, ending |
 | All I Want For Christmas Is You | 113 bars | intro fills and groove, verse fill, chorus half-bar fill, shuffle fill, three-beat fill, two-bar fill, break and build, ending |
 | Sunflower | 54 bars | intro, snare on the 'e' of 3, verse tom fill, pre-chorus hi-hats, back into the chorus, chorus break, ending fill |
+| Back in Black | 94 bars | intro riff, verse ending, chorus pushes, chorus end and break, flams and stop, solo groove and fill, stabs, stop and flam fill |
 
 ### Play with song
 
