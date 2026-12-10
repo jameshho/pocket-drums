@@ -131,6 +131,12 @@ function parentOf(h) {
   if (m) { const p = findPattern(decodeURIComponent(m[1])); return p ? overviewHref(p) : '#/'; }
   return LEVEL(h) === 1 ? '#/course' : null;
 }
+// Where Back goes from the page on show: a lesson opened from a top-level page (Patterns,
+// Songs, Home, My Scores) goes back to that page; otherwise up to its parent.
+function upOf(h, prev = history.state?.prev) {
+  if (LEVEL(normHash(h)) === 2 && prev && LEVEL(prev) === 0) return normHash(prev);
+  return parentOf(h);
+}
 const newKey = () => Math.random().toString(36).slice(2, 10);
 const entry = (prev) => ({ pocket: 1, key: newKey(), prev: prev ?? null });
 const scrollByKey = new Map(); // the library's scroll position per history entry
@@ -150,7 +156,7 @@ function replaceTo(h) {
 }
 /** Up to the parent page: back in history when the entry behind is the parent, else in place. */
 function goUp() {
-  const parent = parentOf(location.hash);
+  const parent = upOf(location.hash);
   if (!parent) return;
   if (samePage(history.state?.prev, parent)) history.back();
   else replaceTo(parent);
@@ -167,7 +173,7 @@ function navigate(h) {
   const a = LEVEL(from), b = LEVEL(h);
   if (b > a) pushTo(h);
   else if (b === a) replaceTo(h);
-  else if (samePage(h, parentOf(from)) && samePage(history.state?.prev, h)) history.back();
+  else if (samePage(h, upOf(from)) && samePage(history.state?.prev, h)) history.back();
   else pushTo(h);
 }
 
@@ -396,8 +402,10 @@ function renderHeader(p) {
   const where = p.mine ? 'My score' : p.chapterRef ? `${numText(p)} · ${p.song ? p.chapterRef.title : p.sectionRef.title}` : '';
   $('pMeta').innerHTML = `<span class="pm-txt">${escapeHTML(where)}</span>${diffHTML(p.difficulty)}`;
   const back = $('backBtn');
-  back.href = overviewHref(p);
-  const label = p.mine ? 'Back to My Scores' : 'Chapter overview';
+  const up = upOf(location.hash);
+  back.href = up;
+  const top = LEVEL(up) === 0 && SECTIONS.find((x) => up === (x.id === 'home' ? '#/' : `#/${x.id}`));
+  const label = top ? `Back to ${top.title}` : p.mine ? 'Back to My Scores' : 'Chapter overview';
   back.setAttribute('aria-label', label);
   back.title = label;
   updateFavBtn();
