@@ -1,0 +1,97 @@
+{
+ "format": 1,
+ "id": "highway-to-hell-chorus",
+ "title": "Highway to Hell · Chorus Hits",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The chorus. The first bar crashes on 1, then plays open hi-hat eighths with the kick on 1 and 3 and the snare on 2 and 4. The second bar plays two beats of open hi-hat, then the band's hits: crash and kick on 3, crash and snare on 4. The two bars repeat.",
+ "focus": [
+  "Open hi-hat eighths",
+  "Crash hits on 3 and 4",
+  "Back to the groove on 1"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 22)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "4 cr",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hits on 3 and 4 (bar 23)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 24)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "4 cr",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hits on 3 and 4 (bar 25)"
+  }
+ ],
+ "song": {
+  "title": "Highway to Hell",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=AJQuqSujhB0",
+  "part": "The start of the chorus"
+ }
+}

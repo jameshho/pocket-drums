@@ -914,16 +914,16 @@
         "Reading",
         "Timing"
       ],
-      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black and What I've Done.",
+      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black, What I've Done and Highway to Hell.",
       "brief": {
         "goal": "Count through a silence and come back in on time, and play written hits, stabs and pushes.",
         "from": "Dynamics and accents, and five songs.",
-        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then nine songs that use them.",
+        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then ten songs that use them.",
         "watch": "Coming back in early after a stop, and restarting the count on a pushed crash.",
         "ready": "You come back in on time after a stop, every time.",
         "next": "Songbook I: three songs to finish Part 2."
       },
-      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come nine songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black and What I've Done.",
+      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come ten songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black, What I've Done and Highway to Hell.",
       "concepts": [
         {
           "term": "Stops",
@@ -1149,7 +1149,7 @@
             "watch": "Losing count in the stops and the three bars of silence, and rushing the build as it gets louder.",
             "ready": "You play the whole song with the recording and come back in on time after every stop."
           },
-          "note": "What I've Done ends the chapter with stops and silence. One groove runs through it, with the snare on 2 and the 'and' of 3, played on the hi-hat or the crash. The song stops four times, once for three whole bars, then builds back with snare and kick on every eighth. Take the eight lessons, then the full score at 75%.",
+          "note": "What I've Done is built on stops and silence.One groove runs through it, with the snare on 2 and the 'and' of 3, played on the hi-hat or the crash. The song stops four times, once for three whole bars, then builds back with snare and kick on every eighth. Take the eight lessons, then the full score at 75%.",
           "patterns": [
             "s56a-what-ive-done-intro.json",
             "s56b-what-ive-done-break.json",
@@ -1160,6 +1160,27 @@
             "s56g-what-ive-done-build.json",
             "s56h-what-ive-done-ending.json",
             "s56i-what-ive-done-full.json"
+          ]
+        },
+        {
+          "song": "Highway to Hell",
+          "title": "Highway to Hell",
+          "brief": {
+            "why": "A rock song at 116 that uses all three of the chapter's ideas: crash hits on 3 and 4 in every chorus, pushes on the 'and' of 4 into stops, and a bridge of hits with the band.",
+            "how": "Take the seven short lessons in song order, then play the full score with Play with song at 75%.",
+            "watch": "Playing beat 1 after a pushed crash, when the next bar starts with a rest, and rushing the build.",
+            "ready": "You play the whole song with the recording and land every hit, push and stop with the band."
+          },
+          "note": "Highway to Hell ends the chapter with hits, pushes and stops in one song. The verses are a plain rock groove, but every second chorus bar hits crashes on 3 and 4 with the band, and each chorus ends on a crash pushed onto the 'and' of 4. Then the drums stop, and beat 1 is a rest, so keep counting. Take the seven lessons, then the full score at 75%.",
+          "patterns": [
+            "s58a-highway-to-hell-intro.json",
+            "s58b-highway-to-hell-build.json",
+            "s58c-highway-to-hell-chorus.json",
+            "s58d-highway-to-hell-stop.json",
+            "s58e-highway-to-hell-bridge.json",
+            "s58f-highway-to-hell-break.json",
+            "s58g-highway-to-hell-ending.json",
+            "s58h-highway-to-hell-full.json"
           ]
         }
       ]

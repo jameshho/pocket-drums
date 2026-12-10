@@ -1469,12 +1469,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count through a silence and come back in on time, and play written hits, stabs and pushes.
 - **Coming from:** Dynamics and accents, and five songs.
-- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then nine songs that use them.
+- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then ten songs that use them.
 - **Watch out for:** Coming back in early after a stop, and restarting the count on a pushed crash.
 - **Ready when:** You come back in on time after a stop, every time.
 - **Next:** Songbook I: three songs to finish Part 2.
 
-> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come nine songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black and What I've Done.
+> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come ten songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black, What I've Done and Highway to Hell.
 
 ### 8.1 · Hits and stops
 
@@ -2107,7 +2107,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Watch out for:** Losing count in the stops and the three bars of silence, and rushing the build as it gets louder.
 - **Ready when:** You play the whole song with the recording and come back in on time after every stop.
 
-> What I've Done ends the chapter with stops and silence. One groove runs through it, with the snare on 2 and the 'and' of 3, played on the hi-hat or the crash. The song stops four times, once for three whole bars, then builds back with snare and kick on every eighth. Take the eight lessons, then the full score at 75%.
+> What I've Done is built on stops and silence.One groove runs through it, with the snare on 2 and the 'and' of 3, played on the hi-hat or the crash. The song stops four times, once for three whole bars, then builds back with snare and kick on every eighth. Take the eight lessons, then the full score at 75%.
 
 #### 8.11a · What I've Done · Intro Groove (`what-ive-done-intro`)
 
@@ -2180,6 +2180,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You come back in on time after every stop at full speed.
 
 > The full What I've Done puts the eight lessons in order. One groove runs through the song on the hi-hat, a loose hi-hat or the crash. The test is the stops: count through them, then come back in with the band. Start at 75%, then go to full speed.
+
+### 8.12 · Song: Highway to Hell
+
+- **Why this song:** A rock song at 116 that uses all three of the chapter's ideas: crash hits on 3 and 4 in every chorus, pushes on the 'and' of 4 into stops, and a bridge of hits with the band.
+- **How to approach:** Take the seven short lessons in song order, then play the full score with Play with song at 75%.
+- **Watch out for:** Playing beat 1 after a pushed crash, when the next bar starts with a rest, and rushing the build.
+- **Ready when:** You play the whole song with the recording and land every hit, push and stop with the band.
+
+> Highway to Hell ends the chapter with hits, pushes and stops in one song. The verses are a plain rock groove, but every second chorus bar hits crashes on 3 and 4 with the band, and each chorus ends on a crash pushed onto the 'and' of 4. Then the drums stop, and beat 1 is a rest, so keep counting. Take the seven lessons, then the full score at 75%.
+
+#### 8.12a · Highway to Hell · Intro Groove (`highway-to-hell-intro`)
+
+- **New:** The verse groove: eighth-note hi-hat, snare on 2 and 4, kick on 1, 3 and the "and" of 4.
+- **Tip:** Count "4 and" out loud and put the kick on the "and", then let it lead you into beat 1.
+- **Ready when:** The kick on the "and" of 4 lands every bar and the hi-hat stays even at 116.
+
+> This is where the drums come in under the riff, with the rock groove you know from chapter 2. After two bars the kick adds one note on the "and" of 4, and it stays there for the whole verse. Keep the hi-hat even while the foot does the extra work.
+
+#### 8.12b · Highway to Hell · Build (`highway-to-hell-build`)
+
+- **New:** A build of snare and kick together on every eighth note, getting louder, ending on a flam.
+- **Tip:** Start the build quietly so there is room to grow, and keep the eighths the same speed as the hi-hat before it.
+- **Ready when:** The build gets louder without speeding up and the flam lands on 4.
+
+> The end of the verse builds into the chorus. After two bars of groove, crash on 1, then hands and kick play together on every eighth for a bar and a half, getting louder all the way. Most people speed up as they get louder, so hold the tempo. A flam on 4 sets up the chorus.
+
+#### 8.12c · Highway to Hell · Chorus Hits (`highway-to-hell-chorus`)
+
+- **New:** Open hi-hat eighths, and crash hits with the band on 3 and 4 of every second bar.
+- **Tip:** Say the words "highway to hell" as you play: the crashes fall on "to hell".
+- **Ready when:** The two hits land with the band and the next crash on 1 comes in on time.
+
+> The chorus loosens the hi-hat into open eighths. Every second bar the band hits on 3 and 4, and you hit with them: crash and kick on 3, crash and snare on 4. Then you're straight back to the crash on 1. These are the band hits from the start of this chapter, inside a groove.
+
+#### 8.12d · Highway to Hell · Push, Stop & Fill (`highway-to-hell-stop`)
+
+- **New:** A push: the crash on the "and" of 4, so the next beat 1 is a rest. Then a stop with hi-hat quarters and a flam-and-tom fill.
+- **Tip:** Count every beat out loud through the stop, starting with the silent 1 after each push.
+- **Ready when:** You don't play on either beat 1 after a push, and the groove comes back on 2.
+
+> The chorus ends with a push: the crash comes on the "and" of 4, half a beat early, and beat 1 is a rest. The stop keeps time with hi-hat quarters, then a flam, the high tom and another push. The hard part is the silent 1, so count it out loud.
+
+#### 8.12e · Highway to Hell · Bridge Hits (`highway-to-hell-bridge`)
+
+- **New:** A bridge of band hits: crash and snare together, with kicks between them, a stop and two flams.
+- **Tip:** Learn the kick part on its own first, counting eighths, then add the crash-and-snare hits on top.
+- **Ready when:** Every hit lands with the band and the flams are clean.
+
+> Before the solo the groove gives way to hits. Crash and snare play together on the band's accents, and the kick fills the eighths between them. A bar of hi-hat quarters splits the hits, and the last bar ends with flams on 3 and 4. Count in eighths and it will fall into place.
+
+#### 8.12f · Highway to Hell · Flam & Break (`highway-to-hell-break`)
+
+- **New:** A flam on the "and" of 4, then a break: two beats of rest, crash and kick on 3 and 4.
+- **Tip:** Keep your hands moving silently through the two empty beats of the break.
+- **Ready when:** The hits on 3 and 4 of the break land with the band.
+
+> Near the end of the last chorus the open hi-hat on the "and" of 4 becomes a flam. Then comes a break: two beats of silence, then crash and kick together on 3 and 4. Count "1, 2" through the gap so the hits aren't early.
+
+#### 8.12g · Highway to Hell · Ending (`highway-to-hell-ending`)
+
+- **New:** The last bar: crash on 1, a flam on 3, crash and kick on 4 and its "and".
+- **Tip:** Play the last two crashes full and let the final one ring.
+- **Ready when:** The last crash on the "and" of 4 lands with the band's final chord.
+
+> This is how the song ends. Two chorus bars with the hits on 3 and 4, a bar of groove, then the last bar: crash on 1, a flam on 3, and two crashes with the kick on 4 and its "and". That last crash is a push too. Let it ring.
+
+#### 8.12h · Highway to Hell · Full Score (`highway-to-hell-full`)
+
+- **New:** The whole song, 82 bars: intro, two verses with builds, three choruses with hits and pushes, stops, the bridge, the solo and the ending.
+- **Tip:** Start with Play with song at 75%; the build tells you a chorus is coming, and a push tells you a stop is next.
+- **Ready when:** You land every hit, push and stop with the recording at full speed.
+
+> Here's all of Highway to Hell. The grooves are simple, so the song is about the moments with the band: the builds, the hits on 3 and 4, the pushes and the stops after them. Listen for the build and the push, because they tell you what's next. Start at 75%, then move up.
 
 ## Chapter 9 · Songbook I
 

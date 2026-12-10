@@ -1,0 +1,124 @@
+{
+ "format": 1,
+ "id": "highway-to-hell-build",
+ "title": "Highway to Hell · Build",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The end of verse 1. A bar of the verse groove, a bar without the kick on the 'and' of 4, then the build: crash, snare and kick on 1, then snare and kick together on every eighth note, getting louder, for a bar and a half. A flam on 4 leads into the chorus.",
+ "focus": [
+  "Snare and kick together on every eighth",
+  "Getting louder without speeding up",
+  "A flam on 4"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Verse groove (bar 18)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 19)"
+  },
+  {
+   "hands": [
+    "4 cr s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "4 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 6,
+     "voice": "hands"
+    }
+   ],
+   "label": "Build (bar 20)"
+  },
+  {
+   "hands": [
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 6,
+     "voice": "hands"
+    }
+   ],
+   "label": "Build and flam (bar 21)"
+  }
+ ],
+ "song": {
+  "title": "Highway to Hell",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=AJQuqSujhB0",
+  "part": "The end of verse 1 and the build into the chorus"
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "highway-to-hell-intro",
+ "title": "Highway to Hell · Intro Groove",
+ "difficulty": 1,
+ "style": "Rock",
+ "description": "Where the drums come in under the riff. Two bars of eighth notes on the hi-hat, kick on 1 and 3, snare on 2 and 4. Then the verse groove: the same with one more kick on the 'and' of 4, leading into the next bar.",
+ "focus": [
+  "Eighth-note rock groove at 116",
+  "Kick on the 'and' of 4",
+  "Steady hi-hat"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 1)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 2)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 3)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Kick on the 'and' of 4 (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "Highway to Hell",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=AJQuqSujhB0",
+  "part": "Where the drums come in under the riff"
+ }
+}

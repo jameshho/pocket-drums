@@ -1,0 +1,97 @@
+{
+ "format": 1,
+ "id": "highway-to-hell-ending",
+ "title": "Highway to Hell · Ending",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The last four bars. The chorus hits on 3 and 4, a bar of open hi-hat groove, the hits again, then the end: crash on 1, open hi-hat and snare on 2, a flam on 3, and crash and kick on 4 and its 'and'.",
+ "focus": [
+  "Chorus hits",
+  "A flam on 3",
+  "Crash and kick on 4 and the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "4 cr",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hits on 3 and 4 (bar 79)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 80)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "4 cr",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hits on 3 and 4 (bar 81)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "8 ho",
+    "4 s:fl",
+    "8 cr",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Last hits (bar 82)"
+  }
+ ],
+ "song": {
+  "title": "Highway to Hell",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=AJQuqSujhB0",
+  "part": "The last bars of the song"
+ }
+}

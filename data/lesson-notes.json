@@ -3142,5 +3142,69 @@
    "ready": "You play every fill in its place and finish on the last crash with the recording at full speed."
   },
   "note": "Here's all of Last Christmas. The groove hardly changes, so the song is about the fills: know which bars have the short fill on 4, which have the snare-tom fill and which have the bar-long fill. The crash every four bars tells you where you are. Start at 75%, then move up."
+ },
+ "highway-to-hell-intro": {
+  "brief": {
+   "new": "The verse groove: eighth-note hi-hat, snare on 2 and 4, kick on 1, 3 and the \"and\" of 4.",
+   "tip": "Count \"4 and\" out loud and put the kick on the \"and\", then let it lead you into beat 1.",
+   "ready": "The kick on the \"and\" of 4 lands every bar and the hi-hat stays even at 116."
+  },
+  "note": "This is where the drums come in under the riff, with the rock groove you know from chapter 2. After two bars the kick adds one note on the \"and\" of 4, and it stays there for the whole verse. Keep the hi-hat even while the foot does the extra work."
+ },
+ "highway-to-hell-build": {
+  "brief": {
+   "new": "A build of snare and kick together on every eighth note, getting louder, ending on a flam.",
+   "tip": "Start the build quietly so there is room to grow, and keep the eighths the same speed as the hi-hat before it.",
+   "ready": "The build gets louder without speeding up and the flam lands on 4."
+  },
+  "note": "The end of the verse builds into the chorus. After two bars of groove, crash on 1, then hands and kick play together on every eighth for a bar and a half, getting louder all the way. Most people speed up as they get louder, so hold the tempo. A flam on 4 sets up the chorus."
+ },
+ "highway-to-hell-chorus": {
+  "brief": {
+   "new": "Open hi-hat eighths, and crash hits with the band on 3 and 4 of every second bar.",
+   "tip": "Say the words \"highway to hell\" as you play: the crashes fall on \"to hell\".",
+   "ready": "The two hits land with the band and the next crash on 1 comes in on time."
+  },
+  "note": "The chorus loosens the hi-hat into open eighths. Every second bar the band hits on 3 and 4, and you hit with them: crash and kick on 3, crash and snare on 4. Then you're straight back to the crash on 1. These are the band hits from the start of this chapter, inside a groove."
+ },
+ "highway-to-hell-stop": {
+  "brief": {
+   "new": "A push: the crash on the \"and\" of 4, so the next beat 1 is a rest. Then a stop with hi-hat quarters and a flam-and-tom fill.",
+   "tip": "Count every beat out loud through the stop, starting with the silent 1 after each push.",
+   "ready": "You don't play on either beat 1 after a push, and the groove comes back on 2."
+  },
+  "note": "The chorus ends with a push: the crash comes on the \"and\" of 4, half a beat early, and beat 1 is a rest. The stop keeps time with hi-hat quarters, then a flam, the high tom and another push. The hard part is the silent 1, so count it out loud."
+ },
+ "highway-to-hell-bridge": {
+  "brief": {
+   "new": "A bridge of band hits: crash and snare together, with kicks between them, a stop and two flams.",
+   "tip": "Learn the kick part on its own first, counting eighths, then add the crash-and-snare hits on top.",
+   "ready": "Every hit lands with the band and the flams are clean."
+  },
+  "note": "Before the solo the groove gives way to hits. Crash and snare play together on the band's accents, and the kick fills the eighths between them. A bar of hi-hat quarters splits the hits, and the last bar ends with flams on 3 and 4. Count in eighths and it will fall into place."
+ },
+ "highway-to-hell-break": {
+  "brief": {
+   "new": "A flam on the \"and\" of 4, then a break: two beats of rest, crash and kick on 3 and 4.",
+   "tip": "Keep your hands moving silently through the two empty beats of the break.",
+   "ready": "The hits on 3 and 4 of the break land with the band."
+  },
+  "note": "Near the end of the last chorus the open hi-hat on the \"and\" of 4 becomes a flam. Then comes a break: two beats of silence, then crash and kick together on 3 and 4. Count \"1, 2\" through the gap so the hits aren't early."
+ },
+ "highway-to-hell-ending": {
+  "brief": {
+   "new": "The last bar: crash on 1, a flam on 3, crash and kick on 4 and its \"and\".",
+   "tip": "Play the last two crashes full and let the final one ring.",
+   "ready": "The last crash on the \"and\" of 4 lands with the band's final chord."
+  },
+  "note": "This is how the song ends. Two chorus bars with the hits on 3 and 4, a bar of groove, then the last bar: crash on 1, a flam on 3, and two crashes with the kick on 4 and its \"and\". That last crash is a push too. Let it ring."
+ },
+ "highway-to-hell-full": {
+  "brief": {
+   "new": "The whole song, 82 bars: intro, two verses with builds, three choruses with hits and pushes, stops, the bridge, the solo and the ending.",
+   "tip": "Start with Play with song at 75%; the build tells you a chorus is coming, and a push tells you a stop is next.",
+   "ready": "You land every hit, push and stop with the recording at full speed."
+  },
+  "note": "Here's all of Highway to Hell. The grooves are simple, so the song is about the moments with the band: the builds, the hits on 3 and 4, the pushes and the stops after them. Listen for the build and the push, because they tell you what's next. Start at 75%, then move up."
  }
 }

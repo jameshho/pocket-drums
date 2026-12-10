@@ -1,0 +1,92 @@
+{
+ "format": 1,
+ "id": "highway-to-hell-stop",
+ "title": "Highway to Hell · Push, Stop & Fill",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The end of the first chorus. Bar 1 pushes: crash and kick on the 'and' of 4. In bar 2 the crash rings over beat 1, then the hi-hat plays quarters on 2, 3 and 4. Bar 3: hi-hat quarters, a flam on the 'and' of 3, high tom on 4 and another push on its 'and'. Bar 4 rests on 1 and picks up the verse groove on 2.",
+ "focus": [
+  "Crash on the 'and' of 4",
+  "Hi-hat quarters in a stop",
+  "Coming in after a pushed crash"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 hh s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Push on the 'and' of 4 (bar 28)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Stop (bar 29)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "8 hh",
+    "8 s:fl",
+    "8 t1",
+    "8 cr"
+   ],
+   "feet": [
+    "2. r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Flam, tom and push (bar 30)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "2 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Rest on 1 (bar 31)"
+  }
+ ],
+ "song": {
+  "title": "Highway to Hell",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=AJQuqSujhB0",
+  "part": "The end of chorus 1 and the stop before verse 2"
+ }
+}
