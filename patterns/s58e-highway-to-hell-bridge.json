@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "id": "highway-to-hell-bridge",
+ "title": "Highway to Hell · Bridge Hits",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The bridge. Bar 1: crash and snare on 1, the 'and' of 2 and 4, with kicks on the 'and' of 1, on 2, 3 and the 'and' of 3. Bar 2 is a stop with hi-hat quarters. Bar 3 repeats bar 1 with a kick on the 'and' of 4. Bar 4: kick on 1, crash and snare on its 'and', kicks on 2 and its 'and', a flam on 3, a kick on its 'and' and a flam on 4.",
+ "focus": [
+  "Crash and snare hits with the band",
+  "Kicks between the hits",
+  "Flams on 3 and 4"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr s",
+    "8 r",
+    "8 r",
+    "8 cr s",
+    "4 r",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Hits (bar 56)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Stop (bar 57)"
+  },
+  {
+   "hands": [
+    "8 cr s",
+    "8 r",
+    "8 r",
+    "8 cr s",
+    "4 r",
+    "8 cr s",
+    "8 r"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Hits (bar 58)"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 cr s",
+    "4 r",
+    "8 s:fl",
+    "8 r",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Hits and flams (bar 59)"
+  }
+ ],
+ "song": {
+  "title": "Highway to Hell",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=AJQuqSujhB0",
+  "part": "The bridge before the guitar solo"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "format": 1,
+ "id": "highway-to-hell-break",
+ "title": "Highway to Hell · Flam & Break",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The end of the last chorus. Two bars of the chorus, then a bar that ends with a flam on the 'and' of 4 instead of the open hi-hat. In the break the drums rest for two beats and play crash and kick together on 3 and 4.",
+ "focus": [
+  "A flam on the 'and' of 4",
+  "Two beats of silence",
+  "Crash and kick on 3 and 4"
+ ],
+ "tempo": {
+  "bpm": 116,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 72)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "4 cr",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hits on 3 and 4 (bar 73)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 s:fl"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Flam on the 'and' of 4 (bar 74)"
+  },
+  {
+   "hands": [
+    "2 r",
+    "4 cr",
+    "4 cr"
+   ],
+   "feet": [
+    "2 r",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Break (bar 75)"
+  }
+ ],
+ "song": {
+  "title": "Highway to Hell",
+  "artist": "AC/DC",
+  "video": "https://www.youtube.com/watch?v=AJQuqSujhB0",
+  "part": "The end of the last chorus and the break"
+ }
+}
