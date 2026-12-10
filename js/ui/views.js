@@ -37,6 +37,7 @@ export const SECTIONS = [
   { id: 'home', title: 'Home', icon: 'i-home' },
   { id: 'patterns', title: 'Patterns', icon: 'i-score' },
   { id: 'songs', title: 'Songs', icon: 'i-note' },
+  { id: 'play', title: 'Play', icon: 'i-lanes' },
   { id: 'course', title: 'Course', icon: 'i-path' },
   { id: 'mine', title: 'My Scores', icon: 'i-folder' },
 ];
@@ -172,6 +173,10 @@ export function toolsHTML(section, st, repo) {
       + `<div class="selects">${levelSelect(st.level)}${select('sort', 'Sort', COURSE_SORTS, st.sort || 'course')}</div>`;
   }
   if (section === 'mine') return search('Search my scores');
+  if (section === 'play') {
+    return search('Search songs and lessons')
+      + chips('type', [['song', 'Songs'], ['lesson', 'Lessons']], st.type || 'song');
+  }
   return '';
 }
 
@@ -260,9 +265,60 @@ export function renderPage(el, section, st, repo, ctx) {
     const list = repo.mine.patterns.filter((p) => matches(hay(p, ctx), st.q));
     html = `<p class="lead">${esc(repo.mine.intro)}</p><button class="btn-soft" data-import><svg><use href="#i-plus"/></svg><span>Import score</span></button>`
       + (list.length ? cards(take(list).map((p) => patternCard(p, ctx)).join('')) : empty(repo.mine.patterns.length ? 'No scores match.' : 'No scores yet. Import a score file (.json) to keep it here.'));
+  } else if (section === 'play') {
+    html = playHTML(repo, st, ctx, take);
   }
   el.innerHTML = html;
   return ids;
+}
+
+// ---------------- Play ----------------
+// Songs and lessons to play with falling notes on an electronic kit, each with
+// its best result. Links go to #/play/<id>.
+
+/** One to three stars for a result, drawn filled or empty. */
+export function playStarsHTML(n, cls = '') {
+  return `<span class="p-stars ${cls}" role="img" aria-label="${n} of 3 stars">${[1, 2, 3].map((i) => `<svg class="${i <= n ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</span>`;
+}
+const bestHTML = (b) => (b ? `<span class="play-best">${playStarsHTML(b.stars)}<b>${b.acc}%</b></span>` : '<span class="play-best none">Not played</span>');
+
+function kitBannerHTML(k) {
+  if (!k.supported) return `<div class="kit-banner"><svg><use href="#i-pad"/></svg><p>Playing here is scored from an electronic kit over USB, which needs <b>Chrome or Edge</b>. You can still play along; nothing is scored.</p></div>`;
+  if (k.connected) return `<div class="kit-banner ok"><svg><use href="#i-pad"/></svg><p><b>${esc(k.name)}</b> connected. Pick a song or lesson and play it on the kit as the notes fall.</p></div>`;
+  return `<div class="kit-banner"><svg><use href="#i-pad"/></svg><p>Connect your electronic kit over USB to be scored as you play.</p><button class="btn-soft" data-kit-connect>Connect kit</button></div>`;
+}
+
+function playHTML(repo, st, ctx, take) {
+  const type = st.type || 'song';
+  let body = '';
+  if (type === 'song') {
+    const list = repo.songs.filter((s) => s.items.some((p) => matches(hay(p, ctx) + ' ' + s.genre.toLowerCase(), st.q)))
+      .sort((a, b) => a.title.localeCompare(b.title));
+    body = list.length ? cards(list.map((s) => {
+      take([s.main]);
+      return `<div class="card-wrap"><a class="card is-song play-tile" href="#/play/${esc(s.main.id)}">
+        <span class="c-song">${coverHTML(s)}<span class="c-song-t">
+          <span class="c-kicker">${esc(s.full ? 'Full song' : 'Song lessons')}</span>
+          <h3>${esc(s.title)}</h3>
+          <span class="c-sub">${esc(s.artist)}</span>
+        </span></span>
+        <span class="c-foot">${diffHTML(s.difficulty)}${bestHTML(ctx.playBest[s.main.id])}</span>
+      </a></div>`;
+    }).join('')) : empty('No songs match.');
+  } else {
+    body = repo.chapters.map((c) => {
+      const list = c.patterns.filter((p) => !p.song && p.model && matches(hay(p, ctx), st.q));
+      if (!list.length) return '';
+      take(list);
+      const rows = list.map((p) => `<a class="row-item play-row" href="#/play/${esc(p.id)}">
+        <span class="r-n">${numText(p)}</span>
+        <span class="r-t"><span class="r-tt"><b>${esc(p.title)}</b><small>${esc((p.json?.focus || [])[0] || p.style || '')}</small></span></span>
+        ${bestHTML(ctx.playBest[p.id])}
+      </a>`).join('');
+      return group(`${c.number} · ${c.title}`, '', `<div class="rows">${rows}</div>`);
+    }).join('') || empty('No lessons match.');
+  }
+  return kitBannerHTML(ctx.kit) + body;
 }
 
 /**

@@ -70,6 +70,8 @@ export class SongSync extends EventTarget {
     this.ready = false;
     this.active = false;
     this.rate = 1;
+    this.lag = 0; // see drift()
+    this.drumsOverride = null; // see drumsOn
     this.rateAt = 0;
     this.rates = RATES; // narrowed to what the player supports once it is ready
     this.armTick = null; // tick to start from once the video gets there
@@ -104,7 +106,8 @@ export class SongSync extends EventTarget {
 
   get songBpm() { return this.p.song.sync.bpm || this.p.model.tempo.bpm; }
   get offset() { return (store.get('songOffsets') || {})[this.p.id] || 0; }
-  get drumsOn() { return store.get('songDrums') !== false; }
+  // The Play tab sets drumsOverride to false: there the player is the drummer.
+  get drumsOn() { return this.drumsOverride ?? store.get('songDrums') !== false; }
   /** The speed last chosen for this lesson (1 if none, or if the player can't do it). */
   get savedRate() {
     const r = (store.get('songRates') || {})[this.p?.id] || 1;
@@ -186,6 +189,7 @@ export class SongSync extends EventTarget {
   async enable() {
     if (this.active || !this.available(this.p)) return;
     this.active = true;
+    this.lag = 0;
     if (this.t.playing) this.t.pause();
     this.armTick = this.t.pausedPos ?? this.region().start;
     this.done = false;
@@ -367,9 +371,27 @@ export class SongSync extends EventTarget {
     this.applyRate(r);
   }
 
+  /**
+   * How far the recording runs ahead of the drums, in real seconds (negative: behind).
+   * The player hears the recording, so a kit hit is moved by this much before it is
+   * graded against the drums' notes. 0 when the song isn't playing along.
+   */
+  drift() { return this.active ? this.lag : 0; }
+
+  /** Smooths the gap between the video and the drums, measured once a frame. */
+  _measureLag() {
+    const ok = this.ready && this.t.playing && this.vt.hold == null && this.player.getPlayerState() === PLAYING;
+    const pos = ok ? this.t.position() : null;
+    if (pos?.tick == null) return;
+    const d = (this._videoTime() - this.timeOf(pos.tick)) / this.rate;
+    if (Math.abs(d) > 0.3) return; // a seek or rejoin under way
+    this.lag += (d - this.lag) * 0.15;
+  }
+
   /** Called every animation frame. */
   frame() {
     if (!this.active || !this.ready) return;
+    this._measureLag();
     if (this.looping && this.t.playing) { this._followDrums(); return; }
     if (this.player.getPlayerState() !== PLAYING) {
       if (this.t.playing) {

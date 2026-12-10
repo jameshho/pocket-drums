@@ -67,6 +67,7 @@
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-gear" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 17h1M10 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
       <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.9" r="1.15" fill="currentColor"/></symbol>
+      <symbol id="i-pad" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 9v5.5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 2.5 12 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
       <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4.5 9V5.5a1 1 0 0 1 1-1H9M15 4.5h3.5a1 1 0 0 1 1 1V9M19.5 15v3.5a1 1 0 0 1-1 1H15M9 19.5H5.5a1 1 0 0 1-1-1V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-focus-exit" viewBox="0 0 24 24"><path d="M9 4.5V8a1 1 0 0 1-1 1H4.5M19.5 9H16a1 1 0 0 1-1-1V4.5M15 19.5V16a1 1 0 0 1 1-1h3.5M4.5 15H8a1 1 0 0 1 1 1v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
@@ -126,6 +127,15 @@
         <!-- Play with song: the recording's player stays on the page (so it keeps playing) but can't be seen or tapped -->
         <div class="song-player" aria-hidden="true"><div id="songYT"></div></div>
 
+        <!-- The Play tab's bar (see ui/play-mode.js): shown in place of the header while playing -->
+        <header class="play-top" id="playTop" hidden>
+          <button class="icon-btn" id="playQuit" aria-label="Quit" title="Quit (Esc)"><svg><use href="#i-close"/></svg></button>
+          <span class="play-cover" id="playCover" hidden></span>
+          <div class="play-name"><b id="playTitle"></b><small id="playSub"></small></div>
+          <div class="play-prog"><div class="play-track"><div class="play-fill" id="playFill"></div></div><small id="playBar"></small></div>
+          <button class="icon-btn" id="playRestart" aria-label="Restart" title="Restart"><svg><use href="#i-restart"/></svg></button>
+          <button class="icon-btn play-pause" id="playPause" aria-label="Pause" title="Pause (Space)"><svg><use id="playPauseIcon" href="#i-pause"/></svg></button>
+        </header>
         <div class="stage" id="stage" data-view="score">
           <div class="sheet-wrap" id="sheetWrap">
             <div class="sheet" id="sheet"></div>
@@ -134,7 +144,9 @@
           <div class="kit-wrap" id="kitWrap"></div>
           <div class="countin" id="countin" aria-live="polite"></div>
           <div class="loop-hint song-msg" id="songNote" role="status" hidden></div>
+          <div class="kit-report" id="kitReport" role="status" hidden></div>
           <button class="follow-btn" id="followBtn" hidden><svg><use href="#i-score"/></svg>Follow playback</button>
+          <div class="play-card" id="playCard" role="dialog" aria-label="Play" hidden></div>
           <button class="loop-hint" id="loopHint" hidden><svg><use href="#i-loop"/></svg>Tap bars to choose what to loop</button>
         </div>
 
@@ -157,6 +169,7 @@
             </button>
             <div class="t-right">
               <button class="tog" id="metroBtn" aria-pressed="false" aria-label="Metronome" title="Metronome (M)"><svg><use href="#i-metro"/></svg></button>
+              <button class="tog kit-btn" id="kitBtn" aria-pressed="false" aria-expanded="false" aria-label="Electronic kit" title="Electronic kit: score your playing" hidden><svg><use href="#i-pad"/></svg></button>
             </div>
           </div>
           <div class="t-tempo">
@@ -210,7 +223,7 @@
         <div class="set-group">
           <button class="set-row" data-toggle="counting" aria-pressed="true"><span class="menu-k">1e&amp;a</span><span>Counting</span><span class="sw" aria-hidden="true"></span></button>
           <button class="set-row" data-toggle="sticking" aria-pressed="true"><span class="menu-k">RL</span><span>Sticking</span><span class="sw" aria-hidden="true"></span></button>
-          <button class="set-row" data-toggle="colorNotes" aria-pressed="false" title="Color each drum in the score, lanes and kit"><span class="menu-k swatch" aria-hidden="true"></span><span>Color-coded notes</span><span class="sw" aria-hidden="true"></span></button>
+          <button class="set-row" data-toggle="colorNotes" aria-pressed="false" title="Color each drum in the score and kit (the lanes are always in color)"><span class="menu-k swatch" aria-hidden="true"></span><span>Color-coded notes</span><span class="sw" aria-hidden="true"></span></button>
           <div class="set-row set-size" role="group" aria-label="Notation size">
             <svg><use href="#i-size"/></svg><span>Size</span>
             <button class="icon-btn" id="sizeDown" aria-label="Smaller notation"><svg><use href="#i-minus"/></svg></button>
@@ -241,6 +254,31 @@
           </div>
           <button class="set-row" id="mixBtn"><svg><use href="#i-mixer"/></svg><span>Mixer</span><span class="menu-v" id="mixState"></span><svg class="chev"><use href="#i-next"/></svg></button>
         </div>
+      </div>
+    </div>
+
+    <!-- Electronic kit (Web MIDI): connect, check pads, calibrate, score the playing. Opens above its button. -->
+    <div class="pop-panel kit-panel" id="kitPanel" role="dialog" aria-modal="false" aria-labelledby="kitTitle" hidden>
+      <div class="set-head">
+        <h2 id="kitTitle">Electronic kit</h2>
+        <button class="icon-btn" id="kitClose" aria-label="Close the kit panel"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="set-body">
+        <div id="kitMain">
+          <p class="kit-status" id="kitStatus"></p>
+          <button class="text-btn kit-connect" id="kitConnect">Connect</button>
+          <p class="kit-msg" id="kitMsg" hidden></p>
+          <div id="kitOpts" hidden>
+            <div class="set-group">
+              <button class="set-row" id="kitScore" aria-pressed="true" title="Mark each hit on the score: green on time, amber early or late, red extra, grey missed"><svg><use href="#i-check"/></svg><span>Score my playing</span><span class="sw" aria-hidden="true"></span></button>
+              <button class="set-row" id="kitMute" aria-pressed="false" title="Play the lesson yourself; the click keeps going"><svg><use href="#i-kit"/></svg><span>Mute app drums</span><span class="sw" aria-hidden="true"></span></button>
+              <button class="set-row" id="kitPads"><svg><use href="#i-pad"/></svg><span>Pad check</span><span class="menu-v" id="kitPadsV"></span><svg class="chev"><use href="#i-next"/></svg></button>
+              <button class="set-row" id="kitCal"><svg><use href="#i-metro"/></svg><span>Timing calibration</span><span class="menu-v" id="kitCalV"></span><svg class="chev"><use href="#i-next"/></svg></button>
+            </div>
+            <p class="kit-best" id="kitBest" hidden></p>
+          </div>
+        </div>
+        <div class="kit-setup" id="kitSetup" hidden></div>
       </div>
     </div>
 

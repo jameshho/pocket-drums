@@ -10,6 +10,8 @@ import { ScoreFollow } from './ui/score-follow.js';
 import { MixerPanel } from './ui/mixer.js';
 import { SongSync } from './ui/song-sync.js';
 import { CardPreview } from './ui/preview.js';
+import { KitPanel } from './ui/kit-panel.js';
+import { PlayMode } from './ui/play-mode.js';
 import { SECTIONS, renderNav, renderSideList, renderPage, renderChapter, toolsHTML, diffHTML, numText, coverHTML } from './ui/views.js';
 import { store } from './ui/store.js';
 import { KitView } from './visual/kit-view.js';
@@ -33,8 +35,10 @@ let renderer = null;
 let mixer = null;
 let kit = null;
 let lanes = null;
+let ekit = null; // an electronic kit over MIDI, and the scoring of its hits (ui/kit-panel.js)
 let follow = null; // keeps the bar playing in view (ui/score-follow.js)
 let visualsDirty = true;
+let play = null; // the Play tab's game screen (ui/play-mode.js)
 let section = 'home'; // the library page last shown
 let navList = null; // { title, ids, chapter }: the sections previous / next and the sidebar walk through
 let chapterId = null; // the chapter overview on show
@@ -43,7 +47,7 @@ let chapterId = null; // the chapter overview on show
 let recent = { chapter: null, section: null };
 let recentMark = null; // what the library page on show marks: { chapter } or { section }
 const VIEWS = ['score', 'score-kit', 'lanes-kit'];
-window.pocket = { engine, transport, sync, preview, get renderer() { return renderer; } }; // handy for debugging in the console
+window.pocket = { engine, transport, sync, preview, get renderer() { return renderer; }, get ekit() { return ekit; } }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
 async function boot() {
@@ -53,6 +57,20 @@ async function boot() {
   follow.onResume = () => followBar(playingBar(), { reveal: true });
   kit = new KitView($('kitWrap'), repo.drumMap);
   lanes = new LanesView($('lanes'), repo.drumMap);
+  ekit = new KitPanel({
+    engine, transport, sync, drumMap: repo.drumMap,
+    renderer: () => renderer, current: () => current, lanesDirty: () => (visualsDirty = true),
+    open: () => openPanel('kitPanel'), close: () => closePanel('kitPanel'),
+  });
+  play = new PlayMode({
+    app, transport, sync, ekit,
+    isPlaying: () => (sync.active ? sync.isPlaying() : transport.playing),
+    restoreView: () => setView(store.get('view') || 'score'),
+    restoreTempo: () => { if (current?.model) setTempo(store.get('tempos')[current.id] ?? current.model.tempo.bpm, false); },
+    choose: () => goUp(),
+    practise: (p, start, end) => { pendingLoop = { id: p.id, start, end }; navigate(`#/p/${encodeURIComponent(p.id)}`); },
+    kitChanged: () => { if (app.dataset.screen === 'library' && section === 'play') renderResults(false); },
+  });
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
   bindUI();
@@ -93,7 +111,22 @@ const findPattern = (id) => allPatterns().find((x) => x.id === id);
 const catTitle = (id) => repo.categories.find((c) => c.id === id)?.title || '';
 const favorites = () => new Set(store.get('favorites') || []);
 const practiced = () => store.get('practiced') || {};
-const viewCtx = () => ({ favs: favorites(), practiced: practiced(), catTitle });
+const viewCtx = () => ({
+  favs: favorites(), practiced: practiced(), catTitle, playBest: store.get('playBest') || {},
+  kit: { supported: !!ekit?.supported, connected: !!ekit?.midi.connected, name: ekit?.midi.names.join(', ') || '' },
+});
+
+// "Practise these bars" on a Play result opens the lesson looping them.
+let pendingLoop = null;
+function applyPendingLoop(p) {
+  if (pendingLoop?.id !== p.id || !p.model) return;
+  const { start, end } = pendingLoop;
+  pendingLoop = null;
+  store.set('loop', true);
+  transport.setLoop({ enabled: true, start, end });
+  updateLoopUI();
+  followBar(start, { reveal: true });
+}
 
 function toggleFavorite(id) {
   const f = favorites();
@@ -120,13 +153,14 @@ function markPracticed(id) {
 //   replaces the current entry with the parent.
 // Each entry's state is { pocket, key, prev }: prev is the address of the entry behind it
 // (null when there is none of ours), key names it for the scroll position kept below.
-const LEVEL = (h) => (/^#\/p\//.test(h) ? 2 : /^#\/c\//.test(h) ? 1 : 0);
+const LEVEL = (h) => (/^#\/(p|play)\//.test(h) ? 2 : /^#\/c\//.test(h) ? 1 : 0);
 const normHash = (h) => (!h || h === '#' ? '#/' : h);
 const chapterOf = (h) => /^#\/c\/([^/]+)/.exec(h)?.[1] ?? null;
 // The same page, give or take the section a chapter's overview opens at.
 const samePage = (a, b) => !!a && !!b && (normHash(a) === normHash(b) || (chapterOf(a) !== null && chapterOf(a) === chapterOf(b)));
 function parentOf(h) {
   h = normHash(h);
+  if (/^#\/play\//.test(h)) return '#/play';
   const m = /^#\/p\/(.+)$/.exec(h);
   if (m) { const p = findPattern(decodeURIComponent(m[1])); return p ? overviewHref(p) : '#/'; }
   return LEVEL(h) === 1 ? '#/course' : null;
@@ -218,10 +252,14 @@ function route() {
   preview.stop(); // opening a pattern or re-showing the library ends any card preview
   closeDrawer();
   const h = location.hash;
+  const pm = /^#\/play\/(.+)$/.exec(h);
+  const pp = pm && findPattern(decodeURIComponent(pm[1]));
+  if (play.on && (!pp || pp !== play.p)) play.exit();
+  if (pp?.model) { openPattern(pp); play.enter(pp); return; }
   const m = /^#\/p\/(.+)$/.exec(h);
   if (m) {
     const p = findPattern(decodeURIComponent(m[1]));
-    if (p) return openPattern(p);
+    if (p) { openPattern(p); applyPendingLoop(p); return; }
   }
   const c = /^#\/c\/([^/]+)(?:\/(\d+))?$/.exec(h); // #/c/<chapter id>[/<section number>]
   if (c) {
@@ -235,7 +273,7 @@ function route() {
     replaceTo(ch ? `#/c/${encodeURIComponent(ch.id)}` : '#/course');
     return;
   }
-  const s = /^#\/(patterns|songs|course|mine)(?:\/.*)?$/.exec(h);
+  const s = /^#\/(patterns|songs|course|mine|play)(?:\/.*)?$/.exec(h);
   showLibrary(s ? s[1] : 'home');
 }
 
@@ -370,6 +408,7 @@ function openPattern(p) {
   if (fresh) {
     transport.setModel(p.model);
     lanes.setModel(p.model);
+    ekit.setModel(p.model);
     transport.setLoop({ enabled: store.get('loop'), start: 0, end: p.model.measures.length - 1 });
   }
   visualsDirty = true;
@@ -607,6 +646,7 @@ function onGridClick(e) {
     return;
   }
   if (e.target.closest('[data-import]')) { $('importFile').click(); return; }
+  if (e.target.closest('[data-kit-connect]')) { ekit.midi.connect(); return; }
   const rm = e.target.closest('[data-remove]');
   if (!rm) return;
   e.preventDefault();
@@ -696,7 +736,7 @@ function bindUI() {
     applySettings();
     drawScore();
   }));
-  document.querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => setView(b.dataset.view)));
+  document.querySelectorAll('button[data-view]').forEach((b) => (b.onclick = () => setView(b.dataset.view)));
   $('setBtn').onclick = () => ($('settings').hidden ? openSettings() : closeSettings());
   $('setClose').onclick = closeSettings;
   $('infoBtn').onclick = () => ($('info').hidden ? openInfo() : closeInfo());
@@ -705,11 +745,11 @@ function bindUI() {
   // A tap anywhere else closes an open panel too (the header, the sidebar), but the
   // playback controls stay usable with a panel open, and the mixer opens from Settings.
   document.addEventListener('pointerdown', (e) => {
-    if ($('settings').hidden && $('info').hidden) return;
+    if ($('settings').hidden && $('info').hidden && $('kitPanel').hidden) return;
     if (e.target.closest?.('.pop-panel, #setBtn, #infoBtn, #setScrim, .transport, .mixer')) return;
     closePanels();
   }, true);
-  addEventListener('resize', () => { for (const id of ['settings', 'info']) if (!$(id).hidden) placePanel(id); });
+  addEventListener('resize', () => { for (const id of ['settings', 'info', 'kitPanel']) if (!$(id).hidden) placePanel(id); });
   $('fullScoreLink').addEventListener('click', closeSettings);
   $('shareBtn').onclick = () => shareSong(current);
   $('setShare').onclick = () => { closeSettings(); shareSong(current); };
@@ -743,6 +783,7 @@ function bindUI() {
       return;
     }
     if (typing) return;
+    if (play.on) { play.key(e); return; }
     const k = e.key;
     if (k === ' ') { e.preventDefault(); togglePlay(); }
     else if (k === 'ArrowLeft') step(-1);
@@ -769,7 +810,7 @@ const narrow = () => matchMedia(NARROW).matches;
 
 // Lesson info and Settings drop from the header over the practice screen: nothing
 // underneath moves, stops or scrolls. One at a time; each points at its header button.
-const PANEL_BTN = { settings: 'setBtn', info: 'infoBtn' };
+const PANEL_BTN = { settings: 'setBtn', info: 'infoBtn', kitPanel: 'kitBtn' };
 function openPanel(id) {
   closeMixer();
   for (const other of Object.keys(PANEL_BTN)) if (other !== id) closePanel(other, false);
@@ -785,7 +826,8 @@ function closePanel(id, refocus = true) {
   if (panel.hidden) return;
   const hadFocus = panel.contains(document.activeElement);
   panel.hidden = true;
-  $('setScrim').hidden = $('settings').hidden && $('info').hidden;
+  $('setScrim').hidden = $('settings').hidden && $('info').hidden && $('kitPanel').hidden;
+  if (id === 'kitPanel') ekit.cancelSetup();
   const btn = $(PANEL_BTN[id]);
   btn.setAttribute('aria-expanded', 'false');
   if (refocus && hadFocus) btn.focus({ preventScroll: true });
@@ -811,7 +853,7 @@ function openSettings() {
 const closeSettings = () => closePanel('settings');
 const openInfo = () => openPanel('info');
 const closeInfo = () => closePanel('info');
-const closePanels = () => { closePanel('settings'); closePanel('info'); };
+const closePanels = () => { closePanel('settings'); closePanel('info'); closePanel('kitPanel'); };
 
 function updateMixState() {
   $('mixState').textContent = engine.allMuted ? 'Muted' : '';
@@ -921,7 +963,7 @@ function setView(view) {
   if (!VIEWS.includes(view)) view = 'score';
   store.set('view', view);
   $('stage').dataset.view = view;
-  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.view === view)));
+  document.querySelectorAll('button[data-view]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.view === view)));
   visualsDirty = true;
   if (view !== 'lanes-kit') requestAnimationFrame(drawScore);
 }
@@ -1221,6 +1263,8 @@ function frame() {
   requestAnimationFrame(frame);
   if (!current?.model) return;
   sync.frame();
+  ekit.frame(engine.audibleTime());
+  if (play.on) play.frame();
   drawVisuals();
   if (!transport.playing) return;
   const pos = transport.position();
@@ -1252,6 +1296,7 @@ function drawVisuals() {
   if (!playing && !visualsDirty && settleFrames-- <= 0) return;
   visualsDirty = false;
   const win = transport.window(2.0, LANE_AHEAD);
+  win.kitHits = ekit.laneHits(engine.audibleTime());
   kit.update(win);
   if (view === 'lanes-kit') lanes.draw(win);
 }

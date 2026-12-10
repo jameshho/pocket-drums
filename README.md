@@ -26,6 +26,8 @@ The sidebar (collapsible on desktop, a drawer on phones) has five sections:
   opens its **chapter overview** (`#/c/<chapter id>`): the teacher's note, the
   goal and its "Ready when" test, the words it introduces, then every section (numbered "3.2") with its
   note and its patterns ("3.2a"), each with its own note.
+- **Play**: every song and lesson to play on an electronic kit with falling
+  notes (see [Play](#play) below), each with its best result.
 - **My Scores**: scores you import (see below).
 
 Each page has search (press `/`), filters (category, genre, level) and a sort or
@@ -40,7 +42,8 @@ stars); the level and its tier name (Beginner … Expert) are in the tooltip.
 The practice screen keeps its header and playback controls fixed; only the
 score scrolls.
 
-The header holds back (to the pattern's section in the chapter overview), the
+The header holds back (to the tab the pattern was opened from, such as Patterns,
+Songs or Home, or else to the pattern's section in the chapter overview), the
 pattern's number and section, stars and title (with a small album cover for
 songs), previous / next pattern and the settings button. On a chapter's last
 pattern, Next becomes
@@ -81,12 +84,60 @@ Three ways to read a pattern (the view tabs in the toolbar, or press `V`):
 - **Score + Kit**: notation beside or above a top-down kit whose pads light up
   per hit (head, rim, bell, open/half-open hi-hat, pedals) with a ring before
   the next hit.
-- **Lanes + Kit**: notes fall toward a gold hit line, one lane per drum, with the
-  kick as a full-width bar. Accents are gold, ghosts are small and faded, and
-  open/half hi-hat, cross-stick and bell are marked inside the note.
+- **Lanes + Kit**: notes fall toward a gold hit line, one lane per drum, each
+  lane tinted in its drum's color (the same colors as color-coded notes). Drums
+  fall as bars and cymbals as glowing orbs; the kick is a full-width glowing bar
+  and the hi-hat foot an outlined bar. Accents have a white outline, ghosts are
+  small and faded. An open hi-hat is a hollow ring in ice white and a half-open
+  one a half-filled orb; cross-stick and bell are marked inside the note.
 
 Keys: Space play / pause, R restart, L loop, M metronome, + / − tempo, ← / →
 previous / next, V view, F focus mode.
+
+### Electronic kit (Chrome and Edge)
+
+Plug an electronic kit into the computer by USB and press the kit button next to
+the metronome. The browser asks once for MIDI access; after that the kit
+reconnects by itself. The button is hidden in browsers without Web MIDI (Safari,
+Firefox).
+
+- **Pad check** (once): hit each drum when asked, so the app knows which pad is
+  which. Skip any drum the kit doesn't have.
+- **Timing calibration** (once): tap the snare with eight clicks. The app
+  measures how late the kit's hits reach it and allows for that when scoring.
+- **Score my playing**: while a pattern plays, each note turns green (on time,
+  within 25 ms), orange with an arrow (early or late), or grey (missed). A red
+  cross marks a hit on a drum that wasn't asked for. The lanes view shows the
+  same colours at the hit line: a hit note bursts in its drum's color with a
+  word over it (Perfect within 25 ms, in gold with a slash; Good within 60 ms;
+  else Early in red or Late in blue, with how many ms off), a missed note turns grey
+  and a wrong drum flashes its lane red. In the corner, the accuracy and the
+  combo (notes in a row without a miss or a wrong hit); at the top, a timing
+  meter with the last 16 hits and how early or late they run on average.
+- **Mute app drums** keeps the click and lets only the kit be heard.
+- After each pass (or when you stop) a line sums it up: the share on time, any
+  drum that leans early or late, misses, extras and the hardest bar. The best
+  full pass per lesson is kept.
+
+With Play with song on, hits are scored against the recording as it is heard.
+Dynamics and hi-hat openness are not scored.
+
+### Play
+
+The Play tab (`#/play`, a game at `#/play/<id>`) is for playing a whole song or
+lesson on the kit with only the falling notes on show. Pick a song (or switch to
+Lessons), choose the speed (100, 90, 75 or 50%; with the recording, the speeds
+its player offers) and the sound: the **Recording** (the app's drums stay
+silent: you are the drummer), **App drums**, or **Click only**. A bar at the top
+shows the progress, with Pause (Space), Restart and Quit (Esc).
+
+At the end: one to three stars (70, 85 and 95% accuracy), the accuracy, the
+counts of Perfect, Good, Early, Late, missed and wrong hits, the best combo, any
+drum that leans early or late, and up to three hardest bars, each with
+**Practise these bars**, which opens the lesson looping them. The best result
+per song or lesson is kept; a run at a faster speed replaces one at a slower
+speed. Without a kit (or in Safari and Firefox) you can still play along, but
+nothing is scored.
 
 Plain HTML, CSS and JavaScript (ES modules), with no build step. The only runtime
 dependency is VexFlow, bundled locally.
@@ -118,6 +169,10 @@ js/visual/lanes-view.js falling-note lanes (canvas)
 js/ui/views.js          library pages, cards, rows and the difficulty indicator
 js/ui/*.js, js/app.js   interface: routing, practice screen, toolbar, focus mode, mixer, settings
 js/ui/song-sync.js      Play with song: YouTube recording drives the transport
+js/input/midi-kit.js    electronic kit over Web MIDI: pad map, timing calibration
+js/input/judge.js       scores kit hits against the notes (grades, accuracy, combo)
+js/ui/kit-panel.js      the kit button's panel: pad check, calibration, scoring
+js/ui/play-mode.js      the Play tab's game screen: setup, run, results
 sw.js                   precaches everything for offline use
 ```
 

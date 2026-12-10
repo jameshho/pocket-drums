@@ -32,6 +32,7 @@
   --c-tom2: #f97316;
   --c-floor: #c0628f;
   --c-kick: #34c77b;
+  --c-hhopen: #d4f8ff; /* open hi-hat in the lanes: ice, near white */
   /* One scale for corners, icons and touch targets */
   --r-sm: 8px;
   --r: 12px;
@@ -71,6 +72,7 @@
     --c-tom2: #ba7a34;
     --c-floor: #8a1031;
     --c-kick: #16775a;
+    --c-hhopen: #065453;
     color-scheme: light;
   }
 }
@@ -569,7 +571,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .t-loop { background: var(--gold); opacity: .28; }
 .t-fill { left: 0; width: 0; background: var(--gold); }
 .t-head { width: 10px; height: 10px; top: -3px; margin-left: -5px; border-radius: 50%; background: var(--gold); opacity: 0; transition: opacity .15s; }
-.t-prog:hover .t-head, .app.playing .t-head { opacity: 1; }
+.t-prog:hover .t-head, .app.in-playing .t-head { opacity: 1; }
 
 .t-main { grid-area: main; display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; column-gap: 8px; }
 .t-left, .t-right, .t-tools { display: flex; align-items: center; gap: 4px; }
@@ -840,3 +842,124 @@ details.ch-guide dl { padding: 0 14px 14px; }
 /* ---------- Toast (e.g. "Link copied") ---------- */
 .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 60; transform: translate(-50%, 8px); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s var(--ease); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Electronic kit (Web MIDI) ---------- */
+.kit-btn.live::before { content: ''; position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border-radius: 50%; background: #3fb950; }
+.kit-panel { top: auto; bottom: calc(var(--transport-h, 84px) + 10px); right: max(12px, env(safe-area-inset-right)); width: 320px; max-height: calc(100dvh - env(safe-area-inset-top) - var(--top-h) - var(--transport-h, 84px) - 24px); }
+.kit-panel::before { top: auto; bottom: -7px; transform: rotate(225deg); }
+.kit-status { margin: 2px 10px 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.kit-status.ok { color: var(--ink); font-weight: 600; }
+.kit-status.ok::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #3fb950; vertical-align: 1px; }
+.kit-connect { margin: 0 0 4px; color: var(--gold); }
+.kit-msg, .kit-best { margin: 6px 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.kit-best { color: var(--gold); font-weight: 600; }
+.kit-setup { padding: 4px 10px 8px; }
+.kit-step { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.kit-got { margin: 0 0 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kit-actions { display: flex; justify-content: flex-end; gap: 4px; }
+.kit-actions .primary { color: var(--on-gold); background: var(--gold); }
+.kit-actions .primary:disabled { opacity: .4; }
+
+/* The player's hits on the score: green on time, amber early or late, grey missed;
+   a red cross above the staff where a hit landed with no note asked for. */
+.score .vf-notehead.kj-ok > path:first-child { fill: #2ea043; }
+.score .vf-notehead.kj-early > path:first-child, .score .vf-notehead.kj-late > path:first-child { fill: #ff7b29; }
+.score .vf-notehead.kj-miss > path:first-child { fill: var(--dim, #888); opacity: .55; }
+.notes-colored .score .vf-notehead.kj-ok > path:first-child { fill: #2ea043; }
+.notes-colored .score .vf-notehead.kj-early > path:first-child, .notes-colored .score .vf-notehead.kj-late > path:first-child { fill: #ff7b29; }
+.notes-colored .score .vf-notehead.kj-miss > path:first-child { fill: var(--dim, #888); }
+.score .kj-extra { fill: none; stroke: #f85149; stroke-width: 2.4; stroke-linecap: round; animation: kj-fade 2.4s ease-in forwards; }
+.score .kj-arrow { fill: #ff7b29; }
+@keyframes kj-fade { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+
+/* After each pass: one line with how it went. */
+.kit-report {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 7; max-width: calc(100% - 32px);
+  padding: 9px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; line-height: 1.4; text-align: center;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  transition: opacity .6s;
+}
+.kit-report b { color: var(--gold); font-size: 15px; }
+.kit-report.fade { opacity: 0; pointer-events: none; }
+/* In the lanes view the hit line is at the bottom, so the report goes to the top. */
+.stage[data-view="lanes-kit"] .kit-report { top: 12px; bottom: auto; }
+
+/* ---------- Play tab (ui/play-mode.js) ---------- */
+/* The picker: kit status, then songs or lessons with their best result. */
+.kit-banner { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 14px; color: var(--muted); }
+.kit-banner > svg { width: 22px; height: 22px; flex: none; color: var(--dim); }
+.kit-banner.ok > svg { color: #3fb950; }
+.kit-banner p { flex: 1; }
+.kit-banner b { color: var(--ink); font-weight: 600; }
+.p-stars { display: inline-flex; gap: 1px; vertical-align: -2px; }
+.p-stars svg { width: 13px; height: 13px; fill: var(--dim); opacity: .55; }
+.p-stars svg.on { fill: var(--gold); opacity: 1; }
+.p-stars.big svg { width: 40px; height: 40px; }
+.play-best { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.play-best b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.play-best.none { color: var(--dim); }
+.play-tile .c-foot { padding-right: 0; justify-content: space-between; }
+.play-row .play-best { flex: none; margin-left: auto; }
+
+/* The game screen: only the falling notes, under a slim bar. */
+@media (min-width: 960px) {
+  .app.in-play { grid-template-columns: 0 minmax(0, 1fr); }
+  .app.in-play .sidebar { visibility: hidden; overflow: hidden; border-right: 0; }
+}
+.app.in-play .p-top, .app.in-play .ctx, .app.in-play .transport, .app.in-play .kit-wrap, .app.in-play .loop-hint,
+.app.in-play .follow-btn, .app.in-play .kit-report { display: none !important; }
+.app.in-play .stage { grid-template-rows: minmax(0, 1fr) !important; grid-template-columns: minmax(0, 1fr) !important; }
+.play-top { height: var(--top-h); flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+.play-top[hidden] { display: none; }
+.play-cover { flex: none; display: flex; }
+.play-name { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; max-width: 34%; }
+.play-name b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.play-name small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.play-prog { flex: 1; min-width: 60px; display: flex; align-items: center; gap: 10px; margin: 0 8px; }
+.play-track { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.play-fill { height: 100%; width: 0; background: var(--gold); }
+.play-prog small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.play-pause:not(:disabled) { color: var(--ink); background: var(--surface); }
+@media (max-width: 560px) { .play-prog small, .play-cover { display: none; } }
+
+/* The card over the lanes: setup, paused, results. */
+.play-card:not(.card) { position: absolute; inset: 0; margin: auto; z-index: 5; width: min(460px, calc(100% - 24px)); height: fit-content; max-height: calc(100% - 24px); overflow: auto;
+  padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .45), 0 12px 40px rgba(0, 0, 0, .35);
+  display: flex; flex-direction: column; gap: 14px; }
+.play-card:not(.card)[hidden] { display: none; }
+.play-card h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.play-card.is-paused { text-align: center; }
+.pc-head { display: flex; gap: 14px; align-items: center; }
+.pc-head > :first-child:not(div) { width: 64px; height: 64px; flex: none; }
+.pc-head p { color: var(--muted); font-size: 13px; }
+.pc-best { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--ink) !important; }
+.pc-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.pc-row .chips { flex-wrap: wrap; }
+.pc-row > span small { display: block; font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.pc-kit { font-size: 13px; color: var(--muted); }
+.pc-kit.ok::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3fb950; margin-right: 8px; }
+.pc-kit .text-btn { display: inline; padding: 0; height: auto; color: var(--gold); }
+.pc-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.play-card.is-paused .pc-actions, .play-card.is-results .pc-actions { justify-content: center; }
+.play-card.is-results { align-items: center; text-align: center; }
+.pr-acc { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pr-acc > b { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.pr-acc > span { font-size: 13px; color: var(--muted); }
+.pr-tag { margin-top: 6px; padding: 2px 10px; border-radius: 99px; background: var(--gold); color: var(--on-gold); font-size: 12px; font-weight: 600; }
+.pr-prev { margin-top: 4px; font-size: 12px; color: var(--dim); }
+.pr-grid { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.pr-cell { padding: 8px 4px; border-radius: var(--r-sm); background: var(--surface); display: flex; flex-direction: column; gap: 2px; }
+.pr-cell b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.pr-cell span { font-size: 11px; color: var(--muted); }
+.pr-cell.g-perfect b { color: #3fb950; } .pr-cell.g-good b { color: #7ee787; } .pr-cell.g-off b { color: #ff7b29; }
+.pr-cell.g-miss b { color: var(--muted); } .pr-cell.g-extra b { color: #f85149; }
+.pr-lean { font-size: 13px; color: var(--muted); }
+.pr-bars { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; }
+.pr-bars h3 { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.pr-bar { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.pr-bar > span { flex: 1; display: flex; flex-direction: column; }
+.pr-bar small { font-size: 12px; color: var(--muted); }
+.pr-clean { font-size: 13px; color: var(--muted); }
+.play-card .btn-start, .play-card .btn-soft, .kit-banner .btn-soft { margin: 0; }
+.play-card .btn-start { padding: 0 22px; }
+.play-card .btn-start:disabled { opacity: .5; }

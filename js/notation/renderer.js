@@ -212,6 +212,7 @@ export class NotationRenderer {
     const n = new VF.StaveNote({ keys, duration: it.duration + dots, stem_direction: stem, auto_stem: false });
     n.setAttribute('id', it.id);
     n.laneOfKey = hits.map(({ def }) => (def.lane === 'hhfoot' ? 'hihat' : def.lane)); // per key, for color-coded heads
+    n.kitLaneOfKey = hits.map(({ def }) => def.lane); // per key, for the kit's hit marks
     if (it.dots) VF.Dot.buildAndAttach([n], { all: true });
     const above = voiceName === 'hands' ? VF.Modifier.Position.ABOVE : VF.Modifier.Position.BELOW;
     if (hits.some(({ h }) => h.accent)) n.addModifier(new VF.Articulation('a>').setPosition(above), 0);
@@ -299,6 +300,7 @@ export class NotationRenderer {
     const overlay = el('g', { class: 'overlay' }, svg); // attached early so text can be measured
 
     this.timeline = [];
+    this.heads = new Map(); // "noteId|lane" -> notehead group, for the kit's hit marks
     this.labels = [];
     this.measureEls = [];
     this.measureBoxes = [];
@@ -480,10 +482,14 @@ export class NotationRenderer {
     const lanes = note.laneOfKey, heads = note._noteHeads, skp = note.sortedKeyProps;
     if (!lanes || !heads || !skp) return;
     const up = note.getStemDirection() === this.VF.Stem.UP;
+    const id = note.getAttribute('id');
     heads.forEach((nh, j) => {
-      const lane = lanes[skp[up ? j : skp.length - 1 - j]?.index];
+      const k = skp[up ? j : skp.length - 1 - j]?.index;
+      const lane = lanes[k];
       const g = lane && svg.querySelector(`#vf-${CSS.escape(nh.getAttribute('id'))}`);
-      if (g) g.style.setProperty('--nc', `var(--c-${lane})`);
+      if (!g) return;
+      g.style.setProperty('--nc', `var(--c-${lane})`);
+      this.heads.set(`${id}|${note.kitLaneOfKey[k]}`, g);
     });
   }
 
@@ -756,6 +762,43 @@ export class NotationRenderer {
   }
 
   // ---------- Playback highlighting & loop display ----------
+
+  // ---------- Kit hit marks ----------
+
+  /** Color one notehead by how it was played: ok, early, late or miss (null clears it). */
+  markHead(noteId, lane, kind) {
+    const g = this.heads?.get(`${noteId}|${lane}`);
+    if (!g) return;
+    g.classList.remove('kj-ok', 'kj-early', 'kj-late', 'kj-miss');
+    g._kjArrow?.remove();
+    g._kjArrow = null;
+    if (kind) g.classList.add(`kj-${kind}`);
+    if (kind === 'early' || kind === 'late') {
+      // A small arrow beside the head: pointing back for early, forward for late.
+      const b = g.getBBox();
+      const y = b.y + b.height / 2, x = kind === 'early' ? b.x - 3 : b.x + b.width + 3;
+      const d = kind === 'early' ? `M${x} ${y - 3.5}l-5 3.5l5 3.5z` : `M${x} ${y - 3.5}l5 3.5l-5 3.5z`;
+      g._kjArrow = el('path', { class: 'kj-arrow', d }, this.svg.querySelector('.overlay'));
+    }
+  }
+
+  /** A hit the score didn't ask for: a red mark above the staff where it landed. Fades by itself. */
+  markExtra(tick) {
+    if (!this.svg || tick == null || !this.stops.length) return;
+    let i = 0;
+    while (i + 1 < this.stops.length && this.stops[i + 1].tick <= tick) i++;
+    const a = this.stops[i], b = this.stops[i + 1];
+    const x = b && b.measure === a.measure && b.tick > a.tick ? a.x + ((b.x - a.x) * (tick - a.tick)) / (b.tick - a.tick) : a.x;
+    const top = a.top ?? this.measureBoxes[a.measure]?.top ?? 0;
+    const overlay = this.svg.querySelector('.overlay');
+    const m = el('path', { class: 'kj-extra', d: `M${x - 4} ${top + 2}l8 8m0 -8l-8 8` }, overlay);
+    setTimeout(() => m.remove(), 2400);
+  }
+
+  clearMarks() {
+    this.heads?.forEach((g) => { g.classList.remove('kj-ok', 'kj-early', 'kj-late', 'kj-miss'); g._kjArrow = null; });
+    this.svg?.querySelectorAll('.kj-extra, .kj-arrow').forEach((e) => e.remove());
+  }
 
   highlight(tick) {
     const next = new Set();

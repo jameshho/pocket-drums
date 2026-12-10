@@ -162,6 +162,7 @@ export class Transport extends EventTarget {
     this.endL = null;
     this.wrapL = -Infinity;
     this.playing = true;
+    this._emit('start'); // before any note is scheduled
     this.ticker.start();
     this._schedule();
     this._emit('state');
@@ -182,6 +183,7 @@ export class Transport extends EventTarget {
     this.basePos = tick;
     this.cursorL = L;
     this.endL = null;
+    this._emit('jump'); // before the notes from the new position are scheduled
     this._schedule();
     this._emit('seek');
   }
@@ -327,6 +329,7 @@ export class Transport extends EventTarget {
           for (let k = n; k >= 1; k--) this.engine.hit(e.sound, t - gap * k * (n === 2 ? 0.75 : 1), e.graceVelocity * (e.velocity + 0.2));
         }
         this.engine.hit(e.sound, t, e.velocity);
+        this.onNote?.(e, t); // the kit judge expects this note at t
         if (e.buzz) {
           // Buzz (multiple-bounce) stroke: quiet, fading bounces through the written
           // note value, up to the length a pressed stroke rings (about 0.4 s).
