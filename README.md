@@ -344,8 +344,8 @@ recording too, and the drums re-join on the tapped beat. Loop a section and the
 recording replays from one bar before it each time. The **Speed** buttons
 (100%, 75%, 50%, remembered per lesson) slow the recording down, and the drums
 and the shown tempo follow; the tempo − / + and slider step through the same
-speeds. **App drums** mutes the app's kit so you hear only the
-record, and **Sync** nudges the drums earlier or later in 0.02 s steps (saved
+speeds. The app's drums are off each time it starts, so
+you hear only the record; **App drums** turns them back on, and **Sync** nudges the drums earlier or later in 0.02 s steps (saved
 per lesson). A score can set `song.sync.hideVideo` to play only the sound of
 the recording (every full score does). The video needs an internet connection.
 

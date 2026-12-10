@@ -15,7 +15,7 @@ const defaults = {
   levelFilter: 'all',
   notationSize: 1,
   sideCollapsed: false,
-  songDrums: true,
+  songDrums: false,
   songOffsets: {},
   loopHintSeen: false,
   songRates: {},

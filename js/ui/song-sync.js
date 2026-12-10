@@ -194,6 +194,8 @@ export class SongSync extends EventTarget {
     this.armTick = this.t.pausedPos ?? this.region().start;
     this.done = false;
     this.t.stopAtEnd = !this.looping;
+    // The recording has its own drummer: the app's drums start off each time.
+    store.set('songDrums', false);
     this._applyDrums();
     this._showOffset();
     this.applyRate(this.savedRate);
