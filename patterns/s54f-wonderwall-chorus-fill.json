@@ -1,0 +1,140 @@
+{
+ "format": 1,
+ "id": "wonderwall-chorus-fill",
+ "title": "Wonderwall · Chorus Tom Fill",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The chorus starts with crashes on 1 and 2. Bar 3 has them again, with kicks on the 'and' and 'a' of 3 and the 'e' of 4 between the hi-hats. Bar 4 is the song's one tom fill: two high-tom sixteenths and two floor-tom sixteenths on beat 4.",
+ "focus": [
+  "Crash on 2 as well as 1",
+  "Kicks between the hi-hats",
+  "High tom then floor tom"
+ ],
+ "tempo": {
+  "bpm": 87,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 cr s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 43)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "32 (s)",
+    "32 (s)"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 44)"
+  },
+  {
+   "hands": [
+    "16 cr",
+    "16 s",
+    "8 hh",
+    "8 cr s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 r",
+    "16 hh",
+    "16 r",
+    "8 hh s"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kicks after 3 (bar 45)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 r",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 t1",
+    "16 t1",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r",
+    "16 k",
+    "16 r",
+    "16 k",
+    "16 r",
+    "4 r"
+   ],
+   "label": "Tom sixteenths (bar 46)"
+  }
+ ],
+ "song": {
+  "title": "Wonderwall",
+  "artist": "Oasis",
+  "video": "https://www.youtube.com/watch?v=gdJzQ0hhOSU",
+  "part": "Second chorus: the first tom fill"
+ }
+}

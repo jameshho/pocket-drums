@@ -1,0 +1,130 @@
+{
+ "format": 1,
+ "id": "wonderwall-ending",
+ "title": "Wonderwall · Outro and the Last Hit",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "The outro groove puts three kick sixteenths on 1 and on 3 under the hi-hat, with the snare on 2 and 4 and their 'a'. Bar 2 has the kick on 2 and the snare on its 'and', and ends with a snare double. The last bar is snare sixteenths, then a crash with the kick on the 'and' of 2, and the song stops.",
+ "focus": [
+  "Three kick sixteenths on 1 and 3",
+  "Kick and snare split on beat 2",
+  "Stopping on the 'and' of 2"
+ ],
+ "tempo": {
+  "bpm": 87,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "16 k",
+    "16 k",
+    "8 k",
+    "4 r",
+    "16 k",
+    "16 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Three kicks on 1 and 3 (bar 71)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "32 s",
+    "32 s"
+   ],
+   "feet": [
+    "16 k",
+    "16 k",
+    "8 k",
+    "8 k",
+    "8 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on 2 (bar 72)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 r",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "16 k",
+    "16 k",
+    "8 k",
+    "4 r",
+    "16 k",
+    "16 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Three kicks on 1 and 3 (bar 73)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 cr",
+    "2 r"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "8 r",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Last hit (bar 74)"
+  }
+ ],
+ "song": {
+  "title": "Wonderwall",
+  "artist": "Oasis",
+  "video": "https://www.youtube.com/watch?v=gdJzQ0hhOSU",
+  "part": "Outro: the last bars"
+ }
+}

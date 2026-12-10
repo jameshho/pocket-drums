@@ -3362,12 +3362,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Play ghost notes that stay clearly quieter than the backbeat, and hold a syncopated sixteenth-note funk groove.
 - **Coming from:** Accents and taps, sixteenth kicks, the shuffle and the hi-hat foot.
-- **What to expect:** Ghost notes in a straight groove and a shuffle, two funk approaches, a four-limb dance groove, then a song.
+- **What to expect:** Ghost notes in a straight groove and a shuffle, two funk approaches, a four-limb dance groove, then two songs.
 - **Watch out for:** Ghost notes that are too loud.
 - **Ready when:** A listener hears the backbeat first and the ghosts only as texture.
 - **Next:** Songbook III: the three hardest songs.
 
-> This is where your grooves start to sound professional. Ghost notes are very quiet snare taps between the main notes, and they're what gives funk and R&B their glide. They rely on the accent and tap control you built in the dynamics chapter. You'll add them to a straight groove, then a shuffle, then try two funk approaches: a paradiddle groove and linear playing. Go gently; this takes weeks, not days. Californication closes the chapter.
+> This is where your grooves start to sound professional. Ghost notes are very quiet snare taps between the main notes, and they're what gives funk and R&B their glide. They rely on the accent and tap control you built in the dynamics chapter. You'll add them to a straight groove, then a shuffle, then try two funk approaches: a paradiddle groove and linear playing. Go gently; this takes weeks, not days. Californication and Wonderwall close the chapter.
 
 ### 14.1 · Ghost notes
 
@@ -3513,6 +3513,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play the tied push at bars 72 and 73 without losing beat 1.
 
 > At 97 BPM this song isn't fast, but it needs a steady touch for 122 bars. Make the verse groove comfortable before anything else. The hard moments are the tied push at bars 72 and 73 and the stops at bars 37 and 77. Start at 75%.
+
+### 14.6 · Song: Wonderwall
+
+- **Why this song:** A rock groove with ghost notes on the 'e' of 1 and the 'a' of 4, and quiet doubles at the ends of bars.
+- **How to approach:** The seven short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** The single 2/4 bar after the first chorus, and the bar of rest after it.
+- **Ready when:** The ghost notes stay quiet under the backbeat and verse 3 comes in on time after the break.
+
+> Wonderwall takes the ghost notes from this chapter into a rock song. The groove keeps eighth hi-hats on top, with quiet snare notes on the "e" of 1 and the "a" of 4, and the fills double some snare notes into two quick strokes. Do the seven lessons, then the full score at 75%. After the first chorus comes one bar of only two beats, then a crash and a bar of rest. Count through them.
+
+#### 14.6a · Wonderwall · Drums In and the Verse Groove (`wonderwall-verse`)
+
+- **New:** A flam and two snare sixteenths as a pickup, then ghost notes on the 'e' of 1 and the 'a' of 4.
+- **Tip:** Keep the ghost notes low and let the snare on 2 and 4 speak.
+- **Ready when:** The ghost double at the end of bar 4 stays quiet and even.
+
+> The drums come in with a flam and two quick snare notes. In the groove, the ghost notes on the "e" of 1 and the "a" of 4 should be barely there, under a full snare on 2 and 4. Bar 4 doubles the last ghost.
+
+#### 14.6b · Wonderwall · Verse into the First Fill (`wonderwall-verse-fill`)
+
+- **New:** A short snare fill on 3 and 4, with a double on the 'a' of 3.
+- **Tip:** Play the double from the wrist as two light bounces.
+- **Ready when:** The four sixteenths on beat 4 stay even and land on the next bar.
+
+> Three bars of the verse groove, then a fill that starts on beat 3. After a hi-hat and a snare, the kick joins the hi-hat and the snare plays two quick notes. Then four even snare sixteenths take you into the pre-chorus.
+
+#### 14.6c · Wonderwall · Pre-chorus Crashes and Fill (`wonderwall-pre-chorus`)
+
+- **New:** A crash with the kick on every beat, with ghost notes in between, then a snare fill.
+- **Tip:** Keep the crashes full and the ghosts quiet, even though they sit right next to each other.
+- **Ready when:** The fill in bar 4 keeps the kick in place under the snare.
+
+> Bar 2 crashes on every beat with the kick, and quiet snare notes fill the gaps. The contrast between loud and quiet is the point. Bar 4 is a snare fill with a double on the "a" of 1 and of 3 and four sixteenths to finish.
+
+#### 14.6d · Wonderwall · The 2/4 Bar and the Break (`wonderwall-break`)
+
+- **New:** A bar of only two beats, then a crash and a bar and a half of rest.
+- **Tip:** Count "1 2" for the short bar, then start again at 1 on the crash.
+- **Ready when:** You come in on time after the rest, without rushing.
+
+> The end of the first chorus has a surprise: bar 2 is only two beats long, so the crash comes early. After it you rest for three beats and then a whole bar. Count every beat out loud until coming back in feels safe.
+
+#### 14.6e · Wonderwall · Second Pre-chorus Fill (`wonderwall-pre-chorus-2`)
+
+- **New:** Crashes on 1, 2 and 3 with snare doubles on beat 4, and a high tom on the 'a' of 2.
+- **Tip:** Lead the doubles with a relaxed wrist and keep them even with the single notes.
+- **Ready when:** The last bar's doubles stay in time and you land on the chorus crash.
+
+> This pre-chorus ends busier than the first. Bar 2 crashes on three beats and ends with snare doubles. Bar 4 adds one high tom on the "a" of 2, then runs snare sixteenths with every other one doubled.
+
+#### 14.6f · Wonderwall · Chorus Tom Fill (`wonderwall-chorus-fill`)
+
+- **New:** Crashes on 1 and 2, kicks between the hi-hats, and a high tom and floor tom fill.
+- **Tip:** Move to the toms early so the floor tom notes are not late.
+- **Ready when:** The tom fill stays in time and the next bar starts with a steady groove.
+
+> The chorus opens with a crash on 1 and on 2. In bar 3 the kick plays between the hi-hats after beat 3. Bar 4 has the song's only tom fill: two high toms and two floor toms on beat 4.
+
+#### 14.6g · Wonderwall · Outro and the Last Hit (`wonderwall-ending`)
+
+- **New:** Three kick sixteenths on 1 and on 3, then a last crash on the 'and' of 2.
+- **Tip:** Keep the three kicks light and even so the hi-hat doesn't drag.
+- **Ready when:** The final crash lands on the 'and' of 2 and you stop together with the band.
+
+> The outro puts three quick kicks on beats 1 and 3. Bar 2 moves the kick to beat 2 and the snare to its "and". The last bar is a short snare run, then a crash with the kick on the "and" of 2. Let it ring.
+
+#### 14.6h · Wonderwall · Full Score (`wonderwall-full`)
+
+- **New:** The whole song from the drums coming in to the last crash, 74 bars at 87 BPM.
+- **Tip:** Start at 75% and keep the ghost notes quiet all the way through.
+- **Ready when:** You get through the 2/4 bar and the rest without losing your place.
+
+> Here's the whole song. The drums rest through the intro and first verse, then come in with a flam. Watch for the bar of two beats after the first chorus, and the rest that follows. Start at 75% and let the ghost notes stay quiet.
 
 ## Chapter 15 · Songbook III
 

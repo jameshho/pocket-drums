@@ -1,0 +1,143 @@
+{
+ "format": 1,
+ "id": "wonderwall-pre-chorus",
+ "title": "Wonderwall · Pre-chorus Crashes and Fill",
+ "difficulty": 4,
+ "style": "Rock",
+ "description": "One bar of groove, then a crash with the kick on every beat, the snare on the 'a' of 1 and ghost notes on the 'a' of 2 and 3, ending with a ghost double and a snare eighth. Bar 3 puts a kick on the 'e' of 4. Bar 4 is a fill on the snare with the kick under it: a double on the 'a' of 1 and of 3, then four snare sixteenths.",
+ "focus": [
+  "Crash and kick on every beat",
+  "Ghost notes between the crashes",
+  "Snare doubles across a whole bar"
+ ],
+ "tempo": {
+  "bpm": 87,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash on 1 (bar 13)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 s",
+    "8 cr",
+    "16 hh",
+    "16 (s)",
+    "8 cr",
+    "16 hh",
+    "16 (s)",
+    "16 cr",
+    "32 (s)",
+    "32 (s)",
+    "8 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "16 k",
+    "16 r",
+    "8 r"
+   ],
+   "label": "Crashes on every beat (bar 14)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 (s)",
+    "8 hh",
+    "8 hh s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "16 hh",
+    "16 r",
+    "8 hh s"
+   ],
+   "feet": [
+    "16 k",
+    "16 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kick on the 'e' of 4 (bar 15)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "32 s",
+    "32 s",
+    "8 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "16 s",
+    "16 hh",
+    "32 s",
+    "32 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 r",
+    "16 k",
+    "16 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "8 r",
+    "16 k",
+    "16 r",
+    "4 r"
+   ],
+   "label": "Snare fill (bar 16)"
+  }
+ ],
+ "song": {
+  "title": "Wonderwall",
+  "artist": "Oasis",
+  "video": "https://www.youtube.com/watch?v=gdJzQ0hhOSU",
+  "part": "End of the first pre-chorus: crashes and the fill into the chorus"
+ }
+}

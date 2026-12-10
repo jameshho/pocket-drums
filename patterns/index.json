@@ -1812,16 +1812,16 @@
         "Dynamics",
         "Syncopation"
       ],
-      "intro": "Very quiet snare notes between the backbeats, in straight grooves and a shuffle, then a paradiddle groove and linear playing. Ends with Californication.",
+      "intro": "Very quiet snare notes between the backbeats, in straight grooves and a shuffle, then a paradiddle groove and linear playing. Ends with Californication and Wonderwall.",
       "brief": {
         "goal": "Play ghost notes that stay clearly quieter than the backbeat, and hold a syncopated sixteenth-note funk groove.",
         "from": "Accents and taps, sixteenth kicks, the shuffle and the hi-hat foot.",
-        "expect": "Ghost notes in a straight groove and a shuffle, two funk approaches, a four-limb dance groove, then a song.",
+        "expect": "Ghost notes in a straight groove and a shuffle, two funk approaches, a four-limb dance groove, then two songs.",
         "watch": "Ghost notes that are too loud.",
         "ready": "A listener hears the backbeat first and the ghosts only as texture.",
         "next": "Songbook III: the three hardest songs."
       },
-      "note": "This is where your grooves start to sound professional. Ghost notes are very quiet snare taps between the main notes, and they're what gives funk and R&B their glide. They rely on the accent and tap control you built in the dynamics chapter. You'll add them to a straight groove, then a shuffle, then try two funk approaches: a paradiddle groove and linear playing. Go gently; this takes weeks, not days. Californication closes the chapter.",
+      "note": "This is where your grooves start to sound professional. Ghost notes are very quiet snare taps between the main notes, and they're what gives funk and R&B their glide. They rely on the accent and tap control you built in the dynamics chapter. You'll add them to a straight groove, then a shuffle, then try two funk approaches: a paradiddle groove and linear playing. Go gently; this takes weeks, not days. Californication and Wonderwall close the chapter.",
       "concepts": [
         {
           "term": "Ghost notes",
@@ -1909,6 +1909,27 @@
             "s35e-californication-fills.json",
             "s35f-californication-floor-tom-fill.json",
             "s35g-californication-full.json"
+          ]
+        },
+        {
+          "song": "Wonderwall",
+          "title": "Wonderwall",
+          "brief": {
+            "why": "A rock groove with ghost notes on the 'e' of 1 and the 'a' of 4, and quiet doubles at the ends of bars.",
+            "how": "The seven short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "The single 2/4 bar after the first chorus, and the bar of rest after it.",
+            "ready": "The ghost notes stay quiet under the backbeat and verse 3 comes in on time after the break."
+          },
+          "note": "Wonderwall takes the ghost notes from this chapter into a rock song. The groove keeps eighth hi-hats on top, with quiet snare notes on the \"e\" of 1 and the \"a\" of 4, and the fills double some snare notes into two quick strokes. Do the seven lessons, then the full score at 75%. After the first chorus comes one bar of only two beats, then a crash and a bar of rest. Count through them.",
+          "patterns": [
+            "s54a-wonderwall-verse.json",
+            "s54b-wonderwall-verse-fill.json",
+            "s54c-wonderwall-pre-chorus.json",
+            "s54d-wonderwall-break.json",
+            "s54e-wonderwall-pre-chorus-2.json",
+            "s54f-wonderwall-chorus-fill.json",
+            "s54g-wonderwall-ending.json",
+            "s54h-wonderwall-full.json"
           ]
         }
       ]
