@@ -348,12 +348,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Open and close the hi-hat in time, and change the feel of a groove by moving the snare.
 - **Coming from:** Grooves, fills and a first full song.
-- **What to expect:** The left foot opening the hi-hat, half time, and snare notes off the beat, then two songs.
+- **What to expect:** The left foot opening the hi-hat, half time, and snare notes off the beat, then three songs.
 - **Watch out for:** Open hi-hats that ring too long, and extra snares as loud as the backbeat.
-- **Ready when:** You can play Yellow and Levitating with the recordings at 75% speed.
+- **Ready when:** You can play Yellow, Levitating and The Scientist with the recordings at 75% speed.
 - **Next:** Part 2 starts with sixteenth notes.
 
-> You can play a groove, add a fill and get through a song. This chapter is about making the same beat feel different. You'll open the hi-hat with your left foot for that "tss" sound, drop into half time so the groove feels twice as heavy, and place snare notes off the beat. Your left foot is new to all this, so give it time. Two songs close the chapter, Yellow and Levitating, and that completes Part 1.
+> You can play a groove, add a fill and get through a song. This chapter is about making the same beat feel different. You'll open the hi-hat with your left foot for that "tss" sound, drop into half time so the groove feels twice as heavy, and place snare notes off the beat. Your left foot is new to all this, so give it time. Three songs close the chapter, Yellow, Levitating and The Scientist, and that completes Part 1.
 
 ### 4.1 · Open hi-hat
 
@@ -486,7 +486,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 ### 4.5 · Song: Levitating
 
-- **Why this song:** It finishes Part 1 with the chapter's other two ideas: an extra snare off the beat on the 'and' of 3, and a half-time section, with the fills and ride from earlier chapters.
+- **Why this song:** It brings in the chapter's other two ideas: an extra snare off the beat on the 'and' of 3, and a half-time section, with the fills and ride from earlier chapters.
 - **How to approach:** Take the five short lessons one at a time, then the full score with Play with song at 75%.
 - **Watch out for:** The places where the drums stop for whole bars, and the pickup that brings you back in.
 - **Ready when:** You play the half-time pre-chorus and come back in after every rest with the recording at 75%.
@@ -539,7 +539,88 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Tip:** Start with Play with song at 75% and follow the section labels so you know when a rest is coming.
 - **Ready when:** You come back in on time after each rest, including the four silent bars near the end.
 
-> Here is the complete Levitating, and it finishes Part 1. The groove is steady, so what it asks for is attention: builds into each chorus, a ride section, half time and a chorus with no drums. Start at 75% and follow the section labels so every rest is expected.
+> Here is the complete Levitating. The groove is steady, so what it asks for is attention: builds into each chorus, a ride section, half time and a chorus with no drums. Start at 75% and follow the section labels so every rest is expected.
+
+### 4.6 · Song: The Scientist
+
+- **Why this song:** A slow, easy song built on the chapter's open hi-hat: an open note on the 'and' of 4, short fills, and a chorus that adds a kick on the 'and' of 1.
+- **How to approach:** Work through the eight short lessons, then play the full score with Play with song at 75%.
+- **Watch out for:** Rushing at 73 BPM, and the crash stop at the end of the chorus.
+- **Ready when:** You come in on the crash, count through the stop and finish the outro with the recording at 75%.
+
+> The Scientist is the slowest song in Part 1, and that is the hard part. The drums wait out the first verse and chorus, then come in with a crash. The groove is one you know, with an open hi-hat on the "and" of 4 and short snare and tom fills. The chorus ends on one crash and silence, then the outro moves to the crash. Do the eight lessons, then the full score at 75%.
+
+#### 4.6a · The Scientist · Verse (`the-scientist-verse`)
+
+- **New:** The verse groove at 73 BPM: kick on 1, 3 and the "and" of 3, and an open hi-hat on the "and" of 4.
+- **Tip:** Count the eighths out loud; slow grooves pull you ahead.
+- **Ready when:** The two kicks on beat 3 are even and the open note closes on the next 1.
+
+> This is where the drums come in, with a crash. The groove is the eighth-note beat you know, with a second kick on the "and" of 3. Bar 4 opens the hi-hat on the "and" of 4. Close it exactly on the next 1, and count out loud so the slow tempo doesn't pull you ahead.
+
+#### 4.6b · The Scientist · Verse Fill (`the-scientist-verse-fill`)
+
+- **New:** An open hi-hat on the "and" of 3, then two snare sixteenths and a high tom on beat 4.
+- **Tip:** Close the hi-hat as your right hand moves to the snare on 4.
+- **Ready when:** The fill fits inside beat 4 and the next bar starts on time.
+
+> Three bars of the verse, then a short fill. The hi-hat opens on the "and" of 3, and beat 4 is snare, snare, high tom: two quick notes and a longer one. Close the hi-hat as you move to the snare, and keep the fill inside beat 4.
+
+#### 4.6c · The Scientist · Chorus (`the-scientist-chorus`)
+
+- **New:** Two grooves in turn: every other bar adds a kick on the "and" of 1.
+- **Tip:** Say "1 and" with the two kicks so you know which bar you are in.
+- **Ready when:** You switch between the two grooves without thinking about it.
+
+> The chorus swaps two grooves. Bars 1 and 3 are the verse groove. Bars 2 and 4 add a kick on the "and" of 1, so the kick plays pairs on 1 and on 3. Bar 4 also opens the hi-hat on the "and" of 4. Keep the pairs even.
+
+#### 4.6d · The Scientist · Chorus Stop (`the-scientist-chorus-stop`)
+
+- **New:** The end of the chorus: the snare and tom fill, then one crash and three beats of rest.
+- **Tip:** Keep counting "2 3 4" out loud through the stop.
+- **Ready when:** You let the crash ring and play nothing until the next bar.
+
+> Here the chorus ends. Bar 3 is the fill you learned in the verse, and bar 4 is one crash with the kick on 1, then silence. Let the crash ring and keep counting through beats 2, 3 and 4. When this loops, come back in on the next 1.
+
+#### 4.6e · The Scientist · Outro (`the-scientist-outro`)
+
+- **New:** The outro groove on the crash: eighth notes, kick on 1, its "and", 3 and its "and".
+- **Tip:** Play the crash a little softer than in a fill so the snare still stands out.
+- **Ready when:** The kick pairs are even and the snare sixteenths on beat 4 stay in time.
+
+> After the stop, the outro moves your right hand to the crash for every eighth note. The kick plays pairs on 1 and on 3, as in the chorus. Bar 4 ends with a snare on 4 and two quick snare sixteenths. Keep the crash steady and a little softer than the snare.
+
+#### 4.6f · The Scientist · Outro Tom Fill (`the-scientist-outro-tom-fill`)
+
+- **New:** A high tom on the "and" of 3, then snare, high tom and mid tom on beat 4.
+- **Tip:** Practise beats 3 and 4 of bar 4 on their own, then put them back in the bar.
+- **Ready when:** The fill moves down the toms evenly and the crash returns on the next 1.
+
+> Three bars of the outro, then a fill that walks down the toms. The high tom comes in on the "and" of 3, then beat 4 is snare, high tom, mid tom. Practise the last two beats on their own first, then play the whole bar.
+
+#### 4.6g · The Scientist · Outro Sixteenth Fill (`the-scientist-outro-sixteenths`)
+
+- **New:** Four sixteenths on beat 4: snare, snare, high tom, high tom.
+- **Tip:** Play the fill with alternating hands, right hand first.
+- **Ready when:** The four notes are even and the crash lands on the next 1.
+
+> Three bars of the outro, then four sixteenths on beat 4: two on the snare and two on the high tom. Alternate your hands, starting with the right, and keep the four notes even. The crash on the next 1 should land right in time.
+
+#### 4.6h · The Scientist · Ending (`the-scientist-ending`)
+
+- **New:** A flam on the high tom, two mid-tom sixteenths and a floor tom, then one last crash.
+- **Tip:** For the flam, let one stick land just before the other.
+- **Ready when:** The flam sounds as one thick note and the final crash comes in on time.
+
+> This is how the song ends. After two bars of the outro, the flam on the high tom is one note with a quiet grace note just before it. Then two mid-tom sixteenths and a floor tom lead into the last crash. Let it ring.
+
+#### 4.6i · The Scientist · Full Score (`the-scientist-full`)
+
+- **New:** The whole song from where the drums come in, 47 bars: two verses, a chorus with a stop and the outro.
+- **Tip:** Start with Play with song at 75%; the drums wait about two minutes before they come in.
+- **Ready when:** You come in on the crash, count through the stop and play the outro to the last crash.
+
+> Here's all of The Scientist. The drums wait out the first verse and chorus, so count along and come in on the crash. The tempo is slow, so keep the eighths steady and don't rush the fills. Start at 75%, and move up once the chorus stop and the outro feel easy.
 
 # Part 2 · Building Blocks
 

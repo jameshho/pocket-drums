@@ -1,0 +1,104 @@
+{
+ "format": 1,
+ "id": "the-scientist-ending",
+ "title": "The Scientist · Ending",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "Two bars of the outro groove, then the last fill. A flam on the high tom on the 'and' of 3, two mid-tom sixteenths and a floor-tom eighth on 4. The last bar is one crash with the kick.",
+ "focus": [
+  "Flam on the high tom",
+  "Mid tom to floor tom",
+  "Last crash"
+ ],
+ "tempo": {
+  "bpm": 73,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 44)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Outro groove (bar 45)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 cr",
+    "8 cr s",
+    "8 cr",
+    "8 cr",
+    "8 t1:fl",
+    "16 t2",
+    "16 t2",
+    "8 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Flam and tom fill (bar 46)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Final crash (bar 47)"
+  }
+ ],
+ "song": {
+  "title": "The Scientist",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=9wgOzA90qs4",
+  "part": "The end of the outro"
+ }
+}

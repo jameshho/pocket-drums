@@ -1,0 +1,104 @@
+{
+ "format": 1,
+ "id": "the-scientist-chorus-stop",
+ "title": "The Scientist · Chorus Stop",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The last bars of the chorus. Bar 3 is the verse fill: open hi-hat on the 'and' of 3, two snare sixteenths and a high tom on 4. Bar 4 is a crash with the kick on 1 and three beats of rest. Count the rest through.",
+ "focus": [
+  "Chorus grooves",
+  "Snare and tom fill",
+  "A crash and three beats of rest"
+ ],
+ "tempo": {
+  "bpm": 73,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 23)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 1, open hi-hat (bar 24)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare and tom fill (bar 25)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Crash stop (bar 26)"
+  }
+ ],
+ "song": {
+  "title": "The Scientist",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=9wgOzA90qs4",
+  "part": "End of the chorus: the fill and the stop"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "format": 1,
+ "id": "the-scientist-chorus",
+ "title": "The Scientist · Chorus",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The chorus swaps two grooves. The odd bars are the verse groove. The even bars add a kick on the 'and' of 1, so the kick plays two eighths on 1 and two on 3. Bar 4 also opens the hi-hat on the 'and' of 4.",
+ "focus": [
+  "Kick on the 'and' of 1",
+  "Two grooves in turn",
+  "Open hi-hat on the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 73,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 17)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 1 (bar 18)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 19)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Kick on the 'and' of 1, open hi-hat (bar 20)"
+  }
+ ],
+ "song": {
+  "title": "The Scientist",
+  "artist": "Coldplay",
+  "video": "https://www.youtube.com/watch?v=9wgOzA90qs4",
+  "part": "Chorus: the two grooves in turn"
+ }
+}
