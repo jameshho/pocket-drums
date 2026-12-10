@@ -1,0 +1,127 @@
+{
+ "format": 1,
+ "id": "numb-chorus-fill",
+ "title": "Numb · Chorus Fill",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The chorus groove on open hi-hats with a crash every other bar, then the fill: four snare sixteenths on beat 4. The next verse starts with a crash.",
+ "focus": [
+  "Groove on open hi-hats",
+  "Kick on the 'e' of 4",
+  "Four snare sixteenths"
+ ],
+ "tempo": {
+  "bpm": 110,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash, open hi-hats (bar 24)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "16 ho s",
+    "16 r",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kick on the 'e' of 4 (bar 25)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "16 ho s",
+    "16 r",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Crash, kick on the 'e' of 4 (bar 26)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare sixteenths on 4 (bar 27)"
+  }
+ ],
+ "song": {
+  "title": "Numb",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=TtJm8EwepzA",
+  "part": "End of chorus 1: the snare fill"
+ }
+}

@@ -628,12 +628,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.
 - **Coming from:** Eighth-note grooves and fills, open hi-hats, three songs.
-- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.
+- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.
 - **Watch out for:** Playing faster than you can play evenly.
 - **Ready when:** Encore runs top to bottom without the tempo wobbling.
 - **Next:** Chapter 6 trains your hands with rudiments.
 
-> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then five songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.
+> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then six songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.
 
 ### 5.1 · Counting sixteenths
 
@@ -1095,6 +1095,87 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play every fill in its place and finish on the last crash with the recording at full speed.
 
 > Here's all of Last Christmas. The groove hardly changes, so the song is about the fills: know which bars have the short fill on 4, which have the snare-tom fill and which have the bar-long fill. The crash every four bars tells you where you are. Start at 75%, then move up.
+
+### 5.12 · Song: Numb
+
+- **Why this song:** One rock groove with the snare a sixteenth early, on the 'a' of 1: the chapter's sixteenth placement at a steady 110 BPM.
+- **How to approach:** Play the eight short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** The snare on the 'a' of 1, the kick on the 'e' of 4 in the choruses, and the sixteenth fills on the snare and toms.
+- **Ready when:** You place the early snare the same way every bar and land each fill on the next 1 with the recording at full speed.
+
+> Numb keeps one groove from start to end: kick on 1, the "and" of 2 and the "and" of 3, snare on 4 and a sixteenth early, on the "a" of 1. The sections change the sound around it: cross-stick, open hi-hats, then the crash. The fills are short sixteenth runs on the snare and toms. Learn the eight lessons, then play the full score at 75%.
+
+#### 5.12a · Numb · Intro Groove (`numb-intro`)
+
+- **New:** A snare on the 'a' of 1, a sixteenth before 2, and a kick on the 'e' of 4.
+- **Tip:** Count "1 e and a" for beat 1 and put the snare on "a".
+- **Ready when:** The early snare and the kick on the 'e' of 4 land in the same place every bar.
+
+> The groove the whole song is built on, on open hi-hats. Kick on 1, the "and" of 2 and the "and" of 3. The snare comes a sixteenth early, on the "a" of 1, and again on 4. Bars 2 and 3 add a kick on the "e" of 4. Bar 4 stops on a crash and snare.
+
+#### 5.12b · Numb · Cross-Stick Verse (`numb-verse`)
+
+- **New:** The groove with a cross-stick, and two kicks a sixteenth apart on beat 3.
+- **Tip:** Rest the stick across the snare and leave it there for the whole verse.
+- **Ready when:** The cross-stick clicks evenly and the two kicks on 3 stay clean.
+
+> The first verse plays the same groove on a closed hi-hat, with a cross-stick in place of the snare. Bars 2 and 4 add a kick on the "e" of 3, so beat 3 has two kicks a sixteenth apart. Keep the stick on the drum between hits so each click sounds the same.
+
+#### 5.12c · Numb · Chorus Fill (`numb-chorus-fill`)
+
+- **New:** Four snare sixteenths on beat 4 to end the chorus.
+- **Tip:** Play the fill with alternating hands: right, left, right, left.
+- **Ready when:** The four snares are even and the crash lands on the next 1.
+
+> The chorus groove on open hi-hats, with a crash every other bar and the kick on the "e" of 4 in the bars between. Bar 4 is the fill: your hands leave the hi-hat for four even snare sixteenths on beat 4. The next verse starts on a crash, so come off the fill straight onto it.
+
+#### 5.12d · Numb · Verse Fill (`numb-verse-fill`)
+
+- **New:** A snare eighth and two sixteenths on beat 4, counted "4, and a".
+- **Tip:** Say "4, and a" as you play the three snares.
+- **Ready when:** The fill is even and the groove carries on without a gap.
+
+> The second verse plays the groove with the snare instead of the cross-stick, and every bar here has the kick on the "e" of 3. Bar 4 ends with a short fill: a snare eighth on 4, then two snare sixteenths, "4, and a". Keep the kicks on beat 3 clean while your attention moves to the fill.
+
+#### 5.12e · Numb · High-Tom Fill (`numb-tom-fill`)
+
+- **New:** A high tom on the 'and' of 3, then two snare sixteenths and a high tom on 4.
+- **Tip:** Lead the fill with your right hand so it is ready to move to the tom.
+- **Ready when:** The toms land on the 'and' of 3 and of 4 and the crash comes in on the next 1.
+
+> Three bars of the chorus groove on open hi-hats, then the fill that ends chorus 2. Bar 4 starts on a closed hi-hat, then your right hand plays the high tom on the "and" of 3. Beat 4 is two snare sixteenths and a high tom eighth. The bridge starts with a crash on the next 1.
+
+#### 5.12f · Numb · Bridge (`numb-bridge`)
+
+- **New:** The groove on the crash, with a snare on 2 straight after the snare on the 'a' of 1.
+- **Tip:** Keep the crash eighths light so the two snares come through.
+- **Ready when:** The snares on the 'a' of 1 and on 2 sound like a pair, every bar.
+
+> The bridge moves your right hand to the crash and adds a snare on 2, so the snare plays two notes in a row: the "a" of 1, then 2. Bar 1 leaves out the crash on the "and" of 1. Bars 2 and 4 put the kick on the "e" of 4, as in the choruses.
+
+#### 5.12g · Numb · Bridge Fill (`numb-bridge-fill`)
+
+- **New:** A fill down the toms: snare, high tom, floor tom, floor tom in sixteenths.
+- **Tip:** Move your hands round the kit in one sweep, right to left, then back to the floor tom.
+- **Ready when:** The four notes on beat 4 are even and you come back in on the open hi-hat.
+
+> Three bars of the bridge groove on the crash, then the fill that leads to the last chorus. Beat 3 is two crash-and-snare sixteenths and a crash. Beat 4 goes down the kit in sixteenths: snare, high tom, floor tom, floor tom. The last chorus starts with a crash on the next 1.
+
+#### 5.12h · Numb · Ending (`numb-ending`)
+
+- **New:** The chorus groove on the crash, ending on crash and snare on 4 and its 'and'.
+- **Tip:** Let the last two hits ring, then stop.
+- **Ready when:** You play the last two hits together and stop cleanly.
+
+> The outro plays the chorus groove with your right hand on the crash. Bars 2 and 3 have the kick on the "e" of 4. The last bar ends the song with crash and snare together on 4 and again on its "and". Hit both evenly, then stop.
+
+#### 5.12i · Numb · Full Score (`numb-full`)
+
+- **New:** The whole song, 76 bars, from the four open hi-hats to the last crash.
+- **Tip:** Practise at 75% with Play with song until the sections follow each other easily.
+- **Ready when:** You play the full song with the recording at full speed and keep the early snare steady.
+
+> The whole song: intro, cross-stick verse, chorus on open hi-hats, second verse on the snare, second chorus, the bridge on the crash, the last chorus and the outro. Every fill is one you've practised in the lessons. Start at 75% and speed up when the early snare sits in the same place every bar.
 
 ## Chapter 6 · Sticking & Rudiments
 

@@ -1,0 +1,124 @@
+{
+ "format": 1,
+ "id": "numb-intro",
+ "title": "Numb · Intro Groove",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The groove the whole song is built on, on open hi-hats. Kick on 1, the 'and' of 2 and the 'and' of 3; snare on the 'a' of 1, a sixteenth before 2, and on 4. Bars 2 and 3 add a kick on the 'e' of 4. Bar 4 ends on a crash and snare on 4.",
+ "focus": [
+  "Snare on the 'a' of 1",
+  "Kick on the 'and' of 2 and of 3",
+  "Kick on the 'e' of 4"
+ ],
+ "tempo": {
+  "bpm": 110,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash, open hi-hats (bar 2)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "16 ho s",
+    "16 r",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kick on the 'e' of 4 (bar 3)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "16 ho s",
+    "16 r",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Crash, kick on the 'e' of 4 (bar 4)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash and snare on 4 (bar 5)"
+  }
+ ],
+ "song": {
+  "title": "Numb",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=TtJm8EwepzA",
+  "part": "Intro: the main groove"
+ }
+}

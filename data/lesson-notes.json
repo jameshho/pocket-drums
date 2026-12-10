@@ -3206,5 +3206,77 @@
    "ready": "You land every hit, push and stop with the recording at full speed."
   },
   "note": "Here's all of Highway to Hell. The grooves are simple, so the song is about the moments with the band: the builds, the hits on 3 and 4, the pushes and the stops after them. Listen for the build and the push, because they tell you what's next. Start at 75%, then move up."
+ },
+ "numb-intro": {
+  "brief": {
+   "new": "A snare on the 'a' of 1, a sixteenth before 2, and a kick on the 'e' of 4.",
+   "tip": "Count \"1 e and a\" for beat 1 and put the snare on \"a\".",
+   "ready": "The early snare and the kick on the 'e' of 4 land in the same place every bar."
+  },
+  "note": "The groove the whole song is built on, on open hi-hats. Kick on 1, the \"and\" of 2 and the \"and\" of 3. The snare comes a sixteenth early, on the \"a\" of 1, and again on 4. Bars 2 and 3 add a kick on the \"e\" of 4. Bar 4 stops on a crash and snare."
+ },
+ "numb-verse": {
+  "brief": {
+   "new": "The groove with a cross-stick, and two kicks a sixteenth apart on beat 3.",
+   "tip": "Rest the stick across the snare and leave it there for the whole verse.",
+   "ready": "The cross-stick clicks evenly and the two kicks on 3 stay clean."
+  },
+  "note": "The first verse plays the same groove on a closed hi-hat, with a cross-stick in place of the snare. Bars 2 and 4 add a kick on the \"e\" of 3, so beat 3 has two kicks a sixteenth apart. Keep the stick on the drum between hits so each click sounds the same."
+ },
+ "numb-chorus-fill": {
+  "brief": {
+   "new": "Four snare sixteenths on beat 4 to end the chorus.",
+   "tip": "Play the fill with alternating hands: right, left, right, left.",
+   "ready": "The four snares are even and the crash lands on the next 1."
+  },
+  "note": "The chorus groove on open hi-hats, with a crash every other bar and the kick on the \"e\" of 4 in the bars between. Bar 4 is the fill: your hands leave the hi-hat for four even snare sixteenths on beat 4. The next verse starts on a crash, so come off the fill straight onto it."
+ },
+ "numb-verse-fill": {
+  "brief": {
+   "new": "A snare eighth and two sixteenths on beat 4, counted \"4, and a\".",
+   "tip": "Say \"4, and a\" as you play the three snares.",
+   "ready": "The fill is even and the groove carries on without a gap."
+  },
+  "note": "The second verse plays the groove with the snare instead of the cross-stick, and every bar here has the kick on the \"e\" of 3. Bar 4 ends with a short fill: a snare eighth on 4, then two snare sixteenths, \"4, and a\". Keep the kicks on beat 3 clean while your attention moves to the fill."
+ },
+ "numb-tom-fill": {
+  "brief": {
+   "new": "A high tom on the 'and' of 3, then two snare sixteenths and a high tom on 4.",
+   "tip": "Lead the fill with your right hand so it is ready to move to the tom.",
+   "ready": "The toms land on the 'and' of 3 and of 4 and the crash comes in on the next 1."
+  },
+  "note": "Three bars of the chorus groove on open hi-hats, then the fill that ends chorus 2. Bar 4 starts on a closed hi-hat, then your right hand plays the high tom on the \"and\" of 3. Beat 4 is two snare sixteenths and a high tom eighth. The bridge starts with a crash on the next 1."
+ },
+ "numb-bridge": {
+  "brief": {
+   "new": "The groove on the crash, with a snare on 2 straight after the snare on the 'a' of 1.",
+   "tip": "Keep the crash eighths light so the two snares come through.",
+   "ready": "The snares on the 'a' of 1 and on 2 sound like a pair, every bar."
+  },
+  "note": "The bridge moves your right hand to the crash and adds a snare on 2, so the snare plays two notes in a row: the \"a\" of 1, then 2. Bar 1 leaves out the crash on the \"and\" of 1. Bars 2 and 4 put the kick on the \"e\" of 4, as in the choruses."
+ },
+ "numb-bridge-fill": {
+  "brief": {
+   "new": "A fill down the toms: snare, high tom, floor tom, floor tom in sixteenths.",
+   "tip": "Move your hands round the kit in one sweep, right to left, then back to the floor tom.",
+   "ready": "The four notes on beat 4 are even and you come back in on the open hi-hat."
+  },
+  "note": "Three bars of the bridge groove on the crash, then the fill that leads to the last chorus. Beat 3 is two crash-and-snare sixteenths and a crash. Beat 4 goes down the kit in sixteenths: snare, high tom, floor tom, floor tom. The last chorus starts with a crash on the next 1."
+ },
+ "numb-ending": {
+  "brief": {
+   "new": "The chorus groove on the crash, ending on crash and snare on 4 and its 'and'.",
+   "tip": "Let the last two hits ring, then stop.",
+   "ready": "You play the last two hits together and stop cleanly."
+  },
+  "note": "The outro plays the chorus groove with your right hand on the crash. Bars 2 and 3 have the kick on the \"e\" of 4. The last bar ends the song with crash and snare together on 4 and again on its \"and\". Hit both evenly, then stop."
+ },
+ "numb-full": {
+  "brief": {
+   "new": "The whole song, 76 bars, from the four open hi-hats to the last crash.",
+   "tip": "Practise at 75% with Play with song until the sections follow each other easily.",
+   "ready": "You play the full song with the recording at full speed and keep the early snare steady."
+  },
+  "note": "The whole song: intro, cross-stick verse, chorus on open hi-hats, second verse on the snare, second chorus, the bridge on the crash, the last chorus and the outro. Every fill is one you've practised in the lessons. Start at 75% and speed up when the early snare sits in the same place every bar."
  }
 }

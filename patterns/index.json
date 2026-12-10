@@ -455,16 +455,16 @@
         "Fills",
         "Grooves"
       ],
-      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.",
+      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.",
       "brief": {
         "goal": "Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.",
         "from": "Eighth-note grooves and fills, open hi-hats, three songs.",
-        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.",
+        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.",
         "watch": "Playing faster than you can play evenly.",
         "ready": "Encore runs top to bottom without the tempo wobbling.",
         "next": "Chapter 6 trains your hands with rudiments."
       },
-      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then five songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.",
+      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then six songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.",
       "concepts": [
         {
           "term": "Sixteenth notes",
@@ -659,6 +659,28 @@
             "s57f-last-christmas-verse-fill.json",
             "s57g-last-christmas-ending.json",
             "s57h-last-christmas-full.json"
+          ]
+        },
+        {
+          "song": "Numb",
+          "title": "Numb",
+          "brief": {
+            "why": "One rock groove with the snare a sixteenth early, on the 'a' of 1: the chapter's sixteenth placement at a steady 110 BPM.",
+            "how": "Play the eight short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "The snare on the 'a' of 1, the kick on the 'e' of 4 in the choruses, and the sixteenth fills on the snare and toms.",
+            "ready": "You place the early snare the same way every bar and land each fill on the next 1 with the recording at full speed."
+          },
+          "note": "Numb keeps one groove from start to end: kick on 1, the \"and\" of 2 and the \"and\" of 3, snare on 4 and a sixteenth early, on the \"a\" of 1. The sections change the sound around it: cross-stick, open hi-hats, then the crash. The fills are short sixteenth runs on the snare and toms. Learn the eight lessons, then play the full score at 75%.",
+          "patterns": [
+            "s59a-numb-intro.json",
+            "s59b-numb-verse.json",
+            "s59c-numb-chorus-fill.json",
+            "s59d-numb-verse-fill.json",
+            "s59e-numb-tom-fill.json",
+            "s59f-numb-bridge.json",
+            "s59g-numb-bridge-fill.json",
+            "s59h-numb-ending.json",
+            "s59i-numb-full.json"
           ]
         }
       ]

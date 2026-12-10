@@ -1,0 +1,124 @@
+{
+ "format": 1,
+ "id": "numb-tom-fill",
+ "title": "Numb · High-Tom Fill",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "Three bars of the chorus groove, then the fill. Bar 4 starts like the groove on a closed hi-hat, puts a high tom on the 'and' of 3, then plays two snare sixteenths and a high tom on 4.",
+ "focus": [
+  "Groove on open hi-hats",
+  "High tom on the 'and' of 3",
+  "Two snare sixteenths and a high tom"
+ ],
+ "tempo": {
+  "bpm": 110,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Crash, open hi-hats (bar 48)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "16 ho s",
+    "16 r",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kick on the 'e' of 4 (bar 49)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "16 ho",
+    "16 s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "16 ho s",
+    "16 r",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Kick on the 'e' of 4 (bar 50)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 t1",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Snare and high-tom fill (bar 51)"
+  }
+ ],
+ "song": {
+  "title": "Numb",
+  "artist": "Linkin Park",
+  "video": "https://www.youtube.com/watch?v=TtJm8EwepzA",
+  "part": "End of chorus 2: the high-tom fill"
+ }
+}
