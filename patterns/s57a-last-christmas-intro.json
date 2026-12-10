@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "last-christmas-intro",
+ "title": "Last Christmas · Intro",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The drums come in with a crash. The groove is eighth hi-hats, the kick on 1 and 3 and the snare on 2 and 4. In bar 4 the hand leaves the hi-hat on the 'and' of 3 for the snare, then beat 4 is a snare eighth and two sixteenths.",
+ "focus": [
+  "Eighth-note groove at 107 BPM",
+  "Snare alone on the 'and' of 3",
+  "Snare eighth and two sixteenths"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash in (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 2)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 3)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "8 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare sixteenths on 4 (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "video": "https://www.youtube.com/watch?v=QAyuZnTLRjI",
+  "part": "Intro: where the drums come in"
+ }
+}

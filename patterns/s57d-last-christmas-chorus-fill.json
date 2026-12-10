@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "last-christmas-chorus-fill",
+ "title": "Last Christmas · Chorus Fill",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "Three bars of the groove after the crash, then a short fill on beat 4 only: a snare eighth and two sixteenths. Unlike the intro, the hi-hat keeps the 'and' of 3; the snare waits for beat 4.",
+ "focus": [
+  "Crash every four bars",
+  "Hi-hat on the 'and' of 3",
+  "Snare eighth and two sixteenths on 4"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash (bar 17)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 18)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 19)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare sixteenths on 4 (bar 20)"
+  }
+ ],
+ "song": {
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "video": "https://www.youtube.com/watch?v=QAyuZnTLRjI",
+  "part": "Second half of the chorus"
+ }
+}

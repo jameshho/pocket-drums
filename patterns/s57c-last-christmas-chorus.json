@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "last-christmas-chorus",
+ "title": "Last Christmas · Chorus",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The chorus adds a snare on the 'and' of 3 with the hi-hat, softer than the backbeat. Bar 4 takes the hand off the hi-hat on the 'and' of 3 for the snare, then plays two snare sixteenths and a high tom on 4.",
+ "focus": [
+  "Extra snare on the 'and' of 3",
+  "Snare, snare, high tom on 4",
+  "Back to the crash on 1"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 9)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare on the 'and' of 3 (bar 10)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 11)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 s",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare and tom fill (bar 12)"
+  }
+ ],
+ "song": {
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "video": "https://www.youtube.com/watch?v=QAyuZnTLRjI",
+  "part": "Chorus: the extra snare and the short fill"
+ }
+}

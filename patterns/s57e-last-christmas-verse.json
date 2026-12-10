@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "last-christmas-verse",
+ "title": "Last Christmas · Verse",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The verse moves the right hand from the hi-hat to the ride bell; the kick and snare stay the same. After the crash, play the bell's 'and' of 1 and keep it there. Bar 4 is the bar-long fill from the intro, starting with the bell and kick on 1.",
+ "focus": [
+  "Eighths on the ride bell",
+  "Crash to ride bell",
+  "The bar-long fill"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash, then the ride bell (bar 25)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Ride bell groove (bar 26)"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Ride bell groove (bar 27)"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 s",
+    "16 s",
+    "16 s",
+    "8 t1",
+    "8 s",
+    "16 s",
+    "16 s",
+    "8 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Bar-long snare fill (bar 28)"
+  }
+ ],
+ "song": {
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "video": "https://www.youtube.com/watch?v=QAyuZnTLRjI",
+  "part": "Verse 1: the ride bell"
+ }
+}

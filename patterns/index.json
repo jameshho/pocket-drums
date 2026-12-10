@@ -455,16 +455,16 @@
         "Fills",
         "Grooves"
       ],
-      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.",
+      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.",
       "brief": {
         "goal": "Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.",
         "from": "Eighth-note grooves and fills, open hi-hats, three songs.",
-        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.",
+        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.",
         "watch": "Playing faster than you can play evenly.",
         "ready": "Encore runs top to bottom without the tempo wobbling.",
         "next": "Chapter 6 trains your hands with rudiments."
       },
-      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then four songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.",
+      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then five songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.",
       "concepts": [
         {
           "term": "Sixteenth notes",
@@ -638,6 +638,27 @@
             "s52f-sunflower-chorus-break.json",
             "s52g-sunflower-ending.json",
             "s52h-sunflower-full.json"
+          ]
+        },
+        {
+          "song": "Last Christmas",
+          "title": "Last Christmas",
+          "brief": {
+            "why": "An eighth-note groove you already know, with fills made of a snare eighth and two sixteenths: the chapter's sixteenth fills at a steady 107 BPM.",
+            "how": "Play the seven short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "The bar-long fill, which starts on the 'and' of 1, and the bars where the snare takes the 'and' of 3 from the hi-hat.",
+            "ready": "You play every fill evenly and land the crash on the next 1 with the recording at full speed."
+          },
+          "note": "Last Christmas is a steady groove with a crash every four bars, so you can put your attention on the fills. Most are a snare eighth and two sixteenths inside one beat, counted \"4, and a\". The biggest one fills a whole bar, and the verses move your right hand to the ride bell. Learn the seven lessons, then play the full score at 75%. Keep the sixteenths even and the tempo will hold.",
+          "patterns": [
+            "s57a-last-christmas-intro.json",
+            "s57b-last-christmas-intro-fill.json",
+            "s57c-last-christmas-chorus.json",
+            "s57d-last-christmas-chorus-fill.json",
+            "s57e-last-christmas-verse.json",
+            "s57f-last-christmas-verse-fill.json",
+            "s57g-last-christmas-ending.json",
+            "s57h-last-christmas-full.json"
           ]
         }
       ]

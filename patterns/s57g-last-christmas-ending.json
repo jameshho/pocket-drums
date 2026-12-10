@@ -1,0 +1,104 @@
+{
+ "format": 1,
+ "id": "last-christmas-ending",
+ "title": "Last Christmas · Ending",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The outro on the ride bell: an extra snare on the 'and' of 3, a bar of groove and the bar-long fill. The last bar is one crash with the kick and three beats of rest.",
+ "focus": [
+  "Ride bell groove",
+  "The bar-long fill",
+  "One crash to end"
+ ],
+ "tempo": {
+  "bpm": 107,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Snare on the 'and' of 3 (bar 110)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb",
+    "8 rb",
+    "8 rb",
+    "8 rb s",
+    "8 rb"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Ride bell groove (bar 111)"
+  },
+  {
+   "hands": [
+    "8 rb",
+    "8 s",
+    "16 s",
+    "16 s",
+    "8 t1",
+    "8 s",
+    "16 s",
+    "16 s",
+    "8 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Bar-long snare fill (bar 112)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "2 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "2 r"
+   ],
+   "label": "Final crash (bar 113)"
+  }
+ ],
+ "song": {
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "video": "https://www.youtube.com/watch?v=QAyuZnTLRjI",
+  "part": "The end of the outro"
+ }
+}

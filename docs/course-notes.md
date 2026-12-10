@@ -628,12 +628,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.
 - **Coming from:** Eighth-note grooves and fills, open hi-hats, three songs.
-- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.
+- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.
 - **Watch out for:** Playing faster than you can play evenly.
 - **Ready when:** Encore runs top to bottom without the tempo wobbling.
 - **Next:** Chapter 6 trains your hands with rudiments.
 
-> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then four songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are and Sunflower.
+> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then five songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower and Last Christmas.
 
 ### 5.1 · Counting sixteenths
 
@@ -1022,6 +1022,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play all 54 bars with the recording at full speed and come back in after every rest.
 
 > Here's the whole song from the drums' first bar. The groove barely changes; what changes are the open hi-hats, the short fills and the pre-chorus, where the drums thin out and stop. Start at 75% with Play with song and keep counting through the rests.
+
+### 5.11 · Song: Last Christmas
+
+- **Why this song:** An eighth-note groove you already know, with fills made of a snare eighth and two sixteenths: the chapter's sixteenth fills at a steady 107 BPM.
+- **How to approach:** Play the seven short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** The bar-long fill, which starts on the 'and' of 1, and the bars where the snare takes the 'and' of 3 from the hi-hat.
+- **Ready when:** You play every fill evenly and land the crash on the next 1 with the recording at full speed.
+
+> Last Christmas is a steady groove with a crash every four bars, so you can put your attention on the fills. Most are a snare eighth and two sixteenths inside one beat, counted "4, and a". The biggest one fills a whole bar, and the verses move your right hand to the ride bell. Learn the seven lessons, then play the full score at 75%. Keep the sixteenths even and the tempo will hold.
+
+#### 5.11a · Last Christmas · Intro (`last-christmas-intro`)
+
+- **New:** Snare sixteenths on beat 4: a snare on the "and" of 3, then an eighth and two sixteenths.
+- **Tip:** Say "4, and a" as you play the last three snares.
+- **Ready when:** The two sixteenths are even and the crash lands on the next 1.
+
+> This is where the drums come in, with a crash and the eighth-note groove. Bar 4 is the song's short fill. Your hand leaves the hi-hat on the "and" of 3 to play the snare, then beat 4 is a snare eighth and two sixteenths, "4, and a". Keep it even and come back in on the crash.
+
+#### 5.11b · Last Christmas · Intro Fill (`last-christmas-intro-fill`)
+
+- **New:** A fill across the whole bar: snare on the "and" of 1, two sixteenths and a high tom on 2, then an eighth and two sixteenths on 3 and 4.
+- **Tip:** Practise beats 2 to 4 on their own first, then add the kick and hi-hat on 1.
+- **Ready when:** The whole fill keeps the tempo and the crash of the next bar is on time.
+
+> Three bars of the groove, then the song's biggest fill. Play the kick and hi-hat on 1 and the snare on its "and". Beat 2 is two snare sixteenths and a high tom. Beats 3 and 4 both repeat the eighth and two sixteenths you learned in the intro. Count every beat so the fill doesn't rush.
+
+#### 5.11c · Last Christmas · Chorus (`last-christmas-chorus`)
+
+- **New:** An extra snare on the "and" of 3, then a short fill: snare, snare, high tom on 4.
+- **Tip:** Play the extra snare softer than the snares on 2 and 4.
+- **Ready when:** The extra snare sits on the "and" and the fill fits inside beat 4.
+
+> The chorus adds one snare on the "and" of 3, played with the hi-hat. Keep it softer than the backbeat. Bar 4 takes the hand off the hi-hat on the "and" of 3 for the snare, then plays two snare sixteenths and a high tom on beat 4.
+
+#### 5.11d · Last Christmas · Chorus Fill (`last-christmas-chorus-fill`)
+
+- **New:** A fill on beat 4 only, with the hi-hat still on the "and" of 3.
+- **Tip:** Keep your right hand on the hi-hat until beat 4.
+- **Ready when:** You can tell this fill from the intro's and play each one in its place.
+
+> The second half of the chorus is three bars of groove and a fill on beat 4 only: a snare eighth and two sixteenths. The hi-hat keeps the "and" of 3 here, unlike the intro. Small differences like this are what you learn a song for.
+
+#### 5.11e · Last Christmas · Verse (`last-christmas-verse`)
+
+- **New:** The groove on the ride bell: the right hand moves from the hi-hat, the kick and snare stay the same.
+- **Tip:** Hit the bell with the shoulder of the stick for a clear ping.
+- **Ready when:** The bell eighths are even and the bar-long fill starts from the bell.
+
+> In the verse the right hand plays eighths on the bell of the ride instead of the hi-hat. After the crash, move straight to the bell on the "and" of 1. The kick and snare don't change. Bar 4 is the bar-long fill from the intro, starting with the bell and kick on 1.
+
+#### 5.11f · Last Christmas · Verse Fill (`last-christmas-verse-fill`)
+
+- **New:** The chorus extra snare and the snare-tom fill, played under the ride bell.
+- **Tip:** Look ahead: the next bar's crash brings the hand back to the hi-hat.
+- **Ready when:** You move from the bell to the crash and hi-hat without a gap.
+
+> These are the chorus bars with the right hand on the bell: a soft extra snare on the "and" of 3, a bar of groove, then two snare sixteenths and a high tom on 4. After the fill, the crash brings your hand back to the hi-hat for the rest of the verse.
+
+#### 5.11g · Last Christmas · Ending (`last-christmas-ending`)
+
+- **New:** The end of the outro: the bell groove, the bar-long fill and one last crash.
+- **Tip:** Let the last crash ring and count the three beats of rest.
+- **Ready when:** The fill lands on the final crash right on 1.
+
+> This is how the song ends, on the ride bell. One bar with the extra snare, one bar of groove, then the bar-long fill. The last bar is a crash and a kick on 1, then three beats of rest. Let it ring.
+
+#### 5.11h · Last Christmas · Full Score (`last-christmas-full`)
+
+- **New:** The whole song, 113 bars: intro, three choruses, two verses on the ride bell, the intro twice more and the outro.
+- **Tip:** Start with Play with song at 75%; the crash every four bars helps you keep your place.
+- **Ready when:** You play every fill in its place and finish on the last crash with the recording at full speed.
+
+> Here's all of Last Christmas. The groove hardly changes, so the song is about the fills: know which bars have the short fill on 4, which have the snare-tom fill and which have the bar-long fill. The crash every four bars tells you where you are. Start at 75%, then move up.
 
 ## Chapter 6 · Sticking & Rudiments
 

@@ -3078,5 +3078,69 @@
    "ready": "You come back in on time after every stop at full speed."
   },
   "note": "The full What I've Done puts the eight lessons in order. One groove runs through the song on the hi-hat, a loose hi-hat or the crash. The test is the stops: count through them, then come back in with the band. Start at 75%, then go to full speed."
+ },
+ "last-christmas-intro": {
+  "brief": {
+   "new": "Snare sixteenths on beat 4: a snare on the \"and\" of 3, then an eighth and two sixteenths.",
+   "tip": "Say \"4, and a\" as you play the last three snares.",
+   "ready": "The two sixteenths are even and the crash lands on the next 1."
+  },
+  "note": "This is where the drums come in, with a crash and the eighth-note groove. Bar 4 is the song's short fill. Your hand leaves the hi-hat on the \"and\" of 3 to play the snare, then beat 4 is a snare eighth and two sixteenths, \"4, and a\". Keep it even and come back in on the crash."
+ },
+ "last-christmas-intro-fill": {
+  "brief": {
+   "new": "A fill across the whole bar: snare on the \"and\" of 1, two sixteenths and a high tom on 2, then an eighth and two sixteenths on 3 and 4.",
+   "tip": "Practise beats 2 to 4 on their own first, then add the kick and hi-hat on 1.",
+   "ready": "The whole fill keeps the tempo and the crash of the next bar is on time."
+  },
+  "note": "Three bars of the groove, then the song's biggest fill. Play the kick and hi-hat on 1 and the snare on its \"and\". Beat 2 is two snare sixteenths and a high tom. Beats 3 and 4 both repeat the eighth and two sixteenths you learned in the intro. Count every beat so the fill doesn't rush."
+ },
+ "last-christmas-chorus": {
+  "brief": {
+   "new": "An extra snare on the \"and\" of 3, then a short fill: snare, snare, high tom on 4.",
+   "tip": "Play the extra snare softer than the snares on 2 and 4.",
+   "ready": "The extra snare sits on the \"and\" and the fill fits inside beat 4."
+  },
+  "note": "The chorus adds one snare on the \"and\" of 3, played with the hi-hat. Keep it softer than the backbeat. Bar 4 takes the hand off the hi-hat on the \"and\" of 3 for the snare, then plays two snare sixteenths and a high tom on beat 4."
+ },
+ "last-christmas-chorus-fill": {
+  "brief": {
+   "new": "A fill on beat 4 only, with the hi-hat still on the \"and\" of 3.",
+   "tip": "Keep your right hand on the hi-hat until beat 4.",
+   "ready": "You can tell this fill from the intro's and play each one in its place."
+  },
+  "note": "The second half of the chorus is three bars of groove and a fill on beat 4 only: a snare eighth and two sixteenths. The hi-hat keeps the \"and\" of 3 here, unlike the intro. Small differences like this are what you learn a song for."
+ },
+ "last-christmas-verse": {
+  "brief": {
+   "new": "The groove on the ride bell: the right hand moves from the hi-hat, the kick and snare stay the same.",
+   "tip": "Hit the bell with the shoulder of the stick for a clear ping.",
+   "ready": "The bell eighths are even and the bar-long fill starts from the bell."
+  },
+  "note": "In the verse the right hand plays eighths on the bell of the ride instead of the hi-hat. After the crash, move straight to the bell on the \"and\" of 1. The kick and snare don't change. Bar 4 is the bar-long fill from the intro, starting with the bell and kick on 1."
+ },
+ "last-christmas-verse-fill": {
+  "brief": {
+   "new": "The chorus extra snare and the snare-tom fill, played under the ride bell.",
+   "tip": "Look ahead: the next bar's crash brings the hand back to the hi-hat.",
+   "ready": "You move from the bell to the crash and hi-hat without a gap."
+  },
+  "note": "These are the chorus bars with the right hand on the bell: a soft extra snare on the \"and\" of 3, a bar of groove, then two snare sixteenths and a high tom on 4. After the fill, the crash brings your hand back to the hi-hat for the rest of the verse."
+ },
+ "last-christmas-ending": {
+  "brief": {
+   "new": "The end of the outro: the bell groove, the bar-long fill and one last crash.",
+   "tip": "Let the last crash ring and count the three beats of rest.",
+   "ready": "The fill lands on the final crash right on 1."
+  },
+  "note": "This is how the song ends, on the ride bell. One bar with the extra snare, one bar of groove, then the bar-long fill. The last bar is a crash and a kick on 1, then three beats of rest. Let it ring."
+ },
+ "last-christmas-full": {
+  "brief": {
+   "new": "The whole song, 113 bars: intro, three choruses, two verses on the ride bell, the intro twice more and the outro.",
+   "tip": "Start with Play with song at 75%; the crash every four bars helps you keep your place.",
+   "ready": "You play every fill in its place and finish on the last crash with the recording at full speed."
+  },
+  "note": "Here's all of Last Christmas. The groove hardly changes, so the song is about the fills: know which bars have the short fill on 4, which have the snare-tom fill and which have the bar-long fill. The crash every four bars tells you where you are. Start at 75%, then move up."
  }
 }
