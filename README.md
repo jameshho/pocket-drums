@@ -106,14 +106,20 @@ Firefox).
 - **Timing calibration** (once): tap the snare with eight clicks. The app
   measures how late the kit's hits reach it and allows for that when scoring.
 - **Score my playing**: while a pattern plays, each note turns green (on time,
-  within 25 ms), orange with an arrow (early or late), or grey (missed). A red
+  within 25 ms) or orange with an arrow (early or late); a missed note keeps
+  its usual colour. A red
   cross marks a hit on a drum that wasn't asked for. The lanes view shows the
   same colours at the hit line: a hit note bursts in its drum's color with a
   word over it (Perfect within 25 ms, in gold with a slash; Good within 60 ms;
   else Early in red or Late in blue, with how many ms off), a missed note turns grey
   and a wrong drum flashes its lane red. In the corner, the accuracy and the
-  combo (notes in a row without a miss or a wrong hit); at the top, a timing
+  streak (notes in a row without a miss or a wrong hit; a late hit, up to
+  180 ms after the note, still counts); at the top, a timing
   meter with the last 16 hits and how early or late they run on average.
+- **Computer keyboard as a kit**, for trying all this without a kit: while a
+  lesson or song plays, the home row is A ride, S crash, D hi-hat, F snare,
+  G tom 1, H tom 2 and J floor tom; B is the kick and V the hi-hat pedal. Space still starts and pauses, and when nothing
+  plays the letters do their usual jobs. The Play tab's setup card offers it too.
 - **Mute app drums** keeps the click and lets only the kit be heard.
 - After each pass (or when you stop) a line sums it up: the share on time, any
   drum that leans early or late, misses, extras and the hardest bar. The best
@@ -129,12 +135,22 @@ lesson on the kit with only the falling notes on show. Pick a song (or switch to
 Lessons), choose the speed (100, 90, 75 or 50%; with the recording, the speeds
 its player offers) and the sound: the **Recording** (the app's drums stay
 silent: you are the drummer), **App drums**, or **Click only**. A bar at the top
-shows the progress, with Pause (Space), Restart and Quit (Esc).
+shows the progress, with Pause (Space), Restart and Quit (Esc). Click the bar to
+jump: skipping ahead counts the skipped notes as missed, going back wipes the
+score from that point and counts again. Pause also offers a restart at another
+speed.
+
+A countdown shows until the drums come in (with the recording, while the intro
+plays), and the first notes fall from the top. On a wide screen the lanes widen
+and the accuracy and streak are larger; the hit line sits a little above the
+bottom, and each good hit lights its lane in the grade's colour.
 
 At the end: one to three stars (70, 85 and 95% accuracy), the accuracy, the
 counts of Perfect, Good, Early, Late, missed and wrong hits, the best combo, any
 drum that leans early or late, and up to three hardest bars, each with
-**Practise these bars**, which opens the lesson looping them. The best result
+**Practise these bars**, which opens a small panel over the game and loops
+them: the score for each time through, the speed, whether to hear the app's
+drums, then **Play again** or back to the results. The best result
 per song or lesson is kept; a run at a faster speed replaces one at a slower
 speed. Without a kit (or in Safari and Firefox) you can still play along, but
 nothing is scored.

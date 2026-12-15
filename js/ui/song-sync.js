@@ -390,6 +390,26 @@ export class SongSync extends EventTarget {
     this.lag += (d - this.lag) * 0.15;
   }
 
+  /**
+   * Real seconds until the drums come in while the recording plays the bars before
+   * them (its intro, or the lead-in to a practice range), or null when they aren't waiting.
+   */
+  leadIn() {
+    if (!this.active || !this.ready || this.vt.hold != null || this.player.getPlayerState() !== PLAYING) return null;
+    if (this.t.playing) {
+      const pos = this.t.position();
+      if (!pos.preroll) return null;
+      return (-this.t.countIn.ticks - this.t.LAt(this.engine.audibleTime())) * this.t._spt;
+    }
+    const vt = this._videoTime();
+    const r = this.region();
+    const from = this.armTick ?? r.start;
+    if (this.tickOf(vt) > from) return null; // joining mid-song: no wait
+    const countIn = this.looping && this.armTick != null ? this._countInSec(from, this.t.countInBars) : 0;
+    const lead = (this.timeOf(from) - vt) / this.rate - countIn;
+    return lead > 0 ? lead : null;
+  }
+
   /** Called every animation frame. */
   frame() {
     if (!this.active || !this.ready) return;

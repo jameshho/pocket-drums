@@ -70,11 +70,14 @@ export class LanesView {
 
     const lanes = this.lanes;
     const pad = Math.min(16, W * 0.03);
-    const laneW = Math.min(96, (W - pad * 2) / Math.max(1, lanes.length));
+    // On a wide screen the lanes grow, leaving room at the sides for the accuracy and streak.
+    const n = Math.max(1, lanes.length);
+    const side = W >= 900 ? Math.min(190, W * 0.16) : 0;
+    const laneW = W >= 900 ? Math.max(Math.min(96, (W - pad * 2) / n), Math.min(170, (W - side * 2) / n)) : Math.min(96, (W - pad * 2) / n);
     const totalW = laneW * lanes.length;
     const x0 = (W - totalW) / 2;
     const labelH = 30;
-    const hitY = H - labelH - 22;
+    const hitY = H - labelH - Math.max(22, Math.min(110, H * 0.12)); // raised a little off the bottom
     const pps = (hitY - 8) / LANE_AHEAD; // pixels per second
     const yOf = (dt) => hitY - dt * pps;
     const laneIdx = new Map(lanes.map((l, i) => [l.id, i]));
@@ -287,7 +290,7 @@ export class LanesView {
       }
       ctx.fillStyle = lc || c.muted; ctx.textAlign = 'center';
       ctx.font = `600 ${laneW < 56 ? 10 : 11}px Inter, sans-serif`;
-      ctx.fillText(laneW < 56 ? l.short : l.label, cx, H - labelH / 2 - 4);
+      ctx.fillText(laneW < 56 ? l.short : l.label, cx, hitY + 33); // just under the hit line
     });
     this._drawKitHits(win.kitHits, { x0, laneW, totalW, hitY, yOf, gemH, laneIdx, H });
     if (this.hasKick && !(this.kickWordUntil > performance.now())) {
@@ -327,7 +330,7 @@ export class LanesView {
     const newest = new Map();
     for (const h of hits) {
       if (!word[h.grade]) continue;
-      const wAge = h.kind === 'miss' ? -h.dt - 0.12 : -h.dt;
+      const wAge = h.kind === 'miss' ? -h.dt - 0.18 : -h.dt;
       if (wAge < 0) continue;
       const cur = newest.get(h.lane);
       if (!cur || wAge < cur.wAge) newest.set(h.lane, { h, wAge });
@@ -346,12 +349,27 @@ export class LanesView {
           else if (kick) ctx.fillRect(g.x0, g.hitY - 10, g.totalW, 20);
         }
       }
+      // Every hit lights its lane up from the hit line in its grade's color.
+      if (h.kind !== 'miss' && h.kind !== 'extra') {
+        const a = Math.max(0, 1 - age / 0.35);
+        if (a > 0) {
+          const top = g.hitY * 0.55;
+          if (kick) {
+            ctx.globalAlpha = a * 0.5; ctx.fillStyle = color;
+            roundRect(ctx, g.x0, g.hitY - 9, g.totalW, 18, 9); ctx.fill();
+          } else if (lx != null) {
+            const lg = ctx.createLinearGradient(0, top, 0, g.hitY + 14);
+            lg.addColorStop(0, rgba(color, 0)); lg.addColorStop(1, rgba(color, 0.5));
+            ctx.globalAlpha = a; ctx.fillStyle = lg; ctx.fillRect(lx + 1, top, g.laneW - 2, g.hitY + 14 - top);
+          }
+        }
+      }
       // The ring where the stroke landed, riding down with the notes.
       if (h.kind !== 'miss') {
         const a = Math.max(0, 1 - age / 0.8);
         if (a > 0) {
           const y = g.yOf(h.dt);
-          ctx.globalAlpha = a; ctx.strokeStyle = color; ctx.lineWidth = 3;
+          ctx.globalAlpha = a; ctx.strokeStyle = color; ctx.lineWidth = 4;
           if (kick) { roundRect(ctx, g.x0 + 1, y - 4, g.totalW - 2, 8, 4); ctx.stroke(); }
           else if (lx != null) { roundRect(ctx, lx + 6, y - g.gemH / 2 - 1, g.laneW - 12, g.gemH + 2, 6); ctx.stroke(); }
           else { ctx.fillStyle = color; ctx.font = '700 13px Inter, sans-serif'; ctx.fillText('×', g.x0 + g.totalW + 10, y); }
@@ -386,20 +404,20 @@ export class LanesView {
           if (kick) { roundRect(ctx, g.x0 - grow, g.hitY - 3 - grow / 2, g.totalW + grow * 2, 6 + grow, 6); ctx.stroke(); }
           else if (lx != null) {
             roundRect(ctx, lx + 4 - grow, g.hitY - g.gemH / 2 - 3 - grow, g.laneW - 8 + grow * 2, g.gemH + 6 + grow * 2, 8); ctx.stroke();
-            ctx.globalAlpha = (1 - k) * 0.35; ctx.fillStyle = lc;
+            ctx.globalAlpha = (1 - k) * 0.65; ctx.fillStyle = color; // the target fills in the grade's color
             roundRect(ctx, lx + 4, g.hitY - g.gemH / 2 - 3, g.laneW - 8, g.gemH + 6, 7); ctx.fill();
           }
         }
       }
       // The word, rising and fading.
       const w = word[h.grade];
-      const wAge = h.kind === 'miss' ? age - 0.12 : age; // a miss is known once its window closes
+      const wAge = h.kind === 'miss' ? age - 0.18 : age; // a miss is known once its window closes
       if (w && wAge >= 0 && wAge < 0.75 && newest.get(h.lane)?.h === h && (lx != null || kick)) {
         const cx = kick ? g.x0 + g.totalW / 2 : lx + g.laneW / 2;
         // The kick's word sits in place of its label under the hit line; the others rise.
         const y = kick ? g.hitY + 14 : g.hitY - g.gemH - 10 - wAge * 46;
         if (kick) this.kickWordUntil = performance.now() + (0.75 - wAge) * 1000;
-        const size = g.laneW < 56 ? 11 : 13;
+        const size = g.laneW < 56 ? 12 : 17;
         ctx.globalAlpha = Math.min(1, (0.75 - wAge) / 0.3);
         ctx.font = `800 ${wAge < 0.08 ? size + 3 : size}px Inter, sans-serif`;
         ctx.lineWidth = 3; ctx.strokeStyle = c.bg; ctx.strokeText(w, cx, y);
@@ -427,18 +445,20 @@ export class LanesView {
     if (s.combo !== this.lastCombo) { this.comboAt = s.combo > (this.lastCombo || 0) ? now : 0; this.lastCombo = s.combo; }
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
-    const lx = 12;
-    ctx.fillStyle = c.ink; ctx.font = '700 20px Inter, sans-serif';
-    ctx.fillText(`${hits.accuracy}%`, lx, 28);
-    ctx.fillStyle = c.muted; ctx.font = '600 10px Inter, sans-serif';
-    ctx.fillText('ACCURACY', lx, 42);
+    const lx = 14;
+    const k = this.W >= 900 ? 1 : 0.6; // smaller when the lanes fill the width
+    const px = (n) => Math.round(n * k);
+    ctx.fillStyle = c.ink; ctx.font = `800 ${px(44)}px Inter, sans-serif`;
+    ctx.fillText(`${hits.accuracy}%`, lx, px(50));
+    ctx.fillStyle = c.muted; ctx.font = `700 ${px(12)}px Inter, sans-serif`;
+    ctx.fillText('ACCURACY', lx, px(68));
     if (s.combo >= 2) {
       const pulse = this.comboAt ? Math.max(0, 1 - (now - this.comboAt) / 180) : 0;
       ctx.fillStyle = s.combo >= 50 ? c.gold : c.ink;
-      ctx.font = `800 ${Math.round(18 + pulse * 5)}px Inter, sans-serif`;
-      ctx.fillText(`${s.combo}×`, lx, 70);
-      ctx.fillStyle = c.muted; ctx.font = '600 10px Inter, sans-serif';
-      ctx.fillText('COMBO', lx, 84);
+      ctx.font = `800 ${px(52 + pulse * 12)}px Inter, sans-serif`;
+      ctx.fillText(`${s.combo}×`, lx, px(130));
+      ctx.fillStyle = c.muted; ctx.font = `700 ${px(12)}px Inter, sans-serif`;
+      ctx.fillText('STREAK', lx, px(148));
     }
 
     // Timing meter: early to the left, late to the right, ±120 ms full scale.

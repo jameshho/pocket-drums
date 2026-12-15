@@ -2,11 +2,14 @@
 // kit with only the falling notes on show. Before a run: speed and sound. During it:
 // a slim bar with the progress, Pause, Restart and Quit, and the feedback the lanes
 // view draws (see visual/lanes-view.js). After it: stars, accuracy, the counts, and
-// the hardest bars, each a button that opens the lesson looping those bars.
+// the hardest bars, each a button that loops those bars right here (a small panel
+// over the lanes: speed, the app's drums on or off, each pass's score), with
+// Play again one tap away.
 
 import { store } from './store.js';
 import { summarize, GOOD } from '../input/judge.js';
-import { LANE_NAME } from '../input/midi-kit.js';
+import { LANE_NAME, KEY_HELP } from '../input/midi-kit.js';
+import { LANE_AHEAD } from '../visual/lanes-view.js';
 import { coverHTML, playStarsHTML } from './views.js';
 
 const $ = (id) => document.getElementById(id);
@@ -35,6 +38,11 @@ export class PlayMode {
       (e.detail.kind === 'extra' ? this.extras : this.notes).push(e.detail);
     });
     t.addEventListener('ended', () => { if (this.state === 'running') this.finish(); });
+    ekit.judge.addEventListener('report', (e) => {
+      if (this.state !== 'practice' || !e.detail.total) return;
+      this.pr.scores.push(e.detail.score);
+      this._renderPractice();
+    });
     // The recording becomes ready (its speeds are known then) without a state change.
     for (const ev of ['state', 'rate']) sync.addEventListener(ev, () => { if (this.state === 'setup') this._renderSetup(); });
     ekit.midi?.addEventListener('status', () => {
@@ -43,9 +51,21 @@ export class PlayMode {
     });
 
     $('playQuit').onclick = () => this.quit();
-    $('playPause').onclick = () => (this.state === 'running' ? this.pause() : this.state === 'paused' ? this.resume() : null);
-    $('playRestart').onclick = () => { if (this.state === 'running' || this.state === 'paused' || this.state === 'results') this.start(); };
+    $('playPause').onclick = () => (this.state === 'running' ? this.pause() : this.state === 'paused' ? this.resume() : this.state === 'practice' ? this._togglePractice() : null);
+    $('playRestart').onclick = () => {
+      if (this.state === 'practice') this._practise(this.pr.a, this.pr.z);
+      else if (this.state === 'running' || this.state === 'paused' || this.state === 'results') this.start();
+    };
     $('playCard').addEventListener('click', (e) => this._onCard(e));
+    // Tapping the progress bar during a run jumps to that bar.
+    document.querySelector('#playTop .play-track').addEventListener('click', (e) => {
+      if (this.state !== 'running' && this.state !== 'paused') return;
+      const r = e.currentTarget.getBoundingClientRect();
+      const m = this.p.model;
+      const tick = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * m.totalTicks;
+      const bar = m.measures.findLast((x) => tick >= x.startTick) || m.measures[0];
+      this.jumpTo(bar.index);
+    });
   }
 
   get on() { return !!this.p; }
@@ -79,6 +99,7 @@ export class PlayMode {
     const { transport: t, sync, ekit, app } = this.d;
     this.state = null;
     this._halt();
+    this.pr = null;
     sync.drumsOverride = null;
     sync.disable();
     t.metronome = this.saved.metronome;
@@ -116,8 +137,8 @@ export class PlayMode {
     const best = (store.get('playBest') || {})[p.id];
     const loading = this.opts.sound === 'song' && !sync.ready;
     const kit = !ekit.supported ? '<p class="pc-kit">Scoring needs an electronic kit in <b>Chrome or Edge</b>. You can still play along.</p>'
-      : ekit.midi.connected ? `<p class="pc-kit ok">${esc(ekit.midi.names.join(', '))} connected${ekit.midi.calibrated ? '' : ' · tip: calibrate the timing from the kit button on any lesson'}</p>`
-        : '<p class="pc-kit">No kit connected, so nothing will be scored. <button class="text-btn" data-a="connect">Connect kit</button></p>';
+      : ekit.midi.connected ? `<p class="pc-kit ok">${esc(ekit.midi.names.join(', '))} connected${ekit.midi.hasMidi && !ekit.midi.calibrated ? ' · tip: calibrate the timing from the kit button on any lesson' : ''}${ekit.midi.keys ? ` <button class="text-btn" data-a="keys">Stop using keys</button></p><p class="pc-kit">${KEY_HELP}` : ''}</p>`
+        : '<p class="pc-kit">No kit connected, so nothing will be scored. <button class="text-btn" data-a="connect">Connect kit</button> <button class="text-btn" data-a="keys">Use the keyboard</button></p>';
     const bpm = Math.round((this.opts.sound === 'song' ? sync.songBpm || p.model.tempo.bpm : p.model.tempo.bpm) * this.opts.speed);
     $('playCard').innerHTML = `
       <div class="pc-head">${p.songRef ? coverHTML(p.songRef) : ''}<div><h2>${esc($('playTitle').textContent)}</h2><p>${esc($('playSub').textContent)}</p>
@@ -150,10 +171,20 @@ export class PlayMode {
   _onCard(e) {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.speed) {
+    if (b.dataset.pspeed) {
+      this.pr.speed = Number(b.dataset.pspeed);
+      this.d.transport.setTempo(this.p.model.tempo.bpm * this.pr.speed);
+      this._renderPractice();
+    } else if (b.dataset.phear) {
+      this.pr.hear = !this.pr.hear;
+      this.d.ekit.play.mute = !this.pr.hear;
+      this.d.ekit._applyMute();
+      this._renderPractice();
+    } else if (b.dataset.speed) {
       this.opts.speed = Number(b.dataset.speed);
       store.set('playOpts', this.opts);
-      this._renderSetup();
+      if (this.state === 'paused') this.start(); // Pause offers a restart at another speed
+      else this._renderSetup();
     } else if (b.dataset.sound) {
       this.opts.sound = b.dataset.sound;
       store.set('playOpts', this.opts);
@@ -161,12 +192,16 @@ export class PlayMode {
       this._renderSetup();
     } else if (b.dataset.bars) {
       const [a, z] = b.dataset.bars.split('-').map(Number);
-      this.d.practise(this.p, a, z);
+      this.resultsHTML = $('playCard').innerHTML;
+      this._practise(a, z);
     } else {
       const a = b.dataset.a;
       if (a === 'connect') this.d.ekit.midi.connect();
+      else if (a === 'keys') this.d.ekit.midi.setKeys(!this.d.ekit.midi.keys);
       else if (a === 'start' || a === 'again') this.start();
       else if (a === 'resume') this.resume();
+      else if (a === 'back') this._backToResults();
+      else if (a === 'ptoggle') this._togglePractice();
       else if (a === 'setup') this._setup();
       else if (a === 'choose') this.quit();
     }
@@ -177,6 +212,8 @@ export class PlayMode {
   start() {
     const { transport: t, sync, ekit } = this.d;
     this._halt();
+    this.pr = null;
+    t.setLoop({ enabled: false });
     this.notes = [];
     this.extras = [];
     this._applySound();
@@ -190,9 +227,44 @@ export class PlayMode {
       sync.play();
     } else {
       t.setTempo(this.p.model.tempo.bpm * this.opts.speed);
-      t.play({ from: 0, countIn: Math.max(1, t.countInBars) });
+      t.play({ from: 0, countIn: this._countIn(0) });
     }
     this._renderTop();
+  }
+
+  /**
+   * Carry on from bar `b`. Jumping ahead counts the notes skipped as missed; going
+   * back drops what was scored from `b` on, so it's played and counted again.
+   */
+  jumpTo(b) {
+    const { transport: t, sync, ekit } = this.d;
+    const m = this.p.model, judge = ekit.judge;
+    const from = m.measures[b].startTick;
+    if (this.state === 'paused') { this.state = 'running'; $('playCard').hidden = true; }
+    this.startedAt = performance.now();
+    if (sync.active) sync.seek(from); // stops the drums (the notes in flight are judged), then waits for the recording
+    else { t.stop(); t.play({ from, countIn: this._countIn(from) }); }
+    this.notes = this.notes.filter((x) => x.measure < b);
+    this.extras = this.extras.filter((x) => x.measure < b);
+    const have = new Set(this.notes.map((x) => x.noteId));
+    for (const e of m.events) {
+      const measure = judge.measureOf.get(e.noteId) ?? 0;
+      if (measure >= b || e.grace || have.has(e.noteId)) continue;
+      const lane = judge._lane(e.code);
+      if (!lane || (judge.kitLanes && !judge.kitLanes.has(lane))) continue;
+      have.add(e.noteId);
+      this.notes.push({ kind: 'miss', lane, noteId: e.noteId, tick: e.tick, measure, err: 0 });
+    }
+    judge.restat([...this.notes, ...this.extras].sort((x, y) => (x.tick ?? 0) - (y.tick ?? 0)));
+    this.lastBar = -1;
+    this._renderTop();
+  }
+
+  /** Count-in bars: at least one, and long enough for the first notes to fall from the top of the lanes. */
+  _countIn(tick) {
+    const t = this.d.transport;
+    const m = this.p.model.measures.find((x) => tick >= x.startTick && tick < x.startTick + x.ticks) || this.p.model.measures[0];
+    return Math.max(1, t.countInBars, Math.ceil(LANE_AHEAD / (m.ticks * t.secPerTick)));
   }
 
   pause() {
@@ -200,8 +272,11 @@ export class PlayMode {
     if (this.state !== 'running') return;
     this.state = 'paused';
     if (sync.active) sync.pause(); else t.pause();
-    $('playCard').innerHTML = `<h2>Paused</h2><div class="pc-actions">
-      <button class="text-btn" data-a="choose">Quit</button><button class="text-btn" data-a="again">Restart</button>
+    const chip = (v) => `<button class="chip" data-speed="${v}" aria-pressed="${v === this.opts.speed}">${pct(v)}</button>`;
+    $('playCard').innerHTML = `<h2>Paused</h2>
+      <div class="pc-restart"><span>Restart at</span><div class="chips">${this._speeds().map(chip).join('')}</div></div>
+      <div class="pc-actions">
+      <button class="text-btn" data-a="choose">Quit</button><button class="text-btn" data-a="setup">Change sound</button><button class="text-btn" data-a="again">Restart</button>
       <button class="btn-start" data-a="resume">Resume</button></div>`;
     $('playCard').className = 'play-card is-paused';
     $('playCard').hidden = false;
@@ -214,7 +289,67 @@ export class PlayMode {
     this.state = 'running';
     this.startedAt = performance.now();
     $('playCard').hidden = true;
-    if (sync.active) sync.play(); else t.play({ countIn: Math.max(1, t.countInBars) });
+    if (sync.active) sync.play(); else t.play({ countIn: this._countIn(t.pausedPos ?? 0) });
+    this._renderTop();
+  }
+
+  // ---------- Practising bars from the results ----------
+
+  /** Loops bars a–z under a small panel, scoring each pass; the results stay a tap away. */
+  _practise(a, z) {
+    const { transport: t, sync, ekit } = this.d;
+    const m = this.p.model;
+    this._halt();
+    const keep = this.pr && this.pr.a === a && this.pr.z === z ? this.pr : null;
+    this.pr = { a, z, speed: keep?.speed ?? this.opts.speed, hear: keep?.hear ?? true, scores: [] };
+    this.state = 'practice';
+    sync.drumsOverride = null;
+    sync.disable(); // the app's own drums, at any speed
+    t.metronome = true;
+    ekit.setPlay({ mute: !this.pr.hear });
+    t.setLoop({ enabled: true, start: a, end: z });
+    t.setTempo(m.tempo.bpm * this.pr.speed);
+    const from = m.measures[a].startTick;
+    const shown = () => { if (this.state === 'practice') { this._renderPractice(); this._renderTop(); } };
+    shown();
+    t.play({ from, countIn: this._countIn(from) }).then(shown);
+  }
+
+  _renderPractice() {
+    const pr = this.pr, m = this.p.model;
+    const num = (i) => m.measures[i]?.number ?? i + 1;
+    const label = pr.a === pr.z ? `bar ${num(pr.a)}` : `bars ${num(pr.a)}–${num(pr.z)}`;
+    const playing = this.d.transport.playing;
+    const scores = pr.scores.slice(-4).map((x, i, all) => `<b class="${i === all.length - 1 ? 'last' : ''}">${x}%</b>`).join('');
+    const card = $('playCard');
+    card.className = 'play-card is-practice';
+    card.innerHTML = `
+      <div class="pp-head"><span>Practising ${label}</span><button class="icon-btn" data-a="ptoggle" aria-label="${playing ? 'Pause' : 'Play'}"><svg><use href="#i-${playing ? 'pause' : 'play'}"/></svg></button></div>
+      <p class="pp-scores">${scores ? `Each time through: ${scores}` : 'It loops until you go back. Each time through is scored.'}</p>
+      <div class="chips">${SPEEDS.map((v) => `<button class="chip" data-pspeed="${v}" aria-pressed="${v === pr.speed}">${pct(v)}</button>`).join('')}</div>
+      <div class="chips"><button class="chip" data-phear="1" aria-pressed="${pr.hear}">Hear the drums</button></div>
+      <div class="pc-actions"><button class="text-btn" data-a="back">Back to results</button><button class="btn-start" data-a="again">Play again</button></div>`;
+    card.hidden = false;
+  }
+
+  _togglePractice() {
+    const t = this.d.transport;
+    const shown = () => { if (this.state === 'practice') { this._renderPractice(); this._renderTop(); } };
+    if (t.playing) t.pause();
+    else t.play({ countIn: this._countIn(t.pausedPos ?? 0) }).then(shown);
+    shown();
+  }
+
+  _backToResults() {
+    const t = this.d.transport;
+    this._halt();
+    t.setLoop({ enabled: false });
+    this.state = 'results';
+    this._applySound();
+    const card = $('playCard');
+    card.className = 'play-card is-results';
+    card.innerHTML = this.resultsHTML || '';
+    card.hidden = false;
     this._renderTop();
   }
 
@@ -239,9 +374,11 @@ export class PlayMode {
       e.preventDefault();
       if (this.state === 'running') this.pause();
       else if (this.state === 'paused') this.resume();
+      else if (this.state === 'practice') this._togglePractice();
       else if (this.state === 'setup' && !$('playCard').querySelector('[data-a="start"]')?.disabled) this.start();
     } else if (e.key === 'Escape') {
       if (this.state === 'running') this.pause();
+      else if (this.state === 'practice') this._backToResults();
       else this.quit();
     }
   }
@@ -267,8 +404,8 @@ export class PlayMode {
   }
 
   _renderTop() {
-    const running = this.state === 'running';
-    $('playPause').disabled = this.state !== 'running' && this.state !== 'paused';
+    const running = this.state === 'running' || (this.state === 'practice' && this.d.transport.playing);
+    $('playPause').disabled = !['running', 'paused', 'practice'].includes(this.state);
     $('playRestart').disabled = this.state === 'setup';
     $('playPauseIcon').setAttribute('href', running ? '#i-pause' : '#i-play');
     $('playPause').setAttribute('aria-label', running ? 'Pause' : 'Resume');

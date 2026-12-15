@@ -39,6 +39,23 @@ export const LANE_NAME = {
   tom2: 'Tom 2', floor: 'Floor tom', crash: 'Crash', ride: 'Ride',
 };
 
+/**
+ * The computer keyboard as a stand-in kit, for trying the app without one.
+ * Keys by position (KeyboardEvent.code), so other layouts work the same.
+ * Space is left alone: it starts and pauses.
+ */
+export const KEY_LANES = {
+  KeyB: 'kick', // beside V, the hi-hat pedal: both feet on the bottom row
+  KeyV: 'hhfoot',
+  KeyA: 'ride', KeyS: 'crash', KeyD: 'hihat', KeyF: 'snare', // the home row, left to right
+  KeyG: 'tom1', KeyH: 'tom2', KeyJ: 'floor',
+};
+
+/** The key map as shown in the kit panel. */
+export const KEY_HELP = 'A ride · S crash · D hi-hat · F snare · G H toms · J floor · B kick · V pedal';
+
+const KEYS_ID = 'keys';
+
 export const midiSupported = () => typeof navigator !== 'undefined' && !!navigator.requestMIDIAccess;
 
 export class MidiKit extends EventTarget {
@@ -54,11 +71,47 @@ export class MidiKit extends EventTarget {
     this.state = 'off'; // off | asking | denied | none | connected
     this.error = '';
     this.capture = null; // the pad check or calibration takes hits while it runs
+    this.keysLive = () => true; // the kit panel says when keys count as drums (while playing)
+    this.onKey = (e) => this._key(e);
+    if (store.get('kitKeys')) this.setKeys(true);
   }
 
   /** Names of the connected kits, for "V31 connected". */
   get names() { return [...this.inputs.values()].map((i) => i.name || 'Kit'); }
   get connected() { return this.inputs.size > 0; }
+  /** A real kit over MIDI (not only the keyboard). */
+  get hasMidi() { return [...this.inputs.keys()].some((id) => id !== KEYS_ID); }
+  get keys() { return this.inputs.has(KEYS_ID); }
+
+  /** Turn the keyboard kit on or off. It stays on across visits. */
+  setKeys(on) {
+    if (on === this.keys) return;
+    if (on) {
+      this.inputs.set(KEYS_ID, { name: 'Computer keyboard' });
+      window.addEventListener('keydown', this.onKey, true);
+    } else {
+      this.inputs.delete(KEYS_ID);
+      window.removeEventListener('keydown', this.onKey, true);
+    }
+    store.set('kitKeys', on);
+    this._setState();
+    this._emit('status');
+  }
+
+  _key(e) {
+    const lane = KEY_LANES[e.code];
+    if (!lane || e.repeat || e.metaKey || e.ctrlKey || e.altKey || this.capture) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (!this.keysLive()) return; // stopped: the letters keep their usual jobs
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const time = this.toContextTime(e.timeStamp || performance.now());
+    this.dispatchEvent(new CustomEvent('hit', { detail: { note: null, velocity: 100, lane, time, keys: true } }));
+  }
+
+  _setState() {
+    this.state = this.inputs.size ? 'connected' : this.access ? 'none' : 'off';
+  }
   get calibrated() { return store.get('kitLatency') != null; }
   get mapped() { return !!store.get('kitMap'); }
 
@@ -82,11 +135,14 @@ export class MidiKit extends EventTarget {
   }
 
   disconnect() {
-    for (const i of this.inputs.values()) i.removeEventListener('midimessage', this.listen);
-    this.inputs.clear();
+    for (const [id, i] of this.inputs) {
+      if (id === KEYS_ID) continue;
+      i.removeEventListener('midimessage', this.listen);
+      this.inputs.delete(id);
+    }
     if (this.access) this.access.onstatechange = null;
     this.access = null;
-    this.state = 'off';
+    this._setState();
     store.set('kitOn', false);
     this._emit('status');
   }
@@ -103,9 +159,9 @@ export class MidiKit extends EventTarget {
       }
     }
     for (const [id, input] of this.inputs) {
-      if (!seen.has(id)) { input.removeEventListener('midimessage', this.listen); this.inputs.delete(id); }
+      if (id !== KEYS_ID && !seen.has(id)) { input.removeEventListener('midimessage', this.listen); this.inputs.delete(id); }
     }
-    this.state = this.inputs.size ? 'connected' : 'none';
+    this._setState();
     this._emit('status');
   }
 

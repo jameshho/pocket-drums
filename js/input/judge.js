@@ -4,7 +4,8 @@
 // A pass is one time through the loop range; each finished pass gives a report.
 
 export const ON_TIME = 0.025; // seconds either side that count as on time
-const WINDOW = 0.12; // furthest a hit can be from its note and still count for it
+const WINDOW = 0.12; // furthest a hit can come before its note and still count for it
+const LATE_WINDOW = 0.18; // and after it: a late hit still counts (and keeps the streak)
 export const GOOD = 0.06; // a hit this close still counts as "Good" in the falling-note feedback
 
 /** The word a hit earns in the falling-note feedback. */
@@ -83,7 +84,7 @@ export class Judge extends EventTarget {
   halt(now, report) {
     if (!this.on) return;
     for (const p of this.passes) {
-      p.expected = p.expected.filter((x) => x.kind || x.time <= now - WINDOW);
+      p.expected = p.expected.filter((x) => x.kind || x.time <= now - LATE_WINDOW);
       p.cut = true;
     }
     this.sweep(Infinity);
@@ -101,7 +102,7 @@ export class Judge extends EventTarget {
       for (const x of p.expected) {
         if (x.kind || x.lane !== lane) continue;
         const d = Math.abs(time - x.time);
-        if (d <= WINDOW && (!best || d < Math.abs(time - best.time))) { best = x; bestPass = p; }
+        if (time - x.time >= -WINDOW && time - x.time <= LATE_WINDOW && (!best || d < Math.abs(time - best.time))) { best = x; bestPass = p; }
       }
     }
     if (best) {
@@ -155,7 +156,7 @@ export class Judge extends EventTarget {
     if (!this.on) return;
     for (const p of this.passes) {
       for (const x of p.expected) {
-        if (!x.kind && x.time + WINDOW < now) { x.kind = 'miss'; this._mark(x, x.time); }
+        if (!x.kind && x.time + LATE_WINDOW < now) { x.kind = 'miss'; this._mark(x, x.time); }
       }
     }
     // Every pass but the one being scheduled is done once its notes are all judged.
@@ -166,6 +167,19 @@ export class Judge extends EventTarget {
   }
 
   _mark(x, time) {
+    this._count(x);
+    // at: the note's own time, so the lanes view can find the note this hit was for.
+    this.recent.push({ time, lane: x.lane, kind: x.kind, grade: gradeOf(x), err: x.err || 0, noteId: x.noteId, at: x.time });
+    this._emit('mark', x);
+  }
+
+  /** Running totals counted again from these judged notes and wrong hits, in order (after a jump in the Play tab). */
+  restat(list) {
+    this.resetStats();
+    for (const x of list) this._count(x);
+  }
+
+  _count(x) {
     const g = gradeOf(x);
     const s = this.stats;
     s.notes++;
@@ -177,9 +191,6 @@ export class Judge extends EventTarget {
       s.errs.push(x.err);
       if (s.errs.length > 16) s.errs.shift();
     }
-    // at: the note's own time, so the lanes view can find the note this hit was for.
-    this.recent.push({ time, lane: x.lane, kind: x.kind, grade: g, err: x.err || 0, noteId: x.noteId, at: x.time });
-    this._emit('mark', x);
   }
 
   _finish(p, report) {

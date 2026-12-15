@@ -1,8 +1,9 @@
 // The electronic-kit panel on the practice screen: connect a kit over USB MIDI,
 // check its pads, calibrate the timing, and score the player's hits against the
-// lesson. Only shown where the browser has Web MIDI (Chrome and Edge).
+// lesson. The computer keyboard can stand in for a kit, for trying it without one.
+// Only shown where the browser has Web MIDI (Chrome and Edge).
 
-import { MidiKit, PAD_STEPS, LANE_NAME, DEFAULT_MAP, midiSupported } from '../input/midi-kit.js';
+import { MidiKit, PAD_STEPS, LANE_NAME, DEFAULT_MAP, KEY_LANES, KEY_HELP, midiSupported } from '../input/midi-kit.js';
 import { Judge } from '../input/judge.js';
 import { store } from './store.js';
 
@@ -66,13 +67,16 @@ export class KitPanel {
       this.d.open();
     };
     $('kitClose').onclick = () => this.d.close();
-    $('kitConnect').onclick = () => (this.midi.connected ? this.midi.disconnect() : this.midi.connect());
+    $('kitConnect').onclick = () => (this.midi.hasMidi ? this.midi.disconnect() : this.midi.connect());
+    $('kitKeys').onclick = () => this.midi.setKeys(!this.midi.keys);
+    // Keys are drums only while something plays, so the letter shortcuts still work when stopped.
+    this.midi.keysLive = () => this.judge.on && t.playing;
     $('kitScore').onclick = () => { this.scoring = !this.scoring; store.set('kitScore', this.scoring); this._update(); };
     $('kitMute').onclick = () => { this.muteDrums = !this.muteDrums; store.set('kitMute', this.muteDrums); this._applyMute(); this._render(); };
     $('kitPads').onclick = () => this._padCheck();
     $('kitCal').onclick = () => this._calibrate();
 
-    this.midi.addEventListener('status', () => { this._update(); });
+    this.midi.addEventListener('status', () => { this._applyKitLanes(); this._update(); });
     this.midi.addEventListener('hit', (e) => {
       const { lane, time, velocity } = e.detail;
       // Playing along to the recording: the player follows the video, so grade against its clock.
@@ -128,6 +132,7 @@ export class KitPanel {
 
   _applyKitLanes() {
     this.judge.kitLanes = new Set(Object.values(this.midi.map));
+    if (this.midi.keys) for (const l of Object.values(KEY_LANES)) this.judge.kitLanes.add(l);
   }
 
   // ---------- Panel ----------
@@ -135,6 +140,7 @@ export class KitPanel {
   _render() {
     if (!this.supported) return;
     const m = this.midi, c = m.connected;
+    const pressed = (id, on) => $(id).setAttribute('aria-pressed', String(on));
     const btn = $('kitBtn');
     btn.classList.toggle('live', c);
     btn.setAttribute('aria-pressed', String(this.active));
@@ -147,8 +153,11 @@ export class KitPanel {
     }[m.state];
     $('kitStatus').textContent = status;
     $('kitStatus').classList.toggle('ok', c);
-    $('kitConnect').textContent = c ? 'Disconnect' : m.access ? 'Look again' : 'Connect';
-    const pressed = (id, on) => $(id).setAttribute('aria-pressed', String(on));
+    $('kitConnect').textContent = m.hasMidi ? 'Disconnect' : m.access ? 'Look again' : 'Connect';
+    pressed('kitKeys', m.keys);
+    $('kitKeysHelp').textContent = KEY_HELP;
+    $('kitKeysHelp').hidden = !m.keys;
+    $('kitPads').hidden = $('kitCal').hidden = !m.hasMidi;
     pressed('kitScore', this.scoring);
     pressed('kitMute', this.muteDrums);
     $('kitOpts').hidden = !c;
@@ -167,7 +176,7 @@ export class KitPanel {
   // ---------- Pad check ----------
 
   _padCheck() {
-    if (!this.midi.connected) return;
+    if (!this.midi.hasMidi) return;
     this.d.transport.pause();
     const got = {}; // lane -> Set of note numbers
     const skipped = new Set();
@@ -219,7 +228,7 @@ export class KitPanel {
   // ---------- Timing calibration ----------
 
   async _calibrate() {
-    if (!this.midi.connected) return;
+    if (!this.midi.hasMidi) return;
     const { engine, transport } = this.d;
     transport.pause();
     await engine.unlock();

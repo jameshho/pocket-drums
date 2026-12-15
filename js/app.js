@@ -1265,10 +1265,17 @@ function frame() {
   sync.frame();
   ekit.frame(engine.audibleTime());
   if (play.on) play.frame();
-  drawVisuals();
-  if (!transport.playing) return;
-  const pos = transport.position();
+  const lead = sync.leadIn();
+  drawVisuals(lead);
   const ci = $('countin');
+  if (lead != null) {
+    // The recording plays before the drums come in: count down to them, so it doesn't look stuck.
+    ci.innerHTML = `<div>${Math.ceil(lead)}<small>Drums in</small></div>`;
+    ci.classList.add('show');
+    return;
+  }
+  if (!transport.playing) { ci.classList.remove('show'); return; }
+  const pos = transport.position();
   if (pos.countIn) {
     ci.innerHTML = `<div>${pos.countIn.beat}<small>Count-in${pos.countIn.bars > 1 ? ` ${pos.countIn.bar}/${pos.countIn.bars}` : ''}</small></div>`;
     ci.classList.add('show');
@@ -1288,14 +1295,20 @@ function frame() {
 // Kit and lanes share one look-around window of upcoming/past events.
 let wasPlaying = false;
 let settleFrames = 0;
-function drawVisuals() {
+function drawVisuals(lead) {
   const view = $('stage').dataset.view;
   if (view === 'score') return;
   const playing = transport.playing;
   if (playing !== wasPlaying) { wasPlaying = playing; settleFrames = 12; visualsDirty = true; }
-  if (!playing && !visualsDirty && settleFrames-- <= 0) return;
+  if (!playing && lead == null && !visualsDirty && settleFrames-- <= 0) return;
   visualsDirty = false;
   const win = transport.window(2.0, LANE_AHEAD);
+  if (!playing && lead != null) {
+    // Waiting for the drums to come in: their first notes fall in from the top as they near.
+    win.playing = true;
+    for (const x of win.events) x.dt += lead;
+    for (const x of win.beats) x.dt += lead;
+  }
   win.kitHits = ekit.laneHits(engine.audibleTime());
   kit.update(win);
   if (view === 'lanes-kit') lanes.draw(win);
