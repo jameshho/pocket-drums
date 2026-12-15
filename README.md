@@ -117,8 +117,9 @@ Firefox).
   180 ms after the note, still counts); at the top, a timing
   meter with the last 16 hits and how early or late they run on average.
 - **Computer keyboard as a kit**, for trying all this without a kit: while a
-  lesson or song plays, the home row is A ride, S crash, D hi-hat, F snare,
-  G tom 1, H tom 2 and J floor tom; B is the kick and V the hi-hat pedal. Space still starts and pauses, and when nothing
+  lesson or song plays, the home row is A ride, S crash, D hi-hat, G snare,
+  H tom 1, J tom 2 and K floor tom; B is the kick and C the hi-hat pedal. None
+  of them is a shortcut, so F, V and the rest keep working. Space still starts and pauses, and when nothing
   plays the letters do their usual jobs. The Play tab's setup card offers it too.
 - **Mute app drums** keeps the click and lets only the kit be heard.
 - After each pass (or when you stop) a line sums it up: the share on time, any

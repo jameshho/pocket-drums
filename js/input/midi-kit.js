@@ -42,17 +42,16 @@ export const LANE_NAME = {
 /**
  * The computer keyboard as a stand-in kit, for trying the app without one.
  * Keys by position (KeyboardEvent.code), so other layouts work the same.
- * Space is left alone: it starts and pauses.
+ * Only keys with no other job: Space, F (focus), V (view), R, L and M stay shortcuts.
  */
 export const KEY_LANES = {
-  KeyB: 'kick', // beside V, the hi-hat pedal: both feet on the bottom row
-  KeyV: 'hhfoot',
-  KeyA: 'ride', KeyS: 'crash', KeyD: 'hihat', KeyF: 'snare', // the home row, left to right
-  KeyG: 'tom1', KeyH: 'tom2', KeyJ: 'floor',
+  KeyA: 'ride', KeyS: 'crash', KeyD: 'hihat', // the home row, left to right, skipping F
+  KeyG: 'snare', KeyH: 'tom1', KeyJ: 'tom2', KeyK: 'floor',
+  KeyC: 'hhfoot', KeyB: 'kick', // the feet on the bottom row, either side of V
 };
 
 /** The key map as shown in the kit panel. */
-export const KEY_HELP = 'A ride · S crash · D hi-hat · F snare · G H toms · J floor · B kick · V pedal';
+export const KEY_HELP = 'A ride · S crash · D hi-hat · G snare · H J toms · K floor · B kick · C pedal';
 
 const KEYS_ID = 'keys';
 
