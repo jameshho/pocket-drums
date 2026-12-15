@@ -337,7 +337,8 @@ export class LanesView {
     }
     for (const h of hits) {
       const age = -h.dt;
-      const color = col[h.grade] || col.extra;
+      // A hit nothing grades (the song's intro, the count-in) lights up in the drum's own color.
+      const color = h.kind === 'tap' ? this.inst[h.lane] || c.gold : col[h.grade] || col.extra;
       const lx = laneX(h.lane);
       const kick = h.lane === 'kick';
       // Wrong drum: the lane (or the kick bar) flashes red.
@@ -365,7 +366,7 @@ export class LanesView {
         }
       }
       // The ring where the stroke landed, riding down with the notes.
-      if (h.kind !== 'miss') {
+      if (h.kind !== 'miss' && h.kind !== 'tap') {
         const a = Math.max(0, 1 - age / 0.8);
         if (a > 0) {
           const y = g.yOf(h.dt);

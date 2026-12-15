@@ -95,8 +95,9 @@ export class Judge extends EventTarget {
   // ---------- Fed by the kit ----------
 
   /** A kit hit at audio time `time` on `lane` (null: a pad the map doesn't know). */
+  /** Returns true when the hit was graded (a note or a wrong drum), false when it wasn't. */
   hit(lane, time, velocity) {
-    if (!this.on || !this.t.playing || !lane) return;
+    if (!this.on || !this.t.playing || !lane) return false;
     let best = null, bestPass = null;
     for (const p of this.passes) {
       for (const x of p.expected) {
@@ -109,18 +110,19 @@ export class Judge extends EventTarget {
       best.err = time - best.time;
       best.kind = Math.abs(best.err) <= ON_TIME ? 'ok' : best.err < 0 ? 'early' : 'late';
       this._mark(best, time);
-      return;
+      return true;
     }
-    if (this._forgiven(lane, time)) return;
+    if (this._forgiven(lane, time)) return false;
     const pass = this._passAt(time);
-    if (!pass) return;
+    if (!pass) return false;
     const extra = { time, lane, velocity, kind: 'extra' };
     const L = this.t.LAt(time);
     extra.tick = L >= 0 ? this.t.posOf(L) : null;
-    if (extra.tick == null) return; // during the count-in
+    if (extra.tick == null) return false; // during the count-in
     extra.measure = this.model.measures.findLast?.((m) => extra.tick >= m.startTick)?.index ?? 0;
     pass.extras.push(extra);
     this._mark(extra, time);
+    return true;
   }
 
   /**

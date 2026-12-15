@@ -19,6 +19,7 @@ export class KitPanel {
     this.supported = midiSupported();
     this.midi = new MidiKit(deps.engine);
     this.judge = new Judge(deps.transport, deps.drumMap);
+    this.taps = []; // hits nothing graded: { time, lane }
     this.scoring = store.get('kitScore') !== false;
     this.muteDrums = !!store.get('kitMute');
     this.setup = null; // the pad check or calibration on show
@@ -51,6 +52,8 @@ export class KitPanel {
   laneHits(now) {
     if (!this.judge.on) return null;
     const list = this.judge.recent.map((r) => ({ dt: r.time - now, lane: r.lane, kind: r.kind, grade: r.grade, err: r.err, noteId: r.noteId, at: r.at - now }));
+    this.taps = this.taps.filter((x) => now - x.time < 1);
+    for (const x of this.taps) list.push({ dt: x.time - now, lane: x.lane, kind: 'tap', grade: 'tap', err: 0, at: x.time - now });
     list.stats = this.judge.stats;
     list.accuracy = this.judge.accuracy;
     return list;
@@ -70,7 +73,8 @@ export class KitPanel {
     $('kitConnect').onclick = () => (this.midi.hasMidi ? this.midi.disconnect() : this.midi.connect());
     $('kitKeys').onclick = () => this.midi.setKeys(!this.midi.keys);
     // Keys are drums only while something plays, so the letter shortcuts still work when stopped.
-    this.midi.keysLive = () => this.judge.on && t.playing;
+    // With the song, the recording plays its intro before the drums start: that counts as playing.
+    this.midi.keysLive = () => this.judge.on && (t.playing || (sync.active && sync.isPlaying()));
     $('kitScore').onclick = () => { this.scoring = !this.scoring; store.set('kitScore', this.scoring); this._update(); };
     $('kitMute').onclick = () => { this.muteDrums = !this.muteDrums; store.set('kitMute', this.muteDrums); this._applyMute(); this._render(); };
     $('kitPads').onclick = () => this._padCheck();
@@ -80,7 +84,11 @@ export class KitPanel {
     this.midi.addEventListener('hit', (e) => {
       const { lane, time, velocity } = e.detail;
       // Playing along to the recording: the player follows the video, so grade against its clock.
-      this.judge.hit(lane, time + sync.drift(), velocity);
+      if (!this.judge.hit(lane, time + sync.drift(), velocity) && lane) {
+        // Not graded (the intro, the count-in, a drum the part doesn't use): the lane still lights up.
+        this.taps.push({ time, lane });
+        if (this.taps.length > 32) this.taps.shift();
+      }
       this.d.lanesDirty();
     });
 
