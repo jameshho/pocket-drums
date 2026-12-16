@@ -79,6 +79,8 @@ export class PlayMode {
     if (this.p) this.exit();
     const { transport: t, sync, app } = this.d;
     this.p = p;
+    this.auto = this.autostart && !this.guide; // Play on the song's card: no setup card, straight in
+    this.autostart = false;
     this.saved = { metronome: t.metronome, loop: { ...t.loop } };
     t.setLoop({ enabled: false });
     this.hasSong = sync.available(p);
@@ -87,7 +89,7 @@ export class PlayMode {
     if (this.guide) this.opts = this.guide.opts(p); // not stored
     if (this.opts.sound === 'song' && !this.hasSong) this.opts.sound = 'drums';
     app.classList.add('in-play');
-    $('stage').dataset.view = 'lanes-kit'; // not stored: the lesson keeps its own view
+    $('stage').dataset.view = 'kit lanes'; // not stored: the lesson keeps its own view
     $('playTop').hidden = false;
     $('playTitle').textContent = p.songRef ? p.songRef.title : p.title;
     $('playSub').textContent = p.songRef ? `${p.songRef.artist}${p.songRef.full === p ? '' : ` · ${p.title}`}` : p.chapterRef ? `${p.chapterRef.number} · ${p.chapterRef.title}` : '';
@@ -138,6 +140,14 @@ export class PlayMode {
     if (this.guide?.renderSetup?.(this)) return;
     const p = this.p, { sync, ekit } = this.d;
     if (!this._speeds().includes(this.opts.speed)) this.opts.speed = 1;
+    if (this.auto) {
+      if (this.opts.sound !== 'song' || sync.ready) { this.auto = false; requestAnimationFrame(() => { if (this.state === 'setup' && this.p === p) this.start(); }); return; }
+      $('playCard').innerHTML = `<div class="pc-load"><span class="pc-spin"></span><p>Loading the recording…</p><button class="text-btn" data-a="choose">Cancel</button></div>`;
+      $('playCard').className = 'play-card is-loading';
+      $('playCard').hidden = false;
+      this._renderTop();
+      return;
+    }
     const chip = (k, v, label, on) => `<button class="chip" data-${k}="${v}" aria-pressed="${on}">${label}</button>`;
     const sounds = [['song', 'Recording'], ['drums', 'App drums'], ['click', 'Click only']].filter(([v]) => v !== 'song' || this.hasSong);
     const best = (store.get('playBest') || {})[p.id];
@@ -205,6 +215,7 @@ export class PlayMode {
       if (a === 'connect') this.d.ekit.midi.connect();
       else if (a === 'keys') this.d.ekit.midi.setKeys(!this.d.ekit.midi.keys);
       else if (a === 'start' || a === 'again') this.start();
+      else if (a === 'full') { this.opts.speed = 1; store.set('playOpts', this.opts); this.start(); }
       else if (a === 'resume') this.resume();
       else if (a === 'rewind') this.back();
       else if (a === 'calibrate') this.d.calibrate();
@@ -458,10 +469,14 @@ export class PlayMode {
   _results() {
     const p = this.p, m = p.model, judge = this.d.ekit.judge;
     const notes = this.notes, extras = this.extras;
+    store.set('playRecent', { ...(store.get('playRecent') || {}), [p.id]: Date.now() }); // Play again on the list
     const card = $('playCard');
     card.className = 'play-card is-results';
     card.hidden = false;
-    const actions = `<div class="pc-actions"><button class="text-btn" data-a="choose">Choose another</button><button class="text-btn" data-a="setup">Change speed</button><button class="btn-start" data-a="again">Play again</button></div>`;
+    // After a slower run, the next step up is one tap: the same song at full speed.
+    const actions = this.opts.speed < 1 && !this.guide
+      ? `<div class="pc-actions"><button class="text-btn" data-a="choose">Choose another</button><button class="text-btn" data-a="again">Again at ${pct(this.opts.speed)}</button><button class="btn-start" data-a="full">Play at full speed</button></div>`
+      : `<div class="pc-actions"><button class="text-btn" data-a="choose">Choose another</button><button class="text-btn" data-a="setup">Change speed</button><button class="btn-start" data-a="again">Play again</button></div>`;
     if (notes.length < 4) {
       card.innerHTML = `<h2>Finished</h2><p class="pc-kit">Nothing was scored${this.d.ekit.midi?.connected ? '' : ': connect an electronic kit to see how you did'}.</p>${actions}`;
       return;

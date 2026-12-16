@@ -132,9 +132,9 @@ const ITEMS = [
   ['#metroBtn', 'Metronome'],
   ['#kitBtn', 'Electronic kit'],
   ['.t-tempo', 'Tempo', ['−', '+']],
-  ['[data-view="score"]', 'Score'],
-  ['[data-view="score-kit"]', 'Score and kit'],
-  ['[data-view="lanes-kit"]', 'Lanes and kit'],
+  ['[data-view="score"]', 'Show the score'],
+  ['[data-view="kit"]', 'Show the kit'],
+  ['[data-view="lanes"]', 'Show the falling notes'],
   ['#focusBtn', 'Focus mode'],
 ];
 

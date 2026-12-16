@@ -202,10 +202,10 @@
             <button class="tog" id="tempoUp" aria-label="Faster" title="Faster (+)"><svg><use href="#i-plus"/></svg></button>
           </div>
           <div class="t-tools">
-            <div class="seg view-seg" id="viewSeg" role="radiogroup" aria-label="View">
-              <button role="radio" data-view="score" aria-checked="true" aria-label="Score" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-score"/></svg></button>
-              <button role="radio" data-view="score-kit" aria-checked="false" aria-label="Score and kit" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-kit"/></svg></button>
-              <button role="radio" data-view="lanes-kit" aria-checked="false" aria-label="Lanes and kit" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-lanes"/></svg></button>
+            <div class="seg view-seg" id="viewSeg" role="group" aria-label="Show">
+              <button data-view="score" aria-pressed="true" aria-label="Score" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-score"/></svg></button>
+              <button data-view="kit" aria-pressed="false" aria-label="Kit" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-kit"/></svg></button>
+              <button data-view="lanes" aria-pressed="false" aria-label="Falling notes" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-lanes"/></svg></button>
             </div>
             <button class="tog" id="focusBtn" aria-pressed="false" aria-label="Focus mode" aria-keyshortcuts="F" data-tip=""><svg><use href="#i-focus" id="focusIcon"/></svg></button>
             <button class="help-btn" id="barHelpBtn" aria-label="What these controls do" aria-expanded="false" data-tip=""><span aria-hidden="true">?</span></button>

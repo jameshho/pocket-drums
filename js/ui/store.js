@@ -54,7 +54,7 @@ function migrate() {
  * filters), loopHintSeen (a hint already shown) and kitOn (reconnect the kit next time).
  */
 export const PREFS = [
-  'counting', 'sticking', 'colorNotes', 'notationSize', 'metronome', 'countIn', 'loop', 'view', 'sideCollapsed',
+  'counting', 'sticking', 'colorNotes', 'notationSize', 'metronome', 'countIn', 'loop', 'view', 'views', 'sideCollapsed',
   'mixer', 'muteAll', 'tempos', 'songDrums', 'songOffsets', 'songRates', 'playOpts',
   'kitScore', 'kitMute', 'kitKeys', 'kitMap', 'kitLatency',
 ];

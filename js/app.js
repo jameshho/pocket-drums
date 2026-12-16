@@ -14,6 +14,7 @@ import { SongSync } from './ui/song-sync.js';
 import { CardPreview } from './ui/preview.js';
 import { KitPanel } from './ui/kit-panel.js';
 import { PlayMode } from './ui/play-mode.js';
+import { SongPop } from './ui/song-pop.js';
 import { SECTIONS, renderNav, renderSideList, renderPage, renderChapter, toolsHTML, diffHTML, numText, coverHTML } from './ui/views.js';
 import { store, PREFS } from './ui/store.js';
 import { initTips, BarHelp } from './ui/tips.js';
@@ -46,6 +47,8 @@ let barHelp = null; // the bar's one-time help overlay
 let follow = null; // keeps the bar playing in view (ui/score-follow.js)
 let visualsDirty = true;
 let play = null; // Drum Hero's game screen (ui/play-mode.js)
+let songPop = null; // a song's card over Drum Hero's list (ui/song-pop.js)
+let pendingPop = null; // a #/play/<id> link opened from outside: shown as the card
 let onboarding = null; // the first-run welcome, overview and Try it (ui/onboarding.js)
 const hiddenPatterns = []; // made in memory (onboarding's Try it): openable, never listed
 let section = 'home'; // the library page last shown
@@ -55,7 +58,13 @@ let chapterId = null; // the chapter overview on show
 // it on the chapter overview, and backing out of a chapter marks it on the Course page.
 let recent = { chapter: null, section: null };
 let recentMark = null; // what the library page on show marks: { chapter } or { section }
-const VIEWS = ['score', 'score-kit', 'lanes-kit'];
+// What the stage shows: any of the score, the kit and the falling notes, each switched on
+// and off. Stored in the order they were turned on; a phone or tablet shows two at most
+// (turning on a third turns off the oldest).
+const VIEW_PARTS = ['score', 'kit', 'lanes'];
+const OLD_VIEWS = { score: ['score'], 'score-kit': ['score', 'kit'], 'lanes-kit': ['lanes', 'kit'] }; // the old single choice
+const VIEW_CYCLE = [['score'], ['score', 'kit'], ['lanes', 'kit'], ['score', 'kit', 'lanes']]; // the V key
+const fewViews = matchMedia('(pointer: coarse), (max-width: 900px)');
 window.pocket = { engine, transport, sync, preview, get renderer() { return renderer; }, get ekit() { return ekit; } }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
@@ -79,13 +88,18 @@ async function boot() {
   play = new PlayMode({
     app, transport, sync, ekit,
     isPlaying: () => (sync.active ? sync.isPlaying() : transport.playing),
-    restoreView: () => setView(store.get('view') || 'score'),
+    restoreView: () => applyViews(),
     restoreTempo: () => { if (current?.model) setTempo(store.get('tempos')[current.id] ?? current.model.tempo.bpm, false); },
     choose: () => goUp(),
     practise: (p, start, end) => { pendingLoop = { id: p.id, start, end }; navigate(`#/p/${encodeURIComponent(p.id)}`); },
     calibrate: () => startCalibration(),
     learn: (p) => startLearning(p),
     kitChanged: () => { if (app.dataset.screen === 'library' && section === 'play') renderResults(false); },
+  });
+  songPop = new SongPop({
+    sync, ekit,
+    play: (p) => { play.autostart = true; navigate(`#/play/${encodeURIComponent(p.id)}`); },
+    learn: (p) => startLearning(p),
   });
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
@@ -96,7 +110,8 @@ async function boot() {
   bindParts();
   bindProgress();
   applySettings();
-  setView(store.get('view') || 'score');
+  applyViews();
+  fewViews.addEventListener('change', () => { if (!play.on) applyViews(); });
   seedHistory();
   window.addEventListener('hashchange', route);
   document.addEventListener('click', onLinkClick);
@@ -161,7 +176,7 @@ const catTitle = (id) => repo.categories.find((c) => c.id === id)?.title || '';
 const favorites = () => new Set(store.get('favorites') || []);
 const practiced = () => store.get('practiced') || {};
 const viewCtx = () => ({
-  favs: favorites(), practiced: practiced(), catTitle, playBest: store.get('playBest') || {},
+  favs: favorites(), practiced: practiced(), catTitle, playBest: store.get('playBest') || {}, playRecent: store.get('playRecent') || {},
   kit: { supported: !!ekit?.supported, connected: !!ekit?.midi.connected, name: ekit?.midi.names.join(', ') || '' },
 });
 
@@ -304,6 +319,9 @@ function route() {
   const pm = /^#\/play\/(.+)$/.exec(h);
   const pp = pm && findPattern(decodeURIComponent(pm[1]));
   if (play.on && (!pp || pp !== play.p)) play.exit();
+  songPop?.close();
+  // A link to a song in Drum Hero shows its card over the list; Play (or a guide) opens the game.
+  if (pp?.model && !play.on && !play.guide && !play.autostart) { pendingPop = pp; return replaceTo('#/play'); }
   if (pp?.model) { openPattern(pp); play.enter(pp); return; }
   const m = /^#\/p\/(.+)$/.exec(h);
   if (m) {
@@ -324,6 +342,8 @@ function route() {
   }
   const s = /^#\/(patterns|songs|course|mine|play)(?:\/.*)?$/.exec(h);
   showLibrary(s ? s[1] : 'home');
+  if (pendingPop && s?.[1] === 'play') songPop.show(pendingPop);
+  pendingPop = null;
 }
 
 function showLibrary(sec, chapter = null, secNo = null) {
@@ -388,7 +408,7 @@ function markRecent(reveal = true) {
   if (recentMark?.section && section === 'chapter') els = [document.getElementById(`sec-${recentMark.section}`)];
   else if (recentMark?.chapter && section === 'course') {
     const id = CSS.escape(recentMark.chapter);
-    els = [grid.querySelector(`.outline a[href="#/c/${id}"]`), grid.querySelector(`#chapter-${id} > .g-head`)];
+    els = [grid.querySelector(`#chapter-${id} > .g-head`)];
   }
   els = els.filter(Boolean);
   els.forEach((el) => el.classList.add('is-recent'));
@@ -708,6 +728,16 @@ function onGridClick(e) {
   }
   if (e.target.closest('[data-import]')) { $('importFile').click(); return; }
   if (e.target.closest('[data-kit-connect]')) { ekit.midi.connect(); return; }
+  const jump = e.target.closest('[data-jump]');
+  if (jump) { document.getElementById(jump.dataset.jump)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  const pop = e.target.closest('[data-song-pop]');
+  if (pop && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    e.stopPropagation();
+    const p = findPattern(pop.dataset.songPop);
+    if (p?.model) songPop.show(p);
+    return;
+  }
   const rm = e.target.closest('[data-remove]');
   if (!rm) return;
   e.preventDefault();
@@ -804,7 +834,7 @@ function bindUI() {
     applySettings();
     drawScore();
   }));
-  document.querySelectorAll('button[data-view]').forEach((b) => (b.onclick = () => setView(b.dataset.view)));
+  document.querySelectorAll('button[data-view]').forEach((b) => (b.onclick = () => toggleView(b.dataset.view)));
   $('setBtn').onclick = () => ($('settings').hidden ? openSettings() : closeSettings());
   // Drum Hero's own gear: the same Settings, with the run paused while they're open.
   $('playSet').onclick = () => { if (!$('settings').hidden) return closeSettings(); play.pause(); openSettings(); };
@@ -880,7 +910,12 @@ function bindUI() {
     else if (k === 'l' || k === 'L') $('loopBtn').click();
     else if (k === 'm' || k === 'M') $('metroBtn').click();
     else if ((k === 'f' || k === 'F') && !narrow()) setFocus(!app.classList.contains('focus'));
-    else if (k === 'v' || k === 'V') setView(VIEWS[(VIEWS.indexOf(store.get('view')) + 1) % VIEWS.length]);
+    else if (k === 'v' || k === 'V') {
+      const now = shownViews().join(' ');
+      const cycle = VIEW_CYCLE.filter((v) => !fewViews.matches || v.length <= 2);
+      const i = cycle.findIndex((v) => VIEW_PARTS.filter((x) => v.includes(x)).join(' ') === now);
+      setViews(cycle[(i + 1) % cycle.length]);
+    }
     else if (k === '+' || k === '=') setTempo(transport.bpm + 1);
     else if (k === '-' || k === '_') setTempo(transport.bpm - 1);
     else if (k === 'Escape') {
@@ -1097,13 +1132,39 @@ function applySettings() {
   visualsDirty = true;
 }
 
-function setView(view) {
-  if (!VIEWS.includes(view)) view = 'score';
-  store.set('view', view);
-  $('stage').dataset.view = view;
-  document.querySelectorAll('button[data-view]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.view === view)));
+function storedViews() {
+  let v = store.get('views');
+  if (!Array.isArray(v)) v = OLD_VIEWS[store.get('view')] || ['score'];
+  v = [...new Set(v)].filter((x) => VIEW_PARTS.includes(x));
+  return v.length ? v : ['score'];
+}
+/** On screen now: the stored ones, the two newest on a phone or tablet. */
+function shownViews() {
+  const v = storedViews();
+  return fewViews.matches ? v.slice(-2) : v;
+}
+function setViews(list) {
+  store.set('views', list.length ? list : ['score']);
+  applyViews();
+}
+function toggleView(part) {
+  let v = shownViews();
+  if (v.includes(part)) {
+    if (v.length === 1) return; // one stays on
+    v = v.filter((x) => x !== part);
+  } else {
+    v = [...v, part];
+    if (fewViews.matches && v.length > 2) v.shift();
+  }
+  setViews(v);
+}
+function applyViews() {
+  if (play?.on) return; // Drum Hero shows its own
+  const v = shownViews();
+  $('stage').dataset.view = VIEW_PARTS.filter((x) => v.includes(x)).join(' ');
+  document.querySelectorAll('button[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(v.includes(b.dataset.view))));
   visualsDirty = true;
-  if (view !== 'lanes-kit') requestAnimationFrame(drawScore);
+  if (v.includes('score')) requestAnimationFrame(drawScore);
 }
 
 // With the song video on, the tempo snaps to the video's playback speeds.
@@ -1470,8 +1531,8 @@ function frame() {
 let wasPlaying = false;
 let settleFrames = 0;
 function drawVisuals(lead) {
-  const view = $('stage').dataset.view;
-  if (view === 'score') return;
+  const view = $('stage').dataset.view.split(' ');
+  if (!view.includes('kit') && !view.includes('lanes')) return;
   const playing = transport.playing;
   if (playing !== wasPlaying) { wasPlaying = playing; settleFrames = 12; visualsDirty = true; }
   if (!playing && lead == null && !visualsDirty && settleFrames-- <= 0) return;
@@ -1484,8 +1545,8 @@ function drawVisuals(lead) {
     for (const x of win.beats) x.dt += lead;
   }
   win.kitHits = ekit.laneHits(engine.audibleTime());
-  kit.update(win);
-  if (view === 'lanes-kit') lanes.draw(win);
+  if (view.includes('kit')) kit.update(win);
+  if (view.includes('lanes')) lanes.draw(win);
 }
 
 // The score's lines (systems), top to bottom, in px within the scrolling area.

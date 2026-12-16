@@ -174,7 +174,6 @@ export function toolsHTML(section, st, repo) {
   }
   if (section === 'course') {
     return search('Search the course')
-      + chips('type', [['all', 'Everything'], ['pattern', 'Lessons'], ['song', 'Songs']], st.type || 'all')
       + `<div class="selects">${levelSelect(st.level)}${select('sort', 'Sort', COURSE_SORTS, st.sort || 'course')}</div>`;
   }
   if (section === 'mine') return search('Search my scores');
@@ -254,14 +253,13 @@ export function renderPage(el, section, st, repo, ctx) {
       }).join('');
   } else if (section === 'course') {
     const sort = SORTERS[st.sort] || SORTERS.course;
-    const filtered = !!st.q || (st.level && st.level !== 'all') || (st.type && st.type !== 'all');
+    const filtered = !!st.q || (st.level && st.level !== 'all');
     let lastPart = null;
     html = repo.chapters.map((c) => {
-      const list = c.patterns.filter((p) => inLevel(p.difficulty, st.level) && matches(hay(p, ctx), st.q)
-        && (!st.type || st.type === 'all' || p.kind === st.type)).sort(sort);
+      const list = c.patterns.filter((p) => inLevel(p.difficulty, st.level) && matches(hay(p, ctx), st.q)).sort(sort);
       if (!list.length) return '';
       const part = repo.parts.find((x) => x.id === c.part);
-      const partHead = part && part !== lastPart ? `<header class="part-head"><h2>${esc(part.title)}</h2><span class="part-lv">${esc(part.level || '')}</span><p>${esc(part.intro || '')}</p></header>` : '';
+      const partHead = part && part !== lastPart ? `<header class="part-head" id="part-${esc(part.id)}"><h2>${esc(part.title)}</h2><span class="part-lv">${esc(part.level || '')}</span><p>${esc(part.intro || '')}</p></header>` : '';
       lastPart = part || lastPart;
       return partHead + chapterHTML(c, take(list), ctx, filtered || (st.sort && st.sort !== 'course'));
     }).join('') || empty('Nothing in the course matches.');
@@ -299,9 +297,9 @@ function playHTML(repo, st, ctx, take) {
   if (type === 'song') {
     const list = repo.songs.filter((s) => s.items.some((p) => matches(hay(p, ctx) + ' ' + s.genre.toLowerCase(), st.q)))
       .sort((a, b) => (a.difficulty || 0) - (b.difficulty || 0) || a.title.localeCompare(b.title)); // 1 star first, A–Z within each
-    body = list.length ? cards(list.map((s) => {
-      take([s.main]);
-      return `<div class="card-wrap"><a class="card is-song play-tile" href="#/play/${esc(s.main.id)}">
+    const tiles = (songs, all = true) => cards(songs.map((s) => {
+      if (all) take([s.main]); // the ids of the full list, once
+      return `<div class="card-wrap"><a class="card is-song play-tile" href="#/play/${esc(s.main.id)}" data-song-pop="${esc(s.main.id)}">
         <span class="c-song">${coverHTML(s)}<span class="c-song-t">
           <span class="c-kicker">${esc(s.full ? 'Full song' : 'Song lessons')}</span>
           <h3>${esc(s.title)}</h3>
@@ -309,13 +307,28 @@ function playHTML(repo, st, ctx, take) {
         </span></span>
         <span class="c-foot">${diffHTML(s.difficulty)}${bestHTML(ctx.playBest[s.main.id])}</span>
       </a></div>`;
-    }).join('')) : empty('No songs match.');
+    }).join(''));
+    if (!list.length) body = empty('No songs match.');
+    else if (st.q) body = tiles(list);
+    else {
+      // Play again: the songs played last, newest first. Recommended: songs not played yet
+      // at the level of the ones gone well (two stars or more), easiest first.
+      const recent = { ...Object.fromEntries(Object.entries(ctx.playBest).map(([id, b]) => [id, b.at || 1])), ...(ctx.playRecent || {}) }; // a best is a play too
+      const again = list.filter((s) => recent[s.main.id]).sort((a, b) => recent[b.main.id] - recent[a.main.id]).slice(0, 6);
+      const good = list.filter((s) => (ctx.playBest[s.main.id]?.stars || 0) >= 2).map((s) => s.difficulty || 1);
+      const level = good.length ? Math.max(...good) : 1;
+      const fresh = list.filter((s) => !recent[s.main.id] && !ctx.playBest[s.main.id]);
+      const rec = [...fresh.filter((s) => (s.difficulty || 1) >= level && (s.difficulty || 1) <= level + 1), ...fresh.filter((s) => (s.difficulty || 1) < level)].slice(0, 4);
+      body = (again.length ? group('Play again', '', tiles(again, false)) : '')
+        + (rec.length ? group('Recommended', good.length ? 'New songs at your level.' : 'Good songs to start with.', tiles(rec, false)) : '')
+        + group('All songs', '', tiles(list));
+    }
   } else {
     body = repo.chapters.map((c) => {
       const list = c.patterns.filter((p) => !p.song && p.model && matches(hay(p, ctx), st.q));
       if (!list.length) return '';
       take(list);
-      const rows = list.map((p) => `<a class="row-item play-row" href="#/play/${esc(p.id)}">
+      const rows = list.map((p) => `<a class="row-item play-row" href="#/play/${esc(p.id)}" data-song-pop="${esc(p.id)}">
         <span class="r-n">${numText(p)}</span>
         <span class="r-t"><span class="r-tt"><b>${esc(p.title)}</b><small>${esc((p.json?.focus || [])[0] || p.style || '')}</small></span></span>
         ${bestHTML(ctx.playBest[p.id])}
@@ -346,14 +359,11 @@ function chapterHTML(c, list, ctx, flat) {
   return `<section class="group chapter-group" id="chapter-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Chapter ${c.number}${skills}</span><h2><a class="u-link" href="#/c/${esc(c.id)}">${esc(c.title)}<svg><use href="#i-next"/></svg></a></h2><p>${esc(c.intro)}</p></header><div class="rows">${rows}</div></section>`;
 }
 
-/** The course at a glance: every chapter under its part. Each opens its overview. */
+/** The course's parts in one slim row: each jumps to its place in the list below. */
 function outlineHTML(repo) {
-  const parts = repo.parts.length ? repo.parts : [{ id: null, title: 'Chapters' }];
-  return `<nav class="outline" aria-label="Course outline">${parts.map((part) => {
-    const chapters = repo.chapters.filter((c) => (part.id ? c.part === part.id : true));
-    if (!chapters.length) return '';
-    return `<div class="ol-part"><h3>${esc(part.title)}</h3><ol>${chapters.map((c) => `<li><a href="#/c/${esc(c.id)}"><span class="ol-n">${c.number}</span><span class="ol-t">${esc(c.title)}</span><span class="ol-p">${c.sections.length}</span></a></li>`).join('')}</ol></div>`;
-  }).join('')}</nav>`;
+  if (!repo.parts.length) return '';
+  return `<nav class="part-jump" aria-label="Parts of the course">${repo.parts.map((part, i) =>
+    `<button class="chip" data-jump="part-${esc(part.id)}"><b>${i + 1}</b> ${esc(part.title.replace(/^Part \d+\s*·\s*/, ''))}</button>`).join('')}</nav>`;
 }
 
 /**

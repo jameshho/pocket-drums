@@ -17,13 +17,10 @@ Reading of the video's notation: x on the top line = closed hi-hat, x with an "o
 above = open hi-hat, x with a line through it above the staff = crash, a small note
 before a snare = flam.
 
-The band drifts between about 90 and 98 BPM (the breakdown is the slowest), so the
-sync lists `points`, downbeats timed from the score cursor about every four bars.
-tools/fit-sync.py fits bars of four beats, so the straight line here was fitted over
-beats instead (the 3/4 and 2/4 bars counted as 3 and 2): max residual 0.62 s. The app
-interpolates between the points by ticks, so the short bars come out right: every timed
-downbeat is within 0.28 s (rms 0.08 s), except video bar 52, which the cursor reached
-1.3 s late at a page turn and which is left out.
+The band drifts between about 91 and 99 BPM (the breakdown is the slowest), so the
+sync lists `points`: every bar's downbeat. The score cursor ran up to 0.3 s ahead of the
+music, so the points come from the recording's audio instead (see POINTS). The app
+interpolates between the points by ticks, so the short bars come out right.
 
     python3 tools/i-love-rock-n-roll.py && node tools/validate-patterns.mjs
 """
@@ -108,12 +105,24 @@ short = {n + 1: m['timeSignature'] for n, m in enumerate(measures) if m.get('tim
 assert short == {5: '3/4', 13: '2/4', 22: '3/4', 30: '2/4', 39: '3/4', 47: '2/4', 60: '3/4',
                  64: '3/4', 68: '3/4', 72: '3/4', 73: '3/4'}, short
 
-# Straight line over beats (see the docstring) and the cursor downbeats every four bars
-# (.captures/i-love-rock-n-roll/downbeats.json).
-START, BPM = 18.744, 94.48
-POINTS = [[2, 21.834], [9, 38.4], [13, 48.403], [17, 57.3], [21, 67.538], [25, 76.8],
-          [29, 86.934], [33, 96.038], [37, 106.5], [41, 116.072], [45, 126.206], [49, 134.803],
-          [53, 145.275], [57, 155.906], [61, 165.075], [65, 174.272], [69, 183.872], [73, 192.938]]
+# Every downbeat, from the recording itself (.captures/i-love-rock-n-roll/audio.wav, git-ignored):
+# librosa's beat tracker, counted through the score's bar lengths (it never slips), moved
+# 35 ms earlier onto the drum hits (matched against the score's notes bar by bar). START and
+# BPM are the straight line over beats.
+START, BPM = 19.047, 94.58
+POINTS = [[1, 19.47], [2, 22.012], [3, 24.509], [4, 26.935], [5, 29.373], [6, 31.207],
+          [7, 33.68], [8, 36.165], [9, 38.649], [10, 41.146], [11, 43.653], [12, 46.173],
+          [13, 48.646], [14, 49.911], [15, 52.465], [16, 55.089], [17, 57.643], [18, 60.198],
+          [19, 62.74], [20, 65.283], [21, 67.767], [22, 70.252], [23, 72.121], [24, 74.698],
+          [25, 77.229], [26, 79.772], [27, 82.291], [28, 84.776], [29, 87.319], [30, 89.849],
+          [31, 91.115], [32, 93.762], [33, 96.351], [34, 98.975], [35, 101.587], [36, 104.153],
+          [37, 106.696], [38, 109.168], [39, 111.676], [40, 113.557], [41, 116.111], [42, 118.642],
+          [43, 121.185], [44, 123.716], [45, 126.224], [46, 128.755], [47, 131.297], [48, 132.574],
+          [49, 135.21], [50, 137.822], [51, 140.423], [52, 142.977], [53, 145.531], [54, 148.12],
+          [55, 150.662], [56, 153.275], [57, 155.841], [58, 158.383], [59, 160.845], [60, 163.341],
+          [61, 165.21], [62, 167.706], [63, 170.167], [64, 172.652], [65, 174.498], [66, 176.971],
+          [67, 179.42], [68, 181.917], [69, 183.786], [70, 186.27], [71, 188.743], [72, 191.216],
+          [73, 193.074], [74, 194.989]]
 
 
 def at(n):
