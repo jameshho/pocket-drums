@@ -77,6 +77,8 @@ export class SongSync extends EventTarget {
     this.armTick = null; // tick to start from once the video gets there
     this.done = false; // the transport reached the end of the range
     this.pending = false; // transport.play() in flight
+    this.stopping = false; // paused: the video may still report playing for a moment
+    this.gen = 0; // counts pauses, so a start already in flight can tell it was cancelled
     this.vt = { raw: -1, value: 0, at: 0 };
     this.muted = false; // the recording's sound is off until the first bar
     this.wrapSent = false; // this pass's recording has been sent back to the loop start
@@ -106,7 +108,7 @@ export class SongSync extends EventTarget {
 
   get songBpm() { return this.p.song.sync.bpm || this.p.model.tempo.bpm; }
   get offset() { return (store.get('songOffsets') || {})[this.p.id] || 0; }
-  // The Play tab sets drumsOverride to false: there the player is the drummer.
+  // Drum Hero sets drumsOverride to false: there the player is the drummer.
   get drumsOn() { return this.drumsOverride ?? store.get('songDrums') !== false; }
   /** The speed last chosen for this lesson (1 if none, or if the player can't do it). */
   get savedRate() {
@@ -256,6 +258,7 @@ export class SongSync extends EventTarget {
 
   play() {
     if (!this.ready) return;
+    this.stopping = false;
     this.engine.unlock(); // inside the tap, so the drums may start later
     const r = this.region();
     if (this.armTick == null || this.armTick < r.start || this.armTick >= r.end) this.armTick = r.start;
@@ -267,6 +270,8 @@ export class SongSync extends EventTarget {
   }
 
   pause() {
+    this.stopping = true; // until the video says it has stopped, don't start the drums again
+    this.gen++; // and a start already on its way is called off
     if (this.ready) this.player.pauseVideo();
     this._unmute();
     if (this.t.playing) {
@@ -414,6 +419,12 @@ export class SongSync extends EventTarget {
   frame() {
     if (!this.active || !this.ready) return;
     this._measureLag();
+    if (this.stopping) {
+      // Paused: the player takes a moment to say so, and meanwhile looks as if it still plays.
+      const s = this.player.getPlayerState();
+      if (s === PLAYING || s === BUFFERING) return;
+      this.stopping = false;
+    }
     if (this.looping && this.t.playing) { this._followDrums(); return; }
     if (this.player.getPlayerState() !== PLAYING) {
       if (this.t.playing) {
@@ -476,7 +487,17 @@ export class SongSync extends EventTarget {
     this.armTick = null;
     this.startedFrom = from;
     this.pending = true;
-    this.t.play({ from, at: this.engine.audibleTime() + until, countIn }).finally(() => { this.pending = false; this._emit(); });
+    const gen = this.gen;
+    this.t.play({ from, at: this.engine.audibleTime() + until, countIn }).finally(() => {
+      this.pending = false;
+      if (gen !== this.gen && this.t.playing) {
+        // Paused while the drums were starting: stay paused, ready to start from the same place.
+        this.t.pause();
+        this.t.pausedPos = null;
+        this.armTick = from;
+      }
+      this._emit();
+    });
   }
 
   /** In a loop the drums lead: keep the recording with them, and send it back to the start for each pass. */

@@ -58,6 +58,10 @@ export class AudioEngine {
     const send = ctx.createGain();
     send.gain.value = 0.14;
     this.bus.connect(send).connect(verb).connect(this.master);
+    // Your own strokes (the computer keyboard as a kit): heard even when the app's drums are muted.
+    this.kitBus = ctx.createGain();
+    this.kitBus.connect(this.master);
+    this.kitBus.connect(send);
 
     for (const c of CHANNELS) {
       const g = ctx.createGain();
@@ -83,6 +87,9 @@ export class AudioEngine {
       out = pan;
     }
     out.connect(this.channels[inst.def.channel] || this.bus);
+    inst.kitNode = ctx.createGain();
+    inst.kitNode.gain.value = inst.def.level ?? 1;
+    inst.kitNode.connect(this.kitBus);
   }
 
   /**
@@ -210,7 +217,13 @@ export class AudioEngine {
     return c.currentTime - (c.outputLatency || c.baseLatency || 0);
   }
 
-  hit(sound, time, velocity) {
+  /** Your own stroke, now: through its own bus, so it sounds when the app's drums are off. */
+  strike(sound, velocity = 0.8) {
+    if (!this.ctx || !this.kitBus) return;
+    this.hit(sound, this.ctx.currentTime, velocity, true);
+  }
+
+  hit(sound, time, velocity, own = false) {
     const inst = this.instruments[sound];
     if (!inst || !inst.layers.length) return;
     const ctx = this.ctx;
@@ -238,7 +251,7 @@ export class AudioEngine {
     src.buffer = layer[ri];
     const gain = ctx.createGain();
     gain.gain.value = 0.42 + 0.58 * v;
-    src.connect(gain).connect(inst.node);
+    src.connect(gain).connect(own && inst.kitNode ? inst.kitNode : inst.node);
     src.start(Math.max(time, ctx.currentTime));
     const voice = { src, gain, start: time };
     this.voices.add(voice);

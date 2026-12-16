@@ -132,12 +132,13 @@
         <!-- Play with song: the recording's player stays on the page (so it keeps playing) but can't be seen or tapped -->
         <div class="song-player" aria-hidden="true"><div id="songYT"></div></div>
 
-        <!-- The Play tab's bar (see ui/play-mode.js): shown in place of the header while playing -->
+        <!-- Drum Hero's bar (see ui/play-mode.js): shown in place of the header while playing -->
         <header class="play-top" id="playTop" hidden>
           <button class="icon-btn" id="playQuit" aria-label="Quit" title="Quit (Esc)"><svg><use href="#i-close"/></svg></button>
           <span class="play-cover" id="playCover" hidden></span>
           <div class="play-name"><b id="playTitle"></b><small id="playSub"></small></div>
           <div class="play-prog"><div class="play-track"><div class="play-fill" id="playFill"></div></div><small id="playBar"></small></div>
+          <button class="icon-btn" id="playSet" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings"><svg><use href="#i-gear"/></svg></button>
           <button class="icon-btn" id="playRestart" aria-label="Restart" title="Restart"><svg><use href="#i-restart"/></svg></button>
           <button class="icon-btn play-pause" id="playPause" aria-label="Pause" title="Pause (Space)"><svg><use id="playPauseIcon" href="#i-pause"/></svg></button>
         </header>
@@ -145,7 +146,14 @@
           <div class="sheet-wrap" id="sheetWrap">
             <div class="sheet" id="sheet"></div>
           </div>
-          <div class="lanes-wrap" id="lanesWrap"><canvas id="lanes" aria-label="Falling notes"></canvas></div>
+          <div class="lanes-wrap" id="lanesWrap"><canvas id="lanes" aria-label="Falling notes"></canvas>
+            <!-- Hit timing: shifts your hits before they're graded, beside the timing meter while scoring -->
+            <div class="hit-nudge" id="hitNudge" role="group" aria-label="Hit timing" hidden>
+              <button class="icon-btn" data-nudge="-1" aria-label="Count my hits later" title="Count my hits later, if they score early (Shift: 1 ms)"><svg><use href="#i-minus"/></svg></button>
+              <output data-nudge-v title="Hit timing: how far your hits are moved before they're scored">0 ms</output>
+              <button class="icon-btn" data-nudge="1" aria-label="Count my hits earlier" title="Count my hits earlier, if they score late (Shift: 1 ms)"><svg><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
           <div class="kit-wrap" id="kitWrap"></div>
           <div class="countin" id="countin" aria-live="polite"></div>
           <div class="loop-hint song-msg" id="songNote" role="status" hidden></div>
@@ -261,6 +269,12 @@
               <button role="radio" data-count="1" aria-checked="false">1 bar</button>
               <button role="radio" data-count="2" aria-checked="false">2 bars</button>
             </div>
+          </div>
+          <div class="set-row set-size" role="group" aria-label="Hit timing" title="Move your hits earlier or later before they're scored, if on-time hits come out early or late">
+            <svg><use href="#i-countin"/></svg><span>Hit timing</span>
+            <button class="icon-btn" data-nudge="-1" aria-label="Count my hits later"><svg><use href="#i-minus"/></svg></button>
+            <button class="ms-v" data-nudge="0" data-nudge-v title="Reset hit timing">0 ms</button>
+            <button class="icon-btn" data-nudge="1" aria-label="Count my hits earlier"><svg><use href="#i-plus"/></svg></button>
           </div>
           <button class="set-row" id="mixBtn"><svg><use href="#i-mixer"/></svg><span>Mixer</span><span class="menu-v" id="mixState"></span><svg class="chev"><use href="#i-next"/></svg></button>
         </div>

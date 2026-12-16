@@ -406,7 +406,9 @@ export class NotationRenderer {
         const b = this._buildMeasure(m);
         const start = stave.getNoteStartX();
         const avail = stave.getNoteEndX() - start - 14;
-        b.voices.forEach((v) => v.setStave(stave));
+        // Each note needs its place on the staff before the beams settle below; the voice
+        // alone only hands it over at draw time, and beams planned before that come out flat.
+        b.voices.forEach((v) => { v.setStave(stave); v.getTickables().forEach((n) => n.setStave(stave)); });
         new VF.Formatter().joinVoices(b.voices).format(b.voices, avail);
         // Settle beam slopes and stem lengths before the notes draw, so accents,
         // open-hat circles and tuplet numbers clear the beams instead of landing on them.

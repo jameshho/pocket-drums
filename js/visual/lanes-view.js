@@ -4,8 +4,8 @@
 
 const LANES = [
   { id: 'hhfoot', label: 'HH foot', short: 'Foot', cymbal: false },
+  { id: 'crash', label: 'Crash', short: 'Cr', cymbal: true }, // left of the hi-hat, so the keys run A S D…
   { id: 'hihat', label: 'Hi-hat', short: 'HH', cymbal: true },
-  { id: 'crash', label: 'Crash', short: 'Cr', cymbal: true },
   { id: 'snare', label: 'Snare', short: 'Sn', cymbal: false },
   { id: 'tom1', label: 'Tom 1', short: 'T1', cymbal: false },
   { id: 'tom2', label: 'Tom 2', short: 'T2', cymbal: false },
@@ -348,7 +348,7 @@ export class LanesView {
     if (!hits) return;
     const { ctx, c } = this;
     // Perfect gold, Good green, Early red, Late blue; a wrong drum red.
-    const col = { perfect: c.gold, good: '#3fb950', early: '#ff5c5c', late: '#4c9dff', miss: c.muted, extra: '#f85149' };
+    const col = { perfect: c.gold, good: '#3fb950', early: '#ff5c5c', late: '#4c9dff', miss: '#f0883e', extra: '#f85149' };
     const word = { perfect: 'Perfect', good: 'Good', early: 'Early', late: 'Late', miss: 'Miss' };
     const laneX = (lane) => (g.laneIdx.has(lane) ? g.x0 + g.laneIdx.get(lane) * g.laneW : null);
     ctx.textAlign = 'center';
@@ -375,6 +375,15 @@ export class LanesView {
           ctx.globalAlpha = a * 0.28; ctx.fillStyle = color;
           if (lx != null) ctx.fillRect(lx + 1, 0, g.laneW - 2, g.hitY + 14);
           else if (kick) ctx.fillRect(g.x0, g.hitY - 10, g.totalW, 20);
+        }
+      }
+      // A missed note: its target flashes orange once the note has gone by.
+      if (h.kind === 'miss') {
+        const k = (age - 0.18) / 0.4;
+        if (k >= 0 && k < 1) {
+          ctx.globalAlpha = (1 - k) * 0.8; ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+          if (kick) { roundRect(ctx, g.x0, g.hitY - 6, g.totalW, 12, 6); ctx.stroke(); }
+          else if (lx != null) { roundRect(ctx, lx + 4, g.hitY - g.gemH / 2 - 3, g.laneW - 8, g.gemH + 6, 7); ctx.stroke(); }
         }
       }
       // Every hit lights its lane up from the hit line in its grade's color.

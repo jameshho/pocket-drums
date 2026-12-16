@@ -37,7 +37,7 @@ export const SECTIONS = [
   { id: 'home', title: 'Home', icon: 'i-home' },
   { id: 'patterns', title: 'Patterns', icon: 'i-score' },
   { id: 'songs', title: 'Songs', icon: 'i-note' },
-  { id: 'play', title: 'Play', icon: 'i-lanes' },
+  { id: 'play', title: 'Drum Hero', icon: 'i-lanes' },
   { id: 'course', title: 'Course', icon: 'i-path' },
   { id: 'mine', title: 'My Scores', icon: 'i-folder' },
 ];
@@ -298,7 +298,7 @@ function playHTML(repo, st, ctx, take) {
   let body = '';
   if (type === 'song') {
     const list = repo.songs.filter((s) => s.items.some((p) => matches(hay(p, ctx) + ' ' + s.genre.toLowerCase(), st.q)))
-      .sort((a, b) => a.title.localeCompare(b.title));
+      .sort((a, b) => (a.difficulty || 0) - (b.difficulty || 0) || a.title.localeCompare(b.title)); // 1 star first, A–Z within each
     body = list.length ? cards(list.map((s) => {
       take([s.main]);
       return `<div class="card-wrap"><a class="card is-song play-tile" href="#/play/${esc(s.main.id)}">

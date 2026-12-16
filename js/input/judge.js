@@ -31,7 +31,7 @@ export class Judge extends EventTarget {
     this.resetStats();
   }
 
-  /** Running totals since playback started from stopped (or the Play tab's run began). */
+  /** Running totals since playback started from stopped (or Drum Hero's run began). */
   resetStats() {
     this.stats = { notes: 0, points: 0, combo: 0, bestCombo: 0, errs: [], perfect: 0, good: 0, early: 0, late: 0, miss: 0, extra: 0 };
   }
@@ -175,7 +175,7 @@ export class Judge extends EventTarget {
     this._emit('mark', x);
   }
 
-  /** Running totals counted again from these judged notes and wrong hits, in order (after a jump in the Play tab). */
+  /** Running totals counted again from these judged notes and wrong hits, in order (after a jump in Drum Hero). */
   restat(list) {
     this.resetStats();
     for (const x of list) this._count(x);

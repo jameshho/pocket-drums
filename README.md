@@ -105,6 +105,10 @@ Firefox).
   which. Skip any drum the kit doesn't have.
 - **Timing calibration** (once): tap the snare with eight clicks. The app
   measures how late the kit's hits reach it and allows for that when scoring.
+- **Hit timing**: if on-time hits keep scoring early or late (Bluetooth
+  headphones often do this), the `− +` beside the timing meter, or Settings →
+  Audio → Hit timing, shifts your hits 5 ms a tap (1 ms with Shift) before
+  they're scored. `+` counts them earlier. It works for the kit and the keyboard.
 - **Score my playing**: while a pattern plays, each note turns green (on time,
   within 25 ms) or orange with an arrow (early or late); a missed note keeps
   its usual colour. A red
@@ -117,10 +121,11 @@ Firefox).
   180 ms after the note, still counts); at the top, a timing
   meter with the last 16 hits and how early or late they run on average.
 - **Computer keyboard as a kit**, for trying all this without a kit: while a
-  lesson or song plays, the home row is A ride, S crash, D hi-hat, G snare,
-  H tom 1, J tom 2 and K floor tom; B is the kick and C the hi-hat pedal. None
-  of them is a shortcut, so F, V and the rest keep working. Space still starts and pauses, and when nothing
-  plays the letters do their usual jobs. The Play tab's setup card offers it too.
+  lesson or song plays, the home row runs left to right like the lanes: A crash,
+  S hi-hat, D snare, G tom 1, H tom 2, J floor tom and K ride; B is the kick and
+  C the hi-hat pedal. Each key plays its drum and shows in a keycap under its
+  lane. None of them is a shortcut, so F, V and the rest keep working. Space still starts and pauses, and when nothing
+  plays the letters do their usual jobs. Drum Hero's setup card offers it too.
 - **Mute app drums** keeps the click and lets only the kit be heard.
 - After each pass (or when you stop) a line sums it up: the share on time, any
   drum that leans early or late, misses, extras and the hardest bar. The best
@@ -129,9 +134,9 @@ Firefox).
 With Play with song on, hits are scored against the recording as it is heard.
 Dynamics and hi-hat openness are not scored.
 
-### Play
+### Drum Hero
 
-The Play tab (`#/play`, a game at `#/play/<id>`) is for playing a whole song or
+Drum Hero (`#/play`, a game at `#/play/<id>`) is for playing a whole song or
 lesson on the kit with only the falling notes on show. Pick a song (or switch to
 Lessons), choose the speed (100, 90, 75 or 50%; with the recording, the speeds
 its player offers) and the sound: the **Recording** (the app's drums stay
@@ -189,7 +194,7 @@ js/ui/song-sync.js      Play with song: YouTube recording drives the transport
 js/input/midi-kit.js    electronic kit over Web MIDI: pad map, timing calibration
 js/input/judge.js       scores kit hits against the notes (grades, accuracy, combo)
 js/ui/kit-panel.js      the kit button's panel: pad check, calibration, scoring
-js/ui/play-mode.js      the Play tab's game screen: setup, run, results
+js/ui/play-mode.js      Drum Hero's game screen: setup, run, results
 sw.js                   precaches everything for offline use
 ```
 

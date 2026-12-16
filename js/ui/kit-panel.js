@@ -3,7 +3,7 @@
 // lesson. The computer keyboard can stand in for a kit, for trying it without one.
 // Only shown where the browser has Web MIDI (Chrome and Edge).
 
-import { MidiKit, PAD_STEPS, LANE_NAME, DEFAULT_MAP, KEY_LANES, KEY_HELP, midiSupported } from '../input/midi-kit.js';
+import { MidiKit, PAD_STEPS, LANE_NAME, DEFAULT_MAP, KEY_LANES, KEY_HELP, LANE_SOUND, midiSupported } from '../input/midi-kit.js';
 import { Judge } from '../input/judge.js';
 import { store } from './store.js';
 
@@ -24,7 +24,7 @@ export class KitPanel {
     this.muteDrums = !!store.get('kitMute');
     this.setup = null; // the pad check or calibration on show
     this.reportTimer = 0;
-    this.play = null; // the Play tab's run: { mute } — scores always, no toast or lesson best
+    this.play = null; // Drum Hero's run: { mute } — scores always, no toast or lesson best
     $('kitBtn').hidden = !this.supported;
     if (!this.supported) return;
     this._bind();
@@ -75,6 +75,16 @@ export class KitPanel {
     // Keys are drums only while something plays, so the letter shortcuts still work when stopped.
     // With the song, the recording plays its intro before the drums start: that counts as playing.
     this.midi.keysLive = () => this.judge.on && (t.playing || (sync.active && sync.isPlaying()));
+    // Hit timing (the ± by the timing meter and in Settings): 5 ms a tap, 1 ms with Shift,
+    // the middle resets it. A click doesn't take focus, so Space still pauses a run.
+    document.querySelectorAll('[data-nudge]').forEach((b) => {
+      if (b.tagName !== 'BUTTON') return;
+      b.addEventListener('mousedown', (e) => e.preventDefault());
+      b.addEventListener('click', (e) => {
+        const dir = Number(b.dataset.nudge);
+        this.midi.setShiftMs(dir ? this.midi.shiftMs + dir * (e.shiftKey ? 1 : 5) : 0);
+      });
+    });
     $('kitScore').onclick = () => { this.scoring = !this.scoring; store.set('kitScore', this.scoring); this._update(); };
     $('kitMute').onclick = () => { this.muteDrums = !this.muteDrums; store.set('kitMute', this.muteDrums); this._applyMute(); this._render(); };
     $('kitPads').onclick = () => this._padCheck();
@@ -83,6 +93,8 @@ export class KitPanel {
     this.midi.addEventListener('status', () => { this._applyKitLanes(); this._update(); });
     this.midi.addEventListener('hit', (e) => {
       const { lane, time, velocity } = e.detail;
+      // A real kit makes its own sound; a key needs the app to play its drum.
+      if (e.detail.keys && lane) engine.strike(LANE_SOUND[lane], velocity / 127);
       // Playing along to the recording: the player follows the video, so grade against its clock.
       if (!this.judge.hit(lane, time + sync.drift(), velocity) && lane) {
         // Not graded (the intro, the count-in, a drum the part doesn't use): the lane still lights up.
@@ -95,7 +107,7 @@ export class KitPanel {
     t.onNote = (e, time) => this.judge.scheduled(e, time);
     t.addEventListener('start', () => {
       this._update();
-      if (!this.play && !sync.active) this.judge.resetStats(); // the Play tab and the song keep theirs across pauses
+      if (!this.play && !sync.active) this.judge.resetStats(); // Drum Hero and the song keep theirs across pauses
       this.judge.begin(t.basePos <= t.region().start);
     });
     t.addEventListener('wrap', () => this.judge.begin(true));
@@ -114,7 +126,7 @@ export class KitPanel {
     this.judge.addEventListener('report', (e) => this._report(e.detail));
   }
 
-  /** Scoring runs while a kit is connected and scoring is on (always in the Play tab). */
+  /** Scoring runs while a kit is connected and scoring is on (always in Drum Hero). */
   _update() {
     const on = this.active;
     if (on !== this.judge.on) {
@@ -131,7 +143,7 @@ export class KitPanel {
     this.d.engine.setDrumsOn(!mute);
   }
 
-  /** The Play tab takes over scoring for a run (null hands it back). */
+  /** Drum Hero takes over scoring for a run (null hands it back). */
   setPlay(play) {
     this.play = play;
     this.judge.resetStats();
@@ -171,6 +183,9 @@ export class KitPanel {
     $('kitOpts').hidden = !c;
     $('kitPadsV').textContent = m.mapped ? 'Done' : 'Not yet';
     $('kitCalV').textContent = m.calibrated ? `${Math.round(m.latency * 1000)} ms` : 'Not yet';
+    const ms = m.shiftMs;
+    document.querySelectorAll('[data-nudge-v]').forEach((v) => (v.textContent = `${ms > 0 ? '+' : ms < 0 ? '−' : ''}${Math.abs(ms)} ms`));
+    $('hitNudge').hidden = !this.judge.on;
     this._renderBest();
   }
 
@@ -302,7 +317,7 @@ export class KitPanel {
   // ---------- Report ----------
 
   _report(r) {
-    if (this.play) return; // the Play tab shows its own results
+    if (this.play) return; // Drum Hero shows its own results
     const cur = this.d.current();
     const model = cur?.model;
     const parts = [`<b>${r.score}%</b> on time`];

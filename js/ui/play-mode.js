@@ -1,4 +1,4 @@
-// The Play tab's game screen (#/play/<id>): a song or lesson played on an electronic
+// Drum Hero's game screen (#/play/<id>): a song or lesson played on an electronic
 // kit with only the falling notes on show. Before a run: speed and sound. During it:
 // a slim bar with the progress, Pause, Restart and Quit, and the feedback the lanes
 // view draws (see visual/lanes-view.js). After it: stars, accuracy, the counts, and
@@ -90,7 +90,7 @@ export class PlayMode {
     $('playSub').textContent = p.songRef ? `${p.songRef.artist}${p.songRef.full === p ? '' : ` · ${p.title}`}` : p.chapterRef ? `${p.chapterRef.number} · ${p.chapterRef.title}` : '';
     $('playCover').innerHTML = p.songRef ? coverHTML(p.songRef, 'sm') : '';
     $('playCover').hidden = !p.songRef;
-    document.title = `Play ${$('playTitle').textContent} — Pocket`;
+    document.title = `${$('playTitle').textContent} · Drum Hero — Pocket`;
     this._setup();
   }
 
@@ -164,7 +164,7 @@ export class PlayMode {
       sync.drumsOverride = null;
       sync.disable();
     }
-    t.metronome = s === 'click' ? true : s === 'song' ? false : this.saved.metronome;
+    t.metronome = s === 'click'; // the score page's metronome doesn't follow you in here
     ekit.setPlay({ mute: s !== 'drums' });
   }
 

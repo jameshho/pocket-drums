@@ -44,14 +44,19 @@ export const LANE_NAME = {
  * Keys by position (KeyboardEvent.code), so other layouts work the same.
  * Only keys with no other job: Space, F (focus), V (view), R, L and M stay shortcuts.
  */
+/** The sound each lane makes when you play it on the computer keyboard. */
+export const LANE_SOUND = { ride: 'ride', crash: 'crash', hihat: 'hh-closed', snare: 'snare', tom1: 'tom-high', tom2: 'tom-mid', floor: 'tom-floor', hhfoot: 'hh-pedal', kick: 'kick' };
+
 export const KEY_LANES = {
-  KeyA: 'ride', KeyS: 'crash', KeyD: 'hihat', // the home row, left to right, skipping F
-  KeyG: 'snare', KeyH: 'tom1', KeyJ: 'tom2', KeyK: 'floor',
+  // The home row, left to right as the lanes and a kit run (skipping F): crash and hi-hat
+  // under the left hand, snare, then the toms, floor and ride under the right.
+  KeyA: 'crash', KeyS: 'hihat', KeyD: 'snare',
+  KeyG: 'tom1', KeyH: 'tom2', KeyJ: 'floor', KeyK: 'ride',
   KeyC: 'hhfoot', KeyB: 'kick', // the feet on the bottom row, either side of V
 };
 
 /** The key map as shown in the kit panel. */
-export const KEY_HELP = 'A ride · S crash · D hi-hat · G snare · H J toms · K floor · B kick · C pedal';
+export const KEY_HELP = 'A crash · S hi-hat · D snare · G H toms · J floor · K ride · B kick · C pedal';
 
 const KEYS_ID = 'keys';
 
@@ -105,7 +110,7 @@ export class MidiKit extends EventTarget {
     e.preventDefault();
     e.stopImmediatePropagation();
     const time = this.toContextTime(e.timeStamp || performance.now());
-    this.dispatchEvent(new CustomEvent('hit', { detail: { note: null, velocity: 100, lane, time, keys: true } }));
+    this.dispatchEvent(new CustomEvent('hit', { detail: { note: null, velocity: 100, lane, time: time - this.latency, keys: true } }));
   }
 
   _setState() {
@@ -208,6 +213,16 @@ export class MidiKit extends EventTarget {
   saveLatency(sec) {
     this.latency = sec;
     store.set('kitLatency', sec);
+  }
+
+  /**
+   * Hit timing, the ± by the timing meter, in ms: + counts your hits that much earlier
+   * (for hits that arrive late), − later. It is the kit latency in ms.
+   */
+  get shiftMs() { return Math.round(this.latency * 1000); }
+  setShiftMs(ms) {
+    this.saveLatency(Math.max(-300, Math.min(300, Math.round(ms))) / 1000);
+    this._emit('status');
   }
 
   _emit(type) { this.dispatchEvent(new Event(type)); }

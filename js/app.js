@@ -42,7 +42,7 @@ let tips = null; // tooltips on the bar's icon buttons (ui/tips.js)
 let barHelp = null; // the bar's one-time help overlay
 let follow = null; // keeps the bar playing in view (ui/score-follow.js)
 let visualsDirty = true;
-let play = null; // the Play tab's game screen (ui/play-mode.js)
+let play = null; // Drum Hero's game screen (ui/play-mode.js)
 let section = 'home'; // the library page last shown
 let navList = null; // { title, ids, chapter }: the sections previous / next and the sidebar walk through
 let chapterId = null; // the chapter overview on show
@@ -764,6 +764,8 @@ function bindUI() {
   }));
   document.querySelectorAll('button[data-view]').forEach((b) => (b.onclick = () => setView(b.dataset.view)));
   $('setBtn').onclick = () => ($('settings').hidden ? openSettings() : closeSettings());
+  // Drum Hero's own gear: the same Settings, with the run paused while they're open.
+  $('playSet').onclick = () => { if (!$('settings').hidden) return closeSettings(); play.pause(); openSettings(); };
   $('setClose').onclick = closeSettings;
   $('infoBtn').onclick = () => ($('info').hidden ? openInfo() : closeInfo());
   $('infoClose').onclick = closeInfo;
@@ -772,7 +774,7 @@ function bindUI() {
   // playback controls stay usable with a panel open, and the mixer opens from Settings.
   document.addEventListener('pointerdown', (e) => {
     if ($('settings').hidden && $('info').hidden && $('kitPanel').hidden) return;
-    if (e.target.closest?.('.pop-panel, #setBtn, #infoBtn, #setScrim, .transport, .mixer')) return;
+    if (e.target.closest?.('.pop-panel, #setBtn, #playSet, #infoBtn, #setScrim, .transport, .mixer')) return;
     closePanels();
   }, true);
   addEventListener('resize', () => { for (const id of ['settings', 'info', 'kitPanel']) if (!$(id).hidden) placePanel(id); });
@@ -824,6 +826,7 @@ function bindUI() {
       return;
     }
     if (typing) return;
+    if (play.on && e.key === 'Escape' && !$('settings').hidden) { closeSettings(); return; } // not a quit
     if (play.on) { play.key(e); return; }
     const k = e.key;
     if (k === ' ') { e.preventDefault(); togglePlay(); }
@@ -853,12 +856,14 @@ const narrow = () => matchMedia(NARROW).matches;
 // Lesson info and Settings drop from the header over the practice screen: nothing
 // underneath moves, stops or scrolls. One at a time; each points at its header button.
 const PANEL_BTN = { settings: 'setBtn', info: 'infoBtn', kitPanel: 'kitBtn' };
+// In Drum Hero the header is hidden and Settings hangs from the game's own gear.
+const panelBtn = (id) => $(id === 'settings' && play?.on ? 'playSet' : PANEL_BTN[id]);
 function openPanel(id) {
   closeMixer();
   for (const other of Object.keys(PANEL_BTN)) if (other !== id) closePanel(other, false);
   $(id).hidden = false;
   $('setScrim').hidden = false;
-  $(PANEL_BTN[id]).setAttribute('aria-expanded', 'true');
+  panelBtn(id).setAttribute('aria-expanded', 'true');
   placePanel(id);
   requestAnimationFrame(() => $(id).querySelector('.set-head .icon-btn').focus({ preventScroll: true }));
   scrollCue(id);
@@ -871,7 +876,7 @@ function closePanel(id, refocus = true) {
   panel.hidden = true;
   $('setScrim').hidden = $('settings').hidden && $('info').hidden && $('kitPanel').hidden;
   if (id === 'kitPanel') ekit.cancelSetup();
-  const btn = $(PANEL_BTN[id]);
+  const btn = panelBtn(id);
   btn.setAttribute('aria-expanded', 'false');
   if (refocus && hadFocus) btn.focus({ preventScroll: true });
 }
@@ -879,7 +884,7 @@ function closePanel(id, refocus = true) {
 // Wide screens: the info panel starts under its button. Both panels aim a small notch at
 // their button, wherever the header has put it.
 function placePanel(id) {
-  const panel = $(id), b = $(PANEL_BTN[id]).getBoundingClientRect();
+  const panel = $(id), b = panelBtn(id).getBoundingClientRect();
   if (id === 'info') {
     const x = Math.min(b.left - 8, document.documentElement.clientWidth - panel.offsetWidth - 12);
     panel.style.setProperty('--x', `${Math.max(12, Math.round(x))}px`);
