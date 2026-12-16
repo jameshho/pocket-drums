@@ -1,0 +1,92 @@
+{
+ "format": 1,
+ "id": "i-love-rock-n-roll-verse",
+ "title": "I Love Rock 'N Roll · Verse & a 2/4 Bar",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The verse groove: hi-hat on every beat, kick on 1 and 3 and their 'and', snare on 2 and 4. The band drops two beats in the third bar, so it is a 2/4 bar: play the first half of the groove, then start again from 1.",
+ "focus": [
+  "Quarter notes on the hi-hat",
+  "A bar of only two beats",
+  "Coming back in on 1"
+ ],
+ "tempo": {
+  "bpm": 95,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 11)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 12)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "2/4 (bar 13)",
+   "timeSignature": "2/4"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Back to 4/4 (bar 14)",
+   "timeSignature": "4/4"
+  }
+ ],
+ "song": {
+  "title": "I Love Rock 'N Roll",
+  "artist": "Joan Jett & the Blackhearts",
+  "video": "https://www.youtube.com/watch?v=jhzMWzBaeYw",
+  "part": "The middle of verse 1"
+ }
+}

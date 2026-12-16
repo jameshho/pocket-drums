@@ -1,0 +1,89 @@
+{
+ "format": 1,
+ "id": "i-love-rock-n-roll-ending",
+ "title": "I Love Rock 'N Roll · Ending",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The end of the last chorus: two bars of the groove, a 3/4 bar, then one last bar of three beats with a crash and kick on 1 and nothing after.",
+ "focus": [
+  "A 3/4 bar",
+  "Crash and kick on 1",
+  "Stopping with the band"
+ ],
+ "tempo": {
+  "bpm": 95,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 70)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 71)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k"
+   ],
+   "label": "3/4 (bar 72)",
+   "timeSignature": "3/4"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "4 r"
+   ],
+   "feet": [
+    "4 k",
+    "2 r"
+   ],
+   "label": "Last hit (bar 73)"
+  }
+ ],
+ "song": {
+  "title": "I Love Rock 'N Roll",
+  "artist": "Joan Jett & the Blackhearts",
+  "video": "https://www.youtube.com/watch?v=jhzMWzBaeYw",
+  "part": "The last bars of the song"
+ }
+}

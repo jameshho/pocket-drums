@@ -1,0 +1,97 @@
+{
+ "format": 1,
+ "id": "i-love-rock-n-roll-breakdown",
+ "title": "I Love Rock 'N Roll · Breakdown Flams",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The breakdown, where the crowd claps. No cymbals: the kicks stay the same and the snare plays a flam on 2 and 4. In the last bar, beat 4 is two sixteenths and an eighth on the snare into the last choruses.",
+ "focus": [
+  "Flams on 2 and 4",
+  "No cymbals",
+  "Two sixteenths and an eighth on 4"
+ ],
+ "tempo": {
+  "bpm": 95,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 s:fl",
+    "4 r",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Flams (bar 53)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s:fl",
+    "4 r",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Flams (bar 54)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s:fl",
+    "4 r",
+    "4 s:fl"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Flams (bar 55)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s:fl",
+    "4 r",
+    "16 s",
+    "16 s",
+    "8 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Flam and fill (bar 56)"
+  }
+ ],
+ "song": {
+  "title": "I Love Rock 'N Roll",
+  "artist": "Joan Jett & the Blackhearts",
+  "video": "https://www.youtube.com/watch?v=jhzMWzBaeYw",
+  "part": "The breakdown after verse 3"
+ }
+}

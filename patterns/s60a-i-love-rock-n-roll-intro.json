@@ -1,0 +1,95 @@
+{
+ "format": 1,
+ "id": "i-love-rock-n-roll-intro",
+ "title": "I Love Rock 'N Roll · Intro",
+ "difficulty": 1,
+ "style": "Rock",
+ "description": "Where the drums come in. Two beats of rest, then eight sixteenth notes on the snare on 3 and 4. Then the song's kick pattern with no hi-hat: kick on 1 and its 'and', kick on 3 and its 'and', snare on 2 and 4.",
+ "focus": [
+  "Eight sixteenth snares on 3 and 4",
+  "Two kicks on 1 and two on 3",
+  "Snare on 2 and 4"
+ ],
+ "tempo": {
+  "bpm": 95,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "2 r",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Snare pickup (bar 1)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "No hi-hat (bar 2)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "No hi-hat (bar 3)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "No hi-hat (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "I Love Rock 'N Roll",
+  "artist": "Joan Jett & the Blackhearts",
+  "video": "https://www.youtube.com/watch?v=jhzMWzBaeYw",
+  "part": "Where the drums come in"
+ }
+}

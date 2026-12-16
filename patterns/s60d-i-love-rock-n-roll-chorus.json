@@ -1,0 +1,95 @@
+{
+ "format": 1,
+ "id": "i-love-rock-n-roll-chorus",
+ "title": "I Love Rock 'N Roll · Chorus & a 3/4 Bar",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "The chorus groove, then a 3/4 bar where the band drops a beat: hi-hat on 1, 2 and 3, the snare on 2, kicks on 1, 3 and their 'and'. The next bar starts again on 1.",
+ "focus": [
+  "A bar of three beats",
+  "Counting 1 2 3, then 1 2 3 4",
+  "Keeping the kicks the same"
+ ],
+ "tempo": {
+  "bpm": 95,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 20)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 21)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k"
+   ],
+   "label": "3/4 (bar 22)",
+   "timeSignature": "3/4"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Back to 4/4 (bar 23)",
+   "timeSignature": "4/4"
+  }
+ ],
+ "song": {
+  "title": "I Love Rock 'N Roll",
+  "artist": "Joan Jett & the Blackhearts",
+  "video": "https://www.youtube.com/watch?v=jhzMWzBaeYw",
+  "part": "The middle of the chorus"
+ }
+}

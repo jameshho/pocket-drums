@@ -2337,14 +2337,14 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 ## Chapter 9 · Songbook I
 
-- **Goal:** Play three full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.
+- **Goal:** Play four full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.
 - **Coming from:** All of Parts 1 and 2.
 - **What to expect:** Nothing new to learn; longer songs with more sections.
 - **Watch out for:** Skipping the short lessons and going straight to the full score.
-- **Ready when:** You can play all three with the recordings at full speed.
+- **Ready when:** You can play all four with the recordings at full speed.
 - **Next:** Part 3: other styles, triplets and independence.
 
-> You've finished Part 2, and that deserves some music. These three songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.
+> You've finished Part 2, and that deserves some music. These four songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.
 
 ### 9.1 · Song: Boulevard of Broken Dreams
 
@@ -2540,6 +2540,71 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play it through with the recording and come back in after the break on time.
 
 > The whole of The Reason. The verses are easy, so use them to read ahead: the hi-hat opens before each chorus, and the second chorus moves to the ride. After the tom fill there are three bars of rest. Count them out loud. Start at 75%, then go to full speed.
+
+### 9.4 · Song: I Love Rock 'N Roll
+
+- **Why this song:** A classic rock groove with two kicks on 1 and two on 3, a snare fill into every chorus, flams in the breakdown, and bars where the band drops beats.
+- **How to approach:** The six short lessons first, then the full score with Play with song at 75%.
+- **Watch out for:** The short bars: a 2/4 bar in every verse and a 3/4 bar in every chorus. Count them, or you'll come back in a beat late.
+- **Ready when:** You play the whole song with the recording and start each bar after a short one on time.
+
+> I Love Rock 'N Roll sits on one groove at about 95 BPM: hi-hat on every beat, two kicks on 1 and two on 3, snare on 2 and 4. The surprise is the short bars. The band drops two beats in each verse and one in each chorus, so keep counting and start again on 1 when the bar ends. The breakdown leaves the cymbals out for flams. After the six lessons, play the full score at 75%.
+
+#### 9.4a · I Love Rock 'N Roll · Intro (`i-love-rock-n-roll-intro`)
+
+- **New:** Eight sixteenth snares as a pickup, then the song's kicks and snare with no hi-hat.
+- **Tip:** Count "3 e and a 4 e and a" for the pickup and let the kick land on the next 1.
+- **Ready when:** The pickup is even, and the two kicks on 1 and on 3 sound like pairs.
+
+> The drums come in with eight even sixteenths on the snare. Then the song's kick pattern starts without the hi-hat: kick on 1 and its "and", kick on 3 and its "and", snare on 2 and 4. Count the pickup out loud so the kick lands right on the next 1.
+
+#### 9.4b · I Love Rock 'N Roll · Verse & a 2/4 Bar (`i-love-rock-n-roll-verse`)
+
+- **New:** A 2/4 bar in the middle of the groove.
+- **Tip:** Count "1 2, 1 2 3 4" across bars 3 and 4.
+- **Ready when:** You start bar 4 on 1 straight after two beats, without a gap.
+
+> The verse groove adds the hi-hat on every beat. In bar 3 the band drops two beats, so the bar is only "1 2": hi-hat, two kicks, snare. Then the groove starts again from 1. Say the count out loud until the short bar feels normal.
+
+#### 9.4c · I Love Rock 'N Roll · Fill into the Chorus (`i-love-rock-n-roll-fill`)
+
+- **New:** A snare fill over kicks on every eighth, landing on a crash.
+- **Tip:** The fill gets faster as it goes: quarters, eighths, then two sixteenths and an eighth.
+- **Ready when:** The fill stays in time and the crash lands with the kick on 1.
+
+> Two bars of groove, then the fill into the chorus. The snare plays quarters, then eighths, then two sixteenths and an eighth, while the kick plays every eighth underneath. Don't rush the sixteenths. The chorus starts with a crash in place of the hi-hat.
+
+#### 9.4d · I Love Rock 'N Roll · Chorus & a 3/4 Bar (`i-love-rock-n-roll-chorus`)
+
+- **New:** A 3/4 bar in the chorus.
+- **Tip:** Count "1 2 3" in bar 3: the hi-hat plays three times and the snare only on 2.
+- **Ready when:** Bar 4 starts on 1 straight after three beats.
+
+> In the chorus the band drops one beat, so bar 3 has three beats: hi-hat on each, snare on 2, kicks on 1, 3 and their "and". Then you're back in 4/4. Keep counting out loud and the short bar will stop catching you out.
+
+#### 9.4e · I Love Rock 'N Roll · Breakdown Flams (`i-love-rock-n-roll-breakdown`)
+
+- **New:** Flams on 2 and 4 with no cymbals, and a short snare fill on 4.
+- **Tip:** Keep the grace note low and quiet so each flam sounds like one fat note.
+- **Ready when:** Every flam sounds the same, and the fill on 4 leads straight into the crash.
+
+> The breakdown is where the crowd claps. The cymbals stop, the kicks stay the same and the snare plays a flam on 2 and 4, like the ones from Sticking & Rudiments. The last bar ends with two sixteenths and an eighth on the snare.
+
+#### 9.4f · I Love Rock 'N Roll · Ending (`i-love-rock-n-roll-ending`)
+
+- **New:** A 3/4 bar, then a last bar with one hit.
+- **Tip:** Count "1 2 3" twice in bars 3 and 4, and stop after the crash.
+- **Ready when:** Your last crash and kick land with the band's.
+
+> The end of the song. Two bars of the groove, then a 3/4 bar, then one more bar of three beats with a crash and kick on 1 and nothing after. Let the crash ring and stop with the band.
+
+#### 9.4g · I Love Rock 'N Roll · Full Score (`i-love-rock-n-roll-full`)
+
+- **New:** The whole song: the intro, three verses with 2/4 bars, choruses with 3/4 bars, a breakdown and the ending.
+- **Tip:** Start Play with song at 75% and count every short bar.
+- **Ready when:** You play along with the recording from the pickup to the last crash.
+
+> Now the whole song. Everything is from the lessons: the pickup, the groove, the fill into each chorus, the short bars and the breakdown flams. Start Play with song at 75%, and keep counting so the 2/4 and 3/4 bars don't catch you out.
 
 # Part 3 · Styles & Coordination
 

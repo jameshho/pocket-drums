@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "id": "i-love-rock-n-roll-fill",
+ "title": "I Love Rock 'N Roll · Fill into the Chorus",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "Two bars of the groove, then the fill: snare on 1 and 2, eighths on 3, two sixteenths and an eighth on 4, with the kick on every eighth up to beat 4. The chorus starts with a crash on 1 in place of the hi-hat.",
+ "focus": [
+  "Snare quarters, eighths and sixteenths",
+  "Kick on every eighth under the fill",
+  "Crash on 1"
+ ],
+ "tempo": {
+  "bpm": 95,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 16)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Groove (bar 17)"
+  },
+  {
+   "hands": [
+    "4 s",
+    "4 s",
+    "8 s",
+    "8 s",
+    "16 s",
+    "16 s",
+    "8 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Fill (bar 18)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Chorus crash (bar 19)"
+  }
+ ],
+ "song": {
+  "title": "I Love Rock 'N Roll",
+  "artist": "Joan Jett & the Blackhearts",
+  "video": "https://www.youtube.com/watch?v=jhzMWzBaeYw",
+  "part": "The end of verse 1 and the start of the chorus"
+ }
+}
