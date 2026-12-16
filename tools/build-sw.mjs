@@ -7,11 +7,12 @@ import crypto from 'node:crypto';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const include = ['index.html', 'manifest.webmanifest', 'css', 'js', 'data', 'patterns', 'samples', 'fonts', 'icons', 'covers', 'vendor'];
 const skip = /(\.map|\.md|LICENSE.*|\.txt|\.DS_Store)$/;
+const syncCopy = / \d+(\.[^/.]+)?$/; // "app 2.js": a copy macOS or iCloud left beside a file, not an asset
 const files = [];
 const walk = (p) => {
   const abs = path.join(root, p);
   if (fs.statSync(abs).isDirectory()) fs.readdirSync(abs).sort().forEach((f) => walk(path.join(p, f)));
-  else if (!skip.test(p)) files.push(p.split(path.sep).join('/'));
+  else if (!skip.test(p) && !syncCopy.test(p)) files.push(p.split(path.sep).join('/'));
 };
 include.forEach(walk);
 const hash = crypto.createHash('sha256');
