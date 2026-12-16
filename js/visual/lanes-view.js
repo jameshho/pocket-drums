@@ -52,6 +52,14 @@ export class LanesView {
 
   setOptions(o) { Object.assign(this.opts, o); }
 
+  /** The computer keyboard's kit keys ({ KeyG: 'snare', … }), shown on the hit line; null hides them. */
+  setKeys(keyLanes) {
+    this.keys = null;
+    if (!keyLanes) return;
+    this.keys = {};
+    for (const [code, lane] of Object.entries(keyLanes)) this.keys[lane] = code.replace(/^Key/, '');
+  }
+
   resize() {
     const r = this.canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -290,15 +298,39 @@ export class LanesView {
       }
       ctx.fillStyle = lc || c.muted; ctx.textAlign = 'center';
       ctx.font = `600 ${laneW < 56 ? 10 : 11}px Inter, sans-serif`;
-      ctx.fillText(laneW < 56 ? l.short : l.label, cx, hitY + 33); // just under the hit line
+      const key = this.keys?.[l.id];
+      if (key && laneW < 56) this._keycap(key, cx, hitY + 33, lc); // narrow lane: the key stands in for the name
+      else if (key) {
+        // Keyboard as a kit: the lane's key in a small keycap after its name.
+        const text = l.label, tw = ctx.measureText(text).width, gap = 6, cap = 16;
+        const left = cx - (tw + gap + cap) / 2;
+        ctx.textAlign = 'left'; ctx.fillText(text, left, hitY + 33);
+        this._keycap(key, left + tw + gap + cap / 2, hitY + 33, lc);
+      } else ctx.fillText(laneW < 56 ? l.short : l.label, cx, hitY + 33); // just under the hit line
     });
     this._drawKitHits(win.kitHits, { x0, laneW, totalW, hitY, yOf, gemH, laneIdx, H });
     if (this.hasKick && !(this.kickWordUntil > performance.now())) {
       const kc = this._colorOf('kick');
       ctx.fillStyle = kc || (kickFlash > 0 ? c.gold : c.dim); ctx.textAlign = 'center';
       ctx.font = '600 10px Inter, sans-serif';
-      ctx.fillText('KICK', x0 + totalW / 2, hitY + 14);
+      if (this.keys?.kick) {
+        const tw = ctx.measureText('KICK').width, left = x0 + totalW / 2 - (tw + 22) / 2;
+        ctx.textAlign = 'left'; ctx.fillText('KICK', left, hitY + 14);
+        this._keycap(this.keys.kick, left + tw + 14, hitY + 14, kc);
+      } else ctx.fillText('KICK', x0 + totalW / 2, hitY + 14);
     }
+  }
+
+  /** A keyboard key as a small keycap centered on (x, y), outlined in the lane's color. */
+  _keycap(key, x, y, color) {
+    const { ctx, c } = this, w = 16, h = 16;
+    ctx.save();
+    ctx.fillStyle = c.surface2 || c.surface; ctx.strokeStyle = color || c.muted; ctx.lineWidth = 1;
+    roundRect(ctx, x - w / 2, y - h / 2, w, h, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = c.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '700 10px Inter, sans-serif';
+    ctx.fillText(key, x, y + 0.5);
+    ctx.restore();
   }
 
   /** (event, dt) -> the grade the player earned on that note, or undefined if not judged yet. */

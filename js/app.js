@@ -16,6 +16,7 @@ import { SECTIONS, renderNav, renderSideList, renderPage, renderChapter, toolsHT
 import { store } from './ui/store.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
+import { KEY_LANES } from './input/midi-kit.js';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
@@ -62,6 +63,10 @@ async function boot() {
     renderer: () => renderer, current: () => current, lanesDirty: () => (visualsDirty = true),
     open: () => openPanel('kitPanel'), close: () => closePanel('kitPanel'),
   });
+  // Keyboard as a kit: show each lane's key on the falling bars.
+  const showKeys = () => { lanes.setKeys(ekit.midi.keys ? KEY_LANES : null); visualsDirty = true; };
+  ekit.midi.addEventListener('status', showKeys);
+  showKeys();
   play = new PlayMode({
     app, transport, sync, ekit,
     isPlaying: () => (sync.active ? sync.isPlaying() : transport.playing),
