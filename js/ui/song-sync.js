@@ -59,7 +59,7 @@ function loadAPI() {
 const videoId = (url) => (/[?&]v=([\w-]{11})/.exec(url || '') || [])[1];
 
 export class SongSync extends EventTarget {
-  /** els: { host, note, drums, offset, earlier, later, rate } — note shows problems only */
+  /** els: { host, note, drums, offset, earlier, later, rate } — note shows problems only; rate holds the speed choices */
   constructor(transport, engine, els) {
     super();
     this.t = transport;
@@ -577,11 +577,11 @@ export class SongSync extends EventTarget {
       .map((r) => `<button type="button" role="radio" data-rate="${r}" aria-label="${r * 100}% speed">${r * 100}%</button>`)
       .join('');
     this._showRate();
+    this.dispatchEvent(new Event('rate')); // the speeds on offer changed
   }
 
   _showRate() {
     for (const b of this.els.rate.querySelectorAll('button')) b.setAttribute('aria-checked', String(Number(b.dataset.rate) === this.rate));
-    (this.els.rate.closest('.set-row') || this.els.rate).hidden = this.rates.length < 2;
   }
 
   _applyDrums() {

@@ -48,10 +48,29 @@ function migrate() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
 }
 
+/**
+ * What Settings' "Reset to defaults" clears: preferences only. The user's own records stay:
+ * favorites, practiced, playBest, kitBest, lastPattern, lib and levelFilter (library
+ * filters), loopHintSeen (a hint already shown) and kitOn (reconnect the kit next time).
+ */
+export const PREFS = [
+  'counting', 'sticking', 'colorNotes', 'notationSize', 'metronome', 'countIn', 'loop', 'view', 'sideCollapsed',
+  'mixer', 'muteAll', 'tempos', 'songDrums', 'songOffsets', 'songRates', 'playOpts',
+  'kitScore', 'kitMute', 'kitKeys', 'kitMap', 'kitLatency',
+];
+
 export const store = {
   get: (k) => state[k],
   set(k, v) {
     state[k] = v;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  },
+  /** Puts `keys` back to their defaults (or unset). */
+  reset(keys) {
+    for (const k of keys) {
+      if (k in defaults) state[k] = JSON.parse(JSON.stringify(defaults[k]));
+      else delete state[k];
+    }
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
   },
 };

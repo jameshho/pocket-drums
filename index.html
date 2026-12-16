@@ -114,14 +114,19 @@
           <button class="icon-btn share-btn" id="shareBtn" aria-label="Share this song" title="Share this song" hidden><svg><use href="#i-share"/></svg></button>
           <button class="icon-btn fav-btn" id="favBtn" aria-pressed="false" aria-label="Add to favorites"><svg><use href="#i-heart"/></svg></button>
           <div class="pager">
-            <button class="icon-btn" id="prevBtn" aria-label="Previous pattern" title="Previous pattern (←)"><svg><use href="#i-prev"/></svg></button>
-            <button class="icon-btn next-btn" id="nextBtn" aria-label="Next section" title="Next section (→)"><span id="nextLabel">Next chapter</span><svg><use href="#i-next"/></svg></button>
+            <button class="pager-btn prev-btn" id="prevBtn" aria-label="Previous" title="Previous (←)"><svg><use href="#i-prev"/></svg><span class="pager-txt">Previous</span></button>
+            <button class="pager-btn next-btn" id="nextBtn" aria-label="Next" title="Next (→)"><span class="pager-txt" id="nextLabel">Next</span><svg><use href="#i-next"/></svg></button>
           </div>
           <button class="icon-btn" id="setBtn" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings"><svg><use href="#i-gear"/></svg></button>
         </header>
 
         <div class="ctx" id="ctx" hidden>
-          <div class="parts chips" id="parts" role="group" aria-label="Song parts" hidden></div>
+          <div class="parts-wrap" id="partsWrap" hidden>
+            <div class="parts chips" id="parts" role="group" aria-label="Song parts" hidden></div>
+            <!-- Arrows show where more parts are hidden; keyboard users reach every chip with Tab, so these stay out of the tab order -->
+            <button class="parts-arrow prev" data-dir="-1" tabindex="-1" aria-hidden="true" title="Earlier parts"><svg><use href="#i-prev"/></svg></button>
+            <button class="parts-arrow next" data-dir="1" tabindex="-1" aria-hidden="true" title="More parts"><svg><use href="#i-next"/></svg></button>
+          </div>
           <button class="pill" id="songPlayBtn" aria-pressed="false" title="Play the score with the recording" hidden><svg><use href="#i-note"/></svg><span>Play with song</span></button>
         </div>
         <!-- Play with song: the recording's player stays on the page (so it keeps playing) but can't be seen or tapped -->
@@ -158,38 +163,42 @@
           <div class="t-main">
             <div class="t-left">
               <span class="loop-wrap">
-                <button class="tog" id="loopBtn" aria-pressed="true" aria-label="Loop" title="Loop (L)"><svg><use href="#i-loop"/></svg><span id="loopLabel">All</span></button>
-                <button class="loop-clear" id="loopClear" aria-label="Clear the loop range (play all)" title="Play all bars" hidden><svg><use href="#i-close"/></svg></button>
+                <button class="tog" id="loopBtn" aria-pressed="true" aria-label="Loop" aria-keyshortcuts="L" data-tip="" data-hint="Tap or drag across bars in the score to choose"><svg><use href="#i-loop"/></svg><span id="loopLabel">All</span></button>
+                <button class="loop-clear" id="loopClear" aria-label="Clear the loop range (play all)" data-tip="Play all bars" hidden><svg><use href="#i-close"/></svg></button>
               </span>
-              <button class="tog" id="restartBtn" aria-label="Restart" title="Restart (R)"><svg><use href="#i-restart"/></svg></button>
+              <button class="tog" id="restartBtn" aria-label="Restart" aria-keyshortcuts="R" data-tip=""><svg><use href="#i-restart"/></svg></button>
             </div>
-            <button class="play" id="playBtn" aria-label="Play" title="Play (Space)" disabled>
+            <button class="play" id="playBtn" aria-label="Play" aria-keyshortcuts="Space" data-tip="" disabled>
               <svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26.5" pathLength="100" id="loadRing"/></svg>
               <svg class="ico"><use href="#i-play" id="playIcon"/></svg>
             </button>
             <div class="t-right">
-              <button class="tog" id="metroBtn" aria-pressed="false" aria-label="Metronome" title="Metronome (M)"><svg><use href="#i-metro"/></svg></button>
-              <button class="tog kit-btn" id="kitBtn" aria-pressed="false" aria-expanded="false" aria-label="Electronic kit" title="Electronic kit: score your playing" hidden><svg><use href="#i-pad"/></svg></button>
+              <button class="tog" id="metroBtn" aria-pressed="false" aria-label="Metronome" aria-keyshortcuts="M" data-tip=""><svg><use href="#i-metro"/></svg></button>
+              <button class="tog kit-btn" id="kitBtn" aria-pressed="false" aria-expanded="false" aria-label="Electronic kit" data-tip="" data-hint="Score your playing" hidden><svg><use href="#i-pad"/></svg></button>
             </div>
           </div>
           <div class="t-tempo">
             <button class="tog" id="tempoDown" aria-label="Slower" title="Slower (−)"><svg><use href="#i-minus"/></svg></button>
             <div class="tempo-core">
               <div class="bpm-box">
+                <button class="bpm-rate" id="rateBtn" aria-haspopup="true" aria-expanded="false" aria-controls="ratePop" title="Song speed" hidden>100%</button>
                 <input id="bpmInput" class="bpm-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="90" aria-label="Tempo in BPM" autocomplete="off">
                 <span class="bpm-unit" id="bpmUnit">BPM</span>
               </div>
               <button class="bpm-ref" id="tempoRef" title="Back to this tempo"></button>
+              <!-- Play with song: the recording's speeds, opened from the speed next to the BPM -->
+              <div class="rate-pop" id="ratePop" hidden><div class="seg" id="songRate" role="radiogroup" aria-label="Song speed"></div></div>
             </div>
             <button class="tog" id="tempoUp" aria-label="Faster" title="Faster (+)"><svg><use href="#i-plus"/></svg></button>
           </div>
           <div class="t-tools">
             <div class="seg view-seg" id="viewSeg" role="radiogroup" aria-label="View">
-              <button role="radio" data-view="score" aria-checked="true" aria-label="Score" title="Score (V)"><svg><use href="#i-score"/></svg></button>
-              <button role="radio" data-view="score-kit" aria-checked="false" aria-label="Score and kit" title="Score + Kit (V)"><svg><use href="#i-kit"/></svg></button>
-              <button role="radio" data-view="lanes-kit" aria-checked="false" aria-label="Lanes and kit" title="Lanes + Kit (V)"><svg><use href="#i-lanes"/></svg></button>
+              <button role="radio" data-view="score" aria-checked="true" aria-label="Score" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-score"/></svg></button>
+              <button role="radio" data-view="score-kit" aria-checked="false" aria-label="Score and kit" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-kit"/></svg></button>
+              <button role="radio" data-view="lanes-kit" aria-checked="false" aria-label="Lanes and kit" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-lanes"/></svg></button>
             </div>
-            <button class="tog" id="focusBtn" aria-pressed="false" aria-label="Focus mode" title="Focus mode (F)"><svg><use href="#i-focus" id="focusIcon"/></svg></button>
+            <button class="tog" id="focusBtn" aria-pressed="false" aria-label="Focus mode" aria-keyshortcuts="F" data-tip=""><svg><use href="#i-focus" id="focusIcon"/></svg></button>
+            <button class="help-btn" id="barHelpBtn" aria-label="What these controls do" aria-expanded="false" data-tip=""><span aria-hidden="true">?</span></button>
           </div>
         </footer>
       </section>
@@ -211,14 +220,27 @@
         <h2 id="setTitle">Settings</h2>
         <button class="icon-btn" id="setClose" aria-label="Close settings"><svg><use href="#i-close"/></svg></button>
       </div>
-      <div class="set-body">
-        <div class="set-group" id="setLesson">
-          <div class="set-h">General</div>
-          <button class="set-row" id="setFav" aria-pressed="false"><svg><use href="#i-heart"/></svg><span>Favorite</span><span class="sw" aria-hidden="true"></span></button>
-          <button class="set-row" id="setShare" hidden><svg><use href="#i-share"/></svg><span>Share this song</span></button>
-          <a class="set-row" id="fullScoreLink" hidden><svg><use href="#i-note"/></svg><span>Full song score</span><svg class="chev"><use href="#i-next"/></svg></a>
-          <a class="set-row" id="songLink" target="_blank" rel="noopener" hidden><svg><use href="#i-play-yt"/></svg><span>Watch the song</span><svg class="chev"><use href="#i-next"/></svg></a>
+      <div class="set-body" id="setBody">
+        <!-- This song: what applies to the song open now. Hidden when there is nothing for it. -->
+        <div id="setThis">
+          <div class="set-sec">This song</div>
+          <div class="set-group">
+            <a class="set-row" id="songLink" target="_blank" rel="noopener" hidden><svg><use href="#i-play-yt"/></svg><span>Watch the song</span><svg class="chev"><use href="#i-next"/></svg></a>
+            <a class="set-row" id="fullScoreLink" hidden><svg><use href="#i-note"/></svg><span>Full song score</span><svg class="chev"><use href="#i-next"/></svg></a>
+            <div id="setSong" hidden>
+              <button class="set-row" id="songDrums" aria-pressed="true" title="Hear the app's drums along with the recording"><svg><use href="#i-kit"/></svg><span>Play the app's drums too</span><span class="sw" aria-hidden="true"></span></button>
+              <div class="set-sync" role="group" aria-labelledby="syncLbl">
+                <div class="set-row"><span class="menu-k" aria-hidden="true">±</span><span id="syncLbl">Line up with the recording</span><output class="menu-v" id="songOffset" title="How far the app's drums are moved">0.00 s</output></div>
+                <div class="sync-btns">
+                  <button class="text-btn" id="songEarlier" title="Move the app's drums a little earlier">Earlier</button>
+                  <button class="text-btn" id="songLater" title="Move the app's drums a little later">Later</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+        <!-- All songs: preferences kept for every lesson and song -->
+        <div class="set-sec" id="setAllH">All songs</div>
         <div class="set-h">Notation</div>
         <div class="set-group">
           <button class="set-row" data-toggle="counting" aria-pressed="true"><span class="menu-k">1e&amp;a</span><span>Counting</span><span class="sw" aria-hidden="true"></span></button>
@@ -240,19 +262,22 @@
               <button role="radio" data-count="2" aria-checked="false">2 bars</button>
             </div>
           </div>
-          <div id="setSong" hidden>
-            <button class="set-row" id="songDrums" aria-pressed="true" title="Hear the app's drums with the song"><svg><use href="#i-kit"/></svg><span>App drums</span><span class="sw" aria-hidden="true"></span></button>
-            <div class="set-row set-size" role="group" aria-label="Line up the drums with the song">
-              <span class="menu-k" aria-hidden="true">±</span><span>Sync</span>
-              <button class="icon-btn" id="songEarlier" aria-label="Drums earlier" title="Drums earlier"><svg><use href="#i-minus"/></svg></button>
-              <output class="ms-v" id="songOffset">0.00 s</output>
-              <button class="icon-btn" id="songLater" aria-label="Drums later" title="Drums later"><svg><use href="#i-plus"/></svg></button>
-            </div>
-            <div class="set-row set-count" title="Slow the song down; the drums follow"><svg><use href="#i-note"/></svg><span>Song speed</span>
-              <div class="seg count-seg" id="songRate" role="radiogroup" aria-label="Song speed"></div>
-            </div>
-          </div>
           <button class="set-row" id="mixBtn"><svg><use href="#i-mixer"/></svg><span>Mixer</span><span class="menu-v" id="mixState"></span><svg class="chev"><use href="#i-next"/></svg></button>
+        </div>
+        <div id="setKitGroup" hidden>
+          <div class="set-h">Electronic kit</div>
+          <div class="set-group">
+            <button class="set-row" id="setKit"><svg><use href="#i-pad"/></svg><span>Electronic kit</span><span class="menu-v" id="setKitV"></span><svg class="chev"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <div class="set-foot">
+          <p>Settings are saved on this device.</p>
+          <button class="text-btn" id="setReset">Reset to defaults</button>
+          <div class="set-confirm" id="setResetAsk" role="group" aria-labelledby="setResetQ" hidden>
+            <p id="setResetQ">Reset every setting? Favorites, progress and best scores are kept.</p>
+            <button class="text-btn" id="setResetNo">Cancel</button>
+            <button class="text-btn danger" id="setResetYes">Reset</button>
+          </div>
         </div>
       </div>
     </div>

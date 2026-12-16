@@ -84,7 +84,7 @@ export class LanesView {
     const laneW = W >= 900 ? Math.max(Math.min(96, (W - pad * 2) / n), Math.min(170, (W - side * 2) / n)) : Math.min(96, (W - pad * 2) / n);
     const totalW = laneW * lanes.length;
     const x0 = (W - totalW) / 2;
-    const labelH = 30;
+    const labelH = this.keys ? 52 : 30; // keyboard as a kit: room for a keycap under each name
     const hitY = H - labelH - Math.max(22, Math.min(110, H * 0.12)); // raised a little off the bottom
     const pps = (hitY - 8) / LANE_AHEAD; // pixels per second
     const yOf = (dt) => hitY - dt * pps;
@@ -298,15 +298,10 @@ export class LanesView {
       }
       ctx.fillStyle = lc || c.muted; ctx.textAlign = 'center';
       ctx.font = `600 ${laneW < 56 ? 10 : 11}px Inter, sans-serif`;
+      ctx.fillText(laneW < 56 ? l.short : l.label, cx, hitY + 33); // just under the hit line
+      // Keyboard as a kit: the lane's key in a keycap under its name.
       const key = this.keys?.[l.id];
-      if (key && laneW < 56) this._keycap(key, cx, hitY + 33, lc); // narrow lane: the key stands in for the name
-      else if (key) {
-        // Keyboard as a kit: the lane's key in a small keycap after its name.
-        const text = l.label, tw = ctx.measureText(text).width, gap = 6, cap = 16;
-        const left = cx - (tw + gap + cap) / 2;
-        ctx.textAlign = 'left'; ctx.fillText(text, left, hitY + 33);
-        this._keycap(key, left + tw + gap + cap / 2, hitY + 33, lc);
-      } else ctx.fillText(laneW < 56 ? l.short : l.label, cx, hitY + 33); // just under the hit line
+      if (key) this._keycap(key, cx, hitY + 55, lc, 20);
     });
     this._drawKitHits(win.kitHits, { x0, laneW, totalW, hitY, yOf, gemH, laneIdx, H });
     if (this.hasKick && !(this.kickWordUntil > performance.now())) {
@@ -322,13 +317,13 @@ export class LanesView {
   }
 
   /** A keyboard key as a small keycap centered on (x, y), outlined in the lane's color. */
-  _keycap(key, x, y, color) {
-    const { ctx, c } = this, w = 16, h = 16;
+  _keycap(key, x, y, color, size = 16) {
+    const { ctx, c } = this, w = size, h = size;
     ctx.save();
     ctx.fillStyle = c.surface2 || c.surface; ctx.strokeStyle = color || c.muted; ctx.lineWidth = 1;
     roundRect(ctx, x - w / 2, y - h / 2, w, h, 4); ctx.fill(); ctx.stroke();
     ctx.fillStyle = c.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '700 10px Inter, sans-serif';
+    ctx.font = `700 ${size > 16 ? 12 : 10}px Inter, sans-serif`;
     ctx.fillText(key, x, y + 0.5);
     ctx.restore();
   }

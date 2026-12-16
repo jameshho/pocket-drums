@@ -13,7 +13,8 @@ import { CardPreview } from './ui/preview.js';
 import { KitPanel } from './ui/kit-panel.js';
 import { PlayMode } from './ui/play-mode.js';
 import { SECTIONS, renderNav, renderSideList, renderPage, renderChapter, toolsHTML, diffHTML, numText, coverHTML } from './ui/views.js';
-import { store } from './ui/store.js';
+import { store, PREFS } from './ui/store.js';
+import { initTips, BarHelp } from './ui/tips.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
 import { KEY_LANES } from './input/midi-kit.js';
@@ -37,6 +38,8 @@ let mixer = null;
 let kit = null;
 let lanes = null;
 let ekit = null; // an electronic kit over MIDI, and the scoring of its hits (ui/kit-panel.js)
+let tips = null; // tooltips on the bar's icon buttons (ui/tips.js)
+let barHelp = null; // the bar's one-time help overlay
 let follow = null; // keeps the bar playing in view (ui/score-follow.js)
 let visualsDirty = true;
 let play = null; // the Play tab's game screen (ui/play-mode.js)
@@ -78,6 +81,8 @@ async function boot() {
   });
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
+  tips = initTips();
+  barHelp = new BarHelp($('transport'), $('barHelpBtn'));
   bindUI();
   bindLibrary();
   bindParts();
@@ -423,20 +428,28 @@ function openPattern(p) {
   drawScore();
   updateLoopUI();
   updatePlayUI();
-  showLoopHint();
+  // The first practice screen labels the bar once; the loop hint waits for the next lesson.
+  if (!barHelp.maybeShowOnce()) showLoopHint();
 }
 
-// Previous / next section in the header. On a chapter's last section, Next becomes Next chapter.
+// Previous / Next in the header: a matched pair whose tooltips name where they go. On a
+// chapter's last section, Next becomes Next chapter (gold: the chapter is finished).
+function setPager(btn, label, key) {
+  btn.setAttribute('aria-label', label);
+  btn.title = `${label} (${key})`;
+}
 function updatePager() {
   const list = navItems();
   const idx = list.indexOf(current);
-  const nc = idx === list.length - 1 ? nextChapter() : null;
-  $('prevBtn').disabled = idx <= 0;
-  $('nextBtn').disabled = !nc && (idx < 0 || idx >= list.length - 1);
+  const prev = idx > 0 ? list[idx - 1] : null;
+  const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+  const nc = idx >= 0 && idx === list.length - 1 ? nextChapter() : null;
+  $('prevBtn').disabled = !prev;
+  $('nextBtn').disabled = !next && !nc;
   $('nextBtn').classList.toggle('to-chapter', !!nc);
-  const label = nc ? `Next chapter: ${nc.number} · ${nc.title}` : 'Next pattern';
-  $('nextBtn').setAttribute('aria-label', label);
-  $('nextBtn').title = `${label} (→)`;
+  $('nextLabel').textContent = nc ? 'Next chapter' : 'Next';
+  setPager($('prevBtn'), prev ? `Previous: ${prev.title}` : 'Previous', '←');
+  setPager($('nextBtn'), nc ? `Next chapter: ${nc.number} · ${nc.title}` : next ? `Next: ${next.title}` : 'Next', '→');
 }
 
 function renderHeader(p) {
@@ -470,7 +483,7 @@ function renderInfo(p) {
 function updateFavBtn() {
   if (!current) return;
   const on = favorites().has(current.id);
-  for (const b of [$('favBtn'), $('setFav')]) b.setAttribute('aria-pressed', String(on));
+  $('favBtn').setAttribute('aria-pressed', String(on));
   $('favBtn').setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites');
   $('favBtn').title = on ? 'Remove from favorites' : 'Add to favorites';
 }
@@ -526,7 +539,7 @@ function renderContext(p) {
   fl.hidden = !full || full === p;
   if (full) fl.href = `#/p/${encodeURIComponent(full.id)}`;
   const share = shareURL(p);
-  $('shareBtn').hidden = $('setShare').hidden = !share;
+  $('shareBtn').hidden = !share;
   const link = $('songLink');
   link.hidden = !p.song;
   if (p.song) { link.href = p.song.video; link.title = `Watch ${p.song.title} on YouTube`; }
@@ -545,6 +558,7 @@ function renderContext(p) {
     requestAnimationFrame(drawScore);
   };
   updateCtx();
+  updateSetThis();
 }
 const updateCtx = () => { $('ctx').hidden = $('parts').hidden && $('songPlayBtn').hidden; };
 
@@ -668,7 +682,6 @@ function bindUI() {
   document.querySelectorAll('[data-action="side"]').forEach((b) => (b.onclick = () => { store.set('sideCollapsed', !store.get('sideCollapsed')); applySettings(); }));
   const toggleFav = () => { if (current) { toggleFavorite(current.id); updateFavBtn(); renderNavs(); } };
   $('favBtn').onclick = toggleFav;
-  $('setFav').onclick = toggleFav;
   $('sizeDown').onclick = () => setNotationSize(store.get('notationSize') - 0.1);
   $('sizeUp').onclick = () => setNotationSize(store.get('notationSize') + 0.1);
   $('sizeVal').onclick = () => setNotationSize(1);
@@ -705,9 +718,17 @@ function bindUI() {
   $('tempoUp').onclick = () => setTempo(transport.bpm + 1);
   holdRepeat($('tempoDown'), () => setTempo(transport.bpm - 2));
   holdRepeat($('tempoUp'), () => setTempo(transport.bpm + 2));
-  $('tempoRef').onclick = () => current?.model && setTempo(current.model.tempo.bpm);
+  // Back to the written tempo, or with the song to the recording's own speed.
+  $('tempoRef').onclick = () => { if (sync.active) sync.setRate(1); else if (current?.model) setTempo(current.model.tempo.bpm); };
+  // With the song the BPM follows the recording's speeds: they are picked from the speed next to it.
+  $('rateBtn').onclick = () => toggleRatePop();
+  $('songRate').addEventListener('click', (e) => { if (e.target.closest('[data-rate]')) { toggleRatePop(false); $('rateBtn').focus(); } });
+  document.addEventListener('pointerdown', (e) => {
+    if (!$('ratePop').hidden && !e.target.closest?.('#ratePop, #rateBtn, #bpmInput')) toggleRatePop(false);
+  }, true);
   const bpmIn = $('bpmInput');
-  bpmIn.addEventListener('focus', () => requestAnimationFrame(() => bpmIn.select()));
+  bpmIn.addEventListener('focus', () => requestAnimationFrame(() => { if (!bpmIn.readOnly) bpmIn.select(); }));
+  bpmIn.addEventListener('click', () => { if (bpmIn.readOnly) toggleRatePop(); });
   bpmIn.addEventListener('input', () => { bpmIn.value = bpmIn.value.replace(/\D/g, '').slice(0, 3); });
   const commit = () => {
     const v = Number(bpmIn.value);
@@ -716,7 +737,7 @@ function bindUI() {
   bpmIn.addEventListener('change', commit);
   bpmIn.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { commit(); bpmIn.blur(); }
-    else if (e.key === 'Escape') { showTempo(transport.bpm); bpmIn.blur(); }
+    else if (e.key === 'Escape') { toggleRatePop(false); showTempo(transport.bpm); bpmIn.blur(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setTempo(transport.bpm + 1); bpmIn.value = Math.round(transport.bpm); bpmIn.select(); }
     else if (e.key === 'ArrowDown') { e.preventDefault(); setTempo(transport.bpm - 1); bpmIn.value = Math.round(transport.bpm); bpmIn.select(); }
   });
@@ -757,13 +778,28 @@ function bindUI() {
   addEventListener('resize', () => { for (const id of ['settings', 'info', 'kitPanel']) if (!$(id).hidden) placePanel(id); });
   $('fullScoreLink').addEventListener('click', closeSettings);
   $('shareBtn').onclick = () => shareSong(current);
-  $('setShare').onclick = () => { closeSettings(); shareSong(current); };
+  $('setKit').onclick = () => $('kitBtn').click(); // the kit's own panel, which replaces Settings
+  $('setReset').onclick = () => askReset(true);
+  $('setResetNo').onclick = () => askReset(false);
+  $('setResetYes').onclick = () => {
+    pauseEverything(false);
+    store.reset(PREFS);
+    location.reload(); // every part starts again from the defaults
+  };
+  // A panel taller than the screen scrolls; a fade at its foot says there is more below.
+  for (const id of ['settings', 'kitPanel']) {
+    const body = $(id).querySelector('.set-body');
+    body.addEventListener('scroll', () => scrollCue(id), { passive: true });
+    const ro = new ResizeObserver(() => scrollCue(id));
+    ro.observe(body);
+    for (const c of body.children) ro.observe(c);
+  }
 
   transport.addEventListener('state', updatePlayUI);
   transport.addEventListener('seek', updatePlayUI);
   transport.addEventListener('state', () => { if (transport.playing && current) markPracticed(current.id); });
   sync.addEventListener('state', updatePlayUI);
-  sync.addEventListener('state', () => ($('setSong').hidden = !sync.active)); // song settings, under Audio
+  sync.addEventListener('state', () => { updateSetThis(); showTempoRef(); });
   sync.addEventListener('rate', () => showTempo(transport.bpm));
   transport.addEventListener('ended', () => renderer.highlight(null));
   // A new loop range taking over while playing is drawn when it does.
@@ -801,7 +837,8 @@ function bindUI() {
     else if (k === '+' || k === '=') setTempo(transport.bpm + 1);
     else if (k === '-' || k === '_') setTempo(transport.bpm - 1);
     else if (k === 'Escape') {
-      if (!$('settings').hidden || !$('info').hidden || mixer.open) { closeMixer(); closePanels(); }
+      if (!$('ratePop').hidden) { toggleRatePop(false); $('rateBtn').focus(); return; }
+      if (!$('settings').hidden || !$('info').hidden || !$('kitPanel').hidden || mixer.open) { closeMixer(); closePanels(); }
       else if (app.classList.contains('focus')) setFocus(false);
       closeDrawer();
     }
@@ -824,6 +861,7 @@ function openPanel(id) {
   $(PANEL_BTN[id]).setAttribute('aria-expanded', 'true');
   placePanel(id);
   requestAnimationFrame(() => $(id).querySelector('.set-head .icon-btn').focus({ preventScroll: true }));
+  scrollCue(id);
 }
 
 function closePanel(id, refocus = true) {
@@ -851,9 +889,36 @@ function placePanel(id) {
 }
 
 function openSettings() {
-  openPanel('settings');
-  $('setLesson').hidden = !current;
+  askReset(false);
+  updateSetThis();
+  $('setKitGroup').hidden = !ekit?.supported;
+  $('setKitV').textContent = ekit?.midi.connected ? 'Connected' : ekit?.midi.keys ? 'Keyboard' : '';
   updateMixState();
+  openPanel('settings');
+}
+
+// Settings' "This song" group: shown only when it has a row for the lesson open.
+function updateSetThis() {
+  $('setSong').hidden = !sync.active;
+  $('setThis').hidden = !current || [$('songLink'), $('fullScoreLink'), $('setSong')].every((e) => e.hidden);
+}
+
+function askReset(on) {
+  $('setReset').hidden = on;
+  $('setResetAsk').hidden = !on;
+  if (on) { $('setResetAsk').scrollIntoView({ block: 'nearest' }); $('setResetNo').focus({ preventScroll: true }); }
+}
+
+function scrollCue(id) {
+  const panel = $(id), body = panel.querySelector('.set-body');
+  panel.classList.toggle('more', body.scrollTop + body.clientHeight < body.scrollHeight - 12);
+}
+
+function toggleRatePop(open = $('ratePop').hidden) {
+  if (open && (!sync.active || $('rateBtn').disabled)) open = false;
+  $('ratePop').hidden = !open;
+  $('rateBtn').setAttribute('aria-expanded', String(open));
+  if (open) ($('songRate').querySelector('[aria-checked="true"]') || $('songRate').querySelector('button'))?.focus();
 }
 const closeSettings = () => closePanel('settings');
 const openInfo = () => openPanel('info');
@@ -887,7 +952,8 @@ function setFocus(on) {
   app.classList.toggle('focus', on);
   $('focusBtn').setAttribute('aria-pressed', String(on));
   $('focusBtn').setAttribute('aria-label', on ? 'Exit focus mode' : 'Focus mode');
-  $('focusBtn').title = on ? 'Exit focus mode (F or Esc)' : 'Focus mode (F)';
+  $('focusBtn').setAttribute('aria-keyshortcuts', on ? 'F Escape' : 'F');
+  tips?.refresh();
   $('focusIcon').setAttribute('href', on ? '#i-focus-exit' : '#i-focus');
   closePanels();
   closeMixer();
@@ -925,16 +991,33 @@ function setNotationSize(v) {
   drawScore();
 }
 
-// Under the BPM: a song's original tempo, or a pattern's written tempo. Tap to go back to it.
+// Under the BPM: the tempo written on the score (a song's "Original", as its tempo mark
+// says), or with the song the recording's own tempo, which can differ by a beat or so.
+// Tap to go back to it. With the song the BPM also shows the recording's speed (75% · 71 BPM).
 function showTempoRef() {
   const p = current;
   if (!p?.model) return;
   const ref = $('tempoRef');
   const bpm = p.model.tempo.bpm;
-  const orig = p.song ? Math.round(p.song.sync?.bpm || bpm) : null;
-  ref.textContent = orig ? `Original ${orig}` : `Written ${bpm}`;
-  ref.title = `Back to ${bpm} BPM`;
-  ref.classList.toggle('off', Math.round(transport.bpm) !== bpm);
+  const song = sync.active;
+  if (song) {
+    const rec = Math.round(sync.songBpm);
+    ref.textContent = `Recording ${rec}`;
+    ref.title = `Back to the recording's speed (100%, ${rec} BPM)`;
+    ref.classList.toggle('off', sync.rate !== 1);
+  } else {
+    ref.textContent = `${p.song ? 'Original' : 'Written'} ${bpm}`;
+    ref.title = `Back to ${bpm} BPM`;
+    ref.classList.toggle('off', Math.round(transport.bpm) !== bpm);
+  }
+  const rb = $('rateBtn'), pct = `${Math.round(sync.rate * 100)}%`;
+  rb.hidden = !song;
+  rb.textContent = pct;
+  rb.disabled = sync.rates.length < 2;
+  rb.setAttribute('aria-label', `Song speed ${pct}`);
+  rb.title = rb.disabled ? 'Song speed (this video plays at 100% only)' : 'Song speed: 100%, 75% or 50%';
+  $('bpmInput').readOnly = song;
+  if (!song) toggleRatePop(false);
   // Compound meters count the dotted quarter: say so next to the tempo.
   const u = p.model.tempo.unit;
   $('bpmUnit').textContent = u === 'q' ? 'BPM' : `${u === 'q.' ? '♩.' : u === 'h' ? '𝅗𝅥' : '♪'} BPM`;
@@ -1065,7 +1148,6 @@ function updateLoopUI() {
   const all = start === 0 && end === n - 1;
   $('loopBtn').setAttribute('aria-pressed', String(enabled));
   $('loopLabel').textContent = start === end ? `Bar ${start + 1}` : (all ? 'All' : `${start + 1}–${end + 1}`);
-  $('loopBtn').title = 'Loop (L) — tap or drag across bars in the score to choose, × to play all';
   $('loopClear').hidden = all;
   renderer.setLoop(transport.loop);
   markParts();
@@ -1100,14 +1182,30 @@ function partsOf(model) {
   return out.length >= 3 ? out : [];
 }
 
+// Chip names: a label used more than once (two "Fill"s) is numbered in order, "Fill 1", "Fill 2".
+// Only the chips change; the score keeps its own labels. A label that already ends in a number
+// and still repeats gets the count in brackets ("Verse 1 (2)") so it can't read as a new number.
+function chipNames(list) {
+  const total = {}, seen = {};
+  list.forEach((s) => (total[s.label] = (total[s.label] || 0) + 1));
+  return list.map((s) => {
+    if (total[s.label] < 2) return s.label;
+    const n = (seen[s.label] = (seen[s.label] || 0) + 1);
+    return /\d$/.test(s.label) ? `${s.label} (${n})` : `${s.label} ${n}`;
+  });
+}
+
 function renderParts(p) {
   const row = $('parts');
   parts = p.model ? partsOf(p.model) : [];
-  row.hidden = !parts.length;
+  row.hidden = $('partsWrap').hidden = !parts.length;
   updateCtx();
+  const names = chipNames(parts);
+  const bars = (s) => (s.start === s.end ? `bar ${s.start + 1}` : `bars ${s.start + 1}–${s.end + 1}`);
   row.innerHTML = !parts.length ? '' : `<button class="chip part-chip part-all" data-k="all" title="Play every bar">${p.song ? 'Full song' : 'All bars'}</button>`
-    + parts.map((s, k) => `<button class="chip part-chip" data-k="${k}" title="Practise ${escapeHTML(s.label)}: loop bars ${s.start + 1}–${s.end + 1}">${escapeHTML(s.label)}</button>`).join('');
+    + parts.map((s, k) => `<button class="chip part-chip" data-k="${k}" title="Practise ${escapeHTML(names[k])}: loop ${bars(s)}">${escapeHTML(names[k])}</button>`).join('');
   row.scrollLeft = 0;
+  fadeRow(row);
   activePart = -2;
   markParts();
 }
@@ -1125,11 +1223,27 @@ function bindParts() {
   });
   row.addEventListener('scroll', () => fadeRow(row));
   new ResizeObserver(() => fadeRow(row)).observe(row);
+  // A mouse wheel only scrolls up and down: turn it sideways over the chips when they overflow.
+  row.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || row.scrollWidth <= row.clientWidth) return;
+    e.preventDefault();
+    row.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+  }, { passive: false });
+  // The arrows at the edges page the row along, keeping a chip of overlap.
+  $('partsWrap').addEventListener('click', (e) => {
+    const a = e.target.closest('.parts-arrow');
+    if (a) row.scrollBy({ left: Number(a.dataset.dir) * row.clientWidth * 0.75, behavior: 'smooth' });
+  });
 }
 
+// Fade (and show an arrow at) each edge the row continues past. The classes go on the wrapper too,
+// which holds the arrows; the row itself carries the mask.
 function fadeRow(row) {
-  row.classList.toggle('fade-l', row.scrollLeft > 2);
-  row.classList.toggle('fade-r', row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
+  const l = row.scrollLeft > 2, r = row.scrollLeft + row.clientWidth < row.scrollWidth - 2;
+  for (const el of [row, row.parentElement]) {
+    el.classList.toggle('fade-l', l);
+    el.classList.toggle('fade-r', r);
+  }
 }
 
 const isLoopedPart = (k) => {
@@ -1167,8 +1281,13 @@ function markParts() {
   chips.forEach((b, j) => b.classList.toggle('now', j === k));
   const b = chips[k];
   if (b && row.scrollWidth > row.clientWidth) {
-    const left = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
-    row.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    // Bring the current part into view when it sits off the row or under a faded edge; centre it.
+    const rb = row.getBoundingClientRect(), bb = b.getBoundingClientRect(), edge = 36;
+    const x = bb.left - rb.left; // chip's left edge within the visible row
+    if (x < edge || x + bb.width > rb.width - edge) {
+      const left = row.scrollLeft + x - (row.clientWidth - bb.width) / 2;
+      row.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    }
   }
 }
 
@@ -1176,7 +1295,7 @@ function markParts() {
 function showTempo(bpm) {
   bpm = Math.round(bpm);
   if (document.activeElement !== $('bpmInput')) $('bpmInput').value = bpm;
-  if (current?.model) $('tempoRef').classList.toggle('off', bpm !== current.model.tempo.bpm);
+  showTempoRef();
 }
 
 /** Pause the practice transport, the song video and any card preview; `release` also suspends the audio. */
@@ -1199,7 +1318,7 @@ function updatePlayUI() {
   const playing = sync.active ? sync.isPlaying() : transport.playing;
   $('playIcon').setAttribute('href', playing ? '#i-pause' : '#i-play');
   $('playBtn').setAttribute('aria-label', playing ? 'Pause' : 'Play');
-  $('playBtn').title = playing ? 'Pause (Space)' : 'Play (Space)';
+  tips?.refresh();
   app.classList.toggle('playing', playing);
   follow?.setPlaying(playing);
   if (!transport.playing && current?.model) {

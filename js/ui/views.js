@@ -73,16 +73,21 @@ export function renderSideList(el, title, items, currentId, { grouped = false } 
       if (!song && list.length === 1 && list[0].title === head) return sideItem(list[0], currentId);
       return `<div class="side-sec${song ? ' is-song' : ''}" role="group" aria-label="${esc(`${secNum(sec)} ${head}`)}">`
         + `<h4><span class="n">${secNum(sec)}</span><span class="t">${esc(head)}</span></h4>`
-        + list.map((p) => sideItem(p, currentId, list.length === 1)).join('') + '</div>';
+        + list.map((p) => sideItem(p, currentId, list.length === 1, head)).join('') + '</div>';
     }).join('');
   }
   el.innerHTML = `<h3>${esc(title)}</h3>${body}`;
 }
 
 // `under`: the only pattern under its section's heading, which already shows the number.
-function sideItem(p, currentId, under = false) {
-  return `<a class="side-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}${under ? ` aria-label="${esc(`${numText(p)} ${p.title}`)}"` : ''}>
-    <span class="n">${under ? '' : numText(p)}</span><span class="t">${esc(p.title)}</span>
+// `head`: the group heading above the row. A title "<head> · <part>" shows only "<part>"
+// there (the heading already says the song); the full title stays its name and tooltip.
+function sideItem(p, currentId, under = false, head = '') {
+  const prefix = head ? `${head} · ` : '';
+  const short = prefix && p.title.startsWith(prefix) && p.title.length > prefix.length ? p.title.slice(prefix.length) : '';
+  const label = under || short ? ` aria-label="${esc(`${numText(p)} ${p.title}`.trim())}"` : '';
+  return `<a class="side-item${p.song ? ' is-song' : ''}" href="#/p/${esc(p.id)}" ${p.id === currentId ? 'aria-current="page"' : ''}${label}${short ? ` title="${esc(p.title)}"` : ''}>
+    <span class="n">${under ? '' : numText(p)}</span><span class="t">${esc(short || p.title)}</span>
   </a>`;
 }
 
