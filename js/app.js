@@ -1,6 +1,6 @@
 // App controller: routing, the library pages, practice screen wiring and the playback UI loop.
 
-import { loadRepository, levelOf, myScoresChapter } from './core/repo.js';
+import { loadRepository, levelOf, myScoresChapter, toEntry } from './core/repo.js';
 import { saveMyScore, removeMyScore } from './core/my-scores.js';
 import { compilePattern } from './core/pattern.js';
 import { AudioEngine } from './audio/engine.js';
@@ -15,6 +15,7 @@ import { PlayMode } from './ui/play-mode.js';
 import { SECTIONS, renderNav, renderSideList, renderPage, renderChapter, toolsHTML, diffHTML, numText, coverHTML } from './ui/views.js';
 import { store, PREFS } from './ui/store.js';
 import { initTips, BarHelp } from './ui/tips.js';
+import { Onboarding, firstPlaySpots, LEVEL_NAMES } from './ui/onboarding.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
 import { KEY_LANES } from './input/midi-kit.js';
@@ -43,6 +44,8 @@ let barHelp = null; // the bar's one-time help overlay
 let follow = null; // keeps the bar playing in view (ui/score-follow.js)
 let visualsDirty = true;
 let play = null; // Drum Hero's game screen (ui/play-mode.js)
+let onboarding = null; // the first-run welcome, overview and Try it (ui/onboarding.js)
+const hiddenPatterns = []; // made in memory (onboarding's Try it): openable, never listed
 let section = 'home'; // the library page last shown
 let navList = null; // { title, ids, chapter }: the sections previous / next and the sidebar walk through
 let chapterId = null; // the chapter overview on show
@@ -94,6 +97,16 @@ async function boot() {
   document.addEventListener('click', onLinkClick);
   route();
   loadKit();
+  onboarding = new Onboarding({
+    repo, ekit, engine, transport, sync, kitReady, play, lanes, navigate,
+    redraw: () => (visualsDirty = true),
+    makeEntry: (json) => {
+      const e = { ...toEntry(json, repo.drumMap, {}), hidden: true };
+      hiddenPatterns.push(e);
+      return e;
+    },
+  });
+  onboarding.maybeStart();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     // On local dev hosts the worker is opt-in (?sw) so edits show up immediately.
     const dev = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]sw\b/.test(location.search);
@@ -117,7 +130,7 @@ async function loadKit() {
 
 // ---------------- Lookups ----------------
 const allPatterns = () => [...repo.patterns, ...repo.mine.patterns];
-const findPattern = (id) => allPatterns().find((x) => x.id === id);
+const findPattern = (id) => allPatterns().find((x) => x.id === id) || hiddenPatterns.find((x) => x.id === id);
 const catTitle = (id) => repo.categories.find((c) => c.id === id)?.title || '';
 const favorites = () => new Set(store.get('favorites') || []);
 const practiced = () => store.get('practiced') || {};
@@ -146,7 +159,7 @@ function toggleFavorite(id) {
 
 /** Recently practiced: a lesson counts once playback starts. Keeps the 60 most recent. */
 function markPracticed(id) {
-  if (!id) return;
+  if (!id || hiddenPatterns.some((x) => x.id === id)) return;
   const all = { ...practiced(), [id]: Date.now() };
   store.set('practiced', Object.fromEntries(Object.entries(all).sort((a, b) => b[1] - a[1]).slice(0, 60)));
 }
@@ -396,7 +409,7 @@ function openPattern(p) {
   current = p;
   if (p.chapterRef) recent = { chapter: p.chapterRef.id, section: p.sectionNo };
   navList = contextFor(p);
-  store.set('lastPattern', p.id);
+  if (!p.hidden) store.set('lastPattern', p.id);
   app.dataset.screen = 'practice';
   app.dataset.kind = p.songRef?.full === p ? 'song' : p.song ? 'lesson' : 'pattern';
   if (switching) closePanels();
@@ -429,7 +442,10 @@ function openPattern(p) {
   updateLoopUI();
   updatePlayUI();
   // The first practice screen labels the bar once; the loop hint waits for the next lesson.
-  if (!barHelp.maybeShowOnce()) showLoopHint();
+  // The first practice screen: the coach points at Play, Tempo and Loop (not in Drum Hero,
+  // which opens the lesson first, and not over a coach line already on show).
+  if (store.get('barHelpSeen')) showLoopHint();
+  else setTimeout(() => { if (!play.on && current === p && !onboarding?.c.pending) firstPlaySpots($('transport')); }, 300);
 }
 
 // Previous / Next in the header: a matched pair whose tooltips name where they go. On a
@@ -782,6 +798,8 @@ function bindUI() {
   $('shareBtn').onclick = () => shareSong(current);
   $('setKit').onclick = () => $('kitBtn').click(); // the kit's own panel, which replaces Settings
   $('setReset').onclick = () => askReset(true);
+  $('setSetup').onclick = () => { closeSettings(); if (play.on) play.quit(); navigate('#/'); onboarding.start(); };
+  $('setTour').onclick = () => { closeSettings(); onboarding.tour(); };
   $('setResetNo').onclick = () => askReset(false);
   $('setResetYes').onclick = () => {
     pauseEverything(false);
@@ -897,6 +915,7 @@ function openSettings() {
   askReset(false);
   updateSetThis();
   $('setKitGroup').hidden = !ekit?.supported;
+  $('setSetupV').textContent = LEVEL_NAMES[store.get('level')] || '';
   $('setKitV').textContent = ekit?.midi.connected ? 'Connected' : ekit?.midi.keys ? 'Keyboard' : '';
   updateMixState();
   openPanel('settings');

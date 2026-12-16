@@ -1013,8 +1013,13 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .pc-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 .play-card.is-paused .pc-actions, .play-card.is-results .pc-actions { justify-content: center; }
 .play-card.is-results { align-items: center; text-align: center; }
+.pr-score { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.pr-score > span { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pr-score > b { font-size: 56px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; color: var(--gold); font-variant-numeric: tabular-nums; animation: pr-pop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes pr-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.pr-cell.g-streak b { color: var(--gold); }
 .pr-acc { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.pr-acc > b { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.pr-acc > b { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
 .pr-acc > span { font-size: 13px; color: var(--muted); }
 .pr-tag { margin-top: 6px; padding: 2px 10px; border-radius: 99px; background: var(--gold); color: var(--on-gold); font-size: 12px; font-weight: 600; }
 .pr-prev { margin-top: 4px; font-size: 12px; color: var(--dim); }
@@ -1095,3 +1100,54 @@ details.ch-guide dl { padding: 0 14px 14px; }
 /* The chosen view stands out from the other two: gold fill and ring, not only a gold icon. */
 .view-seg button[aria-checked="true"] { color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 1.5px rgba(201, 165, 76, .55); }
 .view-seg button[aria-checked="false"] svg { opacity: .8; }
+
+/* ---------- The coach (js/ui/coach.js): an avatar and a speech bubble ---------- */
+.coach { position: fixed; inset: 0; z-index: 75; pointer-events: none; }
+.coach[hidden] { display: none; }
+.coach-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); pointer-events: auto; }
+.coach-scrim[hidden] { display: none; }
+.coach[data-place="spot"] .coach-scrim { background: transparent; }
+.coach-hole { position: absolute; border-radius: 12px; box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .6), 0 0 0 2px var(--gold); pointer-events: none; transition: all .2s var(--ease); }
+.coach-hole[hidden] { display: none; }
+.coach-box { position: absolute; left: max(16px, env(safe-area-inset-left)); bottom: calc(20px + env(safe-area-inset-bottom)); width: min(380px, calc(100vw - 32px)); pointer-events: auto; display: flex; flex-direction: column; gap: 8px; }
+.coach.wide .coach-box { width: min(460px, calc(100vw - 32px)); }
+.coach[data-place="center"] .coach-box { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(480px, calc(100vw - 32px)); }
+.coach[data-place="spot"] .coach-box { bottom: auto; }
+.coach.in .coach-box { animation: coach-in .22s var(--ease); }
+.coach[data-place="center"].in .coach-box { animation: coach-in-c .22s var(--ease); }
+@keyframes coach-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes coach-in-c { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } }
+.coach-bubble { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
+.coach-bubble::after { content: ''; position: absolute; left: 30px; bottom: -7px; width: 12px; height: 12px; background: var(--surface); border: 1px solid var(--line); border-top: 0; border-left: 0; transform: rotate(45deg); }
+.cb-text { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink); min-height: 1.45em; }
+.cb-text b { color: var(--gold); }
+.cb-pic { margin: -2px -4px 12px; border-radius: 10px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.cb-pic[hidden] { display: none; }
+.cb-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cb-pic span { color: var(--muted); font-size: 13px; font-weight: 600; padding: 0 16px; text-align: center; }
+.cb-pic:not(.no-img) span { display: none; }
+.cb-extra { margin-top: 10px; }
+.cb-extra[hidden] { display: none; }
+.cb-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.cb-foot[hidden] { display: none; }
+.cb-btns { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+.cb-btns button { min-height: 38px; }
+.cb-dots { display: flex; gap: 5px; }
+.cb-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.cb-dots i.past { background: var(--dim); }
+.cb-dots i.on { background: var(--gold); }
+.coach-who { display: flex; align-items: center; gap: 10px; padding-left: 8px; }
+.coach-av { width: 56px; height: 56px; border-radius: 50%; flex: none; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .3)); }
+.coach-name { font-size: 13px; font-weight: 700; color: var(--ink); text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+.coach-who .cb-skip { margin-left: auto; }
+.coach-who .cb-skip[hidden] { display: none; }
+.coach[data-place="center"] .coach-who .cb-skip { color: var(--ink); }
+/* Choices stacked: one per line, a short description under each. */
+.cb-choices { display: grid; gap: 8px; }
+.cb-choices button { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); font: inherit; cursor: pointer; }
+.cb-choices button:hover, .cb-choices button:focus-visible { border-color: var(--gold); }
+.cb-choices b { font-size: 15px; }
+.cb-choices small { color: var(--muted); font-size: 13px; }
+.cb-keys { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.cb-keys kbd { font: 700 13px Inter, sans-serif; padding: 4px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); border-bottom-width: 2px; }
+.cb-keys kbd.lit { border-color: var(--gold); color: var(--gold); }

@@ -3,10 +3,11 @@
 // kit hit is matched to the nearest unmatched expected hit on the same lane.
 // A pass is one time through the loop range; each finished pass gives a report.
 
-export const ON_TIME = 0.025; // seconds either side that count as on time
-const WINDOW = 0.12; // furthest a hit can come before its note and still count for it
-const LATE_WINDOW = 0.18; // and after it: a late hit still counts (and keeps the streak)
-export const GOOD = 0.06; // a hit this close still counts as "Good" in the falling-note feedback
+// Forgiving on purpose, like a rhythm game: a hit should count when it feels right.
+export const ON_TIME = 0.05; // seconds either side that count as on time ("Perfect")
+const WINDOW = 0.15; // furthest a hit can come before its note and still count for it
+export const LATE_WINDOW = 0.2; // and after it: a late hit still counts (and keeps the streak)
+export const GOOD = 0.1; // a hit this close still counts as "Good" in the falling-note feedback
 
 /** The word a hit earns in the falling-note feedback. */
 export function gradeOf(x) {
@@ -15,6 +16,12 @@ export function gradeOf(x) {
   return e <= ON_TIME ? 'perfect' : e <= GOOD ? 'good' : x.err < 0 ? 'early' : 'late';
 }
 const POINTS = { perfect: 1, good: 0.75, early: 0.4, late: 0.4, miss: 0, extra: 0 };
+// Drum Hero's score: points per hit, times a multiplier that climbs one step every
+// MULT_EVERY hits in a row, up to MULT_MAX. A miss or a wrong hit drops it back to ×1.
+const SCORE = { perfect: 100, good: 75, early: 40, late: 40, miss: 0, extra: 0 };
+export const MULT_EVERY = 10;
+export const MULT_MAX = 4;
+export const multFor = (combo) => Math.min(MULT_MAX, 1 + Math.floor(combo / MULT_EVERY));
 
 export class Judge extends EventTarget {
   constructor(transport, drumMap) {
@@ -33,7 +40,7 @@ export class Judge extends EventTarget {
 
   /** Running totals since playback started from stopped (or Drum Hero's run began). */
   resetStats() {
-    this.stats = { notes: 0, points: 0, combo: 0, bestCombo: 0, errs: [], perfect: 0, good: 0, early: 0, late: 0, miss: 0, extra: 0 };
+    this.stats = { notes: 0, points: 0, score: 0, mult: 1, bestMult: 1, combo: 0, bestCombo: 0, lostCombo: 0, errs: [], perfect: 0, good: 0, early: 0, late: 0, miss: 0, extra: 0 };
   }
 
   /** 0–100, or null before the first judged note. */
@@ -187,9 +194,15 @@ export class Judge extends EventTarget {
     s.notes++;
     s.points += POINTS[g];
     s[g]++;
-    if (g === 'miss' || g === 'extra') s.combo = 0;
-    else {
+    if (g === 'miss' || g === 'extra') {
+      if (s.combo) s.lostCombo = s.combo; // the streak that just ended, for the "streak lost" flash
+      s.combo = 0;
+      s.mult = 1;
+    } else {
       s.bestCombo = Math.max(s.bestCombo, ++s.combo);
+      s.score += SCORE[g] * s.mult; // the multiplier the hit was played at
+      s.mult = multFor(s.combo);
+      s.bestMult = Math.max(s.bestMult, s.mult);
       s.errs.push(x.err);
       if (s.errs.length > 16) s.errs.shift();
     }

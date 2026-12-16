@@ -110,15 +110,17 @@ Firefox).
   Audio → Hit timing, shifts your hits 5 ms a tap (1 ms with Shift) before
   they're scored. `+` counts them earlier. It works for the kit and the keyboard.
 - **Score my playing**: while a pattern plays, each note turns green (on time,
-  within 25 ms) or orange with an arrow (early or late); a missed note keeps
+  within 50 ms) or orange with an arrow (early or late); a missed note keeps
   its usual colour. A red
   cross marks a hit on a drum that wasn't asked for. The lanes view shows the
   same colours at the hit line: a hit note bursts in its drum's color with a
-  word over it (Perfect within 25 ms, in gold with a slash; Good within 60 ms;
+  word over it (Perfect within 50 ms, in gold with a slash; Good within 100 ms;
   else Early in red or Late in blue, with how many ms off), a missed note turns grey
-  and a wrong drum flashes its lane red. In the corner, the accuracy and the
-  streak (notes in a row without a miss or a wrong hit; a late hit, up to
-  180 ms after the note, still counts); at the top, a timing
+  and a wrong drum flashes its lane red. The windows are forgiving on purpose,
+  like a rhythm game: a hit counts from 150 ms early to 200 ms late. At the
+  sides, the score, the multiplier (one step up every 10 hits in a row, to ×4),
+  the streak (notes in a row without a miss or a wrong hit) and the accuracy;
+  banners mark streak milestones, and a long streak's end says so; at the top, a timing
   meter with the last 16 hits and how early or late they run on average.
 - **Computer keyboard as a kit**, for trying all this without a kit: while a
   lesson or song plays, the home row runs left to right like the lanes: A crash,

@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const include = ['index.html', 'manifest.webmanifest', 'css', 'js', 'data', 'patterns', 'samples', 'fonts', 'icons', 'covers', 'vendor'];
+const include = ['index.html', 'manifest.webmanifest', 'css', 'js', 'data', 'patterns', 'samples', 'fonts', 'icons', 'covers', 'images', 'vendor'];
 const skip = /(\.map|\.md|LICENSE.*|\.txt|\.DS_Store)$/;
 const syncCopy = / \d+(\.[^/.]+)?$/; // "app 2.js": a copy macOS or iCloud left beside a file, not an asset
 const files = [];

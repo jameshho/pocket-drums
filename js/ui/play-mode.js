@@ -31,6 +31,7 @@ export class PlayMode {
     this.state = null; // 'setup' | 'running' | 'paused' | 'results'
     this.notes = [];
     this.extras = [];
+    this.guide = null; // a guided run (onboarding's Try it): see ui/onboarding.js
     const { transport: t, sync, ekit } = d;
 
     ekit.judge.addEventListener('mark', (e) => {
@@ -82,6 +83,7 @@ export class PlayMode {
     this.hasSong = sync.available(p);
     const o = store.get('playOpts') || {};
     this.opts = { speed: SPEEDS.includes(o.speed) ? o.speed : 1, sound: o.sound || 'song' };
+    if (this.guide) this.opts = this.guide.opts(p); // not stored
     if (this.opts.sound === 'song' && !this.hasSong) this.opts.sound = 'drums';
     app.classList.add('in-play');
     $('stage').dataset.view = 'lanes-kit'; // not stored: the lesson keeps its own view
@@ -92,6 +94,7 @@ export class PlayMode {
     $('playCover').hidden = !p.songRef;
     document.title = `${$('playTitle').textContent} · Drum Hero — Pocket`;
     this._setup();
+    this.guide?.entered(this, p);
   }
 
   exit() {
@@ -111,6 +114,7 @@ export class PlayMode {
     this.p = null;
     this.d.restoreView();
     this.d.restoreTempo();
+    this.guide?.left(this);
   }
 
   quit() { this.d.choose(); }
@@ -182,12 +186,12 @@ export class PlayMode {
       this._renderPractice();
     } else if (b.dataset.speed) {
       this.opts.speed = Number(b.dataset.speed);
-      store.set('playOpts', this.opts);
+      if (!this.guide) store.set('playOpts', this.opts);
       if (this.state === 'paused') this.start(); // Pause offers a restart at another speed
       else this._renderSetup();
     } else if (b.dataset.sound) {
       this.opts.sound = b.dataset.sound;
-      store.set('playOpts', this.opts);
+      if (!this.guide) store.set('playOpts', this.opts);
       this._applySound();
       this._renderSetup();
     } else if (b.dataset.bars) {
@@ -230,6 +234,7 @@ export class PlayMode {
       t.play({ from: 0, countIn: this._countIn(0) });
     }
     this._renderTop();
+    this.guide?.started(this);
   }
 
   /**
@@ -364,12 +369,15 @@ export class PlayMode {
     const { sync } = this.d;
     this.state = 'results';
     if (sync.active) sync.pause(); // the recording would play out past the last bar
+    if (this.guide?.finished(this)) return;
     this._results();
     this._renderTop();
+    this.guide?.resultsShown(this);
   }
 
   /** Space pauses and resumes; Escape pauses, or leaves from the setup and results cards. */
   key(e) {
+    if (this.guide?.key(e)) return;
     if (e.key === ' ') {
       e.preventDefault();
       if (this.state === 'running') this.pause();
@@ -387,6 +395,7 @@ export class PlayMode {
   frame() {
     if (!this.p || !this.p.model) return;
     const { transport: t, isPlaying } = this.d;
+    if (this.guide?.frame(this)) return; // holding on a called note
     if (this.state === 'running' && !isPlaying() && performance.now() - this.startedAt > 2500) {
       this.state = 'running'; // pause() needs it
       this.pause();
@@ -436,7 +445,7 @@ export class PlayMode {
     const speed = this.opts.speed;
     let tag = '';
     if (!prev || speed > prev.speed || (speed === prev.speed && acc > prev.acc)) {
-      bests[p.id] = { acc, stars, combo: s.bestCombo, speed, at: Date.now() };
+      bests[p.id] = { acc, stars, combo: s.bestCombo, score: s.score, speed, at: Date.now() };
       store.set('playBest', bests);
       if (prev) tag = '<span class="pr-tag">New best</span>';
     } else tag = `<span class="pr-prev">Best ${prev.acc}%${prev.speed < 1 ? ` at ${pct(prev.speed)}` : ''}</span>`;
@@ -471,10 +480,11 @@ export class PlayMode {
     const cell = (n, label, cls = '') => `<div class="pr-cell ${cls}"><b>${n}</b><span>${label}</span></div>`;
     card.innerHTML = `
       ${playStarsHTML(stars, 'big')}
+      <div class="pr-score"><span>Score</span><b>${s.score.toLocaleString('en-US')}</b></div>
       <div class="pr-acc"><b>${acc}%</b><span>accuracy${speed < 1 ? ` at ${pct(speed)} speed` : ''}</span>${tag}</div>
       <div class="pr-grid">
         ${cell(s.perfect, 'Perfect', 'g-perfect')}${cell(s.good, 'Good', 'g-good')}${cell(s.early, 'Early', 'g-off')}${cell(s.late, 'Late', 'g-off')}
-        ${cell(s.miss, 'Missed', 'g-miss')}${cell(s.extra, 'Wrong hits', 'g-extra')}${cell(s.bestCombo, 'Best combo')}
+        ${cell(s.miss, 'Missed', 'g-miss')}${cell(s.extra, 'Wrong hits', 'g-extra')}${cell(s.bestCombo, 'Best streak', 'g-streak')}${cell(`×${s.bestMult}`, 'Top multiplier', 'g-streak')}
       </div>
       ${lean ? `<p class="pr-lean">${esc(lean)}</p>` : ''}
       ${barsHTML}

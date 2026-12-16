@@ -159,7 +159,7 @@ function lessonSync(p, full) {
   return sync;
 }
 
-function toEntry(json, drumMap, extra) {
+export function toEntry(json, drumMap, extra) {
   let model = null, error = null;
   try { model = compilePattern(json, drumMap); } catch (e) { error = e.message; console.error(json.id, e); }
   return { ...extra, id: json.id, title: json.title, difficulty: json.difficulty, style: json.style,

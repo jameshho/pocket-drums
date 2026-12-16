@@ -2,6 +2,11 @@
 // real time; the kick is a full-width bar. Lanes come from "lane" in
 // data/drum-map.json, and only lanes used by the current pattern are shown.
 
+import { MULT_EVERY, MULT_MAX, multFor, ON_TIME, GOOD, LATE_WINDOW } from '../input/judge.js';
+
+// The multiplier's colour at each step: ×1 grey, ×2 blue, ×3 purple, ×4 gold.
+const MULT_COL = { 1: '#8b949e', 2: '#4c9dff', 3: '#b77cff', 4: '#e3b341' };
+
 const LANES = [
   { id: 'hhfoot', label: 'HH foot', short: 'Foot', cymbal: false },
   { id: 'crash', label: 'Crash', short: 'Cr', cymbal: true }, // left of the hi-hat, so the keys run A S D…
@@ -314,6 +319,21 @@ export class LanesView {
         this._keycap(this.keys.kick, left + tw + 14, hitY + 14, kc);
       } else ctx.fillText('KICK', x0 + totalW / 2, hitY + 14);
     }
+    // The coach's call (onboarding's Try it): the drum to hit glows and pulses at the line,
+    // its key above it (bigger after a while with no hit). The kick spans every lane.
+    const g = this.guide;
+    if (g) {
+      const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 170);
+      const gc = this._colorOf(g.lane) || c.gold;
+      const i = laneIdx.get(g.lane);
+      const gx = i == null ? x0 : x0 + i * laneW, gw = i == null ? totalW : laneW;
+      ctx.save();
+      ctx.globalAlpha = 0.12 + 0.12 * pulse; ctx.fillStyle = gc; ctx.fillRect(gx, 0, gw, hitY + 14);
+      ctx.globalAlpha = 1; ctx.strokeStyle = gc; ctx.lineWidth = 3; ctx.shadowColor = gc; ctx.shadowBlur = 12 + 12 * pulse;
+      roundRect(ctx, gx + 2, hitY - gemH / 2 - 7, gw - 4, gemH + 14, 9); ctx.stroke();
+      ctx.restore();
+      if (g.key) this._keycap(g.key, gx + gw / 2, hitY - gemH - (g.big ? 48 : 30), gc, g.big ? 48 : 30);
+    }
   }
 
   /** A keyboard key as a small keycap centered on (x, y), outlined in the lane's color. */
@@ -323,7 +343,7 @@ export class LanesView {
     ctx.fillStyle = c.surface2 || c.surface; ctx.strokeStyle = color || c.muted; ctx.lineWidth = 1;
     roundRect(ctx, x - w / 2, y - h / 2, w, h, 4); ctx.fill(); ctx.stroke();
     ctx.fillStyle = c.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = `700 ${size > 16 ? 12 : 10}px Inter, sans-serif`;
+    ctx.font = `700 ${size > 24 ? Math.round(size * 0.5) : size > 16 ? 12 : 10}px Inter, sans-serif`;
     ctx.fillText(key, x, y + 0.5);
     ctx.restore();
   }
@@ -357,7 +377,7 @@ export class LanesView {
     const newest = new Map();
     for (const h of hits) {
       if (!word[h.grade]) continue;
-      const wAge = h.kind === 'miss' ? -h.dt - 0.18 : -h.dt;
+      const wAge = h.kind === 'miss' ? -h.dt - LATE_WINDOW : -h.dt;
       if (wAge < 0) continue;
       const cur = newest.get(h.lane);
       if (!cur || wAge < cur.wAge) newest.set(h.lane, { h, wAge });
@@ -379,7 +399,7 @@ export class LanesView {
       }
       // A missed note: its target flashes orange once the note has gone by.
       if (h.kind === 'miss') {
-        const k = (age - 0.18) / 0.4;
+        const k = (age - LATE_WINDOW) / 0.4;
         if (k >= 0 && k < 1) {
           ctx.globalAlpha = (1 - k) * 0.8; ctx.strokeStyle = color; ctx.lineWidth = 2.5;
           if (kick) { roundRect(ctx, g.x0, g.hitY - 6, g.totalW, 12, 6); ctx.stroke(); }
@@ -448,7 +468,7 @@ export class LanesView {
       }
       // The word, rising and fading.
       const w = word[h.grade];
-      const wAge = h.kind === 'miss' ? age - 0.18 : age; // a miss is known once its window closes
+      const wAge = h.kind === 'miss' ? age - LATE_WINDOW : age; // a miss is known once its window closes
       if (w && wAge >= 0 && wAge < 0.75 && newest.get(h.lane)?.h === h && (lx != null || kick)) {
         const cx = kick ? g.x0 + g.totalW / 2 : lx + g.laneW / 2;
         // The kick's word sits in place of its label under the hit line; the others rise.
@@ -473,45 +493,151 @@ export class LanesView {
     this._drawHud(hits, g, col);
   }
 
-  /** Accuracy and combo at the top left, the timing meter at the top centre. */
+  /**
+   * The scoreboard. Left: the score (counting up), the multiplier with its progress pips,
+   * and the streak, big. Right: accuracy. In the middle: a banner at streak milestones
+   * and multiplier steps, "Streak lost" when a long one breaks, and at ×4 the lanes'
+   * edges burn gold. The timing meter sits at the top centre.
+   */
   _drawHud(hits, g, col) {
     const s = hits.stats;
-    if (!s || !s.notes) return;
-    const { ctx, c } = this;
+    if (!s || !s.notes) { this.hud = null; return; }
+    const { ctx, c, W } = this;
     const now = performance.now();
-    if (s.combo !== this.lastCombo) { this.comboAt = s.combo > (this.lastCombo || 0) ? now : 0; this.lastCombo = s.combo; }
-    ctx.textBaseline = 'alphabetic';
-    ctx.textAlign = 'left';
-    const lx = 14;
-    const k = this.W >= 900 ? 1 : 0.6; // smaller when the lanes fill the width
-    const px = (n) => Math.round(n * k);
-    ctx.fillStyle = c.ink; ctx.font = `800 ${px(44)}px Inter, sans-serif`;
-    ctx.fillText(`${hits.accuracy}%`, lx, px(50));
-    ctx.fillStyle = c.muted; ctx.font = `700 ${px(12)}px Inter, sans-serif`;
-    ctx.fillText('ACCURACY', lx, px(68));
-    if (s.combo >= 2) {
-      const pulse = this.comboAt ? Math.max(0, 1 - (now - this.comboAt) / 180) : 0;
-      ctx.fillStyle = s.combo >= 50 ? c.gold : c.ink;
-      ctx.font = `800 ${px(52 + pulse * 12)}px Inter, sans-serif`;
-      ctx.fillText(`${s.combo}×`, lx, px(130));
-      ctx.fillStyle = c.muted; ctx.font = `700 ${px(12)}px Inter, sans-serif`;
-      ctx.fillText('STREAK', lx, px(148));
+    const h = this.hud || (this.hud = { score: 0, combo: 0, comboAt: 0, at: now, banner: null, lost: null });
+    // Count the score up toward the real one; snap down after a restart or a jump back.
+    const dt = Math.min(0.1, (now - h.at) / 1000); h.at = now;
+    if ((s.score || 0) < h.score) h.score = s.score || 0;
+    else h.score += ((s.score || 0) - h.score) * Math.min(1, dt * 9);
+    if (s.score - h.score < 1) h.score = s.score || 0;
+    // Streak changes: a pulse on each hit, banners at milestones, a flash when one breaks.
+    if (s.combo !== h.combo) {
+      const last = h.combo;
+      if (s.combo > last) {
+        h.comboAt = now;
+        if (s.combo - last <= 3) { // a real hit, not a recount after a jump
+          const mile = [25, 50, 100, 150, 200, 300, 400, 500].find((m) => last < m && s.combo >= m)
+            || (s.combo >= 600 && Math.floor(last / 100) < Math.floor(s.combo / 100) ? Math.floor(s.combo / 100) * 100 : 0);
+          const mUp = multFor(s.combo) > multFor(last);
+          if (mile) h.banner = { text: `${mile} NOTE STREAK!`, color: c.gold, at: now };
+          else if (mUp) h.banner = { text: `×${multFor(s.combo)} MULTIPLIER`, color: MULT_COL[multFor(s.combo)], at: now };
+        }
+      } else if (s.combo === 0 && last >= 10) h.lost = { n: last, at: now };
+      h.combo = s.combo;
     }
 
-    // Timing meter: early to the left, late to the right, ±120 ms full scale.
+    const wide = W >= 900;
+    // Sized to the room beside the lanes; smaller, over the lanes, when they fill the width.
+    const k = wide ? Math.max(0.6, Math.min(1, (g.x0 - 8) / 200)) : 0.6;
+    const px = (n) => Math.round(n * k);
+    const lx = 14;
+    const mult = s.mult || 1;
+    const mc = MULT_COL[mult];
+    const font = (w, size) => `${w} ${px(size)}px Inter, sans-serif`;
+    ctx.textBaseline = 'alphabetic';
+
+    // At ×4 the edges of the lanes burn gold.
+    if (mult >= MULT_MAX) {
+      const a = 0.45 + 0.25 * Math.sin(now / 160);
+      for (const [x, dir] of [[g.x0, 1], [g.x0 + g.totalW, -1]]) {
+        const gr = ctx.createLinearGradient(x, 0, x + dir * 26, 0);
+        gr.addColorStop(0, rgba(c.gold, a)); gr.addColorStop(1, rgba(c.gold, 0));
+        ctx.fillStyle = gr; ctx.fillRect(dir > 0 ? x : x - 26, 0, 26, g.hitY + 20);
+      }
+    }
+
+    // Score.
+    ctx.textAlign = 'left';
+    ctx.fillStyle = c.muted; ctx.font = font(700, 12);
+    ctx.fillText('SCORE', lx, px(22));
+    ctx.fillStyle = c.ink; ctx.font = font(800, 40);
+    ctx.fillText(Math.round(h.score).toLocaleString('en-US'), lx, px(60));
+
+    // Multiplier: a badge with ten pips toward the next step.
+    const by = px(100), br = px(24);
+    const bx = lx + br;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = rgba(mc, mult > 1 ? 0.18 : 0.08);
+    ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = mc; ctx.lineWidth = px(3);
+    ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = mult > 1 ? mc : c.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = font(800, 22); ctx.fillText(`×${mult}`, bx, by + 1);
+    const into = mult >= MULT_MAX ? MULT_EVERY : s.combo % MULT_EVERY;
+    const pw = px(9), pg = px(3), pxs = bx + br + px(12);
+    for (let i = 0; i < MULT_EVERY; i++) {
+      ctx.fillStyle = i < into ? (mult >= MULT_MAX ? c.gold : MULT_COL[Math.min(MULT_MAX, mult + 1)]) : (c.surface2 || c.line);
+      roundRect(ctx, pxs + i * (pw + pg), by - px(5), pw, px(10), px(3)); ctx.fill();
+    }
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.fillStyle = c.muted; ctx.font = font(700, 11);
+    ctx.fillText(mult >= MULT_MAX ? 'MAX MULTIPLIER' : 'MULTIPLIER', pxs, by - px(12));
+
+    // The streak, big, pulsing on each hit; it shakes and says so when a long one breaks.
+    const lost = h.lost && now - h.lost.at < 1400 ? (now - h.lost.at) / 1400 : null;
+    if (s.combo >= 2) {
+      const pulse = h.comboAt ? Math.max(0, 1 - (now - h.comboAt) / 200) : 0;
+      ctx.fillStyle = s.combo >= 50 ? c.gold : s.combo >= 25 ? brighten(c.gold, 0.4) : c.ink;
+      ctx.font = font(900, 76 + pulse * 16);
+      if (pulse > 0.6 && s.combo >= 25) { ctx.shadowColor = c.gold; ctx.shadowBlur = 18 * pulse; }
+      ctx.fillText(`${s.combo}`, lx, px(196));
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = c.muted; ctx.font = font(800, 13);
+      ctx.fillText('NOTE STREAK', lx, px(218));
+    } else if (lost != null) {
+      const shake = (1 - lost) * px(8) * Math.sin(now / 22);
+      ctx.globalAlpha = 1 - lost;
+      ctx.fillStyle = col.extra; ctx.font = font(900, 76);
+      ctx.fillText(`${h.lost.n}`, lx + shake, px(196));
+      ctx.font = font(800, 13); ctx.fillText('STREAK LOST', lx, px(218));
+      ctx.globalAlpha = 1;
+    }
+    if (s.bestCombo >= 10 && wide) {
+      ctx.fillStyle = c.dim; ctx.font = font(700, 12);
+      ctx.fillText(`Best ${s.bestCombo}`, lx, px(240));
+    }
+
+    // Accuracy on the right.
+    ctx.textAlign = 'right';
+    const rx = W - 14;
+    ctx.fillStyle = c.ink; ctx.font = font(800, 40);
+    ctx.fillText(`${hits.accuracy}%`, rx, px(60));
+    ctx.fillStyle = c.muted; ctx.font = font(700, 12);
+    ctx.fillText('ACCURACY', rx, px(22));
+
+    // The banner over the lanes.
+    if (h.banner) {
+      const t = (now - h.banner.at) / 1300;
+      if (t >= 1) h.banner = null;
+      else {
+        const cx = g.x0 + g.totalW / 2, cy = g.hitY * 0.34;
+        const pop = t < 0.12 ? 0.6 + (t / 0.12) * 0.55 : t < 0.2 ? 1.15 - ((t - 0.12) / 0.08) * 0.15 : 1;
+        ctx.save();
+        ctx.globalAlpha = t > 0.7 ? (1 - t) / 0.3 : 1;
+        ctx.translate(cx, cy - t * 18); ctx.scale(pop, pop);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = `900 ${Math.round(Math.min(46, g.totalW / 11))}px Inter, sans-serif`;
+        ctx.lineWidth = 6; ctx.strokeStyle = c.bg; ctx.strokeText(h.banner.text, 0, 0);
+        ctx.shadowColor = h.banner.color; ctx.shadowBlur = 20;
+        ctx.fillStyle = h.banner.color; ctx.fillText(h.banner.text, 0, 0);
+        ctx.restore();
+      }
+    }
+    ctx.textAlign = 'left';
+
+    // Timing meter: early to the left, late to the right, ±150 ms full scale.
     if (!s.errs.length) return;
-    const W = this.W;
     const mw = Math.min(220, W * 0.42), mx = (W - mw) / 2, my = 18;
-    const xOf = (err) => mx + mw / 2 + Math.max(-1, Math.min(1, err / 0.12)) * (mw / 2);
+    const xOf = (err) => mx + mw / 2 + Math.max(-1, Math.min(1, err / 0.15)) * (mw / 2);
     ctx.globalAlpha = 0.9;
     ctx.fillStyle = c.surface2 || c.line; roundRect(ctx, mx, my - 5, mw, 10, 5); ctx.fill();
-    ctx.fillStyle = col.good; ctx.globalAlpha = 0.25; ctx.fillRect(xOf(-0.06), my - 5, xOf(0.06) - xOf(-0.06), 10);
-    ctx.fillStyle = col.perfect; ctx.globalAlpha = 0.45; ctx.fillRect(xOf(-0.025), my - 5, xOf(0.025) - xOf(-0.025), 10);
+    ctx.fillStyle = col.good; ctx.globalAlpha = 0.25; ctx.fillRect(xOf(-GOOD), my - 5, xOf(GOOD) - xOf(-GOOD), 10);
+    ctx.fillStyle = col.perfect; ctx.globalAlpha = 0.45; ctx.fillRect(xOf(-ON_TIME), my - 5, xOf(ON_TIME) - xOf(-ON_TIME), 10);
     ctx.globalAlpha = 1; ctx.fillStyle = c.ink; ctx.fillRect(mx + mw / 2 - 0.5, my - 7, 1, 14);
     s.errs.forEach((e, i) => {
       const a = (i + 1) / s.errs.length;
       ctx.globalAlpha = 0.25 + 0.75 * a;
-      ctx.fillStyle = Math.abs(e) <= 0.025 ? col.perfect : Math.abs(e) <= 0.06 ? col.good : e < 0 ? col.early : col.late;
+      ctx.fillStyle = Math.abs(e) <= ON_TIME ? col.perfect : Math.abs(e) <= GOOD ? col.good : e < 0 ? col.early : col.late;
       ctx.fillRect(xOf(e) - 1.5, my - (i === s.errs.length - 1 ? 9 : 6), 3, i === s.errs.length - 1 ? 18 : 12);
     });
     ctx.globalAlpha = 1;

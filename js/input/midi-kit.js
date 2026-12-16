@@ -76,6 +76,7 @@ export class MidiKit extends EventTarget {
     this.error = '';
     this.capture = null; // the pad check or calibration takes hits while it runs
     this.keysLive = () => true; // the kit panel says when keys count as drums (while playing)
+    this.coachListening = false; // the coach is waiting for a hit: keys count as drums even when stopped
     this.onKey = (e) => this._key(e);
     if (store.get('kitKeys')) this.setKeys(true);
   }
@@ -106,7 +107,7 @@ export class MidiKit extends EventTarget {
     const lane = KEY_LANES[e.code];
     if (!lane || e.repeat || e.metaKey || e.ctrlKey || e.altKey || this.capture) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
-    if (!this.keysLive()) return; // stopped: the letters keep their usual jobs
+    if (!this.keysLive() && !this.coachListening) return; // stopped: the letters keep their usual jobs (the coach can listen)
     e.preventDefault();
     e.stopImmediatePropagation();
     const time = this.toContextTime(e.timeStamp || performance.now());

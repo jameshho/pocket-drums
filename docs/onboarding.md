@@ -1,11 +1,17 @@
 # First run: onboarding (design)
 
-What a newcomer sees the first time they open Pocket. Today the app has no first-run
-flow: Home shows a "Start practicing" card with the course's first lesson, and a
-one-time overlay labels the transport bar. This adds a short welcome that:
-- finds out how good they are,
-- sets up their kit, keyboard or nothing,
-- drops them into the right first thing to play.
+What a newcomer sees the first time they open Pocket. Built in `js/ui/onboarding.js`
+(the flow and the guided demo) and `js/ui/coach.js` (the speech bubble).
+
+The welcome leads into a quick overview of the app, one picture card per feature, then
+asks what they want to do, and splits into two paths (or straight to Home):
+
+- **Try it:** a quick demo, e.g. showing a friend. Two minutes, straight into Drum
+  Hero with the coach calling out each drum as it falls. No questions.
+- **Learn drums:** for someone actually learning. It finds out how good they are, sets
+  up their kit, keyboard or nothing, tours the features, and starts them on the course
+  or on a song of their own, which the [song coach](learn-song-coach.md) breaks into
+  patterns and takes them through.
 
 A **coach character** leads it, talking to you in speech bubbles the way a coaching
 app's tutor does, and gives a short tour of every feature with a picture of each, so
@@ -20,7 +26,19 @@ be changed later in Settings.
 ```mermaid
 flowchart TD
   A[First open] --> W[Welcome to Pocket:<br/>learn drums with real songs]
-  W --> L{How much have you played?}
+  W --> OV[Quick overview: one card per feature<br/>Course · Songs · Drum Hero · Play with song · Scoring]
+  OV --> P{What do you want to do?}
+  P -- Look around --> HOME
+  P -- Try it / show a friend --> D[Guided Drum Hero:<br/>the coach calls each drum as it falls]
+  D --> DIN{Kit or keys connected?}
+  DIN -- yes --> DW[Each called note waits<br/>for the right hit]
+  DIN -- no --> DA[Each called note waits 3 s,<br/>then plays itself and moves on]
+  DW & DA --> DS[Then a real easy song in Drum Hero]
+  DS --> DE{Want to learn properly?}
+  DE -- yes --> L
+  DE -- not now --> HOME[Home]
+
+  P -- Learn drums --> L{How much have you played?}
   L -- Never --> L1[Beginner]
   L -- A little: basic beats --> L2[Elementary]
   L -- I play in songs / a band --> L3[Intermediate+]
@@ -34,11 +52,10 @@ flowchart TD
   MOK -- no --> MHELP[Tips: cable, browser support.<br/>Try again / use the keyboard / skip] --> K
   K -- Computer keyboard --> KEYS[Show the keys: A S D G H J K, B kick.<br/>Try: hit the snare D]
   K -- Acoustic kit / pads / nothing --> NONE[That's fine: you'll play along and<br/>tell the app how it went]
-  PAD & KEYS & NONE --> TOUR[Coach tour: one card per feature<br/>Course · Songs · Drum Hero · Play with song · Scoring]
-  TOUR --> G{What do you want to do first?}
+  PAD & KEYS & NONE --> G{Where do you want to start?}
 
-  G -- Learn from scratch --> C[Course: lesson 1, or the chapter for their level]
-  G -- Play a song --> S[Songs filtered to their level,<br/>easiest first; offer Learn this song]
+  G -- Follow the course --> C[Course: lesson 1, or the chapter for their level]
+  G -- Learn a song I pick --> S[Pick any song: the song coach splits it<br/>into patterns and takes them through it]
   G -- Just play / have fun --> H[Drum Hero, songs at their level]
   C & S & H --> T[First play: a short tour of the controls<br/>the existing overlay, only what's on screen]
   T --> END[Done. Home now leads with Continue]
@@ -81,11 +98,38 @@ course's tips, so the app has one voice.
 
 ## Each step
 
-### 1. Welcome
-One screen with the app's name, a sentence on what it does, and two buttons:
-**Let's go** and **Skip setup**.
+### 1. Welcome: what brings you here?
+One screen with the app's name, a sentence on what it does, and three buttons:
+- **Try it**: the guided Drum Hero demo below.
+- **Learn drums**: the rest of this flow, from step 2.
+- **Skip setup**: straight to Home with the defaults (Beginner, no kit).
 
-Skip goes straight to Home with the defaults: Beginner, no kit.
+### Try it: guided Drum Hero
+For a first look, or for handing the laptop to a friend. No questions and no setup:
+it uses whatever is connected (a kit, else the keyboard, which always works).
+
+1. **One drum at a time.** A slow 4-bar pattern falls, kick first. As a note reaches
+   the line the lanes freeze, the lane glows, and the coach says "Kick! Press B" (or
+   "Hit the kick pedal" with a kit).
+   - **With a kit or keys:** it waits for that hit, then plays the drum, cheers and
+     carries on. The wrong drum gets a gentle "That's the snare. The kick is B." After
+     about 8 s with no hit, it shows the key bigger and waits again.
+   - **With nothing connected** (a phone or tablet, or the keys turned off): it waits 3
+     seconds, plays the note itself, and
+     carries on, so the demo still shows how Drum Hero works.
+2. **Add the others.** The same for snare (D), then hi-hat (S): one call each, then a
+   few without the freeze.
+3. **Put it together.** The basic rock beat at slow speed, no freezing, the streak
+   counting. The coach only speaks up after a miss.
+4. **A real song.** The easiest song in Drum Hero, at 75 %, with the normal score
+   screen at the end.
+5. **Then:** "Want to learn properly? I'll find where to start." **Yes** goes to step 2
+   (the level question); **Not now** goes to Home. Next time the app opens normally.
+
+The freeze-and-call is a Drum Hero "guided" mode: notes from a short script carry a
+callout, and the transport pauses at each one until a matching hit (or the 3-second
+timeout with no input). The same mode can teach a new drum later, e.g. the first time
+a song uses the ride.
 
 ### 2. How much have you played?
 Four answers, each with a one-line description so people place themselves honestly:
@@ -143,8 +187,8 @@ in `images/onboarding/`. The Drum Hero and Play with song cards can be 3-second 
 
 | Answer | Goes to |
 | --- | --- |
-| **Learn from scratch** | The course, at the first lesson for their level |
-| **Play a song** | Songs at their level, easiest first, with **Learn this song** offered on each |
+| **Follow the course** | The course, at the first lesson for their level |
+| **Learn a song I pick** | All songs, their level first. Picking one opens the [song coach](learn-song-coach.md): it splits the song into its grooves and tricky spots and takes them through it, part by part, up to the whole song |
 | **Just have fun** | Drum Hero at their level |
 
 ### 6. First play
@@ -195,7 +239,11 @@ one**, and everything after it hands back to the course.
 
 | When | Line |
 | --- | --- |
-| Welcome | "Welcome to Pocket. Learn to play drums along with real songs, one groove at a time." |
+| Welcome | "Welcome to Pocket. Learn to play drums along with real songs, one groove at a time. Want a quick try first, or to start learning?" |
+| Try it: call | "Kick! Press B." / "Snare: D." / "Hi-hat: S." |
+| Try it: wrong drum | "That's the {drum}. The {wanted} is {key}." |
+| Try it: no input | "Here's how it sounds. Your turn when you connect a kit or use the keyboard." |
+| Try it: end | "That's Drum Hero. Want to learn properly? I'll find where to start." |
 | Level | "How much have you played? This just picks where to start; you can go anywhere." |
 | Kit found | "Found your {kit}. Let's check the pads: hit each drum once." |
 | Kit not found | "No kit yet. Check it's plugged in, or use the keyboard for now." |
@@ -208,7 +256,7 @@ one**, and everything after it hands back to the course.
 
 ## Kept and changed later
 
-- **What's stored:** `onboarded: true`, `level`, `input` (kit / keys / none),
+- **What's stored:** `path` (try / learn), `onboarded: true`, `level`, `input` (kit / keys / none),
   `goal` and `toured`, all in `store`.
 - **Changing it in Settings:**
   - a "Your level" row,
@@ -219,13 +267,28 @@ one**, and everything after it hands back to the course.
   or more on songs above the current level. A one-line note says so, and offers to
   undo it.
 
+## Decided
+
+- The overview comes first, before "What do you want to do?", so the choice is informed.
+  The Learn path doesn't repeat it (`toured`).
+- Picture cards in onboarding (`images/onboarding/*.png`, made by `tools/tour-shots.mjs`);
+  spotlights on the live screens later: the first practice screen points at Play, Tempo
+  and Loop in place of the old bar overlay.
+- Players from before onboarding (anything in `lastPattern` or `practiced`) never see it.
+
+## Not built yet
+
+- The "Not sure" quick check: it starts at Beginner for now.
+- The song coach: "Learn a song I pick" opens the Songs page.
+- The level ordering lists and start speeds, the "Your level" row, and the level moving
+  up by itself. Settings has **Run setup again** (showing the level) and **Show the
+  tour again**.
+- The coach character: a placeholder at `images/coach/placeholder.svg`. Moods load
+  `images/coach/<mood>.svg` (smile, think, cheer, encourage) and fall back to it.
+
 ## Open questions
 
 - Should the "Not sure" check always run, so the level comes from a score when there's
   a kit, or stay optional?
 - Is a goal question needed at all, or should Home just show all three doors (course,
   songs, Drum Hero) at their level?
-- The tour comes before "what do you want to do first?", so the choice is informed.
-  Or should it come after, ending on the feature they picked?
-- Picture cards (simple, done once) or spotlights on the live screens (always up to
-  date, more work)? The design uses cards in onboarding and spotlights later.
