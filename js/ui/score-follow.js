@@ -13,7 +13,7 @@
 // Positions are kept as a bar plus an offset (an anchor), so a redraw at a new size, a
 // hidden score shown again, or a new lesson layout puts the reader back at the same bar.
 
-export const FOLLOW_RESUME_MS = 5000; // ms after the last manual scroll before following again
+export const FOLLOW_RESUME_MS = 2500; // ms after the last manual scroll before following again
 const PROG_MS = 1200; // a scroll we started stays ours until it arrives or makes no progress for this long
 const TOP_PAD = 6; // px kept above a line brought to the top
 const BOTTOM_PAD = 8;
