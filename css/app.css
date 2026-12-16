@@ -990,8 +990,15 @@ details.ch-guide dl { padding: 0 14px 14px; }
 #playTop .play-track { cursor: pointer; }
 #playTop .play-track { height: 8px; border-radius: 4px; } #playTop .play-track:hover { box-shadow: 0 0 0 1px var(--line); }
 .play-prog small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.play-pause:not(:disabled) { color: var(--ink); background: var(--surface); }
-@media (max-width: 560px) { .play-prog small, .play-cover { display: none; } }
+.play-pause { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 14px/1 inherit; cursor: pointer; }
+.play-pause svg { width: 18px; height: 18px; }
+.play-pause:hover:not(:disabled) { border-color: var(--gold); }
+.play-pause:disabled { opacity: .4; cursor: default; }
+.play-back-toast { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 6px 14px; border-radius: 16px;
+  background: rgba(0,0,0,.7); color: #fff; font: 600 14px/1.2 inherit; pointer-events: none; animation: pb-fade 1.4s ease forwards; }
+@keyframes pb-fade { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 560px) { .play-prog small, .play-cover, #playPauseTxt { display: none; } .play-pause { padding: 0 9px; } }
 
 /* The card over the lanes: setup, paused, results. */
 .play-card:not(.card) { position: absolute; inset: 0; margin: auto; z-index: 5; width: min(460px, calc(100% - 24px)); height: fit-content; max-height: calc(100% - 24px); overflow: auto;
@@ -1051,6 +1058,35 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .pp-scores { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .pp-scores b { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
 .pp-scores b.last { color: var(--gold); font-size: 15px; }
+
+.pp-scores b.ok { color: var(--good, #5fc47a); }
+.pp-scores b.low { color: var(--bad, #e06c5a); }
+
+/* ---------- The song coach (ui/learn-mode.js) ---------- */
+.play-card.is-learn { width: min(520px, calc(100% - 24px)); max-height: calc(100% - 24px); text-align: left; align-items: stretch; }
+.lc-head { display: flex; align-items: center; gap: 12px; }
+.lc-head h2 { margin: 0; }
+.lc-head p { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+.lc-av { width: 40px; height: 40px; border-radius: 50%; flex: none; background: var(--panel-2, rgba(255,255,255,.06)); }
+.lc-line { font-size: 15px; line-height: 1.45; margin: 0; }
+.lc-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; max-height: min(46vh, 380px); min-height: 80px; }
+.lc-step { width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.lc-step:hover { border-color: var(--gold); }
+.lc-step.is-now { border-color: var(--gold); background: rgba(240, 190, 80, .08); }
+.lc-step.is-done { opacity: .7; }
+.lc-n { width: 22px; flex: none; text-align: center; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); }
+.lc-step.is-done .lc-n { color: var(--good, #5fc47a); }
+.lc-step.is-now .lc-n { color: var(--gold); }
+.lc-what { display: flex; flex-direction: column; min-width: 0; }
+.lc-what b { font-weight: 600; font-size: 14px; }
+.lc-what small { font-size: 12px; color: var(--muted); }
+.play-card.is-learn-step:not(.card) { width: min(320px, calc(100% - 24px)); }
+.lc-say { display: flex; gap: 10px; align-items: flex-start; }
+.lc-say .lc-av { width: 32px; height: 32px; }
+.lc-say p { margin: 0; font-size: 13px; line-height: 1.45; }
+.lc-self { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.play-card.is-learn-step .pc-actions { flex-wrap: wrap; gap: 4px 10px; }
+.pc-learn { margin-right: auto; }
 
 /* ---------- Tooltips and the bar's help overlay (ui/tips.js) ---------- */
 .transport [data-tip] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -1151,3 +1187,10 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .cb-keys { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 .cb-keys kbd { font: 700 13px Inter, sans-serif; padding: 4px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); border-bottom-width: 2px; }
 .cb-keys kbd.lit { border-color: var(--gold); color: var(--gold); }
+
+/* Calibrate timing (calibrate.js): the card over the lanes. */
+.play-card.is-cal p { margin: 0; line-height: 1.45; }
+.play-card.is-cal kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; font: 600 13px/1.4 inherit; }
+.pc-cal-msg { color: var(--gold); font-weight: 600; }
+.pc-cal-big { font-size: 44px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; text-align: center; }
+.pc-cal-big small { font-size: 18px; color: var(--muted); font-weight: 600; }

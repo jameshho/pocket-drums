@@ -103,8 +103,11 @@ Firefox).
 
 - **Pad check** (once): hit each drum when asked, so the app knows which pad is
   which. Skip any drum the kit doesn't have.
-- **Timing calibration** (once): tap the snare with eight clicks. The app
-  measures how late the kit's hits reach it and allows for that when scoring.
+- **Timing calibration** (once): sixteen snare notes fall in Drum Hero's lanes
+  at 80 BPM; hit each one as it reaches the line. The app takes how early or
+  late you were on average (the median, so a stray hit doesn't count) and
+  shifts your hits by that before scoring. It works with the kit or the keyboard,
+  from the kit panel or Drum Hero's setup card.
 - **Hit timing**: if on-time hits keep scoring early or late (Bluetooth
   headphones often do this), the `− +` beside the timing meter, or Settings →
   Audio → Hit timing, shifts your hits 5 ms a tap (1 ms with Shift) before
@@ -123,8 +126,8 @@ Firefox).
   banners mark streak milestones, and a long streak's end says so; at the top, a timing
   meter with the last 16 hits and how early or late they run on average.
 - **Computer keyboard as a kit**, for trying all this without a kit: while a
-  lesson or song plays, the home row runs left to right like the lanes: A crash,
-  S hi-hat, D snare, G tom 1, H tom 2, J floor tom and K ride; B is the kick and
+  lesson or song plays, the home row runs left to right like the lanes: A hi-hat,
+  S crash, D snare, G tom 1, H tom 2, J floor tom and K ride; B is the kick and
   C the hi-hat pedal. Each key plays its drum and shows in a keycap under its
   lane. None of them is a shortcut, so F, V and the rest keep working. Space still starts and pauses, and when nothing
   plays the letters do their usual jobs. Drum Hero's setup card offers it too.
@@ -143,10 +146,25 @@ lesson on the kit with only the falling notes on show. Pick a song (or switch to
 Lessons), choose the speed (100, 90, 75 or 50%; with the recording, the speeds
 its player offers) and the sound: the **Recording** (the app's drums stay
 silent: you are the drummer), **App drums**, or **Click only**. A bar at the top
-shows the progress, with Pause (Space), Restart and Quit (Esc). Click the bar to
-jump: skipping ahead counts the skipped notes as missed, going back wipes the
-score from that point and counts again. Pause also offers a restart at another
-speed.
+shows the progress, with Back 15 s (←), Restart, a Pause button (or Space)
+and Quit (Esc). Click the bar to jump: skipping ahead counts the skipped notes
+as missed, going back (or Back 15 s) wipes the score from that point and counts
+again. Pause also offers Back 15 s and a restart at another speed.
+
+The lanes always run in the same order, left to right: hi-hat, crash, snare,
+tom 1, tom 2, floor tom, ride and the hi-hat pedal. The first three always show;
+the others only when the song uses them.
+
+**Learn it with the coach** (on a full song's setup card) splits the song into
+small steps. First the main groove, then the tricky spots (each with a bar of
+run-up), then each new section and the joins between sections, and last the
+whole song with the recording. Each step loops at a speed that suits it.
+Two passes at 90% or more move it up a notch, to full speed; two under 70% make
+it easier: slower, then the hardest bar on its own, then listening, then parking
+it for later. Between passes the coach says what to fix: a drum that rushes or
+drags, extra hits, misses or the bar that cost the most. Without a kit you
+mark each step yourself. Progress is kept per song. After the whole song, the
+bars that cost the most can be looped from the results.
 
 A countdown shows until the drums come in (with the recording, while the intro
 plays), and the first notes fall from the top. On a wide screen the lanes widen
@@ -197,6 +215,9 @@ js/input/midi-kit.js    electronic kit over Web MIDI: pad map, timing calibratio
 js/input/judge.js       scores kit hits against the notes (grades, accuracy, combo)
 js/ui/kit-panel.js      the kit button's panel: pad check, calibration, scoring
 js/ui/play-mode.js      Drum Hero's game screen: setup, run, results
+js/ui/learn-mode.js     the song coach: a guide over Drum Hero (plan, steps, passes)
+js/core/song-analysis.js splits a full song into sections, tricky spots and steps
+js/ui/calibrate.js      timing calibration by playing falling notes
 sw.js                   precaches everything for offline use
 ```
 

@@ -88,7 +88,7 @@ export class KitPanel {
     $('kitScore').onclick = () => { this.scoring = !this.scoring; store.set('kitScore', this.scoring); this._update(); };
     $('kitMute').onclick = () => { this.muteDrums = !this.muteDrums; store.set('kitMute', this.muteDrums); this._applyMute(); this._render(); };
     $('kitPads').onclick = () => this._padCheck();
-    $('kitCal').onclick = () => this._calibrate();
+    $('kitCal').onclick = () => this.d.calibrate?.();
 
     this.midi.addEventListener('status', () => { this._applyKitLanes(); this._update(); });
     this.midi.addEventListener('hit', (e) => {
@@ -177,7 +177,8 @@ export class KitPanel {
     pressed('kitKeys', m.keys);
     $('kitKeysHelp').textContent = KEY_HELP;
     $('kitKeysHelp').hidden = !m.keys;
-    $('kitPads').hidden = $('kitCal').hidden = !m.hasMidi;
+    $('kitPads').hidden = !m.hasMidi;
+    $('kitCal').hidden = !m.connected;
     pressed('kitScore', this.scoring);
     pressed('kitMute', this.muteDrums);
     $('kitOpts').hidden = !c;
@@ -248,51 +249,7 @@ export class KitPanel {
     show();
   }
 
-  // ---------- Timing calibration ----------
-
-  async _calibrate() {
-    if (!this.midi.hasMidi) return;
-    const { engine, transport } = this.d;
-    transport.pause();
-    await engine.unlock();
-    const box = $('kitSetup');
-    const gap = 0.6, lead = 4, taps = 8;
-    const t0 = engine.ctx.currentTime + 0.5;
-    const clicks = [];
-    for (let k = 0; k < lead + taps; k++) {
-      const at = t0 + k * gap;
-      engine.click(at, k % 4 === 0);
-      if (k >= lead) clicks.push(at);
-    }
-    const hits = [];
-    box.innerHTML = `
-      <p class="kit-step">Listen to four clicks, then hit the snare with the next eight.</p>
-      <p class="kit-got" id="kitCalGot">0 of ${taps}</p>
-      <div class="kit-actions"><button class="text-btn" data-a="cancel">Cancel</button></div>`;
-    let done = false;
-    const end = (msg) => { if (done) return; done = true; clearTimeout(timer); this._endSetup(msg); };
-    box.onclick = (e) => { if (e.target.closest('[data-a="cancel"]')) { engine.stopAll?.(); end(); } };
-    this.midi.capture = ({ time }) => {
-      hits.push(time);
-      const n = Math.min(taps, hits.filter((h) => h > clicks[0] - gap / 2).length);
-      const g = $('kitCalGot');
-      if (g) g.textContent = `${n} of ${taps}`;
-    };
-    const timer = setTimeout(() => {
-      const offs = [];
-      for (const c of clicks) {
-        const near = hits.filter((h) => Math.abs(h - c) < gap * 0.4).sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
-        if (near != null) offs.push(near - c);
-      }
-      if (offs.length < 5) return end('Not enough hits were heard. Try again, hitting the snare with each click.');
-      offs.sort((a, b) => a - b);
-      const med = offs[offs.length >> 1];
-      const spread = offs[Math.floor(offs.length * 0.8)] - offs[Math.floor(offs.length * 0.2)];
-      if (spread > 0.06) return end('Those hits were too uneven to measure. Try again, as steadily as you can.');
-      this.midi.saveLatency(med);
-      end(`Done: your hits reach the app ${Math.abs(Math.round(med * 1000))} ms ${med >= 0 ? 'late' : 'early'}, and scoring allows for it.`);
-    }, (t0 - engine.ctx.currentTime + (lead + taps) * gap + 0.4) * 1000);
-  }
+  // Timing calibration is played on falling notes: see calibrate.js.
 
   _startSetup() {
     $('kitMain').hidden = true;

@@ -220,10 +220,18 @@ Text first. Voice (speech synthesis) can come later and use the same lines.
 - applying the coach to course lessons
 - a "practise this spot" link from Drum Hero results into the coach
 
-## Open questions
+## What was built (first version)
 
-- Where the button lives: on the Drum Hero setup card next to Sound, on the song page, or
-  both.
-- Whether the coach may change the player's count-in, or only use its own count-in
-  for loops.
-- The pass bar: 90 % on two passes in a row, or something easier for beginners.
+- **Where it lives:** "Learn it with the coach" on a full song's Drum Hero setup
+  card. The onboarding's "Learn a song I pick" points there.
+- **The pass bar:** 90 % on two passes in a row moves a step up a notch
+  (50 → 75 → 90 → 100 %). Under 70 % twice makes it easier, in this order: a notch
+  slower, the hardest focus bar alone, listening, then parking it.
+- **Count-in:** the coach uses Drum Hero's own count-in for loops and doesn't
+  change the player's setting.
+- **Code:** `js/core/song-analysis.js` (sections, ratings, spots and steps;
+  `node tools/song-plan.mjs <id>` prints a song's plan) and `js/ui/learn-mode.js`
+  (a guide over Drum Hero's play mode: the plan card, the step card, the checks
+  and the lines). Progress is kept per song in settings under `learn`.
+- **Whole song:** the results show the bars that cost the most as loop chips
+  and "Again at X %". The song counts as learned at 90 % at full speed.

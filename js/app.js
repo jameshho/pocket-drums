@@ -1,5 +1,7 @@
 // App controller: routing, the library pages, practice screen wiring and the playback UI loop.
 
+import { LearnSong } from './ui/learn-mode.js';
+import { Calibrate, CAL_PATTERN } from './ui/calibrate.js';
 import { loadRepository, levelOf, myScoresChapter, toEntry } from './core/repo.js';
 import { saveMyScore, removeMyScore } from './core/my-scores.js';
 import { compilePattern } from './core/pattern.js';
@@ -68,6 +70,7 @@ async function boot() {
     engine, transport, sync, drumMap: repo.drumMap,
     renderer: () => renderer, current: () => current, lanesDirty: () => (visualsDirty = true),
     open: () => openPanel('kitPanel'), close: () => closePanel('kitPanel'),
+    calibrate: () => startCalibration(),
   });
   // Keyboard as a kit: show each lane's key on the falling bars.
   const showKeys = () => { lanes.setKeys(ekit.midi.keys ? KEY_LANES : null); visualsDirty = true; };
@@ -80,6 +83,8 @@ async function boot() {
     restoreTempo: () => { if (current?.model) setTempo(store.get('tempos')[current.id] ?? current.model.tempo.bpm, false); },
     choose: () => goUp(),
     practise: (p, start, end) => { pendingLoop = { id: p.id, start, end }; navigate(`#/p/${encodeURIComponent(p.id)}`); },
+    calibrate: () => startCalibration(),
+    learn: (p) => startLearning(p),
     kitChanged: () => { if (app.dataset.screen === 'library' && section === 'play') renderResults(false); },
   });
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
@@ -100,11 +105,7 @@ async function boot() {
   onboarding = new Onboarding({
     repo, ekit, engine, transport, sync, kitReady, play, lanes, navigate,
     redraw: () => (visualsDirty = true),
-    makeEntry: (json) => {
-      const e = { ...toEntry(json, repo.drumMap, {}), hidden: true };
-      hiddenPatterns.push(e);
-      return e;
-    },
+    makeEntry: makeHidden,
   });
   onboarding.maybeStart();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -113,6 +114,31 @@ async function boot() {
     if (dev) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
     else navigator.serviceWorker.register('sw.js').catch(() => {});
   }
+}
+
+/** A pattern made in memory: openable, never listed or kept in history. */
+function makeHidden(json) {
+  const e = { ...toEntry(json, repo.drumMap, {}), hidden: true };
+  hiddenPatterns.push(e);
+  return e;
+}
+
+/** Calibrate timing on falling notes (calibrate.js); Done goes back to where it was opened. */
+function startCalibration() {
+  closePanels();
+  if (!hiddenPatterns.some((x) => x.id === CAL_PATTERN.id)) makeHidden(CAL_PATTERN);
+  const back = !location.hash || location.hash.includes(CAL_PATTERN.id) ? '#/play' : location.hash;
+  if (play.on) play.exit();
+  play.guide = new Calibrate({ ekit, transport, lanes, play, navigate, redraw: () => (visualsDirty = true) }, back);
+  navigate(`#/play/${CAL_PATTERN.id}`);
+}
+
+/** The song coach on a full song (learn-mode.js); leaving it goes back to Drum Hero's song list. */
+function startLearning(p) {
+  if (play.on) play.exit();
+  play.guide = new LearnSong({ ekit, transport, sync, play, drumMap: repo.drumMap, navigate }, p, '#/play');
+  const hash = `#/play/${encodeURIComponent(p.id)}`;
+  if (location.hash === hash) route(); else navigate(hash);
 }
 
 async function loadKit() {

@@ -163,7 +163,7 @@ export class Onboarding {
       text: 'Where do you want to start?',
       extra: choices([
         ['course', 'Follow the course', level === 'beginner' ? 'Lesson 1: one beat, slow, with a count-in.' : 'At the chapter for your level.'],
-        ['song', 'Learn a song I pick', 'Every song is split into 4-bar lessons, then the whole song.'],
+        ['song', 'Learn a song I pick', 'I’ll split it into small steps and take you through them.'],
         ['fun', 'Just have fun', 'Drum Hero, easiest songs first.'],
       ]),
       buttons: [],
@@ -243,7 +243,7 @@ export class Onboarding {
     if (!m.keys) m.setKeys(true);
     await kitReady;
     m.coachListening = true;
-    const order = ['crash', 'hihat', 'snare', 'tom1', 'tom2', 'floor', 'ride', 'kick'];
+    const order = ['hihat', 'crash', 'snare', 'tom1', 'tom2', 'floor', 'ride', 'kick'];
     const map = `<div class="cb-keys">${order.map((l) => `<kbd data-l="${l}">${KEY_OF[l]} <small>${esc(nameOf(l))}</small></kbd>`).join('')}</div>`;
     let done = false;
     const on = (e) => {
@@ -291,8 +291,8 @@ export class Onboarding {
       line = level === 'beginner' ? 'Start with lesson 1: one beat, slow, with a count-in. Five minutes.'
         : `Start here: ${ch.title}. The chapters before it stay open if you want a refresher.`;
     } else if (goal === 'song') {
-      navigate('#/songs');
-      line = level === 'beginner' ? 'Here are the songs. Pick one with one or two stars to start.' : 'Here are the songs. Pick one: its lessons come first, then the whole song.';
+      navigate('#/play');
+      line = `Pick a song${level === 'beginner' ? ' with one or two stars' : ''}, then press “Learn it with the coach”. I’ll take you through it a piece at a time.`;
     } else {
       navigate('#/play');
       line = 'Drum Hero: pick a song, easiest first. Start at 75 % if it’s new.';

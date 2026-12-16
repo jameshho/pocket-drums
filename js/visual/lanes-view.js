@@ -8,15 +8,19 @@ import { MULT_EVERY, MULT_MAX, multFor, ON_TIME, GOOD, LATE_WINDOW } from '../in
 const MULT_COL = { 1: '#8b949e', 2: '#4c9dff', 3: '#b77cff', 4: '#e3b341' };
 
 const LANES = [
-  { id: 'hhfoot', label: 'HH foot', short: 'Foot', cymbal: false },
-  { id: 'crash', label: 'Crash', short: 'Cr', cymbal: true }, // left of the hi-hat, so the keys run A S D…
+  // Always this order, whatever a song uses: hi-hat leftmost, then crash, then snare,
+  // so the keys run A S D… The hi-hat pedal, rarely written, goes at the far right.
   { id: 'hihat', label: 'Hi-hat', short: 'HH', cymbal: true },
+  { id: 'crash', label: 'Crash', short: 'Cr', cymbal: true },
   { id: 'snare', label: 'Snare', short: 'Sn', cymbal: false },
   { id: 'tom1', label: 'Tom 1', short: 'T1', cymbal: false },
   { id: 'tom2', label: 'Tom 2', short: 'T2', cymbal: false },
   { id: 'floor', label: 'Floor', short: 'Fl', cymbal: false },
   { id: 'ride', label: 'Ride', short: 'Rd', cymbal: true },
+  { id: 'hhfoot', label: 'HH foot', short: 'Foot', cymbal: false },
 ];
+
+const ALWAYS = new Set(['hihat', 'crash', 'snare']);
 
 export const LANE_AHEAD = 2.2; // seconds visible above the hit line
 export const LANE_PAST = 0.35;
@@ -50,7 +54,7 @@ export class LanesView {
   setModel(model) {
     this.model = model;
     const used = new Set(model.events.map((e) => this.drumMap.instruments[e.code]?.lane));
-    this.lanes = LANES.filter((l) => used.has(l.id));
+    this.lanes = LANES.filter((l) => ALWAYS.has(l.id) || used.has(l.id)); // the first three never move
     this.hasKick = used.has('kick');
     this.notesById = new Map(model.notes.map((n) => [n.id, n]));
   }

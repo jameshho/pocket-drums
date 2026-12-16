@@ -35,6 +35,7 @@
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
       <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor"/></symbol>
       <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></symbol>
+      <symbol id="i-back15" viewBox="0 0 24 24"><path d="M5.5 9.5A7.5 7.5 0 1 1 5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.5 5.5 5.5 9.8 9.6 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="12.6" y="15.6" font-size="7.4" font-weight="700" text-anchor="middle" fill="currentColor" font-family="system-ui,sans-serif">15</text></symbol>
       <symbol id="i-restart" viewBox="0 0 24 24"><path d="M6 5v14M19 5.5 9.5 12l9.5 6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
       <symbol id="i-loop" viewBox="0 0 24 24"><path d="M5 11V9.5A2.5 2.5 0 0 1 7.5 7H18m-3-3 3 3-3 3M19 13v1.5a2.5 2.5 0 0 1-2.5 2.5H6m3 3-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-metro" viewBox="0 0 24 24"><path d="M9.2 4h5.6l3.7 16h-13zM12 15l5-9M7.6 15.5h8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
@@ -139,8 +140,9 @@
           <div class="play-name"><b id="playTitle"></b><small id="playSub"></small></div>
           <div class="play-prog"><div class="play-track"><div class="play-fill" id="playFill"></div></div><small id="playBar"></small></div>
           <button class="icon-btn" id="playSet" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings"><svg><use href="#i-gear"/></svg></button>
+          <button class="icon-btn" id="playBack" aria-label="Back 15 seconds" title="Back 15 seconds (←)"><svg><use href="#i-back15"/></svg></button>
           <button class="icon-btn" id="playRestart" aria-label="Restart" title="Restart"><svg><use href="#i-restart"/></svg></button>
-          <button class="icon-btn play-pause" id="playPause" aria-label="Pause" title="Pause (Space)"><svg><use id="playPauseIcon" href="#i-pause"/></svg></button>
+          <button class="play-pause" id="playPause" aria-label="Pause" title="Pause (Space or Esc)"><svg><use id="playPauseIcon" href="#i-pause"/></svg><span id="playPauseTxt">Pause</span></button>
         </header>
         <div class="stage" id="stage" data-view="score">
           <div class="sheet-wrap" id="sheetWrap">

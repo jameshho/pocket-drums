@@ -48,15 +48,15 @@ export const LANE_NAME = {
 export const LANE_SOUND = { ride: 'ride', crash: 'crash', hihat: 'hh-closed', snare: 'snare', tom1: 'tom-high', tom2: 'tom-mid', floor: 'tom-floor', hhfoot: 'hh-pedal', kick: 'kick' };
 
 export const KEY_LANES = {
-  // The home row, left to right as the lanes and a kit run (skipping F): crash and hi-hat
+  // The home row, left to right as the lanes run (skipping F): hi-hat and crash
   // under the left hand, snare, then the toms, floor and ride under the right.
-  KeyA: 'crash', KeyS: 'hihat', KeyD: 'snare',
+  KeyA: 'hihat', KeyS: 'crash', KeyD: 'snare',
   KeyG: 'tom1', KeyH: 'tom2', KeyJ: 'floor', KeyK: 'ride',
   KeyC: 'hhfoot', KeyB: 'kick', // the feet on the bottom row, either side of V
 };
 
 /** The key map as shown in the kit panel. */
-export const KEY_HELP = 'A crash · S hi-hat · D snare · G H toms · J floor · K ride · B kick · C pedal';
+export const KEY_HELP = 'A hi-hat · S crash · D snare · G H toms · J floor · K ride · B kick · C pedal';
 
 const KEYS_ID = 'keys';
 
