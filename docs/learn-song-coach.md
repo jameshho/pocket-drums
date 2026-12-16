@@ -222,8 +222,16 @@ Text first. Voice (speech synthesis) can come later and use the same lines.
 
 ## What was built (first version)
 
-- **Where it lives:** "Learn it with the coach" on a full song's Drum Hero setup
-  card. The onboarding's "Learn a song I pick" points there.
+- **Where it lives:** in two places. Under Songs, **Learn with the coach** in the
+  strip under the header of any page of a song (its full score or a lesson); leaving
+  the coach comes back to that page. In Drum Hero, **Learn it with the coach** under
+  Play on a full song's popup; leaving comes back to the song list. The onboarding's
+  "Learn a song I pick" opens the Songs page.
+- **Its own mode:** the coach has its own address, `#/learn/<song id>`, and its own
+  screen: the score beside the falling notes (stacked on a phone), with the bars
+  of the step shaded on the score and the rest dimmed. Its cards sit over the
+  falling notes. A reload or a shared link starts it again; leaving a link-started
+  coach goes to that song's page.
 - **The pass bar:** 90 % on two passes in a row moves a step up a notch
   (50 → 75 → 90 → 100 %). Under 70 % twice makes it easier, in this order: a notch
   slower, the hardest focus bar alone, listening, then parking it.

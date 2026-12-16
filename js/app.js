@@ -93,13 +93,14 @@ async function boot() {
     choose: () => goUp(),
     practise: (p, start, end) => { pendingLoop = { id: p.id, start, end }; navigate(`#/p/${encodeURIComponent(p.id)}`); },
     calibrate: () => startCalibration(),
-    learn: (p) => startLearning(p),
+    showScore: () => requestAnimationFrame(() => { drawScore(); renderer.setLoop(transport.loop); }),
+    learn: (p) => startLearning(p, '#/play'),
     kitChanged: () => { if (app.dataset.screen === 'library' && section === 'play') renderResults(false); },
   });
   songPop = new SongPop({
     sync, ekit,
     play: (p) => { play.autostart = true; navigate(`#/play/${encodeURIComponent(p.id)}`); },
-    learn: (p) => startLearning(p),
+    learn: (p) => startLearning(p, '#/play'),
   });
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
@@ -148,11 +149,11 @@ function startCalibration() {
   navigate(`#/play/${CAL_PATTERN.id}`);
 }
 
-/** The song coach on a full song (learn-mode.js); leaving it goes back to Drum Hero's song list. */
-function startLearning(p) {
+/** The song coach on a full song (learn-mode.js), from Drum Hero or a song's page; leaving it goes back to `back`. */
+function startLearning(p, back) {
   if (play.on) play.exit();
-  play.guide = new LearnSong({ ekit, transport, sync, play, drumMap: repo.drumMap, navigate }, p, '#/play');
-  const hash = `#/play/${encodeURIComponent(p.id)}`;
+  play.guide = new LearnSong({ ekit, transport, sync, play, drumMap: repo.drumMap, navigate }, p, back);
+  const hash = `#/learn/${encodeURIComponent(p.id)}`;
   if (location.hash === hash) route(); else navigate(hash);
 }
 
@@ -316,12 +317,19 @@ function route() {
   preview.stop(); // opening a pattern or re-showing the library ends any card preview
   closeDrawer();
   const h = location.hash;
-  const pm = /^#\/play\/(.+)$/.exec(h);
-  const pp = pm && findPattern(decodeURIComponent(pm[1]));
-  if (play.on && (!pp || pp !== play.p)) play.exit();
+  const pm = /^#\/(play|learn)\/(.+)$/.exec(h);
+  const pp = pm && findPattern(decodeURIComponent(pm[2]));
+  const coach = pm?.[1] === 'learn';
+  if (play.on && (!pp || pp !== play.p || coach !== !!play.guide?.coach)) play.exit();
   songPop?.close();
+  // The song coach, its own mode: a link straight to it (or a reload) starts it, and leaving goes to Songs.
+  if (coach && pp?.model && !(play.guide?.coach && play.guide.p === pp)) {
+    if (!pp.songRef || pp.songRef.full !== pp) return replaceTo('#/songs');
+    play.guide = new LearnSong({ ekit, transport, sync, play, drumMap: repo.drumMap, navigate }, pp, `#/p/${encodeURIComponent(pp.id)}`);
+  }
+  if (!coach && play.guide?.coach) play.guide = null; // Drum Hero's own link: no coach
   // A link to a song in Drum Hero shows its card over the list; Play (or a guide) opens the game.
-  if (pp?.model && !play.on && !play.guide && !play.autostart) { pendingPop = pp; return replaceTo('#/play'); }
+  if (pp?.model && !coach && !play.on && !play.guide && !play.autostart) { pendingPop = pp; return replaceTo('#/play'); }
   if (pp?.model) { openPattern(pp); play.enter(pp); return; }
   const m = /^#\/p\/(.+)$/.exec(h);
   if (m) {
@@ -619,10 +627,14 @@ function renderContext(p) {
     sb.setAttribute('aria-pressed', String(sync.active));
     requestAnimationFrame(drawScore);
   };
+  // The coach takes on the whole song, from any of its pages; leaving it comes back here.
+  const cb = $('coachBtn');
+  cb.hidden = !full?.model;
+  cb.onclick = () => startLearning(full, `#/p/${encodeURIComponent(p.id)}`);
   updateCtx();
   updateSetThis();
 }
-const updateCtx = () => { $('ctx').hidden = $('parts').hidden && $('songPlayBtn').hidden; };
+const updateCtx = () => { $('ctx').hidden = $('parts').hidden && $('songPlayBtn').hidden && $('coachBtn').hidden; };
 
 // The score is drawn again only when its width or what it shows changes (not when only
 // its height does, as when Safari's toolbar comes and goes). A redraw keeps the loop and
@@ -890,6 +902,7 @@ function bindUI() {
   new ResizeObserver(() => { visualsDirty = true; rowCache = null; }).observe($('stage'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { lanes.readColors(); visualsDirty = true; });
   transport.addEventListener('loop', () => (visualsDirty = true));
+  transport.addEventListener('loop', () => { if (app.classList.contains('in-coach')) renderer.setLoop(transport.loop); }); // the bars the coach is on
   transport.addEventListener('tempo', () => (visualsDirty = true));
 
   document.addEventListener('keydown', (e) => {

@@ -40,6 +40,7 @@ export class LearnSong {
     this.d = d;
     this.p = p;
     this.back = back;
+    this.coach = true; // play mode shows the score beside the falling notes (#/learn/<id>)
     const all = store.get('learn') || {};
     this.prog = all[p.id] || { step: 0, steps: {}, hard: [] };
     this.plan = analyseSong(p.model, (c) => d.drumMap.instruments[c]?.lane || 'snare', { hardBars: this.prog.hard || [] });

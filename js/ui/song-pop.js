@@ -82,12 +82,12 @@ export class SongPop {
         ${played ? `<small class="sp-when">Last played ${ago(played)}</small>` : ''}</div>
       <button class="sp-play" data-a="play"><svg><use href="#i-play"/></svg><span>${this.opts.speed < 1 ? `Play at ${pct(this.opts.speed)}` : 'Play'}</span></button>
       ${this.opts.speed < 1 ? `<button class="sp-full" data-a="full">Play at full speed <small>${Math.round(p.model.tempo.bpm)} BPM</small></button>` : ''}
+      ${song?.full === p ? '<button class="sp-full sp-learn" data-a="learn"><svg><use href="#i-path"/></svg>Learn it with the coach <small>a piece at a time</small></button>' : ''}
       <button class="sp-opts" data-a="more" aria-expanded="${this.more}"><span>${pct(this.opts.speed)} speed · ${esc(soundName)}</span><svg><use href="#i-next"/></svg></button>
       <div class="sp-more" ${this.more ? '' : 'hidden'}>
         <div class="pc-row"><span>Speed</span><div class="chips">${SPEEDS.map((s) => chip('speed', s, pct(s), s === this.opts.speed)).join('')}</div></div>
         <div class="pc-row"><span>Sound</span><div class="chips">${sounds.map(([v, l]) => chip('sound', v, l, v === this.opts.sound)).join('')}</div></div>
         ${kit}
-        ${song?.full === p ? '<button class="text-btn" data-a="learn">Learn it with the coach</button>' : ''}
       </div>`;
   }
 

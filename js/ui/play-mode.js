@@ -89,13 +89,16 @@ export class PlayMode {
     if (this.guide) this.opts = this.guide.opts(p); // not stored
     if (this.opts.sound === 'song' && !this.hasSong) this.opts.sound = 'drums';
     app.classList.add('in-play');
-    $('stage').dataset.view = 'kit lanes'; // not stored: the lesson keeps its own view
+    // The coach is its own mode: the score beside the falling notes, the bars being learned shaded.
+    app.classList.toggle('in-coach', !!this.guide?.coach);
+    $('stage').dataset.view = this.guide?.coach ? 'score lanes' : 'kit lanes'; // not stored: the lesson keeps its own view
+    if (this.guide?.coach) this.d.showScore?.();
     $('playTop').hidden = false;
     $('playTitle').textContent = p.songRef ? p.songRef.title : p.title;
     $('playSub').textContent = p.songRef ? `${p.songRef.artist}${p.songRef.full === p ? '' : ` · ${p.title}`}` : p.chapterRef ? `${p.chapterRef.number} · ${p.chapterRef.title}` : '';
     $('playCover').innerHTML = p.songRef ? coverHTML(p.songRef, 'sm') : '';
     $('playCover').hidden = !p.songRef;
-    document.title = `${$('playTitle').textContent} · Drum Hero — Pocket`;
+    document.title = `${$('playTitle').textContent} · ${this.guide?.coach ? 'Song coach' : 'Drum Hero'} — Pocket`;
     this._setup();
     this.guide?.entered(this, p);
   }
@@ -111,7 +114,7 @@ export class PlayMode {
     t.metronome = this.saved.metronome;
     t.setLoop(this.saved.loop);
     ekit.setPlay(null);
-    app.classList.remove('in-play');
+    app.classList.remove('in-play', 'in-coach');
     $('playTop').hidden = true;
     $('playCard').hidden = true;
     this.p = null;

@@ -155,7 +155,7 @@ The lanes always run in the same order, left to right: hi-hat, crash, snare,
 tom 1, tom 2, floor tom, ride and the hi-hat pedal. The first three always show;
 the others only when the song uses them.
 
-**Learn it with the coach** (on a full song's setup card) splits the song into
+**Learn it with the coach** (on any page of a song under Songs, or on a full song's popup in Drum Hero) opens its own screen, the score beside the falling notes, and splits the song into
 small steps. First the main groove, then the tricky spots (each with a bar of
 run-up), then each new section and the joins between sections, and last the
 whole song with the recording. Each step loops at a speed that suits it.
