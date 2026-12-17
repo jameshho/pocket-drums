@@ -20,6 +20,8 @@ import { store } from './store.js';
 import { summarize } from '../input/judge.js';
 import { LANE_NAME } from '../input/midi-kit.js';
 import { analyseSong } from '../core/song-analysis.js';
+import { bonbonSVG, hello } from './bonbon.js';
+import * as voice from './voice.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -36,7 +38,11 @@ const LISTEN_PASSES = 2;
 const PLATEAU = 3;
 
 const KIND = { groove: 'Groove', spot: 'Tricky spot', segment: 'Section', join: 'Join', full: 'Whole song' };
-const AV = '<img class="lc-av" src="images/coach/placeholder.svg" alt="" width="40" height="40">';
+// Bonbon on the card (bonbon.js): her face follows the moment, and her speaker button
+// reads the line aloud (voice.js). A reaction (cheer, tough, sleepy) stays with the line it came with.
+const PHASE_MOOD = { ask: 'lets-try', play: 'listening', check: 'think', done: 'cheer' };
+const REACT = { good: 'cheer', tough: 'tough' };
+const av = (mood) => `<span class="lc-av" aria-hidden="true">${bonbonSVG(mood)}</span>`;
 /** Tips for "more practice" with no kit to listen to. */
 const TIPS = {
   groove: [
@@ -136,6 +142,9 @@ export class LearnSong {
       : this.returning ? `Welcome back. Last time you got to step ${at + 1}, ${esc(step.why)}. We’ll pick up there.`
         : done ? `Step ${at + 1} next: ${esc(step.why)}.`
           : `I’ve split ${esc(this.p.songRef?.title || this.p.title)} into ${this.steps.length} steps: the groove first, then the tricky spots, then the sections, then the whole song with the recording. Each step goes the same way. I suggest something, you play it, then you tell me how it felt.`);
+    if (this._intro == null) this._intro = hello(''); // the first time anyone meets her: who she is
+    const said = `${this.planLine ? '' : this._intro}${line}`;
+    const mood = this._mood(`plan:${line}`, done === this.steps.length || (this.fullIndex >= 0 && this._st(this.steps[this.fullIndex]).done) ? 'cheer' : 'hello');
     const m = this.d.ekit.midi;
     const kit = !this.d.ekit.supported || m.connected ? ''
       : '<p class="pc-kit">No kit connected: after each round you tell me how it felt. <button class="text-btn" data-a="connect">Connect kit</button> <button class="text-btn" data-a="keys">Use the keyboard</button></p>';
@@ -148,15 +157,16 @@ export class LearnSong {
     const card = $('playCard');
     card.className = 'play-card is-learn';
     card.innerHTML = `
-      <div class="lc-head">${AV}<div><h2>Learn the song</h2><p>${done} of ${this.steps.length} steps done</p></div></div>
+      <div class="lc-head">${av(mood)}<div><h2>Learn the song</h2><p>${done} of ${this.steps.length} steps done</p></div>${voice.voiceButton()}</div>
       ${this._barHTML(at)}
-      <p class="lc-line">${line}</p>
+      <p class="lc-line">${said}</p>
       <ol class="lc-steps">${rows}</ol>
       ${kit}
       <div class="pc-actions"><button class="text-btn" data-l="exit">Leave the coach</button>${done ? '<button class="text-btn" data-l="reset">Start over</button>' : ''}
         <button class="btn-start" data-l="go">${done === this.steps.length ? 'Play the whole song' : done || this.returning ? 'Carry on' : 'Start'}</button></div>`;
     card.hidden = false;
     card.onclick = (e) => this._click(e);
+    this._speak(`plan:${line}`, said);
     pm._renderTop();
     requestAnimationFrame(() => card.querySelector('.lc-step.is-now')?.scrollIntoView({ block: 'nearest' }));
     return true;
@@ -174,7 +184,7 @@ export class LearnSong {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.lstep) return this.begin(Number(b.dataset.lstep));
-    if (b.dataset.feel) return this.feel(b.dataset.feel);
+    if (b.dataset.feel) { this._react = REACT[b.dataset.feel] ? { mood: REACT[b.dataset.feel] } : null; return this.feel(b.dataset.feel); }
     if (b.dataset.lalt) return this.cur?.offer?.alts[Number(b.dataset.lalt)]?.run();
     if (b.dataset.lspeed) return this.setSpeed(Number(b.dataset.lspeed));
     const a = b.dataset.l;
@@ -539,6 +549,7 @@ export class LearnSong {
   /** Park it: marked for later; the next step starts. */
   park() {
     const c = this.cur;
+    this._react = { mood: 'sleepy' };
     if (c.i >= 0) { this._st(c.step).parked = true; this._save(); }
     const n = c.i >= 0 ? this._next(c.i) : this.fullIndex;
     if (n < 0 || n === c.i) return this.showPlan('Parked. That was the last step for now: have a rest and come back to it.');
@@ -587,16 +598,35 @@ export class LearnSong {
     const way = trail.length > 1 ? `<p class="lc-trail">${trail.map(([a, z], k) => `<span${k === trail.length - 1 ? ' class="now"' : ''}>${cap(this._bars(a, z))}</span>`).join('<i>›</i>')}</p>` : '';
     const target = round?.push ? round.push.target : c.stack.at(-1).target;
     const ladder = round && c.phase !== 'done' ? `<div class="lc-ladder" role="group" aria-label="Speed">${NOTCHES.map((v) => `<button class="lc-notch${v <= round.speed ? ' on' : ''}${v === round.speed ? ' now' : ''}${v === target && v < 1 ? ' goal' : ''}" data-lspeed="${v}"${c.phase === 'ask' ? '' : ' disabled'} aria-pressed="${v === round.speed}">${pct(v)}</button>`).join('')}</div>` : '';
+    const score = c.result?.score ?? c.scores.at(-1);
+    const mood = this._mood(`${c.phase}:${c.line}`, c.phase !== 'check' ? PHASE_MOOD[c.phase]
+      : score != null ? (score >= PASS ? 'cheer' : score < STRUGGLE ? 'tough' : 'think') : round?.full ? 'cheer' : 'think');
     card.innerHTML = `
-      <div class="lc-top">${this._barHTML(c.i)}<button class="text-btn" data-l="plan">Plan</button></div>
+      <div class="lc-top">${this._barHTML(c.i)}${voice.voiceButton()}<button class="text-btn" data-l="plan">Plan</button></div>
       <p class="lc-where">${where} · ${range.full ? `${this.plan.bars.length} bars` : this._bars(range.a, range.z)}</p>
       ${way}
-      <div class="lc-say">${AV}<p><b>${esc(cap(c.step.why))}.</b> ${c.line}</p></div>
+      <div class="lc-say">${av(mood)}<p><b>${esc(cap(c.step.why))}.</b> ${c.line}</p></div>
       ${ladder}
       ${this[`_${c.phase}HTML`](round)}`;
     card.hidden = false;
     card.onclick = (e) => this._click(e);
+    this._speak(`${c.phase === 'play' ? 'ask' : c.phase}:${c.line}`, `${cap(c.step.why)}. ${c.line}`);
     return true;
+  }
+
+  /** Bonbon's mood: the reaction to the last answer while its line is on show, else `mood`. */
+  _mood(key, mood) {
+    const r = this._react;
+    if (r && (r.key == null || r.key === key)) { r.key = key; return r.mood; }
+    this._react = null;
+    return mood;
+  }
+
+  /** Reads a line aloud once, when it's new (voice.js: only if the voice is on and nothing plays). */
+  _speak(key, text) {
+    if (this._said === key) return;
+    this._said = key;
+    voice.line(text);
   }
 
   _askHTML(round) {
@@ -757,6 +787,7 @@ export class LearnSong {
     this.d.transport.removeEventListener('wrap', this._wrap);
     this.d.transport.removeEventListener('start', this._start);
     $('playCard').onclick = null;
+    voice.cancel(true);
     if (this.d.play.guide === this) this.d.play.guide = null;
   }
 

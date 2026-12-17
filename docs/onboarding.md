@@ -66,12 +66,13 @@ flowchart TD
 One character carries onboarding, the [song coach](learn-song-coach.md) and the
 course's tips, so the app has one voice.
 
-- **Look: placeholder for now.** The character art will be supplied later. Until
-  then the avatar is a plain circle with a drumstick icon, about 56 px, in
-  `images/coach/placeholder.svg`. The code asks for a mood (smile, think, cheer,
-  encourage) and loads `images/coach/<mood>.svg`, falling back to the placeholder, so
-  the real character drops in by adding files, with no code changes.
-- **Name:** "Coach" until the character comes with its own name.
+- **Look:** Bonbon, a pink pig with drumsticks, traced into `images/coach/bonbon.svg`.
+  `js/ui/bonbon.js` draws her moods over it (hello, lets-try, listening, think, cheer,
+  tough, sleepy); the code asks for a mood and older names (smile, encourage) map onto
+  these. The avatar is about 64 px here and 56 px in the song coach.
+- **Name:** Bonbon (`COACH_NAME`). She introduces herself once, the first time she
+  appears. She can read her lines aloud: see
+  [the song coach's Spoken lines](learn-song-coach.md#spoken-lines).
 - **Speech bubble:** the avatar sits bottom-left with a bubble beside it. Lines type in
   quickly (or appear at once with reduced motion), one or two sentences each, with
   **Next** and, where it fits, a second choice button. **Skip tour** is always there.
@@ -283,8 +284,7 @@ one**, and everything after it hands back to the course.
 - The level ordering lists and start speeds, the "Your level" row, and the level moving
   up by itself. Settings has **Run setup again** (showing the level) and **Show the
   tour again**.
-- The coach character: a placeholder at `images/coach/placeholder.svg`. Moods load
-  `images/coach/<mood>.svg` (smile, think, cheer, encourage) and fall back to it.
+- The coach character: Bonbon, drawn by `js/ui/bonbon.js` from `images/coach/bonbon.svg`.
 
 ## Open questions
 

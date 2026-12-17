@@ -1,9 +1,10 @@
 // The coach: one character who talks to the player in speech bubbles (onboarding, the
 // Try-it demo, and the first look at a screen's controls). See docs/onboarding.md.
 //
-// The art is a placeholder for now. Each line asks for a mood (smile, think, cheer,
-// encourage) and loads images/coach/<mood>.svg, falling back to the placeholder, so the
-// real character drops in by adding files.
+// The coach is Bonbon (js/ui/bonbon.js): each line asks for a mood (smile, think, cheer,
+// encourage, or any of Bonbon's own: lets-try, tough, sleepy, listening) and she shows
+// it. The first time she appears she says who she is; her speaker button reads the lines
+// aloud (js/ui/voice.js).
 //
 //   const v = await coach.say({ text, mood, picture, buttons, skip, dots, place, spot });
 //
@@ -13,11 +14,11 @@
 // spotlight; the rest of the page dims and the bubble sits beside it.
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const MOODS = ['smile', 'think', 'cheer', 'encourage'];
-const PLACEHOLDER = 'images/coach/placeholder.svg';
-const missing = new Set(); // moods with no art yet: straight to the placeholder next time
+import { bonbonSVG, moodOf, hello, COACH_NAME } from './bonbon.js';
+import { store } from './store.js';
+import * as voice from './voice.js';
 
-export const COACH_NAME = 'Coach';
+export { COACH_NAME };
 
 export class Coach {
   constructor() {
@@ -35,19 +36,15 @@ export class Coach {
           <div class="cb-foot"><span class="cb-dots" aria-hidden="true"></span><div class="cb-btns"></div></div>
         </div>
         <div class="coach-who">
-          <img class="coach-av" alt="" width="56" height="56">
+          <span class="coach-av" aria-hidden="true"></span>
           <span class="coach-name">${COACH_NAME}</span>
+          <span class="coach-voice"></span>
           <button class="cb-skip text-btn" hidden></button>
         </div>
       </div>`;
     document.body.append(el);
     this.box = el.querySelector('.coach-box');
     this.av = el.querySelector('.coach-av');
-    this.av.addEventListener('error', () => {
-      if (this.av.getAttribute('src') === PLACEHOLDER) return;
-      missing.add(this.mood);
-      this.av.src = PLACEHOLDER;
-    });
     el.addEventListener('mousedown', (e) => { if (e.target.closest('button[data-keepfocus]')) e.preventDefault(); });
     el.addEventListener('click', (e) => {
       const b = e.target.closest('button');
@@ -70,12 +67,14 @@ export class Coach {
   /** Show a line; resolves with the button's value, 'skip', or 'cancel'. */
   say(o) {
     this._done('cancel');
-    const { text = '', html = null, mood = 'smile', picture = null, extra = null, buttons = [{ label: 'Next', value: 'next', primary: true }],
+    let { text = '', html = null } = o;
+    const intro = !store.get('coachMet'); // her first line says who she is; the speaker tip waits for the next
+    if (html != null) html = hello(html); else text = hello(text);
+    const { mood = 'smile', picture = null, extra = null, buttons = [{ label: 'Next', value: 'next', primary: true }],
       skip = null, dots = null, place = 'corner', spot = null, keepFocus = false, wide = false } = o;
     const el = this.el;
-    this.mood = MOODS.includes(mood) ? mood : 'smile';
-    const src = missing.has(this.mood) ? PLACEHOLDER : `images/coach/${this.mood}.svg`;
-    if (this.av.getAttribute('src') !== src) this.av.src = src;
+    this._face(mood);
+    el.querySelector('.coach-voice').innerHTML = voice.voiceButton({ hint: !intro });
     el.dataset.place = spot ? 'spot' : place;
     el.classList.toggle('wide', wide || !!picture);
     el.querySelector('.coach-scrim').hidden = place !== 'center' && !spot;
@@ -97,6 +96,7 @@ export class Coach {
     clearInterval(this.typing);
     if (html != null) t.innerHTML = html;
     else this._type(t, text);
+    voice.line(html ?? text);
 
     el.querySelector('.cb-dots').innerHTML = dots ? Array.from({ length: dots[1] }, (_, i) => `<i class="${i === dots[0] ? 'on' : i < dots[0] ? 'past' : ''}"></i>`).join('') : '';
     el.querySelector('.cb-btns').innerHTML = buttons.map((b) =>
@@ -120,15 +120,21 @@ export class Coach {
 
   /** Change the words of the line on show, keeping its buttons and promise. */
   update({ text, mood }) {
-    if (mood && mood !== this.mood) {
-      this.mood = mood;
-      this.av.src = missing.has(mood) ? PLACEHOLDER : `images/coach/${mood}.svg`;
-    }
-    if (text != null) this._type(this.el.querySelector('.cb-text'), text);
+    if (mood) this._face(mood);
+    if (text != null) { this._type(this.el.querySelector('.cb-text'), text); voice.line(text); }
+  }
+
+  /** Bonbon's face for the line: redrawn only when the mood changes (her animations keep going). */
+  _face(mood) {
+    const m = moodOf(mood);
+    if (m === this.mood && this.av.firstChild) return;
+    this.mood = m;
+    this.av.innerHTML = bonbonSVG(m);
   }
 
   hide() {
     this._done('cancel');
+    voice.cancel(true);
     clearInterval(this.typing);
     this.el.hidden = true;
     this.spot = null;
