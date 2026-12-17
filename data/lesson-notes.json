@@ -3334,5 +3334,85 @@
    "ready": "You play along with the recording from the pickup to the last crash."
   },
   "note": "Now the whole song. Everything is from the lessons: the pickup, the groove, the fill into each chorus, the short bars and the breakdown flams. Start Play with song at 75%, and keep counting so the 2/4 and 3/4 bars don't catch you out."
+ },
+ "sugar-verse": {
+  "brief": {
+   "new": "The Sugar groove: kick on 1 and the \"and\" of 2, snare on 2 and 4, and an open hi-hat on the \"and\" of 3 in bar 4.",
+   "tip": "Say \"1 and 2 and\" and put the second kick right on the \"and\" before the snare.",
+   "ready": "The open note closes with your foot exactly on 4."
+  },
+  "note": "This groove runs through the whole song. The kick plays 1 and the \"and\" of 2, just before the snare. Bar 4 adds a kick on the \"and\" of 1 and opens the hi-hat on the \"and\" of 3. Close it with your foot on 4, together with the snare."
+ },
+ "sugar-fill-into-chorus": {
+  "brief": {
+   "new": "A fill on beats 3 and 4: a flam, a kick, two snare sixteenths and a high tom.",
+   "tip": "Play beats 3 and 4 slowly on their own first.",
+   "ready": "The fill fits in two beats and the crash lands on the next 1."
+  },
+  "note": "Three bars of the groove, then the fill that leads into the chorus. On 3 your hands leave the hi-hat for a flam on the snare, with the kick on its \"and\". Beat 4 is two quick snare notes and a high tom. Keep it relaxed and land the crash on time."
+ },
+ "sugar-chorus": {
+  "brief": {
+   "new": "Two snare sixteenths on the \"and\" of 4 at the end of a four-bar phrase.",
+   "tip": "Keep your right hand on the hi-hat until the snare on 4, then play both sixteenths with your hands alternating.",
+   "ready": "The two quick notes are even and the crash comes in on time."
+  },
+  "note": "The chorus is the same groove with a crash on 1. Bar 4 keeps the hi-hat going through beat 4, then adds two quick snare notes on the \"and\" of 4. They are a small push into the next bar, so keep them light and even."
+ },
+ "sugar-tom-and-flam": {
+  "brief": {
+   "new": "A high tom on the \"and\" of 3, a flam on 4 and a kick on its \"and\".",
+   "tip": "Move your right hand to the tom straight after the snare on 3.",
+   "ready": "The tom, flam and kick sound like three even eighth notes."
+  },
+  "note": "The end of the first chorus. In bar 4 the hi-hat stops after the snare on 3. Then three eighth notes finish the bar: high tom, a flam on the snare, and the kick. Keep them even and come back to the hi-hat on 1."
+ },
+ "sugar-tom-fill": {
+  "brief": {
+   "new": "Four eighth notes around the drums: high tom, high tom, snare, floor tom.",
+   "tip": "Lead with your right hand and let the left follow down to the floor tom.",
+   "ready": "The four notes are even and you're back on the groove on the next 1."
+  },
+  "note": "The end of the second chorus. Bar 4 plays the groove for two beats, then four eighth notes go around the drums: high tom twice, snare, then floor tom. It's an eighth-note fill like the ones you know, with a bigger move at the end."
+ },
+ "sugar-bridge": {
+  "brief": {
+   "new": "A stop: kick on 1 and its \"and\", a flam on 2, an open hi-hat on the \"and\" of 2, the foot on 3, then silence.",
+   "tip": "Count \"3 and 4 and\" out loud through the silence.",
+   "ready": "Your foot closes the hi-hat on 3 and you play nothing more until the next 1."
+  },
+  "note": "After six bars of rest, the groove comes back for three bars. Bar 4 is a stop. A flam on 2, then the hi-hat opens with the kick on the \"and\" of 2. Your foot closes it on 3, and the bar ends in silence. Keep counting."
+ },
+ "sugar-open-hi-hats": {
+  "brief": {
+   "new": "Two open hi-hats in one bar, each with the kick, each closed by the foot with the snare.",
+   "tip": "Practise bar 4 slowly: open with the kick, close with the snare.",
+   "ready": "Each open note rings for one eighth and stops on the beat."
+  },
+  "note": "This is the hardest bar in Sugar. In bar 4 the hi-hat opens on the \"and\" of 2 and of 3, each time with the kick. Your foot closes it on the next beat, together with the snare. Then two quick snare notes end the bar. Go slowly at first."
+ },
+ "sugar-ride-flams": {
+  "brief": {
+   "new": "The groove on the ride, then flams on 3 and 4 with the kick on each \"and\".",
+   "tip": "Keep the ride a little softer than the snare.",
+   "ready": "Both flams sound the same and the kicks fall exactly between them."
+  },
+  "note": "The last chorus moves your right hand to the ride. The groove is the same. In bar 4 the ride stops after beat 2, and you play a flam on 3 and a flam on 4, with the kick on each \"and\" in between. Keep the grace notes quiet."
+ },
+ "sugar-ending": {
+  "brief": {
+   "new": "The outro with no cymbals: kick on 1, snare on 2, kick on its \"and\", snare on 4.",
+   "tip": "Count beat 3 out loud; it's a rest.",
+   "ready": "You rest on 3 every bar and the last snare ends the song."
+  },
+  "note": "The end of the song. The cymbals stop, and the kick and snare play on their own. Kick on 1, snare on 2, a kick on its \"and\", rest on 3, snare on 4. The last bar adds a kick on the \"and\" of 1. That snare on 4 is the last note."
+ },
+ "sugar-full": {
+  "brief": {
+   "new": "The whole song, 112 bars: two verses, three choruses, a bridge with six bars of rest, a last chorus on the ride and the outro.",
+   "tip": "Start Play with song at 75% and count the six bars of rest in the bridge.",
+   "ready": "You play from the first crash to the last snare with the recording."
+  },
+  "note": "Here's all of Sugar. It's one groove the whole way through, with a fill or an open hi-hat every fourth bar. The bridge rests for six bars, so count them. The last chorus moves to the ride. Start at 75%, and speed up once the fills come easily."
  }
 }

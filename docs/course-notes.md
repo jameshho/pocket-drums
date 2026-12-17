@@ -348,12 +348,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Open and close the hi-hat in time, and change the feel of a groove by moving the snare.
 - **Coming from:** Grooves, fills and a first full song.
-- **What to expect:** The left foot opening the hi-hat, half time, and snare notes off the beat, then three songs.
+- **What to expect:** The left foot opening the hi-hat, half time, and snare notes off the beat, then four songs.
 - **Watch out for:** Open hi-hats that ring too long, and extra snares as loud as the backbeat.
-- **Ready when:** You can play Yellow, Levitating and The Scientist with the recordings at 75% speed.
+- **Ready when:** You can play Yellow, Levitating, The Scientist and Sugar with the recordings at 75% speed.
 - **Next:** Part 2 starts with sixteenth notes.
 
-> You can play a groove, add a fill and get through a song. This chapter is about making the same beat feel different. You'll open the hi-hat with your left foot for that "tss" sound, drop into half time so the groove feels twice as heavy, and place snare notes off the beat. Your left foot is new to all this, so give it time. Three songs close the chapter, Yellow, Levitating and The Scientist, and that completes Part 1.
+> You can play a groove, add a fill and get through a song. This chapter is about making the same beat feel different. You'll open the hi-hat with your left foot for that "tss" sound, drop into half time so the groove feels twice as heavy, and place snare notes off the beat. Your left foot is new to all this, so give it time. Four songs close the chapter, Yellow, Levitating, The Scientist and Sugar, and that completes Part 1.
 
 ### 4.1 · Open hi-hat
 
@@ -621,6 +621,95 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You come in on the crash, count through the stop and play the outro to the last crash.
 
 > Here's all of The Scientist. The drums wait out the first verse and chorus, so count along and come in on the crash. The tempo is slow, so keep the eighths steady and don't rush the fills. Start at 75%, and move up once the chorus stop and the outro feel easy.
+
+### 4.7 · Song: Sugar
+
+- **Why this song:** A pop groove at 120 with the chapter's open hi-hat: the kick on the "and" of 2, and every fourth bar an open hi-hat closed by the foot or a short fill.
+- **How to approach:** Work through the nine short lessons, then play the full score with Play with song at 75%.
+- **Watch out for:** The open hi-hats in chorus 3, and coming in again after the bridge's six bars of rest.
+- **Ready when:** You play from the first crash to the last snare with the recording at 75%.
+
+> Sugar is a bright pop song, and its groove stays the same all the way through: the kick on 1 and the "and" of 2, the snare on 2 and 4. The interest is in every fourth bar, where the hi-hat opens and your foot closes it, or a short fill leads on. The bridge rests for six bars, so count them. Do the nine lessons, then the full score at 75%.
+
+#### 4.7a · Sugar · Verse (`sugar-verse`)
+
+- **New:** The Sugar groove: kick on 1 and the "and" of 2, snare on 2 and 4, and an open hi-hat on the "and" of 3 in bar 4.
+- **Tip:** Say "1 and 2 and" and put the second kick right on the "and" before the snare.
+- **Ready when:** The open note closes with your foot exactly on 4.
+
+> This groove runs through the whole song. The kick plays 1 and the "and" of 2, just before the snare. Bar 4 adds a kick on the "and" of 1 and opens the hi-hat on the "and" of 3. Close it with your foot on 4, together with the snare.
+
+#### 4.7b · Sugar · Flam Fill into the Chorus (`sugar-fill-into-chorus`)
+
+- **New:** A fill on beats 3 and 4: a flam, a kick, two snare sixteenths and a high tom.
+- **Tip:** Play beats 3 and 4 slowly on their own first.
+- **Ready when:** The fill fits in two beats and the crash lands on the next 1.
+
+> Three bars of the groove, then the fill that leads into the chorus. On 3 your hands leave the hi-hat for a flam on the snare, with the kick on its "and". Beat 4 is two quick snare notes and a high tom. Keep it relaxed and land the crash on time.
+
+#### 4.7c · Sugar · Chorus Sixteenths (`sugar-chorus`)
+
+- **New:** Two snare sixteenths on the "and" of 4 at the end of a four-bar phrase.
+- **Tip:** Keep your right hand on the hi-hat until the snare on 4, then play both sixteenths with your hands alternating.
+- **Ready when:** The two quick notes are even and the crash comes in on time.
+
+> The chorus is the same groove with a crash on 1. Bar 4 keeps the hi-hat going through beat 4, then adds two quick snare notes on the "and" of 4. They are a small push into the next bar, so keep them light and even.
+
+#### 4.7d · Sugar · High Tom and Flam (`sugar-tom-and-flam`)
+
+- **New:** A high tom on the "and" of 3, a flam on 4 and a kick on its "and".
+- **Tip:** Move your right hand to the tom straight after the snare on 3.
+- **Ready when:** The tom, flam and kick sound like three even eighth notes.
+
+> The end of the first chorus. In bar 4 the hi-hat stops after the snare on 3. Then three eighth notes finish the bar: high tom, a flam on the snare, and the kick. Keep them even and come back to the hi-hat on 1.
+
+#### 4.7e · Sugar · Tom Fill into the Bridge (`sugar-tom-fill`)
+
+- **New:** Four eighth notes around the drums: high tom, high tom, snare, floor tom.
+- **Tip:** Lead with your right hand and let the left follow down to the floor tom.
+- **Ready when:** The four notes are even and you're back on the groove on the next 1.
+
+> The end of the second chorus. Bar 4 plays the groove for two beats, then four eighth notes go around the drums: high tom twice, snare, then floor tom. It's an eighth-note fill like the ones you know, with a bigger move at the end.
+
+#### 4.7f · Sugar · Bridge Stop (`sugar-bridge`)
+
+- **New:** A stop: kick on 1 and its "and", a flam on 2, an open hi-hat on the "and" of 2, the foot on 3, then silence.
+- **Tip:** Count "3 and 4 and" out loud through the silence.
+- **Ready when:** Your foot closes the hi-hat on 3 and you play nothing more until the next 1.
+
+> After six bars of rest, the groove comes back for three bars. Bar 4 is a stop. A flam on 2, then the hi-hat opens with the kick on the "and" of 2. Your foot closes it on 3, and the bar ends in silence. Keep counting.
+
+#### 4.7g · Sugar · Open Hi-Hats (`sugar-open-hi-hats`)
+
+- **New:** Two open hi-hats in one bar, each with the kick, each closed by the foot with the snare.
+- **Tip:** Practise bar 4 slowly: open with the kick, close with the snare.
+- **Ready when:** Each open note rings for one eighth and stops on the beat.
+
+> This is the hardest bar in Sugar. In bar 4 the hi-hat opens on the "and" of 2 and of 3, each time with the kick. Your foot closes it on the next beat, together with the snare. Then two quick snare notes end the bar. Go slowly at first.
+
+#### 4.7h · Sugar · Ride Chorus Flams (`sugar-ride-flams`)
+
+- **New:** The groove on the ride, then flams on 3 and 4 with the kick on each "and".
+- **Tip:** Keep the ride a little softer than the snare.
+- **Ready when:** Both flams sound the same and the kicks fall exactly between them.
+
+> The last chorus moves your right hand to the ride. The groove is the same. In bar 4 the ride stops after beat 2, and you play a flam on 3 and a flam on 4, with the kick on each "and" in between. Keep the grace notes quiet.
+
+#### 4.7i · Sugar · Ending (`sugar-ending`)
+
+- **New:** The outro with no cymbals: kick on 1, snare on 2, kick on its "and", snare on 4.
+- **Tip:** Count beat 3 out loud; it's a rest.
+- **Ready when:** You rest on 3 every bar and the last snare ends the song.
+
+> The end of the song. The cymbals stop, and the kick and snare play on their own. Kick on 1, snare on 2, a kick on its "and", rest on 3, snare on 4. The last bar adds a kick on the "and" of 1. That snare on 4 is the last note.
+
+#### 4.7j · Sugar · Full Score (`sugar-full`)
+
+- **New:** The whole song, 112 bars: two verses, three choruses, a bridge with six bars of rest, a last chorus on the ride and the outro.
+- **Tip:** Start Play with song at 75% and count the six bars of rest in the bridge.
+- **Ready when:** You play from the first crash to the last snare with the recording.
+
+> Here's all of Sugar. It's one groove the whole way through, with a fill or an open hi-hat every fourth bar. The bridge rests for six bars, so count them. The last chorus moves to the ride. Start at 75%, and speed up once the fills come easily.
 
 # Part 2 · Building Blocks
 

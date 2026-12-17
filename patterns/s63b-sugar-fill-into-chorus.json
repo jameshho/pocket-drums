@@ -1,0 +1,113 @@
+{
+ "format": 1,
+ "id": "sugar-fill-into-chorus",
+ "title": "Sugar · Flam Fill into the Chorus",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "Three bars of the groove, then the fill at the end of the verse. Its first half is the groove with the extra kick on the 'and' of 1. On 3 the hands leave the hi-hat for a flam on the snare, with the kick on its 'and'. Beat 4 is two sixteenths on the snare and an eighth on the high tom.",
+ "focus": [
+  "A flam on 3",
+  "Two sixteenths and a high tom on 4",
+  "Back to the hi-hat on 1"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 13)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 14)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 15)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 s:fl",
+    "8 r",
+    "16 s",
+    "16 s",
+    "8 t1"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Flam fill (bar 16)"
+  }
+ ],
+ "song": {
+  "title": "Sugar",
+  "artist": "Maroon 5",
+  "video": "https://www.youtube.com/watch?v=Jzbxy40hO-Q",
+  "part": "The end of verse 1"
+ }
+}

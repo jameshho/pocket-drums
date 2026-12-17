@@ -1,0 +1,92 @@
+{
+ "format": 1,
+ "id": "sugar-ending",
+ "title": "Sugar · Ending",
+ "difficulty": 1,
+ "style": "Pop",
+ "description": "The outro has no cymbals. Kick on 1, snare on 2 and kick on its 'and', rest on 3, snare on 4. The last bar adds a kick on the 'and' of 1.",
+ "focus": [
+  "No cymbals",
+  "Rest on 3, snare on 4",
+  "An extra kick in the last bar"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "8 s",
+    "8 r",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "No cymbals (bar 109)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 s",
+    "8 r",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "No cymbals (bar 110)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 s",
+    "8 r",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "No cymbals (bar 111)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 s",
+    "8 r",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Last bar (bar 112)"
+  }
+ ],
+ "song": {
+  "title": "Sugar",
+  "artist": "Maroon 5",
+  "video": "https://www.youtube.com/watch?v=Jzbxy40hO-Q",
+  "part": "The outro"
+ }
+}

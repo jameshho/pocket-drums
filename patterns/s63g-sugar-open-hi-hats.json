@@ -1,0 +1,114 @@
+{
+ "format": 1,
+ "id": "sugar-open-hi-hats",
+ "title": "Sugar · Open Hi-Hats",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The chorus groove, then a bar where the hi-hat opens on the 'and' of 2 and of 3, each time with the kick, and the foot closes it on the next beat with the snare. Beat 4 ends with two sixteenths on the snare.",
+ "focus": [
+  "Open hi-hat on every 'and' with the kick",
+  "The foot closes it with the snare",
+  "Two sixteenths on the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Crash (bar 81)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 82)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 83)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 ho",
+    "8 hh s",
+    "8 ho",
+    "8 hh s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 hp",
+    "8 k",
+    "8 hp",
+    "8 r"
+   ],
+   "label": "Open and close (bar 84)"
+  }
+ ],
+ "song": {
+  "title": "Sugar",
+  "artist": "Maroon 5",
+  "video": "https://www.youtube.com/watch?v=Jzbxy40hO-Q",
+  "part": "The middle of chorus 3"
+ }
+}
