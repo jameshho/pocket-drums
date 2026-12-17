@@ -3,6 +3,7 @@
 // indicator). Every page shows the same pattern objects; nothing is copied.
 
 import { LEVELS, levelOf } from '../core/repo.js';
+import { parkedSpots, dayWord } from './learn-mode.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
@@ -251,6 +252,12 @@ export function renderPage(el, section, st, repo, ctx) {
         const body = cards(songs.map((s) => songCard(s, { ...ctx, byGenre: g === 'genre' })).join(''));
         return k ? group(k, '', body) : body;
       }).join('');
+    // Steps parked with the song coach, the longest waiting first: a few, and not while searching or filtering.
+    const parked = !st.q && (!st.genre || st.genre === 'all') && (!st.level || st.level === 'all') ? parkedSpots().slice(0, 3) : [];
+    if (parked.length) {
+      const rows = parked.map((x) => `<li><a href="#/learn/${encodeURIComponent(x.song)}"><b>${esc(x.title)}</b><span>${esc(x.bars)}${x.why ? ` · ${esc(x.why)}` : ''}</span><small>Parked ${esc(dayWord(x.parkedAt))}</small></a></li>`).join('');
+      html = group('Parked with the coach', 'Spots you set aside in Learn this song. Another go when you’re ready.', `<ul class="parked-list">${rows}</ul>`) + html;
+    }
   } else if (section === 'course') {
     const sort = SORTERS[st.sort] || SORTERS.course;
     const filtered = !!st.q || (st.level && st.level !== 'all');

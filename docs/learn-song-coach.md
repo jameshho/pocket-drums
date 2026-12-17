@@ -105,6 +105,8 @@ round 4 times, 3–4 bars 3 times, longer stretches twice.
 ```mermaid
 flowchart TD
   P[Plan: N steps, ticked off as you go] --> A
+  P -->|a step parked 2+ days ago| RV[Plan: you parked bars 9–12 on Monday.<br/>Another go? / Not now] -->|Another go| A
+  CL[Course lesson, opened by the coach] -->|Back to the coach| WB[Welcome back: the parked step again] --> A
   A[Ask: here's the next round. OK?] -->|OK| R[Play the round: K passes, then stop]
   A -->|I know this| Q[Check round: full speed]
   A -->|Listen first| LI[Listen round: just watch, air-drum] --> A
@@ -115,16 +117,22 @@ flowchart TD
   CS -->|yes, or no kit| UP{At the target speed?}
   UP -->|no| A2[Ask: one notch faster] --> A
   UP -->|yes, a broken-down piece| A3[Ask: put it back in,<br/>the bigger range at its speed] --> A
+  UP -->|yes, hands or feet only| A8[Ask: now the other part alone,<br/>then put them together] --> A
   UP -->|yes, the whole step| D[Step done ✓<br/>Next step / again / plan] --> A
 
   C -->|More practice| M{Scores say ready?}
   M -->|last two 90%+| A4[Ask: sounds ready to me. Speed up?<br/>or one more here] --> A
   M -->|3rd time in a row| A5[Ask: a notch slower to lock it in?<br/>or keep at it] --> A
-  M -->|otherwise| A6[Ask: same again, with a tip] --> A
+  M -->|otherwise| A6[Ask: same again, with a tip.<br/>kit, slips mostly in one part: or just that part] --> A
 
   C -->|Tough time| T{What helps most?}
+  T -->|2nd tough time, a course lesson fits| CO[Offer the lesson:<br/>try it and come back?]
+  CO -->|Try the lesson| CL
+  CO -->|Stay here| T
+  T -->|kit: slips mostly in hands or feet| H[Hands only / feet only:<br/>the app plays the other part] --> A
   T -->|kit: misses bunched in one bar| B[Break it down:<br/>half the range, or one bar] --> A
   T -->|still fast, 90–100%| S[Slow it down: 75%, then 50%] --> A
+  T -->|no kit, already slow, once per step| H
   T -->|already slow, bars left to isolate| B
   T -->|can still go slower| S
   T -->|not listened yet| LI
@@ -151,6 +159,10 @@ flowchart TD
   - At the target speed of a broken-down piece, the piece goes back into the range
     it came from, at that range's speed: "Bar 6 is solid. Now put it back in:
     bars 4–7 at 75 %."
+  - A hands-only or feet-only round counts as a piece too. At its target speed the
+    coach asks for the other part on its own ("The hands are solid. Now the feet on
+    their own…", with **Skip to both together** as the alternative), then both:
+    "Now put them together".
   - At 100 % on the step's own bars, the step is done.
 - **Still need more practice.**
   - With a kit, if the last two passes were 90 % or more, the coach says it sounds
@@ -160,20 +172,60 @@ flowchart TD
   - Otherwise the same round again, with one tip: from the judge when there is a
     kit (rushing, dragging, extra hits, misses, the bar to watch), or a general one
     for that kind of step when there isn't.
+  - With a kit, when most of the round's slips were in the hands or in the feet,
+    **Just the hands** (or feet) is an alternative on that ask.
 - **I'm having a tough time.** The coach picks one change and says why. The other
   changes stay on the card as alternatives, plus **Park it**:
-  1. With a kit, if most misses fell in one bar, **break it down** to that bar (or
+  0. On the second tough time in a step, if a course lesson teaches its technique
+     (section 4), the coach offers that lesson instead (**Try the lesson**, **Stay
+     here**, **Park it for now**). Before that, the lesson is the second alternative
+     on the card. It is offered once per step.
+  1. With a kit, if most of the slips (70 %, and at least 3) were in the hands or
+     in the feet, **hands only / feet only** for that part.
+  2. With a kit, if most misses fell in one bar, **break it down** to that bar (or
      the half of the range it sits in).
-  2. If it's still at 90 % or 100 %, **slow it down** to 75 %.
-  3. If it's already slow and the range has more than one bar, **break it down**:
+  3. If it's still at 90 % or 100 %, **slow it down** to 75 %.
+  4. Without a kit, once per step, **hands only / feet only**: the feet first when
+     the bars have a double kick or a kick between the hand notes, else the hands.
+  5. If it's already slow and the range has more than one bar, **break it down**:
      a range of 4 or more bars splits in halves, a shorter one into single bars.
      It takes the hardest piece not yet practised, by the analysis's ratings.
      A piece can be broken down again (bars 1–8 → bars 5–8 → bar 6).
-  4. If it can still go slower, **slow it down** to 50 %.
-  5. If the player hasn't listened yet at this point, a **listen round**: the drums
+  6. If it can still go slower, **slow it down** to 50 %.
+  7. If the player hasn't listened yet at this point, a **listen round**: the drums
      play twice while the player watches and air-drums. Then it asks them to play.
-  6. Otherwise **park it**: the step is marked for later and the next step starts.
+  8. Otherwise **park it**: the step is marked for later and the next step starts.
      Parked steps come back after the others, before the whole song.
+
+  Hands only and feet only need at least 4 notes for each part in the bars. In such
+  a round the app drums play the other part, the player's lanes stay bright and
+  the others dim, and with a kit only the chosen part is scored. **Hear your hands
+  too** (or feet) on the play card adds the player's own part to the app drums.
+  Breaking a hands-only round down keeps it hands only.
+- **Hands or feet, by choice.** Every ask shows **You play: Both · Hands · Feet**
+  above OK, so the player can pick a part themselves at any point. The first time
+  the coach suggests a part, it says so: "You can pick Hands or Feet above OK any
+  time."
+- **A course lesson.** **Try the lesson** parks the step (noting the lesson) and
+  opens it. While the player is away, a note at the bottom of every page but Drum
+  Hero says the coach is keeping their place, with **Back to the coach** (× drops
+  it; it goes by itself after 12 hours). Back in the coach, it starts straight on
+  the parked step: "Welcome back from One Trip Let. Let's see if it helped: bars
+  39–40 at 75 %." The first offer says the way back is there: "I'll keep your
+  place, and a 'Back to the coach' button will be waiting on the lesson."
+- **Parked steps, later.** Parked steps are listed on the plan under **Parked for
+  later** (bars, the day, "went to a lesson", **Try again**). Once a step has been
+  parked 2 days, the coach suggests it once, in one of two places, then not again
+  for 3 days:
+  - the plan card opens with "You parked bars 9–12 (the fill) on Monday. Want
+    another go?" (**Another go** / **Not now**);
+  - or the song's own page shows the same line in a note, whose **Another go**
+    opens the coach on that step.
+
+  The Songs page lists up to 3 parked spots across songs under **Parked with the
+  coach**, oldest first, each opening that song's coach. The first park says where
+  it went: "It's on the plan under 'Parked for later', and I'll suggest it again
+  in a few days."
 - **I know this.** A check round at 100 %. With a kit, a pass at 90 % or more
   ticks the step off; otherwise the coach starts it properly from its start speed.
   Without a kit, the check-in decides: confident ticks it off.
@@ -227,8 +279,22 @@ has a five-minute lesson on it. Want to try that and come back?"
 
 - Yes: the coach parks the spot and opens that lesson. Coming back resumes the coach.
 - The tag-to-chapter table is in [onboarding.md](onboarding.md#how-it-joins-the-course).
+- When is in section 3 (a tough time, item 0). The match goes by the step's "why"
+  first (a step called "the triplet fill" gets the triplet lesson, said as "…has a
+  five-minute lesson on just this"), then by the features of its bars, first
+  match wins. The table is `COURSE` in `learn-mode.js`:
 
-Text first. Voice (speech synthesis) can come later and use the same lines.
+| Feature in the bars | Line | Lesson | Chapter |
+| --- | --- | --- | --- |
+| tuplet | "This is a triplet rhythm." | One Trip Let | Triplets & Shuffle |
+| ghost (2+ quiet snare notes in a bar) | "There are ghost notes in here." | Whisper & Crack | Ghost Notes & Funk |
+| kick-double, independence | "This is a double kick." / "This is a kick between the hand notes." | In Between | Sixteenth Notes |
+| open-hh | "This is an open hi-hat off the beat." | Breathing Room | Hi-Hat Sounds & Feel |
+| hits | "This is a stop with hits." | Stop Hits | Stops, Hits & Pushes |
+| snare-run, fast-hands | "This is fast single strokes." | Singles | Sticking & Rudiments |
+| toms | "This is a fill around the toms." | Downstairs | First Fills |
+
+The same lines can be read aloud: see [Spoken lines](#spoken-lines) below.
 
 ## 5. Keeping it manageable
 
@@ -255,8 +321,6 @@ Text first. Voice (speech synthesis) can come later and use the same lines.
 
 **Later:**
 - spoken coach lines
-- "hands only / feet only", by muting lanes in the app drums
-- weekly review of parked spots
 - applying the coach to course lessons
 - a "practise this spot" link from Drum Hero results into the coach
 
@@ -283,3 +347,99 @@ Text first. Voice (speech synthesis) can come later and use the same lines.
   and the lines). Progress is kept per song in settings under `learn`.
 - **Whole song:** the results show the bars that cost the most as loop chips
   and "Again at X %". The song counts as learned at 90 % at full speed.
+
+## Bonbon
+
+The coach is Bonbon, a pink pig with drumsticks, the same character as the
+onboarding's. She is one traced SVG, `images/coach/bonbon.svg` (a `body` group and
+an `eyes` group), and `js/ui/bonbon.js` draws her moods on top of it in the trace's
+brown strokes and pinks: new arms and sticks, a face, and a small sign.
+
+| Mood | Looks | When |
+| --- | --- | --- |
+| hello | waving | the plan card, onboarding lines |
+| lets-try | one stick up, ready | an ask: what to play next |
+| listening | eyes up, a music note | while a round plays |
+| think | eyes to the side, dots | "How did that feel?" |
+| cheer | sticks raised, sparkles | "I'm confident", a step or the song done |
+| tough | worried brows, a sweat drop | "I'm having a tough time" |
+| sleepy | eyes closed, "Zz" | a step parked |
+
+A reaction to an answer lasts until the line changes. She bobs gently and hops on
+cheer; both stop under `prefers-reduced-motion`. On the coach cards she is 56 px
+(48 px beside a line); her signs are drawn larger so they still read at that size.
+The first time she appears, in onboarding or the coach, she says who she is
+("Hi, I'm Bonbon, your drum coach!") once.
+
+## Spoken lines
+
+Bonbon can read her lines aloud with the browser's speech synthesis
+(`js/ui/voice.js`). It is off by default.
+
+- **Turning it on:** the speaker button on her card (the plan card, the step card,
+  the onboarding bubble) or **Bonbon reads her lines aloud** in Settings. Both stay
+  in step. The first few times the speaker shows after her introduction, a tip points
+  at it: "I can read my lines aloud!"
+- **What she reads:** the bubble's line only, never button labels. A new card stops
+  the line before it; a line is read once, not again on a redraw.
+- **Never over the music:** nothing is read while the song, a pass or Drum Hero plays,
+  and starting playback cuts a line short.
+- **Voice:** a friendly English voice where the device has one (Samantha, Ava,
+  Google US English, Microsoft Aria or Jenny…), slightly brighter than normal.
+- **No speech:** where the browser has none, the speaker and the Settings switch are
+  hidden and nothing else changes.
+
+## What was added (hands, lessons, parked spots)
+
+- **Hands only / feet only:** the transport has a `quiet` hook (a note is skipped
+  but still reaches the judge's schedule) and a `part` for the lanes view, which
+  dims the lanes outside it. The judge takes a `part` (the lanes it scores) and its
+  summary counts notes and slips per lane, so the coach can tell hands from feet.
+  The feet are the drum map's foot lanes (kick, hi-hat pedal); every other lane is
+  hands. It works with a kit, the keyboard, or no kit at all.
+- **Course lessons:** `COURSE` and `WHY_FEAT` in `learn-mode.js`. The analysis gives
+  bars a `ghost` feature (two or more snare notes at ghost velocity). The way out
+  is kept in settings under `learnDetour` (`{ song, title, step, lesson, name, at }`).
+- **Parked spots:** each parked step stores `parkedAt`, `bars`, `why`, `lesson` and
+  `reviewAt` (when it was last suggested). `dueParked` and `parkedSpots` read them;
+  `coachNote` draws the note outside the coach (called on every route change).
+  "Another go" from a song's page goes through `learnAgain`. First-time lines are
+  remembered under `learnHints`.
+- **Tunables:** `LIMB_SHARE`, `LIMB_SLIPS`, `LIMB_NOTES`, `COURSE_AT`,
+  `REVIEW_AFTER`, `REVIEW_GAP`, `DETOUR_HOURS` sit with the others at the top of
+  `learn-mode.js`.
+
+### Two more ways in
+
+- **Practise this spot, from Drum Hero:** the results card ends its "Hardest bars"
+  list with **Practise with the coach**. It opens the coach on those bars, worst
+  first, with no plan card: each is a step of its own (a bar of run-up, then the
+  hard part). It starts one notch under the speed of the run (two if fewer than
+  half the notes were good, never under 50 %) and works back up to that speed.
+  The same rounds and check-ins follow. When a spot is done, the card offers the
+  next spot or Back to Drum Hero; after the last, **Play the song again**
+  (Drum Hero starts at once), **Back to Drum Hero** (the same results come
+  back) and **Learn the rest of the song** (the normal plan). The spots are
+  added to the song's hard bars; they keep no steps of their own.
+- **The coach on course lessons:** every chapter pattern and 4-bar song lesson
+  has **Learn with the coach** in the strip under the header (for a song lesson
+  it now opens that lesson, not the whole song). A short pattern is one step:
+  listen twice, then play it slowly (50 % for hard or high-level lessons, 75 %
+  otherwise, never under about 50 BPM) and go up a notch at a time to full
+  speed. A lesson longer than four bars is learned four bars at a time, then
+  all together from 75 %. When it's learned, the card offers **Next lesson**:
+  the next pattern in the chapter, or the first of the next chapter. The plan
+  card of a song lesson also offers Learn the whole song. Progress is kept per
+  lesson, as for songs, with `learned` set when the last step is done.
+- **Finding them:** each has a one-time hint from the coach. On the first
+  results with hard bars, she points at Practise with the coach ("Show me"
+  opens it). On the first course lesson opened after the loop hint, she points
+  at Learn with the coach.
+- **Coming back:** leaving the coach goes back in history to where the player
+  came from: the lesson page, or Drum Hero's results (kept as they were).
+  Next lesson replaces the coach's own entry, so leaving it lands on the new
+  lesson's page.
+- **Code:** `js/ui/learn-entries.js` (`LearnSpot` and `LearnLesson`, both
+  subclasses of `LearnSong`, and `lessonSteps`, the lesson plan). Play mode
+  works out the hard spots in its results and hands them on with
+  `d.learnSpot(p, spots, run)`; `app.js` picks the right coach (`coachFor`).

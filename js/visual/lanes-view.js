@@ -24,6 +24,7 @@ const ALWAYS = new Set(['hihat', 'crash', 'snare']);
 
 export const LANE_AHEAD = 2.2; // seconds visible above the hit line
 export const LANE_PAST = 0.35;
+const OFF_PART = 0.3; // how bright the notes of the part the app plays stay, in a hands- or feet-only round
 
 export class LanesView {
   constructor(canvas, drumMap) {
@@ -152,6 +153,8 @@ export class LanesView {
     const judgedAs = this._judged(win?.kitHits);
     const gemH = Math.max(12, Math.min(18, laneW * 0.22));
     const playing = win?.playing;
+    // The coach's hands- or feet-only rounds: the part the app plays fades back.
+    const off = (inst) => !!win?.part && !win.part.has(inst.lane);
     for (const { dt, e } of win?.events || []) {
       const inst = this.drumMap.instruments[e.code];
       if (!inst) continue;
@@ -171,7 +174,7 @@ export class LanesView {
           ctx.globalAlpha = 1;
           continue;
         }
-        ctx.globalAlpha = alpha * (ghost ? 0.4 : 1);
+        ctx.globalAlpha = alpha * (ghost ? 0.4 : 1) * (off(inst) ? OFF_PART : 1);
         // The kick's own color, glowing, brighter in the middle; an outline for accents.
         const kc = this._colorOf('kick');
         const kh = ghost ? 5 : 8;
@@ -207,7 +210,7 @@ export class LanesView {
       const gh = ghost ? gemH * 0.7 : gemH;
       const gx = x0 + li * laneW + (laneW - gw) / 2;
       const gy = y - gh / 2;
-      ctx.globalAlpha = alpha * (ghost ? 0.55 : 1) * (missed ? 0.6 : 1);
+      ctx.globalAlpha = alpha * (ghost ? 0.55 : 1) * (missed ? 0.6 : 1) * (off(inst) ? OFF_PART : 1);
       // Drums are bars, cymbals glowing orbs, the hi-hat foot an outlined bar. A missed
       // note goes flat and grey.
       const lc = missed ? null : this._colorOf(lane.id);

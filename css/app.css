@@ -1056,6 +1056,15 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .pr-bar > span { flex: 1; display: flex; flex-direction: column; }
 .pr-bar small { font-size: 12px; color: var(--muted); }
 .pr-clean { font-size: 13px; color: var(--muted); }
+/* "Practise with the coach": one row under the hardest bars, in the coach's gold. */
+.pr-coach { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; margin-top: 2px; text-align: left; color: inherit; font: inherit;
+  background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: var(--r-sm); cursor: pointer; }
+.pr-coach:hover { border-color: var(--gold); }
+.pr-coach:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pr-coach svg { width: 20px; height: 20px; flex: none; color: var(--gold); }
+.pr-coach > span { flex: 1; display: flex; flex-direction: column; }
+.pr-coach small { font-size: 12px; color: var(--muted); }
+.pr-coach > i { font-style: normal; font-size: 20px; color: var(--gold); }
 .play-card .btn-start, .play-card .btn-soft, .kit-banner .btn-soft { margin: 0; }
 .play-card .btn-start { padding: 0 22px; }
 .play-card .btn-start:disabled { opacity: .5; }
@@ -1122,6 +1131,34 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .lc-notch.goal::after { content: ''; position: absolute; right: 3px; top: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 .lc-notch.now.goal::after { background: var(--bg, #111); }
 .lc-notch:disabled { cursor: default; }
+/* Hands or feet on their own (the ask card), parked steps on the plan, and the coach's note outside the coach. */
+.lc-parts { display: flex; align-items: center; gap: 4px; }
+.lc-parts > span { font-size: 12px; color: var(--muted); margin-right: 4px; }
+.lc-part { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+.lc-part.now { color: var(--ink); border-color: var(--gold); background: rgba(240, 190, 80, .12); font-weight: 600; }
+.lc-review { justify-content: flex-start; margin-top: -6px; }
+.lc-review .lc-go { color: var(--gold); font-weight: 600; }
+.lc-sub { margin: 0 0 4px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.lc-parked ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.lc-parked li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border: 1px dashed var(--line); border-radius: var(--r-sm); }
+.lc-parked li span { display: flex; flex-direction: column; min-width: 0; }
+.lc-parked li b { font-weight: 600; font-size: 13px; }
+.lc-parked li small { font-size: 12px; color: var(--muted); }
+.lc-parked .text-btn { flex: none; font-size: 12px; }
+.parked-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.parked-list a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: var(--r-sm); color: inherit; text-decoration: none; }
+.parked-list a:hover { border-color: var(--gold); }
+.parked-list b { font-weight: 600; font-size: 14px; }
+.parked-list span { font-size: 13px; }
+.parked-list small { font-size: 12px; color: var(--muted); }
+.coach-note { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 55; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid rgba(240, 190, 80, .45); border-radius: var(--r-md, 12px); background: var(--panel, #1b1b1f); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.coach-note[hidden] { display: none; }
+.coach-note .lc-av { width: 32px; height: 32px; }
+.coach-note p { flex: 1; margin: 0; font-size: 13px; line-height: 1.4; }
+.coach-note .btn-start { flex: none; white-space: nowrap; }
+.coach-note .icon-btn { flex: none; }
+.coach-note .icon-btn svg { width: 18px; height: 18px; }
+@media (max-width: 560px) { .coach-note { flex-wrap: wrap; } .coach-note p { flex-basis: calc(100% - 42px); } .coach-note .btn-start { margin-left: auto; } }
 .lc-notch:not(:disabled):not(.now):hover { border-color: var(--gold); }
 .lc-plan { margin: 0; font-size: 12px; color: var(--muted); }
 .lc-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; }
@@ -1326,3 +1363,58 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .pc-load p { margin: 0; color: var(--muted); }
 .pc-spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--gold); animation: pc-spin .8s linear infinite; }
 @keyframes pc-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Bonbon, the coach (js/ui/bonbon.js): her moods, and a little life ---------- */
+.bb { display: block; overflow: hidden; }
+/* Where she sits: beside the onboarding's bubbles, and on the song coach's cards. */
+.coach-av { width: 64px; height: 64px; border-radius: 0; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .28)); }
+.coach-av .bb, .lc-av .bb { width: 100%; height: 100%; }
+.lc-av { width: 56px; height: 56px; border-radius: 0; background: none; }
+.lc-say .lc-av { width: 48px; height: 48px; margin-top: -6px; }
+.lc-say { align-items: center; }
+.lc-head .bb-voice-w { margin-left: auto; align-self: flex-start; }
+/* Her speaker button (js/ui/voice.js), and the tip that points at it the first few times. */
+.bb-voice-w { position: relative; display: inline-flex; flex: none; }
+.bb-voice { width: 34px; height: 34px; border-radius: 50%; color: var(--muted); }
+.bb-voice svg { width: 20px; height: 20px; }
+.bb-voice[aria-pressed="true"] { color: var(--gold); background: var(--gold-soft); }
+.coach-who .bb-voice { background: var(--surface); border: 1px solid var(--line); color: var(--ink); pointer-events: auto; }
+.coach-who .bb-voice[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+.bb-tip {
+  position: absolute; top: calc(100% + 8px); right: -4px; z-index: 3; width: max-content; max-width: 190px;
+  padding: 6px 10px; border-radius: 10px; background: var(--gold); color: #1a1a1a; font-size: 12px; font-weight: 700; line-height: 1.3;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3); pointer-events: none;
+}
+.bb-tip::before { content: ""; position: absolute; top: -5px; right: 16px; width: 10px; height: 10px; background: inherit; transform: rotate(45deg); }
+.coach-who .bb-tip { top: auto; bottom: calc(100% + 8px); right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; max-width: none; --nudge: 3px; }
+.coach-who .bb-tip::before { top: auto; bottom: -5px; right: auto; left: calc(50% - 5px); }
+@media (prefers-reduced-motion: no-preference) {
+  .bb-tip { animation: bb-tip-in .35s var(--ease) both, bb-nudge 1.2s ease-in-out .4s 3; }
+}
+@keyframes bb-tip-in { from { opacity: 0; } }
+@keyframes bb-nudge { 50% { translate: 0 var(--nudge, -3px); } }
+/* Her signs float off her body, so a soft pink edge keeps the brown readable on a dark card. */
+.bb .bb-zz, .bb .bb-note, .bb .bb-dots { filter: drop-shadow(0 0 12px #FCD6D2) drop-shadow(0 0 12px #FCD6D2); }
+.bb .bb-ln { fill: none; stroke: #873D22; stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .bb .bb-all { transform-box: view-box; transform-origin: 50% 100%; animation: bb-bob 3.2s ease-in-out infinite; }
+  .bb .bb-eyes { transform-box: fill-box; transform-origin: center; animation: bb-blink 4.6s infinite; }
+  .bb-cheer .bb-all { animation: bb-hop .5s cubic-bezier(.3, 0, .4, 1) 2, bb-bob 3.2s ease-in-out 1s infinite; }
+  .bb .bb-wave { transform-box: view-box; transform-origin: 89% 58%; animation: bb-wave 1.1s ease-in-out 3; }
+  .bb-lets-try .bb-arm-r { transform-box: view-box; transform-origin: 89% 58%; animation: bb-ready 1.6s ease-in-out infinite; }
+  .bb .bb-spark path { transform-box: fill-box; transform-origin: center; animation: bb-twinkle 1.4s ease-in-out infinite; }
+  .bb .bb-zz, .bb .bb-note, .bb .bb-sweat { transform-box: fill-box; }
+  .bb .bb-zz { animation: bb-float 2.6s ease-in-out infinite; }
+  .bb .bb-note { animation: bb-float 1.8s ease-in-out infinite; }
+  .bb .bb-sweat { animation: bb-drip 2.2s ease-in infinite; }
+  .bb .bb-dots { transform-box: fill-box; transform-origin: center; animation: bb-twinkle 1.6s ease-in-out infinite; }
+  .bb-sleepy .bb-all { animation-duration: 4.8s; }
+}
+@keyframes bb-bob { 50% { transform: translateY(-1.6%) scale(1.008, .992); } }
+@keyframes bb-hop { 0%, 100% { transform: none; } 30% { transform: translateY(-9%) scale(.97, 1.03); } 85% { transform: translateY(0) scale(1.04, .96); } }
+@keyframes bb-blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.1); } }
+@keyframes bb-wave { 50% { transform: rotate(-14deg); } }
+@keyframes bb-ready { 50% { transform: rotate(-5deg); } }
+@keyframes bb-twinkle { 50% { opacity: .45; transform: scale(.85); } }
+@keyframes bb-float { 0% { transform: translateY(6%); opacity: .6; } 50% { opacity: 1; } 100% { transform: translateY(-8%); opacity: .6; } }
+@keyframes bb-drip { 0% { transform: translateY(-10%); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(14%); opacity: 0; } }

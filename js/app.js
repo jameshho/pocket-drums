@@ -1,6 +1,8 @@
 // App controller: routing, the library pages, practice screen wiring and the playback UI loop.
 
-import { LearnSong } from './ui/learn-mode.js';
+import { LearnSong, coachNote } from './ui/learn-mode.js';
+import { LearnSpot, LearnLesson } from './ui/learn-entries.js';
+import { coach as coachSays } from './ui/coach.js';
 import { Calibrate, CAL_PATTERN } from './ui/calibrate.js';
 import { loadRepository, levelOf, myScoresChapter, toEntry } from './core/repo.js';
 import { saveMyScore, removeMyScore } from './core/my-scores.js';
@@ -22,6 +24,7 @@ import { Onboarding, firstPlaySpots, LEVEL_NAMES } from './ui/onboarding.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
 import { KEY_LANES } from './input/midi-kit.js';
+import * as voice from './ui/voice.js';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
@@ -65,6 +68,11 @@ const VIEW_PARTS = ['score', 'kit', 'lanes'];
 const OLD_VIEWS = { score: ['score'], 'score-kit': ['score', 'kit'], 'lanes-kit': ['lanes', 'kit'] }; // the old single choice
 const VIEW_CYCLE = [['score'], ['score', 'kit'], ['lanes', 'kit'], ['score', 'kit', 'lanes']]; // the V key
 const fewViews = matchMedia('(pointer: coarse), (max-width: 900px)');
+// Bonbon never talks over the music: quiet while anything plays, and hushed when it starts.
+voice.setBusy(() => isPlaying() || play?.state === 'running');
+transport.addEventListener('start', () => voice.cancel());
+sync.addEventListener('state', () => { if (sync.isPlaying()) voice.cancel(); });
+if (!voice.canSpeak) $('setVoice').hidden = true;
 window.pocket = { engine, transport, sync, preview, get renderer() { return renderer; }, get ekit() { return ekit; } }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
@@ -95,6 +103,7 @@ async function boot() {
     calibrate: () => startCalibration(),
     showScore: () => requestAnimationFrame(() => { drawScore(); renderer.setLoop(transport.loop); }),
     learn: (p) => startLearning(p, '#/play'),
+    learnSpot: (p, spots, run) => startLearning(p, `#/play/${encodeURIComponent(p.id)}`, spots, run),
     kitChanged: () => { if (app.dataset.screen === 'library' && section === 'play') renderResults(false); },
   });
   songPop = new SongPop({
@@ -149,12 +158,40 @@ function startCalibration() {
   navigate(`#/play/${CAL_PATTERN.id}`);
 }
 
-/** The song coach on a full song (learn-mode.js), from Drum Hero or a song's page; leaving it goes back to `back`. */
-function startLearning(p, back) {
+/**
+ * The coach (#/learn/<id>): on a full song the whole-song plan (learn-mode.js), on any other
+ * lesson the lesson plan, and with `spots` (from Drum Hero's results) just those bars
+ * (learn-entries.js). Leaving it goes back to `back`.
+ */
+function startLearning(p, back, spots = null, run = null) {
+  coachSays().hide(); // a hint pointing at the way in
   if (play.on) play.exit();
-  play.guide = new LearnSong({ ekit, transport, sync, play, drumMap: repo.drumMap, navigate }, p, back);
+  play.guide = coachFor(p, back, spots, run);
   const hash = `#/learn/${encodeURIComponent(p.id)}`;
   if (location.hash === hash) route(); else navigate(hash);
+}
+const isSong = (p) => p.songRef?.full === p;
+/** Course lessons (and the full songs) have a coach; a deep link to anything else goes to Songs. */
+const coachable = (p) => !!p?.model && (isSong(p) || (!!p.chapterRef && !p.mine));
+function coachFor(p, back, spots = null, run = null) {
+  const d = {
+    ekit, transport, sync, play, drumMap: repo.drumMap,
+    navigate: (h) => { if (/^#\/play\//.test(h)) play.showKept = true; leaveTo(h); }, // Drum Hero's results, as they were
+    learn: (x, b) => startLearning(x, b),
+    hero: (x) => d.navigate(`#/play/${encodeURIComponent(x.id)}`),
+    replay: (x) => { play.autostart = true; leaveTo(`#/play/${encodeURIComponent(x.id)}`); },
+    nextLesson,
+  };
+  if (spots?.length) return new LearnSpot(d, p, back, spots, run || { speed: 1 });
+  return isSong(p) ? new LearnSong(d, p, back) : new LearnLesson(d, p, back);
+}
+/** The lesson after p in the course: the next in its chapter, else the first of the next chapter. */
+function nextLesson(p) {
+  const c = p?.chapterRef;
+  if (!c || p.mine) return null;
+  const list = c.patterns;
+  const n = list[list.indexOf(p) + 1] || repo.chapters[repo.chapters.indexOf(c) + 1]?.patterns[0];
+  return n?.model ? n : null;
 }
 
 async function loadKit() {
@@ -265,6 +302,13 @@ function goBeside(h) {
   if (samePage(history.state?.prev, parentOf(location.hash))) { pendingHash = h; history.back(); }
   else replaceTo(h);
 }
+/** Out of the coach (or another mode) to where it was opened from: back in history when that's the entry behind. */
+function leaveTo(h) {
+  const prev = history.state?.prev;
+  if (samePage(prev, h)) history.back();
+  else if (prev && LEVEL(prev) === 2 && LEVEL(h) === 2) { pendingHash = h; history.back(); } // the next lesson takes the old one's place
+  else navigate(h);
+}
 /** How an in-app link moves through the tree (see above). */
 function navigate(h) {
   const from = normHash(location.hash);
@@ -317,19 +361,22 @@ function route() {
   preview.stop(); // opening a pattern or re-showing the library ends any card preview
   closeDrawer();
   const h = location.hash;
+  // The coach's note: the way back from a lesson it sent the player to, or a parked step on a song's page.
+  coachNote(h, navigate, (id) => findPattern(id)?.songRef?.full?.id || null);
   const pm = /^#\/(play|learn)\/(.+)$/.exec(h);
   const pp = pm && findPattern(decodeURIComponent(pm[2]));
   const coach = pm?.[1] === 'learn';
+  if (!pp) play.showKept = false; // only for the way back into Drum Hero
   if (play.on && (!pp || pp !== play.p || coach !== !!play.guide?.coach)) play.exit();
   songPop?.close();
-  // The song coach, its own mode: a link straight to it (or a reload) starts it, and leaving goes to Songs.
+  // The coach, its own mode: a link straight to it (or a reload) starts it, and leaving goes to the lesson.
   if (coach && pp?.model && !(play.guide?.coach && play.guide.p === pp)) {
-    if (!pp.songRef || pp.songRef.full !== pp) return replaceTo('#/songs');
-    play.guide = new LearnSong({ ekit, transport, sync, play, drumMap: repo.drumMap, navigate }, pp, `#/p/${encodeURIComponent(pp.id)}`);
+    if (!coachable(pp)) return replaceTo('#/songs');
+    play.guide = coachFor(pp, `#/p/${encodeURIComponent(pp.id)}`);
   }
   if (!coach && play.guide?.coach) play.guide = null; // Drum Hero's own link: no coach
   // A link to a song in Drum Hero shows its card over the list; Play (or a guide) opens the game.
-  if (pp?.model && !coach && !play.on && !play.guide && !play.autostart) { pendingPop = pp; return replaceTo('#/play'); }
+  if (pp?.model && !coach && !play.on && !play.guide && !play.autostart && !play.showKept) { pendingPop = pp; return replaceTo('#/play'); }
   if (pp?.model) { openPattern(pp); play.enter(pp); return; }
   const m = /^#\/p\/(.+)$/.exec(h);
   if (m) {
@@ -498,7 +545,7 @@ function openPattern(p) {
   // The first practice screen labels the bar once; the loop hint waits for the next lesson.
   // The first practice screen: the coach points at Play, Tempo and Loop (not in Drum Hero,
   // which opens the lesson first, and not over a coach line already on show).
-  if (store.get('barHelpSeen')) showLoopHint();
+  if (store.get('barHelpSeen')) { if (store.get('loopHintSeen')) coachLessonHint(p); else showLoopHint(); }
   else setTimeout(() => { if (!play.on && current === p && !onboarding?.c.pending) firstPlaySpots($('transport')); }, 300);
 }
 
@@ -627,10 +674,13 @@ function renderContext(p) {
     sb.setAttribute('aria-pressed', String(sync.active));
     requestAnimationFrame(drawScore);
   };
-  // The coach takes on the whole song, from any of its pages; leaving it comes back here.
+  // The coach: on a song's own score, the whole song; on any other course lesson, that lesson
+  // (it offers the whole song from there). Leaving it comes back here.
   const cb = $('coachBtn');
-  cb.hidden = !full?.model;
-  cb.onclick = () => startLearning(full, `#/p/${encodeURIComponent(p.id)}`);
+  const target = coachable(p) ? p : full?.model ? full : null;
+  cb.hidden = !target;
+  cb.title = target === p && !isSong(p) ? 'The coach teaches you this lesson: listen, play it slowly, then speed it up' : 'The coach takes you through the whole song a piece at a time';
+  cb.onclick = () => startLearning(target, `#/p/${encodeURIComponent(p.id)}`);
   updateCtx();
   updateSetThis();
 }
@@ -1288,6 +1338,18 @@ function showLoopHint() {
   hintTimer = setTimeout(hideLoopHint, 7000);
 }
 function hideLoopHint() { clearTimeout(hintTimer); $('loopHint').hidden = true; }
+
+// Once, on a course lesson after the loop hint has had its turn: the coach points at "Learn with the coach".
+function coachLessonHint(p) {
+  if (store.get('coachLessonHintSeen') || !coachable(p) || isSong(p)) return;
+  setTimeout(async () => {
+    const b = $('coachBtn');
+    if (store.get('coachLessonHintSeen') || current !== p || play.on || onboarding?.c.pending || !b.offsetParent) return;
+    store.set('coachLessonHintSeen', true);
+    const r = await coachSays().say({ spot: b, text: 'Want a hand with this one? I’ll play it for you first, then we take it slowly and speed it up a notch at a time.', buttons: [{ label: 'Got it', value: 'ok', primary: true }] });
+    if (r !== 'cancel') coachSays().hide();
+  }, 700);
+}
 
 // ---------------- Song parts ----------------
 // "Full song" plays everything; each labelled part (Intro, Verse, Chorus…) is practised on its own:

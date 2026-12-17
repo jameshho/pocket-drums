@@ -41,7 +41,7 @@ export function analyseSong(model, laneOf, { hardBars = [] } = {}) {
   for (const e of model.events) {
     if (e.grace) continue;
     const i = ms.findIndex((m) => e.tick >= m.startTick && e.tick < m.startTick + m.ticks);
-    if (i >= 0) evByBar[i].push({ lane: laneOf(e.code), code: e.code, at: e.tick - ms[i].startTick });
+    if (i >= 0) evByBar[i].push({ lane: laneOf(e.code), code: e.code, at: e.tick - ms[i].startTick, v: e.velocity });
   }
   const bars = ms.map((m, i) => {
     const ev = evByBar[i].sort((a, b) => a.at - b.at || (a.lane < b.lane ? -1 : 1));
@@ -207,6 +207,8 @@ export function rateBar(b, secPerTick) {
   if (onsets.length <= 4 && ev.some((x) => x.lane === 'crash')) feats.push('hits');
   // A snare roll: many snare notes in a row.
   if (ev.filter((x) => x.lane === 'snare').length >= 6 && !ev.some((x) => x.lane === 'hihat' || x.lane === 'ride')) feats.push('snare-run');
+  // Ghost notes: quiet snare notes between the loud ones (a tag for the course link; not rated).
+  if (ev.filter((x) => x.lane === 'snare' && x.v != null && x.v <= 0.25).length >= 2) feats.push('ghost');
   return { rating: Math.round(clamp(r, 0, 10) * 10) / 10, feats };
 }
 

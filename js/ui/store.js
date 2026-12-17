@@ -18,6 +18,7 @@ const defaults = {
   songDrums: false,
   songOffsets: {},
   loopHintSeen: false,
+  coachVoice: false,
   songRates: {},
   favorites: [],
   practiced: {},
@@ -51,12 +52,12 @@ function migrate() {
 /**
  * What Settings' "Reset to defaults" clears: preferences only. The user's own records stay:
  * favorites, practiced, playBest, kitBest, lastPattern, lib and levelFilter (library
- * filters), loopHintSeen (a hint already shown) and kitOn (reconnect the kit next time).
+ * filters), loopHintSeen, coachMet and voiceHint (hints already shown) and kitOn (reconnect the kit next time).
  */
 export const PREFS = [
   'counting', 'sticking', 'colorNotes', 'notationSize', 'metronome', 'countIn', 'loop', 'view', 'views', 'sideCollapsed',
   'mixer', 'muteAll', 'tempos', 'songDrums', 'songOffsets', 'songRates', 'playOpts',
-  'kitScore', 'kitMute', 'kitKeys', 'kitMap', 'kitLatency',
+  'kitScore', 'kitMute', 'kitKeys', 'kitMap', 'kitLatency', 'coachVoice',
 ];
 
 export const store = {
