@@ -1,6 +1,6 @@
 // App controller: routing, the library pages, practice screen wiring and the playback UI loop.
 
-import { LearnSong } from './ui/learn-mode.js';
+import { LearnSong, coachNote } from './ui/learn-mode.js';
 import { Calibrate, CAL_PATTERN } from './ui/calibrate.js';
 import { loadRepository, levelOf, myScoresChapter, toEntry } from './core/repo.js';
 import { saveMyScore, removeMyScore } from './core/my-scores.js';
@@ -323,6 +323,8 @@ function route() {
   preview.stop(); // opening a pattern or re-showing the library ends any card preview
   closeDrawer();
   const h = location.hash;
+  // The coach's note: the way back from a lesson it sent the player to, or a parked step on a song's page.
+  coachNote(h, navigate, (id) => findPattern(id)?.songRef?.full?.id || null);
   const pm = /^#\/(play|learn)\/(.+)$/.exec(h);
   const pp = pm && findPattern(decodeURIComponent(pm[2]));
   const coach = pm?.[1] === 'learn';
