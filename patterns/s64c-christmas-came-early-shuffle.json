@@ -1,0 +1,143 @@
+{
+ "format": 1,
+ "id": "christmas-came-early-shuffle",
+ "title": "Christmas Came Early · Shuffle Groove",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The groove of the song. The hi-hat plays every beat and swings on 2 and 4, with a second note on the last triplet partial; the kick is on 1 and 3 and the snare on 2 and 4. The first bar of each pair starts with a crash, and the second opens the hi-hat on the swung partial of beat 2.",
+ "focus": [
+  "Swung hi-hat on 2 and 4",
+  "A crash every other bar",
+  "Opening the hi-hat on the swing"
+ ],
+ "tempo": {
+  "bpm": 156,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 9)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 ho"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat (bar 10)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 11)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 ho"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat (bar 12)"
+  }
+ ],
+ "song": {
+  "title": "Christmas Came Early",
+  "artist": "LISA",
+  "video": "https://www.youtube.com/watch?v=DJ4v8fUcTvA",
+  "part": "The start of the shuffle groove"
+ }
+}

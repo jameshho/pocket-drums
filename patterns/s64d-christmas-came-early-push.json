@@ -1,0 +1,143 @@
+{
+ "format": 1,
+ "id": "christmas-came-early-push",
+ "title": "Christmas Came Early · Snare Push",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The push in the middle of the groove. Bar 3 swings beat 3 with a snare on its last partial, then plays the snare alone on 4, with no hi-hat, and bar 4 lands on the crash.",
+ "focus": [
+  "A snare on the swung partial of 3",
+  "Snare alone on 4",
+  "Landing on the crash"
+ ],
+ "tempo": {
+  "bpm": 156,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 ho"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat (bar 14)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 cr",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 15)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh",
+      "8 r",
+      "8 hh s"
+     ]
+    },
+    "4 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare push (bar 16)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 17)"
+  }
+ ],
+ "song": {
+  "title": "Christmas Came Early",
+  "artist": "LISA",
+  "video": "https://www.youtube.com/watch?v=DJ4v8fUcTvA",
+  "part": "The middle of the shuffle groove"
+ }
+}

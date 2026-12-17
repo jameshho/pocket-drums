@@ -3190,12 +3190,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count and play eighth-note triplets, hold a shuffle with a triplet fill, play in 12/8, and play quarter-note triplets over a steady kick.
 - **Coming from:** Straight eighths and sixteenths in several styles.
-- **What to expect:** Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then four songs.
+- **What to expect:** Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then five songs.
 - **Watch out for:** Uneven triplets: two quick notes and a gap.
 - **Ready when:** Your shuffle bounces, and your fills swing with it.
 - **Next:** Chapter 12 brings in the left foot and four-limb independence.
 
-> Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to "1 trip let". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with four songs: Perfect, a slow 12/8 ballad, Livin' On A Prayer, Believer and All I Want For Christmas Is You.
+> Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to "1 trip let". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with five songs: Perfect, a slow 12/8 ballad, Livin' On A Prayer, Believer, All I Want For Christmas Is You and Christmas Came Early.
 
 ### 11.1 · Counting triplets
 
@@ -3584,6 +3584,63 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play all 113 bars with the recording and every crash lands on 1.
 
 > Here's the whole song from the first drum fill. The groove hardly changes; the fills do, nearly every four or eight bars, and each one is from the lessons. Start at 75% with Play with song and look ahead to the next fill.
+
+### 11.11 · Song: Christmas Came Early
+
+- **Why this song:** The shuffle as a pop groove: hi-hat on every beat, with beats 2 and 4 swung, an open hi-hat on the swing and snare-triplet fills.
+- **How to approach:** The five short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** Swinging every beat, when only 2 and 4 swing, and rushing the snare triplets at 156.
+- **Ready when:** You play the 24 bars with the recording, the swung notes sit late and the triplet fills stay even.
+
+> Christmas Came Early puts the shuffle in a pop song. The hi-hat plays every beat with the kick on 1 and 3 and the snare on 2 and 4, but beats 2 and 4 swing: a second note on the last triplet partial, sometimes an open hi-hat. The fills are snare triplets. Count "1 trip let" and keep 1 and 3 straight. Take the five lessons in order, then the full score at 75%.
+
+#### 11.11a · Christmas Came Early · Intro Groove (`christmas-came-early-intro`)
+
+- **New:** A quarter-note groove where some beats swing: an open hi-hat on the last partial of 2 and a second kick on the last partial of 3.
+- **Tip:** Count "1 trip let" and play only the 1 and the let on a swung beat.
+- **Ready when:** Bars 2 and 4 swing and bars 1 and 3 stay straight.
+
+> The drums start with straight quarters: hi-hat on every beat, kick on 1 and 3, snare on 2 and 4. Bars 2 and 4 swing: an open hi-hat on the let of beat 2, and a second kick and hi-hat on the let of 3. Count "1 trip let".
+
+#### 11.11b · Christmas Came Early · Intro Fill (`christmas-came-early-intro-fill`)
+
+- **New:** A kick on the last partial of 4, then snare triplets from the swung 2 to the end of the bar.
+- **Tip:** Keep the triplets even and let them end on the next 1.
+- **Ready when:** The fill stays at 156 and ends together with the crash.
+
+> Bar 2 ends with a kick on the let of beat 4, a pickup into bar 3. Bar 4 is the fill: snare and hi-hat on 2 with a snare on its let, then three snares on 3 and three on 4. Keep them even into the next 1.
+
+#### 11.11c · Christmas Came Early · Shuffle Groove (`christmas-came-early-shuffle`)
+
+- **New:** The song's groove: hi-hat swung on 2 and 4, a crash every other bar, an open hi-hat on the swing.
+- **Tip:** Close the hi-hat on the next beat after each open note.
+- **Ready when:** The groove bounces and the crash lands on 1 every other bar.
+
+> The main groove. The hi-hat plays every beat and adds a let on 2 and 4; kick on 1 and 3, snare on 2 and 4. The first bar of each pair crashes on 1, the second opens the hi-hat on the let of 2. Close it on 3.
+
+#### 11.11d · Christmas Came Early · Snare Push (`christmas-came-early-push`)
+
+- **New:** A snare on the let of 3 and a snare alone on 4, pushing into the crash.
+- **Tip:** Drop the hi-hat on beat 4 and play only the snare.
+- **Ready when:** The push sits late and the crash lands on 1.
+
+> The groove carries on, then bar 3 pushes into the next section: a snare on the let of beat 3 and a snare alone on 4, with no hi-hat. Bar 4 lands on the crash. Play the let late, as in the shuffle, not as a straight eighth.
+
+#### 11.11e · Christmas Came Early · Ending (`christmas-came-early-ending`)
+
+- **New:** A groove bar with no crash, then snare triplets on 3 and 4 to finish.
+- **Tip:** Start the triplets with your leading hand and keep them even.
+- **Ready when:** The last triplet is as even as the first.
+
+> The last four bars. Bar 3 is the groove with no crash. Bar 4 plays two beats of shuffle, then three snares on 3 and three on 4 to end the score. Keep the six snares even and stop cleanly.
+
+#### 11.11f · Christmas Came Early · Full Score (`christmas-came-early-full`)
+
+- **New:** All 24 bars: eight bars of intro with swung beats and a fill, then sixteen bars of shuffle groove.
+- **Tip:** Use Play with song at 75% before going to full speed.
+- **Ready when:** You play along with the recording and every crash lands on 1.
+
+> The whole score: eight bars of intro that mix straight and swung beats and end on a snare-triplet fill, then sixteen bars of shuffle groove with a crash every other bar, a snare push into bar 17 and a snare-triplet ending. Start at 75% with the song.
 
 ## Chapter 12 · Four-Limb Independence
 

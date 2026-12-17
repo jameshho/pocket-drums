@@ -1,0 +1,150 @@
+{
+ "format": 1,
+ "id": "christmas-came-early-ending",
+ "title": "Christmas Came Early · Ending",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The end of the score. Bar 3 is the groove without the crash, and bar 4 plays two beats of shuffle, then three snares on 3 and three on 4 to finish.",
+ "focus": [
+  "A bar without the crash",
+  "Snare triplets on 3 and 4",
+  "Ending together"
+ ],
+ "tempo": {
+  "bpm": 156,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash (bar 21)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 ho"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat (bar 22)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "No crash (bar 23)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Snare triplets (bar 24)"
+  }
+ ],
+ "song": {
+  "title": "Christmas Came Early",
+  "artist": "LISA",
+  "video": "https://www.youtube.com/watch?v=DJ4v8fUcTvA",
+  "part": "The last four bars"
+ }
+}

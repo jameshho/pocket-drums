@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 441
+scaling up to iPads and desktops. It works as an interactive reference book: 447
 scaling up to iPads and desktops. It works as an interactive reference book: 402
 scaling up to iPads and desktops. It works as an interactive reference book: 384
 scaling up to iPads and desktops. It works as an interactive reference book: 351
@@ -401,6 +401,7 @@ numbers in a lesson's labels are the full score's.
 | I Don't Want to Miss a Thing | 57 bars | intro fill and chorus, open hi-hat fill into chorus 2, the 2/4 bar, bridge kick-and-floor-tom eighths and fill, outro crash pushes |
 | Sugar | 112 bars | verse & open hi-hat, flam fill into the chorus, chorus sixteenths, high tom & flam, tom fill into the bridge, bridge stop, open hi-hats, ride chorus flams, ending |
 | Something Just Like This | 96 bars | hi-hat to cross-stick, four on the floor, chorus toms, the drop, floor-tom crescendo, breakdown stabs, stabs & ending |
+| Christmas Came Early | 24 bars | intro groove, intro fill, shuffle groove, snare push, ending |
 
 ### Play with song
 

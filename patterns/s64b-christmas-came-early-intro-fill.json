@@ -1,0 +1,129 @@
+{
+ "format": 1,
+ "id": "christmas-came-early-intro-fill",
+ "title": "Christmas Came Early · Intro Fill",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The end of the intro. Bar 2 swings beat 2 with the open hi-hat and ends with a kick on the last partial of beat 4. Bar 4 is the fill: hi-hat and kick on 1, snare with the hi-hat on 2 and another snare on its last partial, then three snares on 3 and three on 4.",
+ "focus": [
+  "A kick on the last partial of 4",
+  "Snare triplets from the swung 2",
+  "Keeping 156 through the fill"
+ ],
+ "tempo": {
+  "bpm": 156,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Quarters (bar 5)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 ho"
+     ]
+    },
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 hh"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 r",
+      "8 r",
+      "8 k"
+     ]
+    }
+   ],
+   "label": "Kick pickup (bar 6)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh s",
+    "4 hh",
+    "4 hh s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Quarters (bar 7)"
+  },
+  {
+   "hands": [
+    "4 hh",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 hh s",
+      "8 r",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    },
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "8 s",
+      "8 s",
+      "8 s"
+     ]
+    }
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Snare triplets (bar 8)"
+  }
+ ],
+ "song": {
+  "title": "Christmas Came Early",
+  "artist": "LISA",
+  "video": "https://www.youtube.com/watch?v=DJ4v8fUcTvA",
+  "part": "The end of the intro and its fill"
+ }
+}

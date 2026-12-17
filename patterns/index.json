@@ -1553,16 +1553,16 @@
         "Feel",
         "Styles"
       ],
-      "intro": "The beat split in three: triplets, the shuffle, 12/8 and 6/8, quarter-note triplets and the flam accent. Ends with Perfect, Livin' On A Prayer, Believer and All I Want For Christmas Is You.",
+      "intro": "The beat split in three: triplets, the shuffle, 12/8 and 6/8, quarter-note triplets and the flam accent. Ends with Perfect, Livin' On A Prayer, Believer, All I Want For Christmas Is You and Christmas Came Early.",
       "brief": {
         "goal": "Count and play eighth-note triplets, hold a shuffle with a triplet fill, play in 12/8, and play quarter-note triplets over a steady kick.",
         "from": "Straight eighths and sixteenths in several styles.",
-        "expect": "Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then four songs.",
+        "expect": "Triplets on the snare, the shuffle and its fills, a slow 12/8 groove and a 6/8 one, quarter-note triplets, the flam accent, then five songs.",
         "watch": "Uneven triplets: two quick notes and a gap.",
         "ready": "Your shuffle bounces, and your fills swing with it.",
         "next": "Chapter 12 brings in the left foot and four-limb independence."
       },
-      "note": "Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to \"1 trip let\". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with four songs: Perfect, a slow 12/8 ballad, Livin' On A Prayer, Believer and All I Want For Christmas Is You.",
+      "note": "Everything so far has split the beat in two or four. Now we split it in three. Triplets are behind the shuffle, the blues, 12/8 ballads and swing, and they feel rounder and more rolling than straight notes. Counting changes to \"1 trip let\". It may feel lopsided at first, especially as your leading hand swaps on every beat. Stay with it. The chapter closes with five songs: Perfect, a slow 12/8 ballad, Livin' On A Prayer, Believer, All I Want For Christmas Is You and Christmas Came Early.",
       "concepts": [
         {
           "term": "Triplets",
@@ -1748,6 +1748,25 @@
             "s51g-all-i-want-for-christmas-is-you-build.json",
             "s51h-all-i-want-for-christmas-is-you-ending.json",
             "s51i-all-i-want-for-christmas-is-you-full.json"
+          ]
+        },
+        {
+          "song": "Christmas Came Early",
+          "title": "Christmas Came Early",
+          "brief": {
+            "why": "The shuffle as a pop groove: hi-hat on every beat, with beats 2 and 4 swung, an open hi-hat on the swing and snare-triplet fills.",
+            "how": "The five short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "Swinging every beat, when only 2 and 4 swing, and rushing the snare triplets at 156.",
+            "ready": "You play the 24 bars with the recording, the swung notes sit late and the triplet fills stay even."
+          },
+          "note": "Christmas Came Early puts the shuffle in a pop song. The hi-hat plays every beat with the kick on 1 and 3 and the snare on 2 and 4, but beats 2 and 4 swing: a second note on the last triplet partial, sometimes an open hi-hat. The fills are snare triplets. Count \"1 trip let\" and keep 1 and 3 straight. Take the five lessons in order, then the full score at 75%.",
+          "patterns": [
+            "s64a-christmas-came-early-intro.json",
+            "s64b-christmas-came-early-intro-fill.json",
+            "s64c-christmas-came-early-shuffle.json",
+            "s64d-christmas-came-early-push.json",
+            "s64e-christmas-came-early-ending.json",
+            "s64f-christmas-came-early-full.json"
           ]
         }
       ]
