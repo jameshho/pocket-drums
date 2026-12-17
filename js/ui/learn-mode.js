@@ -242,7 +242,15 @@ export class LearnSong {
     card.onclick = (e) => this._click(e);
     this._speak(`plan:${line}`, said);
     pm._renderTop();
-    requestAnimationFrame(() => card.querySelector('.lc-step.is-now')?.scrollIntoView({ block: 'nearest' }));
+    // Bring the current step into view inside the step list only: scrollIntoView would scroll the
+    // card too, and on a phone that hides Bonbon and the heading.
+    requestAnimationFrame(() => {
+      const now = card.querySelector('.lc-step.is-now'), list = now?.closest('.lc-steps');
+      if (!list) return;
+      const top = now.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop, bottom = top + now.offsetHeight;
+      if (top < list.scrollTop) list.scrollTop = top;
+      else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+    });
     return true;
   }
 
