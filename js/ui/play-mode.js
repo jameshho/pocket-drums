@@ -338,8 +338,8 @@ export class PlayMode {
 
   // ---------- Practising bars from the results ----------
 
-  /** Loops bars a–z under a small panel, scoring each pass; the results stay a tap away. */
-  _practise(a, z) {
+  /** Loops bars a–z under a small panel, scoring each pass; the results stay a tap away. wait: set it up, don't play yet. */
+  _practise(a, z, { wait = false } = {}) {
     const { transport: t, sync, ekit } = this.d;
     const m = this.p.model;
     this._halt();
@@ -355,7 +355,7 @@ export class PlayMode {
     const from = m.measures[a].startTick;
     const shown = () => { if (this.state === 'practice') { this._renderPractice(); this._renderTop(); } };
     shown();
-    t.play({ from, countIn: this._countIn(from) }).then(shown);
+    if (!wait) t.play({ from, countIn: this._countIn(from) }).then(shown);
   }
 
   _renderPractice() {
@@ -461,8 +461,9 @@ export class PlayMode {
     $('playRestart').disabled = this.state === 'setup';
     const held = this.state === 'paused' || (this.state === 'practice' && !running);
     $('playPauseIcon').setAttribute('href', held ? '#i-play' : '#i-pause');
-    $('playPause').setAttribute('aria-label', held ? 'Resume' : 'Pause');
-    $('playPauseTxt').textContent = held ? 'Resume' : 'Pause';
+    const label = !held ? 'Pause' : this.state === 'practice' ? 'Play' : 'Resume'; // a loop starts again; a song resumes
+    $('playPause').setAttribute('aria-label', label);
+    $('playPauseTxt').textContent = label;
     $('playBack').disabled = !['running', 'paused'].includes(this.state);
     if (this.state === 'setup') { $('playFill').style.width = '0%'; $('playBar').textContent = `${this.p.model.measures.length} bars`; this.lastBar = -1; }
   }

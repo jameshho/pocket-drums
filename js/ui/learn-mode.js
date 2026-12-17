@@ -1,17 +1,20 @@
-// The song coach: learn a full song a piece at a time, in Drum Hero. Design and the
-// open questions it answers: docs/learn-song-coach.md.
+// The song coach: learn a full song a piece at a time. Design, and the decision tree
+// this follows: docs/learn-song-coach.md, section 3.
 //
 // The plan comes from core/song-analysis.js: each section's groove, its tricky spots
 // (with a bar of run-up), the whole section, the join into it, then the whole song with
-// the recording. Each step loops (PlayMode's practice loop) at a starting speed set by
-// how hard it is. Two passes at 90 % or more move it one notch faster; at full speed
-// that's the step done. Two passes under 70 % make it easier, one rung at a time:
-// slower, then the hardest bar alone, then listening, then parking it for later.
-// With no kit there's no score, so the player says how each pass went.
+// the recording. Every step is worked in rounds of three beats:
+//   ask   — the coach says what it wants to play next and waits for OK;
+//   play  — the bars loop a set number of times, then stop on the bar line;
+//   check — "How did that feel?": confident / still need more practice / tough time.
+// The answer picks the next ask: a notch faster, the same again with a tip, slower,
+// broken down into a smaller piece (which goes back into its range once it's solid),
+// a listen round, or parking the step. With a kit the scores question an answer
+// ("the last pass was 64 %, one more?") but never overrule it.
 //
 // It is a guide for PlayMode (play-mode.js: opts, entered, renderSetup, renderPractice,
 // started, finished, key, frame, left, leave), like calibrate.js.
-// Saved: store 'learn' → { [songId]: { step, at, hard: [bars], steps: { [stepId]: { speed, done, parked, best } } } }
+// Saved: store 'learn' → { [songId]: { step, at, hard: [bars], steps: { [stepId]: { speed, done, parked, best, skipped } } } }
 
 import { store } from './store.js';
 import { summarize } from '../input/judge.js';
@@ -20,11 +23,43 @@ import { analyseSong } from '../core/song-analysis.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const NOTCHES = [0.5, 0.75, 0.9, 1];
 const pct = (v) => `${Math.round(v * 100)}%`;
+
+// ---------- The tunables ----------
+const NOTCHES = [0.5, 0.75, 0.9, 1];
 const PASS = 90, STRUGGLE = 70;
+/** Passes in a round: short loops go round more often. */
+const passesFor = (a, z) => { const n = z - a + 1; return n <= 2 ? 4 : n <= 4 ? 3 : 2; };
+const checkPasses = (a, z) => (z - a + 1 <= 4 ? 2 : 1);
+const LISTEN_PASSES = 2;
+/** "Still need more practice" this many times in a row at one setting offers a notch slower. */
+const PLATEAU = 3;
+
 const KIND = { groove: 'Groove', spot: 'Tricky spot', segment: 'Section', join: 'Join', full: 'Whole song' };
 const AV = '<img class="lc-av" src="images/coach/placeholder.svg" alt="" width="40" height="40">';
+/** Tips for "more practice" with no kit to listen to. */
+const TIPS = {
+  groove: [
+    'Count it out loud, “1 e & a”. Let the hi-hat keep time and fit the rest around it.',
+    'Keep it relaxed. A groove sounds best when it feels easy, not when it’s loud.',
+    'Read a bar ahead on the score, not the bar you’re playing.',
+  ],
+  spot: [
+    'Say the rhythm out loud once before you play it.',
+    'Let the run-up bar set the time, then keep that time through the hard bar.',
+    'Keep the strokes small and low. Big movements are what make fast notes late.',
+  ],
+  segment: [
+    'Think about where each bar is going, not where you are.',
+    'If you slip, keep the hi-hat or ride going and drop back in. Don’t stop.',
+    'Read a bar ahead on the score, not the bar you’re playing.',
+  ],
+  join: [
+    'Look at the new section a bar before it comes.',
+    'Keep the time going right through the change. It’s the hands that move, not the beat.',
+    'Count the last bar before the change out loud.',
+  ],
+};
 
 /** Where a step starts: grooves just under tempo, hard spots well under. */
 export function startSpeed(step) {
@@ -35,7 +70,7 @@ export function startSpeed(step) {
 }
 
 export class LearnSong {
-  /** d: { ekit, transport, sync, play, drumMap, navigate, redraw }; p: the full song's pattern; back: hash to leave to. */
+  /** d: { ekit, transport, sync, play, drumMap, navigate }; p: the full song's pattern; back: hash to leave to. */
   constructor(d, p, back) {
     this.d = d;
     this.p = p;
@@ -47,9 +82,13 @@ export class LearnSong {
     this.steps = this.plan.steps;
     if (this.prog.step >= this.steps.length) this.prog.step = 0;
     this.returning = !!this.prog.at && Date.now() - this.prog.at > 30 * 60 * 1000;
-    this.cur = null;  // the step running: { i, step, good, bad, rung, check, done }
-    this.line = '';
+    // The step being worked:
+    // { i, step, stack: [{ a, z, target, pieces }], phase: ask|play|check|done, offer: { round, alts, okLabel, okRun },
+    //   round: { a, z, speed, passes, listen?, check?, full?, push? }, scores, last, wraps, more, listened, hear, line, token, nextI }
+    this.cur = null;
     this._report = (e) => this.report(e.detail);
+    this._wrap = () => this.onWrap();
+    this._start = () => this.onStart();
   }
 
   // ---------- Progress ----------
@@ -60,13 +99,18 @@ export class LearnSong {
     all[this.p.id] = this.prog;
     store.set('learn', all);
   }
-  _st(step) { return (this.prog.steps[step.id] ||= {}); }
+  _st(step) { return step.id.startsWith('fix:') ? {} : (this.prog.steps[step.id] ||= {}); }
+  /** The step after `from`: the next one not done or parked, then parked ones, then the whole song. */
   _next(from) {
     for (let i = from + 1; i < this.steps.length; i++) if (!this._st(this.steps[i]).done && !this._st(this.steps[i]).parked) return i;
-    // Then whatever was parked.
-    const parked = this.steps.findIndex((s) => this._st(s).parked && !this._st(s).done);
-    return parked >= 0 ? parked : -1;
+    const parked = this.steps.findIndex((s, i) => i !== from && this._st(s).parked && !this._st(s).done && s.kind !== 'full');
+    if (parked >= 0) return parked;
+    const full = this.steps.findIndex((s) => s.kind === 'full' && !this._st(s).done);
+    return full === from ? -1 : full;
   }
+  get fullIndex() { return this.steps.findIndex((s) => s.kind === 'full'); }
+  _num(i) { return this.p.model.measures[i]?.number ?? i + 1; }
+  _bars(a, z) { return a === z ? `bar ${this._num(a)}` : `bars ${this._num(a)}–${this._num(z)}`; }
 
   // ---------- PlayMode hooks ----------
 
@@ -75,6 +119,8 @@ export class LearnSong {
   entered(pm) {
     this.pm = pm;
     this.d.ekit.judge.addEventListener('report', this._report);
+    this.d.transport.addEventListener('wrap', this._wrap);
+    this.d.transport.addEventListener('start', this._start);
   }
 
   get scored() { return this.d.ekit.supported && this.d.ekit.midi.connected; }
@@ -82,28 +128,28 @@ export class LearnSong {
   /** The plan, in place of Drum Hero's setup card. */
   renderSetup(pm) {
     this.pm = pm;
+    if (this.cur?.phase === 'ask' && this.cur.offer.round?.full) return this.render();
     const done = this.steps.filter((s) => this._st(s).done).length;
     const at = this.prog.step;
     const step = this.steps[at];
     const line = this.planLine || (done === this.steps.length ? 'You’ve learned the whole song. Play it through as often as you like.'
-      : this.returning ? `Welcome back. Last time you got to step ${at + 1}. A pass on the groove first warms you up.`
-        : done ? `Step ${at + 1} next: ${step.why}.`
-          : `I’ve split ${esc(this.p.songRef?.title || this.p.title)} into ${this.steps.length} steps. The groove first, then the tricky spots, then the sections, then the whole song with the recording.`);
+      : this.returning ? `Welcome back. Last time you got to step ${at + 1}, ${esc(step.why)}. We’ll pick up there.`
+        : done ? `Step ${at + 1} next: ${esc(step.why)}.`
+          : `I’ve split ${esc(this.p.songRef?.title || this.p.title)} into ${this.steps.length} steps: the groove first, then the tricky spots, then the sections, then the whole song with the recording. Each step goes the same way. I suggest something, you play it, then you tell me how it felt.`);
     const m = this.d.ekit.midi;
     const kit = !this.d.ekit.supported || m.connected ? ''
-      : '<p class="pc-kit">No kit connected: you’ll tell me how each pass went. <button class="text-btn" data-a="connect">Connect kit</button> <button class="text-btn" data-a="keys">Use the keyboard</button></p>';
-    const num = (i) => this.p.model.measures[i]?.number ?? i + 1;
+      : '<p class="pc-kit">No kit connected: after each round you tell me how it felt. <button class="text-btn" data-a="connect">Connect kit</button> <button class="text-btn" data-a="keys">Use the keyboard</button></p>';
     const rows = this.steps.map((s, i) => {
       const st = this._st(s);
       const mark = st.done ? '✓' : st.parked ? '…' : i === at ? '▶' : String(i + 1);
-      const bars = s.a === s.z ? `bar ${num(s.a)}` : `bars ${num(s.a)}–${num(s.z)}`;
       return `<li><button class="lc-step${st.done ? ' is-done' : ''}${st.parked ? ' is-parked' : ''}${i === at ? ' is-now' : ''}" data-lstep="${i}">
-        <span class="lc-n">${mark}</span><span class="lc-what"><b>${esc(cap(s.why))}</b><small>${KIND[s.kind]} · ${s.kind === 'full' ? `${this.plan.bars.length} bars` : bars}${st.best != null ? ` · best ${st.best}%` : ''}</small></span></button></li>`;
+        <span class="lc-n">${mark}</span><span class="lc-what"><b>${esc(cap(s.why))}</b><small>${KIND[s.kind]} · ${s.kind === 'full' ? `${this.plan.bars.length} bars` : this._bars(s.a, s.z)}${st.parked ? ' · parked for later' : ''}${st.best != null ? ` · best ${st.best}%` : ''}</small></span></button></li>`;
     }).join('');
     const card = $('playCard');
     card.className = 'play-card is-learn';
     card.innerHTML = `
       <div class="lc-head">${AV}<div><h2>Learn the song</h2><p>${done} of ${this.steps.length} steps done</p></div></div>
+      ${this._barHTML(at)}
       <p class="lc-line">${line}</p>
       <ol class="lc-steps">${rows}</ol>
       ${kit}
@@ -116,31 +162,39 @@ export class LearnSong {
     return true;
   }
 
+  /** The step bar: a segment per step, filled when done, hatched when parked, gold for this one. */
+  _barHTML(now) {
+    return `<div class="lc-bar" aria-hidden="true">${this.steps.map((s, i) => {
+      const st = this._st(s);
+      return `<i class="${st.done ? 'd' : st.parked ? 'p' : ''}${i === now ? ' n' : ''}"></i>`;
+    }).join('')}</div>`;
+  }
+
   _click(e) {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.lstep) return this.go(Number(b.dataset.lstep));
+    if (b.dataset.lstep) return this.begin(Number(b.dataset.lstep));
+    if (b.dataset.feel) return this.feel(b.dataset.feel);
+    if (b.dataset.lalt) return this.cur?.offer?.alts[Number(b.dataset.lalt)]?.run();
+    if (b.dataset.lspeed) return this.setSpeed(Number(b.dataset.lspeed));
     const a = b.dataset.l;
     if (!a) return;
-    if (a === 'go') this.go(this.steps.every((s) => this._st(s).done) ? this.steps.length - 1 : this.prog.step);
+    if (a === 'go') this.begin(this.steps.every((s) => this._st(s).done) ? this.fullIndex : this.prog.step);
     else if (a === 'exit') this.d.navigate(this.back);
     else if (a === 'reset') { this.prog = { step: 0, steps: {}, hard: [] }; this._save(); this.renderSetup(this.pm); }
     else if (a === 'plan') this.showPlan();
-    else if (a === 'next') { const n = this._next(this.cur.i); if (n < 0) this.showPlan('That’s every step. Time for the whole song.'); else this.go(n); }
-    else if (a === 'easier') this.easier(true);
-    else if (a === 'skip') this.skip();
-    else if (a === 'more') this._resume();
-    else if (a === 'nailed') this.passed();
-    else if (a === 'getting') { this.line = 'Keep going round. It settles after a few passes.'; this.pm._renderPractice(); }
-    else if (a === 'struggling') this.easier(true);
-    else if (a === 'redo') this.go(this.cur.i);
+    else if (a === 'ok') this.ok();
+    else if (a === 'stop') { this.d.transport.stop(); this.roundOver(); }
+    else if (a === 'next') { const n = this.cur.nextI; if (n == null || n < 0) this.showPlan('That’s every step done.'); else this.begin(n); }
+    else if (a === 'again') this.again('Once more at full speed, for the fun of it.', [], 1);
     else if (a.startsWith('loop:')) {
       const [x, z] = a.slice(5).split('-').map(Number);
-      this._run({ id: `fix:${x}-${z}`, kind: 'spot', a: x, z, why: 'the bars that tripped you up', rating: 6 }, -1);
+      this.fix(x, z, 'Let’s loop the bars that tripped you up, then back to the whole song.');
     }
   }
 
   showPlan(line = '') {
+    clearTimeout(this._stopT);
     this.cur = null;
     this.pm._halt();
     this.d.transport.setLoop({ enabled: false });
@@ -151,257 +205,564 @@ export class LearnSong {
 
   // ---------- A step ----------
 
-  go(i) {
+  /** Start step i (or an extra practice step `fix` when i < 0): its first ask. */
+  begin(i, lead = '', fix = null) {
+    const step = fix || this.steps[i];
     this.planLine = '';
+    const back = this.returning ? 'Welcome back. ' : '';
     this.returning = false;
-    this.prog.step = i;
-    this._save();
-    this._run(this.steps[i], i);
+    if (i >= 0) { this.prog.step = i; this._save(); }
+    const st = this._st(step);
+    this.cur = {
+      i, step, phase: 'ask', offer: null, round: null, scores: [], last: null, wraps: 0, more: 0, token: 0, hear: true,
+      stack: [{ a: step.a, z: step.z, target: 1, pieces: new Set() }], listened: new Set(), nextI: null, line: '',
+    };
+    const pre = `${back}${lead ? `${lead} ` : ''}`;
+    if (step.kind === 'full') {
+      const speed = st.speed ?? 1;
+      const full = { full: true, a: step.a, z: step.z };
+      return this.ask({ ...full, speed },
+        `${pre}${st.done ? 'The whole song again, with the recording.' : 'This is it: the whole song, start to finish, with the recording. Ready?'}`,
+        speed > 0.75 ? [{ label: 'Slower first, at 75%', run: () => this.ask({ ...full, speed: 0.75 }, 'At 75% then. If the recording can’t play that slowly, the app’s drums play instead.') }] : []);
+    }
+    const speed = st.speed ?? startSpeed(step);
+    const line = st.speed && !st.done ? `${pre}Back to ${esc(step.why)}, at ${pct(speed)}, where you left it.` : `${pre}${firstLine(step, speed)}`;
+    this.ask(this.roundAt(speed), line, [
+      { label: 'Listen first', run: () => this.listen('Good idea. The drums play it while you watch the score and air-drum along on your legs.') },
+      { label: 'I know this', run: () => this.skip() },
+    ]);
   }
 
-  _run(step, i, { speed, check = false } = {}) {
-    const st = i >= 0 ? this._st(step) : {};
-    speed ??= st.speed ?? startSpeed(step);
-    this.cur = { i, step, good: 0, bad: 0, rung: 0, check, done: false, a: step.a, z: step.z, passes: [] };
-    const pm = this.pm;
-    if (step.kind === 'full') {
+  /** A round on the range being worked (the top of the stack) at a speed. */
+  roundAt(speed, range = this.cur.stack.at(-1)) {
+    return { a: range.a, z: range.z, speed, passes: passesFor(range.a, range.z) };
+  }
+
+  // ---------- Ask ----------
+
+  /** The coach suggests a round and waits. alts: [{ label, run }]; okRun: what OK does when it isn't playing the round. */
+  ask(round, line, alts = [], okLabel = 'OK, let’s go', okRun = null) {
+    const c = this.cur, pm = this.pm;
+    clearTimeout(this._stopT);
+    c.phase = 'ask';
+    c.offer = { round, alts, okLabel, okRun };
+    c.line = line;
+    if (!round || round.full) {
+      pm._halt();
+      if (round?.full) { this.d.transport.setLoop({ enabled: false }); pm.state = 'setup'; }
+      this.render();
+      pm._renderTop();
+      return;
+    }
+    // Set the loop up on the score and the lanes, without playing.
+    pm.pr = null;
+    pm.opts.speed = round.speed;
+    pm._practise(round.a, round.z, { wait: true });
+    this._hear(round.listen || c.hear);
+  }
+
+  _hear(on) {
+    const pr = this.pm.pr;
+    if (!pr) return;
+    pr.hear = on;
+    this.d.ekit.play.mute = !on;
+    this.d.ekit._applyMute();
+  }
+
+  /** OK: play the round that was asked for. */
+  ok() {
+    const c = this.cur, pm = this.pm, t = this.d.transport;
+    if (!c || c.phase !== 'ask') return;
+    const { round, okRun } = c.offer;
+    if (okRun) return okRun();
+    this._enter(round);
+    if (round.full) {
       const { sync } = this.d;
-      pm.opts = { speed, sound: pm.hasSong && sync.rates.includes(speed) ? 'song' : 'drums' };
-      this.line = '';
+      pm.opts = { speed: round.speed, sound: pm.hasSong && sync.rates.includes(round.speed) ? 'song' : 'drums' };
+      if (c.i >= 0) { this._st(c.step).speed = round.speed; this._save(); }
       pm.start();
       return;
     }
-    this.line = check ? 'Quick check: get it right once at full speed and we’ll move on.'
-      : i >= 0 && !st.speed ? firstLine(step, speed) : `Back to ${step.why}, at ${pct(speed)}.`;
-    pm.pr = null;
-    pm.opts.speed = speed;
-    pm._practise(step.a, step.z);
+    const from = this.p.model.measures[round.a].startTick;
+    t.play({ from, countIn: pm._countIn(from) }).then(() => { if (this.cur === c) { this.render(); pm._renderTop(); } });
+    this.render();
+    pm._renderTop();
   }
 
-  /** Skip: a quick check at full speed (scored), or straight on (not scored). */
-  skip() {
+  /** The round starts: a broken-down piece goes on the stack, and the step's speed is saved. */
+  _enter(round) {
     const c = this.cur;
-    if (!this.scored || c.check) {
-      if (c.i >= 0) this._st(c.step).skipped = true;
+    c.round = round;
+    c.phase = 'play';
+    c.wraps = 0;
+    c.scores = [];
+    c.last = null;
+    c.token++;
+    if (round.push) { c.stack.push(round.push); delete round.push; }
+    if (round.listen) { c.listened.add(`${round.a}-${round.z}`); this._hear(true); }
+    if (c.i >= 0 && c.stack.length === 1 && !round.check && !round.listen && !round.full) {
+      this._st(c.step).speed = round.speed;
       this._save();
-      const n = this._next(c.i);
-      if (n < 0) this.showPlan(); else this.go(n);
-      return;
     }
-    this._run(c.step, c.i, { speed: 1, check: true });
   }
 
-  /** The practice card while a step loops, in place of Drum Hero's. */
-  renderPractice(pm) {
+  /** In an ask, a notch on the speed ladder changes the round's speed. */
+  setSpeed(v) {
     const c = this.cur;
-    if (!c) return false;
-    const pr = pm.pr, m = this.p.model;
-    const num = (i) => m.measures[i]?.number ?? i + 1;
-    const bars = pr.a === pr.z ? `bar ${num(pr.a)}` : `bars ${num(pr.a)}–${num(pr.z)}`;
-    if (c.i >= 0 && !c.check && !c.done) { this._st(c.step).speed = pr.speed; }
-    const playing = this.d.transport.playing;
-    const scores = pr.scores.slice(-4).map((x, i, all) => `<b class="${i === all.length - 1 ? 'last' : ''}${x >= PASS ? ' ok' : x < STRUGGLE ? ' low' : ''}">${x}%</b>`).join('');
-    const notches = NOTCHES.slice().reverse();
-    const self = !this.scored && !c.done
-      ? `<div class="lc-self"><span>How was that?</span><button class="chip" data-l="nailed">Nailed it</button><button class="chip" data-l="getting">Getting there</button><button class="chip" data-l="struggling">Struggling</button></div>` : '';
-    const card = $('playCard');
-    card.className = 'play-card is-practice is-learn-step';
-    card.innerHTML = `
-      <div class="pp-head"><span>${c.i >= 0 ? `Step ${c.i + 1} of ${this.steps.length}` : 'Extra practice'} · ${bars}</span><button class="icon-btn" data-a="ptoggle" aria-label="${playing ? 'Pause' : 'Play'}"><svg><use href="#i-${playing ? 'pause' : 'play'}"/></svg></button></div>
-      <div class="lc-say">${AV}<p><b>${esc(cap(c.step.why))}.</b> ${this.line}</p></div>
-      ${this.scored ? `<p class="pp-scores">${scores ? `Each time through: ${scores}` : `Two passes at ${PASS}% or more and it goes up a notch.`}</p>` : ''}
-      ${self}
-      ${c.done ? '' : `<div class="chips">${notches.map((v) => `<button class="chip" data-pspeed="${v}" aria-pressed="${v === pr.speed}">${pct(v)}</button>`).join('')}<button class="chip" data-phear="1" aria-pressed="${pr.hear}">Hear the drums</button></div>`}
-      <div class="pc-actions">${c.done
-        ? `<button class="text-btn" data-l="plan">Plan</button><button class="text-btn" data-l="more">Keep practising</button><button class="btn-start" data-l="next">Next step</button>`
-        : `<button class="text-btn" data-l="plan">Plan</button><button class="text-btn" data-l="easier">Easier</button><button class="text-btn" data-l="skip">${c.check || !this.scored ? 'Skip' : 'I know this'}</button>`}</div>`;
-    card.hidden = false;
-    card.onclick = (e) => this._click(e);
-    return true;
+    if (!c || c.phase !== 'ask' || !c.offer.round) return;
+    const r = c.offer.round;
+    r.speed = v;
+    if (r.push) r.push.target = Math.max(r.push.target, v);
+    if (!r.full && this.pm.pr) {
+      this.pm.pr.speed = v;
+      this.d.transport.setTempo(this.p.model.tempo.bpm * v);
+    }
+    c.line = `At ${pct(v)} then.`;
+    this.render();
+  }
+
+  // ---------- Play ----------
+
+  /** Playback started some other way (the Play button, Space): an ask plays its round, a check-in plays the round again. */
+  onStart() {
+    const c = this.cur;
+    if (!c || this.pm?.state !== 'practice') return;
+    if (c.phase === 'ask' && c.offer.round && !c.offer.round.full && !c.offer.okRun) this._enter(c.offer.round);
+    else if (c.phase === 'check' && c.round && !c.round.full) this._enter({ ...c.round, check: false, listen: false });
+    else if (c.phase === 'done') this._enter({ ...this.roundAt(1), passes: Infinity });
+    else return;
+    requestAnimationFrame(() => this.render());
+  }
+
+  /** One pass through the loop is done. After the last, stop on the bar line. */
+  onWrap() {
+    const c = this.cur, t = this.d.transport;
+    if (!c || c.phase !== 'play' || !c.round || c.round.full || this.pm?.state !== 'practice') return;
+    c.wraps++;
+    if (c.wraps < c.round.passes) { this.render(); return; }
+    // The wrap is scheduled a little ahead of what's heard: stop just before the next pass sounds.
+    const ms = Math.max(0, (t.timeOfL(t.cursorL) - t.engine.audibleTime()) * 1000 - 25);
+    const tok = c.token;
+    clearTimeout(this._stopT);
+    this._stopT = setTimeout(() => {
+      if (this.cur !== c || c.token !== tok || c.phase !== 'play') return;
+      t.stop();
+      this.roundOver();
+    }, ms);
   }
 
   /** A scored pass through the loop. */
   report(d) {
     const c = this.cur, pm = this.pm;
-    if (!c || c.done || !pm || pm.state !== 'practice' || c.step.kind === 'full' || !d.total) return;
-    const score = d.score;
-    c.passes.push(score);
-    if (c.i >= 0) {
+    if (!c || c.phase !== 'play' || !c.round || c.round.full || c.round.listen || !pm || pm.state !== 'practice' || !d.total) return;
+    c.scores.push(d.score);
+    c.last = d;
+    if (c.i >= 0 && c.stack.length === 1 && c.round.speed === 1) {
       const st = this._st(c.step);
-      if (pm.pr.speed === 1 && (st.best == null || score > st.best)) st.best = score;
+      if (st.best == null || d.score > st.best) st.best = d.score;
       this._save();
     }
-    if (c.check) {
-      if (score >= PASS) return this.passed();
-      c.check = false;
-      const sp = startSpeed(c.step);
-      this._setSpeed(sp);
-      this.line = `Not quite. Let’s learn it properly, from ${pct(sp)}.`;
-      return pm._renderPractice();
-    }
-    if (score >= PASS) { c.good++; c.bad = 0; } else if (score < STRUGGLE) { c.bad++; c.good = 0; } else { c.good = 0; c.bad = 0; }
-    if (c.good >= 2) return this.passed();
-    if (c.bad >= 2) return this.easier(false);
-    this.line = tip(d, score, this.p.model);
-    pm._renderPractice();
+    this.render();
   }
 
-  /** Two clean passes (or "Nailed it"): a notch faster, or the step is done. */
-  passed() {
-    const c = this.cur, pm = this.pm;
-    c.good = 0; c.bad = 0;
-    const sp = pm.pr.speed;
-    if (sp < 1 && !c.check) {
-      const up = NOTCHES.find((v) => v > sp);
-      this._setSpeed(up);
-      this.line = up === 1 ? 'That’s solid. Now at full speed.' : `Clean. Up to ${pct(up)}.`;
-      return pm._renderPractice();
+  /** The round's passes are done (or Stop): listen rounds hand over, check rounds may decide, the rest check in. */
+  roundOver() {
+    const c = this.cur;
+    if (!c || !c.round || c.phase !== 'play') return;
+    clearTimeout(this._stopT);
+    const r = c.round;
+    this.pm._renderTop();
+    if (r.listen) return this.ask(this.roundAt(r.speed), `Your turn. Same bars, at ${pct(r.speed)}. Play along this time.`);
+    if (r.check && this.scored) {
+      const best = c.scores.length ? Math.max(...c.scores) : null;
+      if (best != null && best >= PASS) return this.stepDone(`${best}%. You do know it.`);
+      const sp = startSpeed(c.step);
+      return this.ask(this.roundAt(sp, c.stack[0]), `${best == null ? 'I didn’t catch that one.' : `Not quite yet: ${best}%.`} Let’s learn it properly, from ${pct(sp)}.`);
     }
-    c.done = true;
+    c.phase = 'check';
+    c.line = this._read();
+    this.render();
+  }
+
+  /** What the coach says before "How did that feel?". */
+  _read() {
+    const c = this.cur, s = c.scores, r = c.round;
+    if (r.check) return 'That was the check at full speed.';
+    if (!s.length && c.wraps < r.passes && r.passes !== Infinity) return 'Stopped there.';
+    if (!this.scored || !s.length) return r.passes === Infinity ? 'Nice.' : `That’s ${r.passes === 1 ? 'the round' : `${r.passes} times round`}${r.speed < 1 ? ` at ${pct(r.speed)}` : ''}.`;
+    const last = s.at(-1);
+    if (last >= PASS) return 'That sounded solid to me.';
+    if (last < STRUGGLE) return 'That one fought back a bit.';
+    return 'Getting closer.';
+  }
+
+  // ---------- Check in: the decision tree (docs/learn-song-coach.md, section 3) ----------
+
+  feel(answer) {
+    const c = this.cur;
+    if (!c || c.phase !== 'check') return;
+    if (c.round.full) return this.feelSong(answer);
+    if (c.round.check && answer !== 'good') {
+      const sp = startSpeed(c.step);
+      return this.ask(this.roundAt(sp, c.stack[0]), `No problem. Let’s learn it properly, from ${pct(sp)}.`);
+    }
+    if (answer === 'good') return this.confident();
+    if (answer === 'more') return this.practise();
+    return this.easier();
+  }
+
+  /** I'm confident: one notch faster, back into the bigger range, or the step is done. */
+  confident() {
+    const c = this.cur, r = c.round;
+    c.more = 0;
+    if (r.check) return this.stepDone('Then it’s ticked off.');
+    const last = c.scores.at(-1);
+    if (this.scored && last != null && last < STRUGGLE) {
+      return this.again(`Glad it felt good. The last time through was ${last}%, though. One more at ${pct(r.speed)} to be sure?`,
+        [{ label: 'Speed up anyway', run: () => this.up() }], r.speed, 'One more');
+    }
+    this.up();
+  }
+
+  /** Up the ladder: a notch faster toward the range's target, then back into the bigger range, then done. */
+  up(lead = '', alts = null) {
+    const c = this.cur, sp = c.round.speed, top = c.stack.at(-1);
+    const pre = lead ? `${lead} ` : '';
+    if (sp < top.target) {
+      const n = NOTCHES.find((v) => v > sp && v <= top.target) ?? top.target;
+      return this.ask(this.roundAt(n), `${pre}${lead ? '' : 'Good. '}${n === 1 ? 'Now at full speed.' : `Let’s try it at ${pct(n)}.`}`,
+        alts || [{ label: `Stay at ${pct(sp)} once more`, run: () => this.again(`${pct(sp)} once more.`, [], sp) }]);
+    }
+    if (c.stack.length > 1) {
+      const piece = c.stack.pop(), parent = c.stack.at(-1);
+      parent.pieces.add(`${piece.a}-${piece.z}`);
+      return this.ask(this.roundAt(piece.target), `${pre}${cap(this._bars(piece.a, piece.z))} is solid. Now put it back in: ${this._bars(parent.a, parent.z)} at ${pct(piece.target)}.`);
+    }
+    this.stepDone(`${pre}That’s ${esc(c.step.why)} at full speed.`);
+  }
+
+  /** Still need more practice: the same again with a tip, unless the scores say ready or it has stalled. */
+  practise() {
+    const c = this.cur, sp = c.round.speed, s = c.scores;
+    c.more++;
+    if (this.scored && s.length >= 2 && s.at(-1) >= PASS && s.at(-2) >= PASS && sp < c.stack.at(-1).target) {
+      c.more = 0;
+      return this.up(`Your last two were ${s.at(-2)}% and ${s.at(-1)}%. That sounds ready to me.`, [{ label: `One more at ${pct(sp)}`, run: () => this.again('Once more, then.', [], sp) }]);
+    }
+    const slower = NOTCHES.slice().reverse().find((v) => v < sp);
+    if (c.more >= PLATEAU && slower) {
+      c.more = 0;
+      return this.ask(this.roundAt(slower), `We’ve been round this a few times. A notch slower often locks it in. Try ${pct(slower)}?`,
+        [{ label: `Keep at ${pct(sp)}`, run: () => this.again(`${pct(sp)} it is. ${this._tip()}`, [], sp) }]);
+    }
+    const alts = slower ? [{ label: 'Slow it down', run: () => this.ask(this.roundAt(slower), `${pct(slower)} then. No rush.`) }] : [];
+    this.again(`Same again. ${this._tip()}`, alts, sp);
+  }
+
+  /** Ask for the same round again. */
+  again(line, alts = [], speed = this.cur.round?.speed ?? this.cur.offer?.round?.speed ?? 1, okLabel) {
+    this.ask(this.roundAt(speed), line, alts, okLabel);
+  }
+
+  _tip() {
+    const c = this.cur;
+    if (this.scored && c.last) return tip(c.last, c.last.score, this.p.model);
+    const list = TIPS[c.step.kind] || TIPS.segment;
+    c.tipAt = ((c.tipAt ?? -1) + 1) % list.length;
+    return list[c.tipAt];
+  }
+
+  /** I'm having a tough time: the coach picks one change and says why; the others stay as alternatives. */
+  easier() {
+    const c = this.cur, sp = c.round.speed, top = c.stack.at(-1);
+    c.more = 0;
+    const slower = sp > 0.75 ? 0.75 : sp > 0.5 ? 0.5 : null;
+    const w = c.last?.worst;
+    const hint = this.scored && w && w.n >= 2 && w.measure >= top.a && w.measure <= top.z ? w.measure : null;
+    const piece = this._piece(top, hint);
+    const heard = c.listened.has(`${top.a}-${top.z}`);
+    const opts = {
+      slow: slower && { label: `Slow it down to ${pct(slower)}`, run: (why) => this.ask(this.roundAt(slower), `${why || 'Let’s take the pressure off.'} ${pct(slower)}, and no rush.`, this._others('slow', opts)) },
+      piece: piece && { label: `Just ${this._bars(piece[0], piece[1])}`, run: (why) => this.breakDown(piece, sp, why, this._others('piece', opts)) },
+      listen: !heard && { label: 'Listen to it first', run: (why) => this.listen(`${why ? `${why} ` : ''}Let’s just listen first. The drums play it while you watch the score and air-drum along.`, this._others('listen', opts)) },
+    };
+    if (hint != null && piece) return opts.piece.run(`Most of the slips were in bar ${this._num(hint)}.`);
+    if (sp >= 0.9 && slower) return opts.slow.run('');
+    if (piece) return opts.piece.run(top.z - top.a + 1 >= 4 ? 'Let’s split it in two.' : 'Let’s break it down.');
+    if (slower) return opts.slow.run('Slower again.');
+    if (!heard) return opts.listen.run('');
+    this.ask(null, 'This one’s fighting back, and that’s fine: some spots take a few days. Let’s park it and come back to it after the rest.',
+      [{ label: 'Keep trying', run: () => this.again('Once more, then. Breathe out and keep it loose.', [], sp) }], 'Park it, move on', () => this.park());
+  }
+
+  /** The other ways to make it easier, as alternatives on an ask, and parking. */
+  _others(not, opts) {
+    const out = Object.entries(opts).filter(([k, o]) => k !== not && o).map(([, o]) => ({ label: o.label, run: () => o.run('') }));
+    return [...out.slice(0, 2), { label: 'Park it for now', run: () => this.park() }];
+  }
+
+  /** The next piece of a range: halves of 4 bars or more, single bars below that; the hardest not yet practised. */
+  _piece(top, hint) {
+    const n = top.z - top.a + 1;
+    if (n < 2) return null;
+    let list = [];
+    if (n >= 4) { const mid = top.a + Math.ceil(n / 2) - 1; list = [[top.a, mid], [mid + 1, top.z]]; }
+    else for (let b = top.a; b <= top.z; b++) list.push([b, b]);
+    list = list.filter(([a, z]) => !top.pieces.has(`${a}-${z}`));
+    if (!list.length) return null;
+    if (hint != null) { const h = list.find(([a, z]) => hint >= a && hint <= z); if (h) return h; }
+    const rate = ([a, z]) => Math.max(...this.plan.bars.slice(a, z + 1).map((b) => b.rating));
+    return list.sort((x, y) => rate(y) - rate(x) || x[0] - y[0])[0];
+  }
+
+  /** Break it down: loop a smaller piece until it's solid at the speed the range was at, then put it back. */
+  breakDown([a, z], speed, why, alts) {
+    const round = { a, z, speed, passes: passesFor(a, z), push: { a, z, target: speed, pieces: new Set() } };
+    this.ask(round, `${why ? `${why} ` : ''}Just ${this._bars(a, z)} on ${a === z ? 'its' : 'their'} own at ${pct(speed)}, until it feels easy.`, alts);
+  }
+
+  listen(line, alts = []) {
+    const c = this.cur, sp = c.round?.speed ?? c.offer?.round?.speed ?? startSpeed(c.step);
+    const r = this.roundAt(sp);
+    this.ask({ ...r, listen: true, passes: Math.min(LISTEN_PASSES, r.passes) }, line, alts, 'OK, play it for me');
+  }
+
+  /** I know this: one check round at full speed. */
+  skip() {
+    const c = this.cur, top = c.stack[0];
+    if (c.i >= 0) { this._st(c.step).skipped = true; this._save(); }
+    this.ask({ ...this.roundAt(1, top), check: true, passes: checkPasses(top.a, top.z) },
+      this.scored ? 'Show me, then: full speed. One pass at 90% or more and it’s ticked off.' : 'Show me, then: full speed, and tell me how it felt.',
+      [{ label: 'Actually, teach me', run: () => this.begin(c.i, '', c.i < 0 ? c.step : null) }]);
+  }
+
+  /** Park it: marked for later; the next step starts. */
+  park() {
+    const c = this.cur;
+    if (c.i >= 0) { this._st(c.step).parked = true; this._save(); }
+    const n = c.i >= 0 ? this._next(c.i) : this.fullIndex;
+    if (n < 0 || n === c.i) return this.showPlan('Parked. That was the last step for now: have a rest and come back to it.');
+    this.begin(n, 'Parked for later.');
+  }
+
+  /** The step is done: tick it off and point at the next one. */
+  stepDone(line) {
+    const c = this.cur, pm = this.pm;
+    clearTimeout(this._stopT);
+    this.d.transport.stop();
+    c.phase = 'done';
     if (c.i >= 0) { const st = this._st(c.step); st.done = true; st.parked = false; st.speed = 1; }
-    const n = c.i >= 0 ? this._next(c.i) : this.prog.step;
+    const n = c.i >= 0 ? this._next(c.i) : this.fullIndex;
     if (c.i >= 0 && n >= 0) this.prog.step = n;
     this._save();
-    this.d.transport.pause();
-    this.line = n < 0 ? 'Done, and that was the last piece. Next: the whole song.' : `Done at full speed. Next up: ${this.steps[n].why}.`;
-    pm._renderPractice();
+    c.nextI = n;
+    c.line = `${line} ${n < 0 ? 'That was the last piece.' : c.i < 0 ? 'Now the whole song again.' : `Next up: ${esc(this.steps[n].why)}.`}`;
+    this.render();
     pm._renderTop();
   }
 
-  /** Struggling (two low passes, or asked for): the next rung down. */
-  easier(asked) {
-    const c = this.cur, pm = this.pm;
-    c.good = 0; c.bad = 0; c.check = false;
-    const sp = pm.pr.speed;
-    const notch = NOTCHES.slice().reverse().find((v) => v < sp);
-    if (notch) {
-      this._setSpeed(notch);
-      this.line = asked ? `Slower, then: ${pct(notch)}.` : `That one’s fighting back. Let’s take it down to ${pct(notch)}.`;
-      return pm._renderPractice();
-    }
-    if (c.rung === 0 && c.step.focus && (c.a !== c.step.focus[0] || c.z !== c.step.focus[1] || c.step.focus[1] > c.step.focus[0])) {
-      c.rung = 1;
-      const f = c.step.focus;
-      const bar = f[0] === f[1] ? f[0] : this._hardest(f[0], f[1]);
-      c.a = c.z = bar;
-      pm.pr = null; pm.opts.speed = sp;
-      this.line = `Just bar ${this.p.model.measures[bar].number} on its own, until it feels easy.`;
-      return pm._practise(bar, bar);
-    }
-    if (c.rung <= 1 && !pm.pr.hear) {
-      c.rung = 2;
-      pm.pr.hear = true;
-      this.d.ekit.play.mute = false;
-      this.d.ekit._applyMute();
-      this.line = 'Listen to it go round a few times with the drums on. Air-drum it, then join in.';
-      return pm._renderPractice();
-    }
-    if (c.rung <= 1) {
-      c.rung = 2;
-      this.line = 'Listen to it go round a couple of times without playing. Air-drum it, then join in.';
-      return pm._renderPractice();
-    }
-    // Park it.
-    if (c.i >= 0) this._st(c.step).parked = true;
-    this._save();
-    const n = this._next(c.i);
-    this.line = 'We’ll park that one and come back to it. It often clicks after a break.';
-    if (n < 0 || n === c.i) return this.showPlan(this.line);
-    this.prog.step = n;
-    this._save();
-    const keep = this.line;
-    this._run(this.steps[n], n);
-    this.line = `${keep} On to ${this.steps[n].why}.`;
-    pm._renderPractice();
+  /** An extra step on some bars (from the whole song's results); done leads back to the whole song. */
+  fix(a, z, lead) {
+    this.begin(-1, lead, { id: `fix:${a}-${z}`, kind: 'spot', a, z, why: 'the bars that tripped you up', rating: 6 });
   }
 
-  _resume() {
+  // ---------- The card ----------
+
+  renderPractice() { return this.render(); }
+
+  render() {
     const c = this.cur;
-    c.done = false; c.good = 0; c.bad = 0;
-    this.line = 'Keep going round as long as you like.';
-    this.pm._togglePractice();
+    if (!c) return false;
+    const card = $('playCard');
+    const pr = this.pm.pr;
+    if (pr && c.phase === 'play' && !c.round?.listen) c.hear = pr.hear;
+    const round = c.phase === 'ask' ? c.offer.round : c.round;
+    const big = !!round?.full;
+    card.className = `play-card is-learn-step is-${c.phase}${big ? ' is-learn' : ' is-practice'}`;
+    const range = round || c.stack.at(-1);
+    const where = c.i >= 0 ? `Step ${c.i + 1} of ${this.steps.length} · ${KIND[c.step.kind]}` : 'Extra practice';
+    // The way in, when a piece is broken down.
+    const trail = c.stack.map((s) => [s.a, s.z]);
+    if (c.phase === 'ask' && round?.push) trail.push([round.a, round.z]);
+    const way = trail.length > 1 ? `<p class="lc-trail">${trail.map(([a, z], k) => `<span${k === trail.length - 1 ? ' class="now"' : ''}>${cap(this._bars(a, z))}</span>`).join('<i>›</i>')}</p>` : '';
+    const target = round?.push ? round.push.target : c.stack.at(-1).target;
+    const ladder = round && c.phase !== 'done' ? `<div class="lc-ladder" role="group" aria-label="Speed">${NOTCHES.map((v) => `<button class="lc-notch${v <= round.speed ? ' on' : ''}${v === round.speed ? ' now' : ''}${v === target && v < 1 ? ' goal' : ''}" data-lspeed="${v}"${c.phase === 'ask' ? '' : ' disabled'} aria-pressed="${v === round.speed}">${pct(v)}</button>`).join('')}</div>` : '';
+    card.innerHTML = `
+      <div class="lc-top">${this._barHTML(c.i)}<button class="text-btn" data-l="plan">Plan</button></div>
+      <p class="lc-where">${where} · ${range.full ? `${this.plan.bars.length} bars` : this._bars(range.a, range.z)}</p>
+      ${way}
+      <div class="lc-say">${AV}<p><b>${esc(cap(c.step.why))}.</b> ${c.line}</p></div>
+      ${ladder}
+      ${this[`_${c.phase}HTML`](round)}`;
+    card.hidden = false;
+    card.onclick = (e) => this._click(e);
+    return true;
   }
 
-  _setSpeed(v) {
-    const pm = this.pm;
-    pm.pr.speed = v;
-    this.d.transport.setTempo(this.p.model.tempo.bpm * v);
+  _askHTML(round) {
+    const { alts, okLabel } = this.cur.offer;
+    const what = !round ? '' : round.full ? `<p class="lc-plan">Once through${round.speed < 1 ? `, at ${pct(round.speed)}` : ''}, then we check in</p>`
+      : `<p class="lc-plan">${round.listen ? 'You listen' : round.check ? 'Full speed' : 'You play'} · ${round.passes} time${round.passes > 1 ? 's' : ''} round, then we check in</p>`;
+    return `${what}
+      <div class="lc-acts">${alts.map((x, k) => `<button class="text-btn" data-lalt="${k}">${esc(x.label)}</button>`).join('')}
+        <button class="btn-start" data-l="ok">${esc(okLabel)}</button></div>`;
   }
 
-  /** The bar with the most notes rated hardest in a range. */
-  _hardest(a, z) {
-    let best = a;
-    for (let i = a; i <= z; i++) if (this.plan.bars[i].rating > this.plan.bars[best].rating) best = i;
-    return best;
+  _playHTML(round) {
+    const c = this.cur, playing = this.d.transport.playing;
+    if (round.full) return '';
+    const dots = round.passes === Infinity ? '<span>Going round as long as you like</span>'
+      : `${Array.from({ length: round.passes }, (_, k) => {
+        const s = c.scores[k];
+        return `<i class="${k < c.wraps ? 'd' : ''}${k === c.wraps ? ' n' : ''}${s == null ? '' : s >= PASS ? ' ok' : s < STRUGGLE ? ' low' : ' mid'}"></i>`;
+      }).join('')}<span>${round.listen ? 'Listening' : 'Pass'} ${Math.min(c.wraps + 1, round.passes)} of ${round.passes}</span>`;
+    return `<div class="lc-passes">${dots}</div>
+      ${this._scoresHTML('Each time through')}
+      <div class="lc-acts"><button class="chip" data-phear="1" aria-pressed="${!!this.pm.pr?.hear}">Hear the drums</button>
+        <button class="icon-btn" data-a="ptoggle" aria-label="${playing ? 'Pause' : 'Play'}"><svg><use href="#i-${playing ? 'pause' : 'play'}"/></svg></button>
+        <button class="text-btn" data-l="stop">${round.passes === Infinity ? 'Done' : 'Stop'}</button></div>`;
+  }
+
+  _scoresHTML(label) {
+    const s = this.cur.scores;
+    if (!this.scored || !s.length) return '';
+    return `<p class="pp-scores">${label}: ${s.map((x, k) => `<b class="${k === s.length - 1 ? 'last' : ''}${x >= PASS ? ' ok' : x < STRUGGLE ? ' low' : ''}">${x}%</b>`).join('')}</p>`;
+  }
+
+  _checkHTML(round) {
+    if (round.full) return this._songHTML();
+    const top = this.cur.stack.at(-1);
+    const goodSub = round.check ? 'Tick it off' : round.speed < top.target ? 'A notch faster' : this.cur.stack.length > 1 ? 'Put it back in' : 'Tick it off';
+    return `${this._scoresHTML('This round')}${this._feelHTML(goodSub)}`;
+  }
+
+  _feelHTML(goodSub) {
+    return `<p class="lc-q">How did that feel?</p>
+      <div class="lc-feels">
+        <button class="lc-feel is-good" data-feel="good"><b>I’m confident</b><small>${goodSub}</small></button>
+        <button class="lc-feel is-more" data-feel="more"><b>Still need more practice</b><small>Same again</small></button>
+        <button class="lc-feel is-tough" data-feel="tough"><b>I’m having a tough time</b><small>Let’s make it easier</small></button>
+      </div>`;
+  }
+
+  _doneHTML() {
+    const c = this.cur;
+    const next = c.nextI == null || c.nextI < 0 ? 'Back to the plan' : c.i < 0 ? 'The whole song' : 'Next step';
+    return `<p class="lc-done"><span>✓</span> ${c.i >= 0 ? `Step ${c.i + 1} done` : 'Done'}</p>
+      <div class="lc-acts"><button class="text-btn" data-l="again">Play it again</button><button class="btn-start" data-l="next">${next}</button></div>`;
   }
 
   // ---------- The whole song ----------
 
   started() {}
   key(e) {
-    if (e.key === 'Escape' && this.pm?.state === 'practice') { this.showPlan(); return true; }
+    const c = this.cur;
+    if (e.key === 'Escape' && c && this.pm?.state !== 'running') { this.showPlan(); return true; }
+    if (c?.phase === 'ask' && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault?.();
+      const f = document.activeElement;
+      if (f?.tagName === 'BUTTON' && $('playCard').contains(f)) f.click(); // the button with focus, as the keyboard expects
+      else this.ok();
+      return true;
+    }
     return false;
   }
   frame() { return false; }
 
-  /** The whole song ended: how it went, the bars to fix, and the plan. */
+  /** The whole song ended: how it went, the bars to fix, then the same check-in. */
   finished(pm) {
     const c = this.cur;
-    if (!c || c.step.kind !== 'full') return false;
+    if (!c || !c.round?.full) return false;
     const st = this._st(c.step);
-    const card = $('playCard');
-    card.className = 'play-card is-learn';
-    card.onclick = (e) => this._click(e);
     const notes = pm.notes.filter((x) => x.kind);
-    if (!this.scored || notes.length < 4) {
-      card.innerHTML = `<div class="lc-head">${AV}<div><h2>The whole song</h2></div></div>
-        <p class="lc-line">How did that go?</p>
-        <div class="pc-actions"><button class="text-btn" data-l="plan">Back to the plan</button><button class="text-btn" data-l="redo">Again</button><button class="btn-start" data-l="nailedsong">Nailed it</button></div>`;
-      card.querySelector('[data-l="nailedsong"]').onclick = (e) => { e.stopPropagation(); st.done = true; this._save(); this.showPlan('You played the whole song. Brilliant.'); };
-      card.hidden = false;
-      return true;
-    }
-    const s = summarize(notes, pm.extras, true);
     const speed = pm.opts.speed;
-    if (speed === 1 && (st.best == null || s.score > st.best)) st.best = s.score;
-    // The bars that went worst: misses and extra hits.
-    const trouble = new Map();
-    for (const x of notes) if (x.kind === 'miss') trouble.set(x.measure, (trouble.get(x.measure) || 0) + 1);
-    for (const x of pm.extras) trouble.set(x.measure, (trouble.get(x.measure) || 0) + 1);
-    const worst = [...trouble].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([m]) => m).sort((a, b) => a - b);
-    this.prog.hard = [...new Set([...(this.prog.hard || []), ...worst])].slice(-12);
-    const passed = s.score >= PASS && speed === 1;
-    if (passed) st.done = true;
-    this._save();
-    const num = (i) => this.p.model.measures[i]?.number ?? i + 1;
-    const line = passed ? `${s.score}% on the whole song. You’ve learned it.`
-      : s.score >= STRUGGLE ? `${s.score}%${speed < 1 ? ` at ${pct(speed)}` : ''}. Nearly there.${worst.length ? ' These bars cost the most:' : ''}`
-        : `${s.score}%${speed < 1 ? ` at ${pct(speed)}` : ''}. ${worst.length ? 'These bars are where it fell apart. Loop them, then try again:' : 'Try it a notch slower.'}`;
-    const lean = s.leans[0] && Math.abs(s.leans[0].ms) >= 25 ? `<p class="pc-kit">Your ${esc((LANE_NAME[s.leans[0].lane] || s.leans[0].lane).toLowerCase())} ran ${Math.abs(s.leans[0].ms)} ms ${s.leans[0].ms < 0 ? 'early' : 'late'} on average.</p>` : '';
-    const loops = worst.map((m) => `<button class="chip" data-l="loop:${Math.max(0, m - 1)}-${m}">Bar ${num(m)}</button>`).join('');
-    const slower = NOTCHES.slice().reverse().find((v) => v < speed);
-    card.innerHTML = `<div class="lc-head">${AV}<div><h2>${passed ? 'Song learned' : 'The whole song'}</h2><p>${s.ok} of ${s.total} notes on time</p></div></div>
-      <p class="lc-line">${line}</p>
+    c.phase = 'check';
+    c.result = { speed, score: null, worst: [], ok: 0, total: 0, lean: null };
+    if (this.scored && notes.length >= 4) {
+      const s = summarize(notes, pm.extras, true);
+      if (speed === 1 && (st.best == null || s.score > st.best)) st.best = s.score;
+      // The bars that went worst: misses and extra hits.
+      const trouble = new Map();
+      for (const x of notes) if (x.kind === 'miss') trouble.set(x.measure, (trouble.get(x.measure) || 0) + 1);
+      for (const x of pm.extras) trouble.set(x.measure, (trouble.get(x.measure) || 0) + 1);
+      const worst = [...trouble].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([m]) => m);
+      this.prog.hard = [...new Set([...(this.prog.hard || []), ...worst])].slice(-12);
+      this._save();
+      const at = speed < 1 ? ` at ${pct(speed)}` : '';
+      c.result = { speed, score: s.score, worst, ok: s.ok, total: s.total, lean: s.leans[0] && Math.abs(s.leans[0].ms) >= 25 ? s.leans[0] : null };
+      c.line = s.score >= PASS ? `${s.score}%${at}. That was really good.`
+        : s.score >= STRUGGLE ? `${s.score}%${at}. Nearly there.${worst.length ? ' These bars cost the most:' : ''}`
+          : `${s.score}%${at}. ${worst.length ? 'These bars are where it fell apart:' : 'A tough one.'}`;
+    } else {
+      c.line = 'That’s the whole song, start to finish.';
+    }
+    this.render();
+    return true;
+  }
+
+  _songHTML() {
+    const r = this.cur.result;
+    const loops = [...r.worst].sort((a, b) => a - b).map((m) => `<button class="chip" data-l="loop:${Math.max(0, m - 1)}-${m}">Bar ${this._num(m)}</button>`).join('');
+    const lean = r.lean ? `<p class="pc-kit">Your ${esc((LANE_NAME[r.lean.lane] || r.lean.lane).toLowerCase())} ran ${Math.abs(r.lean.ms)} ms ${r.lean.ms < 0 ? 'early' : 'late'} on average.</p>` : '';
+    return `${r.total ? `<p class="pp-scores">${r.ok} of ${r.total} notes on time</p>` : ''}
       ${loops ? `<div class="chips">${loops}</div>` : ''}
       ${lean}
-      <div class="pc-actions"><button class="text-btn" data-l="plan">Back to the plan</button>${!passed && slower ? `<button class="text-btn" data-lslow="${slower}">Again at ${pct(slower)}</button>` : ''}<button class="btn-start" data-l="redo">${passed ? 'Play it again' : 'Again'}</button></div>`;
-    const sb = card.querySelector('[data-lslow]');
-    if (sb) sb.onclick = (e) => { e.stopPropagation(); this._run(c.step, c.i, { speed: Number(sb.dataset.lslow) }); };
-    card.hidden = false;
-    return true;
+      ${this._feelHTML(r.speed < 1 ? 'A notch faster' : 'Song learned')}`;
+  }
+
+  /** The check-in after the whole song. */
+  feelSong(answer) {
+    const c = this.cur, r = c.result;
+    const full = { full: true, a: c.step.a, z: c.step.z };
+    if (answer === 'good') {
+      if (r.speed < 1) {
+        const up = NOTCHES.find((v) => v > r.speed);
+        return this.ask({ ...full, speed: up }, up === 1 ? 'Now at full speed, with the recording.' : `Up to ${pct(up)}.`);
+      }
+      if (r.score != null && r.score < PASS) {
+        return this.ask({ ...full, speed: 1 }, `Glad it felt good. ${r.score}% though: let’s get it over ${PASS}%. Once more?`,
+          [{ label: 'Call it learned', run: () => this.songLearned() }], 'Once more');
+      }
+      return this.songLearned();
+    }
+    if (answer === 'more') {
+      const m = r.worst[0];
+      const alts = m != null ? [{ label: `Loop bar ${this._num(m)} first`, run: () => this.fix(Math.max(0, m - 1), m, `Bar ${this._num(m)} cost the most.`) }] : [];
+      return this.ask({ ...full, speed: r.speed }, 'Again, then. It gets easier every time through.', alts);
+    }
+    if (r.worst.length) {
+      const m = r.worst[0];
+      return this.fix(Math.max(0, m - 1), m, `Bar ${this._num(m)} cost the most. Let’s loop it, with a bar of run-up.`);
+    }
+    const slower = NOTCHES.slice().reverse().find((v) => v < r.speed);
+    if (slower) {
+      return this.ask({ ...full, speed: slower }, `Let’s take it down to ${pct(slower)}. If the recording can’t play that slowly, the app’s drums play instead.`,
+        [{ label: 'Back to the plan', run: () => this.showPlan() }]);
+    }
+    this.showPlan('The whole song is a big ask. Pick a step from the plan to go over again, then come back to it.');
+  }
+
+  songLearned() {
+    const st = this._st(this.cur.step);
+    st.done = true; st.parked = false;
+    this._save();
+    this.showPlan(`You’ve learned ${esc(this.p.songRef?.title || this.p.title)}. Brilliant. Try it in Drum Hero for a score.`);
   }
 
   resultsShown() {}
 
   left() {
+    clearTimeout(this._stopT);
     this.d.ekit.judge.removeEventListener('report', this._report);
+    this.d.transport.removeEventListener('wrap', this._wrap);
+    this.d.transport.removeEventListener('start', this._start);
     $('playCard').onclick = null;
     if (this.d.play.guide === this) this.d.play.guide = null;
   }
 
   /** Quit: from a step, back to the plan; from the plan, out of the coach. */
   leave() {
-    if (this.pm && this.pm.state !== 'setup') this.showPlan();
+    if (this.cur || (this.pm && this.pm.state !== 'setup')) this.showPlan();
     else this.d.navigate(this.back);
   }
 }
@@ -412,10 +773,10 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function firstLine(step, speed) {
   const at = `at ${pct(speed)}`;
   switch (step.kind) {
-    case 'groove': return `This is most of the ${step.section ? step.section.replace(/ \d+$/, '').toLowerCase() : 'song'}${step.count > 2 ? ` (it comes round ${step.count} times)` : ''}. Loop it ${at} until it plays itself.`;
-    case 'spot': return `${step.count > 1 ? `It comes up ${step.count} times. ` : ''}A bar of run-up first, then the hard part. ${cap(at)}.`;
+    case 'groove': return `How about we start with the groove? It’s most of the ${step.section ? esc(step.section.replace(/ \d+$/, '').toLowerCase()) : 'song'}${step.count > 2 ? `, and it comes round ${step.count} times` : ''}. Let’s loop it ${at}.`;
+    case 'spot': return `${step.count > 1 ? `This comes up ${step.count} times, so it’s worth getting right. ` : ''}A bar of run-up first, then the hard part. Let’s try it ${at}.`;
     case 'segment': return `Now the pieces together, start to end, ${at}.`;
-    case 'join': return `The change between sections, where it’s easy to lose your place. ${cap(at)}.`;
+    case 'join': return `Now the change between sections, where it’s easy to lose your place. ${cap(at)}.`;
     default: return `${cap(at)}.`;
   }
 }
@@ -425,10 +786,10 @@ function tip(d, score, model) {
   const l = d.leans[0];
   if (l && Math.abs(l.ms) >= 25) {
     const lane = (LANE_NAME[l.lane] || l.lane).toLowerCase();
-    return l.ms < 0 ? `${score}%. Your ${lane} is rushing (${-l.ms} ms early). Wait for the line.` : `${score}%. Your ${lane} is dragging (${l.ms} ms late). Get there a touch sooner.`;
+    return l.ms < 0 ? `Your ${lane} is rushing (${-l.ms} ms early). Wait for the line.` : `Your ${lane} is dragging (${l.ms} ms late). Get there a touch sooner.`;
   }
-  if (d.extra > d.total * 0.2) return `${score}%. Some extra hits in there. Play only what falls.`;
-  if (d.miss > d.total * 0.2) return `${score}%. Some notes got missed. Watch the lanes a bar ahead.`;
-  if (d.worst && d.worst.n >= 2) return `${score}%. Bar ${model.measures[d.worst.measure]?.number ?? d.worst.measure + 1} is the one to watch.`;
-  return score >= PASS ? `${score}%. One more like that.` : `${score}%. Keep going round.`;
+  if (d.extra > d.total * 0.2) return 'Some extra hits in there. Play only what falls.';
+  if (d.miss > d.total * 0.2) return 'Some notes got missed. Read the lanes a bar ahead.';
+  if (d.worst && d.worst.n >= 2) return `Bar ${model.measures[d.worst.measure]?.number ?? d.worst.measure + 1} is the one to watch.`;
+  return score >= PASS ? 'That last one was clean. Do it again.' : 'Keep it loose and keep going.';
 }

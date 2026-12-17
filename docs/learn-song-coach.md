@@ -66,96 +66,136 @@ The result is a list of **steps**:
 
 ## 2. How each step is checked
 
-There are two signals, and the coach uses whichever it has.
+The player always says how a round felt; that is what moves the coach on. A kit
+(or the keyboard) adds a second opinion.
 
-- **Scored (kit or keyboard on).** Each pass of the loop gets an accuracy from the
-  judge. A step counts as passed at **90 % or more on two passes in a row**, and as
-  struggling at **under 70 % on two passes**. Between those it keeps going. The
-  thresholds are one setting each.
-- **Self-report (no kit).** After a few loops the coach asks:
-  - **Nailed it.**
-  - **Getting there.**
-  - **Struggling.**
-
-  The answer feeds the same branches. Self-report also stays available with a kit,
-  because "I scored 92 % but it felt shaky" is worth trusting.
+- **What the player says.** After every round: **I'm confident**, **Still need
+  more practice** or **I'm having a tough time**. This works with no kit at all,
+  and it is trusted, because "I scored 92 % but it felt shaky" is worth listening to.
+- **What the kit says.** Each pass of the loop gets an accuracy from the judge. The
+  coach uses it to question an answer, never to overrule it: a pass under **70 %**
+  after "confident" asks for one more round; two passes at **90 %** or more after
+  "more practice" offers to speed up; misses bunched in one bar after "tough time"
+  break it down to that bar. In a check round ("I know this"), a pass at 90 % ticks
+  the step off by itself. The thresholds are one setting each.
 
 ## 3. The decision tree
 
+Every step is worked in **rounds**. A round is always the same three beats, so the
+player knows where they are:
+
+1. **Ask.** The coach says what it wants to play next and why, and waits:
+   "How about the groove first, bars 1–2, at 75 %? Four times round." Nothing plays
+   until the player taps **OK, let's go** (or presses Enter or Play). The ask can
+   also offer an alternative ("Listen first", "Slow it down instead", "I know this").
+2. **Play.** The bars loop a set number of times with a count-in, then stop by
+   themselves on the bar line. The card counts the passes ("Pass 2 of 4") and,
+   with a kit, shows each pass's score. **Stop** ends the round early.
+3. **Check in.** "How did that feel?"
+   - **I'm confident**
+   - **Still need more practice**
+   - **I'm having a tough time**
+
+   With a kit the round's scores sit above the three answers, and the coach weighs
+   them against what the player says (below).
+
+The answer picks the next ask. A round's length depends on the bars: 1–2 bars go
+round 4 times, 3–4 bars 3 times, longer stretches twice.
+
 ```mermaid
 flowchart TD
-  A[Open Learn this song] --> R{Been here before?}
-  R -- yes --> W[Welcome back: last time you got to X at Y%.<br/>Pick up there / start over]
-  R -- no --> I[Intro: what this song asks of you,<br/>the N tricky spots, about how long it takes]
-  W --> S
-  I --> K{Kit or keyboard on?}
-  K -- no --> K2[Offer: connect kit / use keys / just tell me how it felt]
-  K -- yes --> S
-  K2 --> S
+  P[Plan: N steps, ticked off as you go] --> A
+  A[Ask: here's the next round. OK?] -->|OK| R[Play the round: K passes, then stop]
+  A -->|I know this| Q[Check round: full speed]
+  A -->|Listen first| LI[Listen round: just watch, air-drum] --> A
+  R --> C{How did that feel?}
 
-  S[Next step: say what it is and why] --> L[Listen first?<br/>App drums play it once, slowly]
-  L --> P[Play it: loop at the step's start speed, count-in]
-  P --> C{How did it go?}
+  C -->|Confident| CS{Scores agree?}
+  CS -->|last pass under 70%| A1[Ask: one more here to be sure<br/>or speed up anyway] --> A
+  CS -->|yes, or no kit| UP{At the target speed?}
+  UP -->|no| A2[Ask: one notch faster] --> A
+  UP -->|yes, a broken-down piece| A3[Ask: put it back in,<br/>the bigger range at its speed] --> A
+  UP -->|yes, the whole step| D[Step done ✓<br/>Next step / again / plan] --> A
 
-  C -- Passed --> U{Already at 100%?}
-  U -- no --> UP[Nice. Same again a notch faster] --> P
-  U -- yes --> D[Done: tick it off] --> N{More steps?}
+  C -->|More practice| M{Scores say ready?}
+  M -->|last two 90%+| A4[Ask: sounds ready to me. Speed up?<br/>or one more here] --> A
+  M -->|3rd time in a row| A5[Ask: a notch slower to lock it in?<br/>or keep at it] --> A
+  M -->|otherwise| A6[Ask: same again, with a tip] --> A
 
-  C -- Getting there --> G[Keep looping, a tip for the spot] --> P
+  C -->|Tough time| T{What helps most?}
+  T -->|kit: misses bunched in one bar| B[Break it down:<br/>half the range, or one bar] --> A
+  T -->|still fast, 90–100%| S[Slow it down: 75%, then 50%] --> A
+  T -->|already slow, bars left to isolate| B
+  T -->|can still go slower| S
+  T -->|not listened yet| LI
+  T -->|nothing left| PK[Park it, move on.<br/>It comes back before the whole song] --> A
 
-  C -- Struggling --> T{Already tried easier?}
-  T -- no --> E[Make it easier: one notch slower,<br/>or the hardest bar alone] --> P
-  T -- yes --> Z[Park it: we'll come back after the next part] --> N
-
-  C -- Skip / I know this --> Q[Quick check: once at full speed] --> C
-
-  N -- yes, a parked spot is due --> S
-  N -- yes --> S
-  N -- no --> F[Full song with the recording]
-  F --> FR{Score / feeling}
-  FR -- good --> END[Song learned. Show what improved.<br/>Suggest Drum Hero for a score]
-  FR -- a part fell apart --> BACK[Back to that part's steps] --> S
+  Q --> QC{kit: a pass at 90%+?}
+  QC -->|yes| D
+  QC -->|no| A7[Ask: learn it properly from the start speed] --> A
+  Q -.no kit.-> C
 ```
 
 ### The branches in words
 
-- **First visit.** The intro names the song's real tricky spots, from the analysis:
-  > Glad you're learning *24K Magic*. Most of it sits on one groove, but there are
-  > three spots worth practising first: the sixteenth hi-hat run in the
-  > pre-chorus, the snare pickup into each hook, and the stop in bar 54.
+- **First ask of a step.** The coach introduces it ("This is most of the verse, it
+  comes round 6 times. Loop it at 90 %…"). Alternatives: **Listen first** (a round
+  where the drums play and the player only watches) and **I know this** (a check
+  round). Returning players start at the speed they reached.
+- **Start speed.** A groove starts at 90 %. A spot rated 6–7 starts at 75 %, one
+  rated 8 or more at 50 %. The whole song starts at 100 % with the recording.
+- **I'm confident.**
+  - With a kit, if the last pass was under 70 %, the coach says so kindly and asks
+    for one more round at the same speed ("Speed up anyway" is the alternative).
+  - Otherwise it moves **one notch** faster (50 → 75 → 90 → 100 %), never more.
+  - At the target speed of a broken-down piece, the piece goes back into the range
+    it came from, at that range's speed: "Bar 6 is solid. Now put it back in:
+    bars 4–7 at 75 %."
+  - At 100 % on the step's own bars, the step is done.
+- **Still need more practice.**
+  - With a kit, if the last two passes were 90 % or more, the coach says it sounds
+    ready and offers to speed up ("One more at this speed" is the alternative).
+  - The third "more practice" in a row at the same setting offers a notch slower to
+    lock it in, with "Keep at it" as the alternative.
+  - Otherwise the same round again, with one tip: from the judge when there is a
+    kit (rushing, dragging, extra hits, misses, the bar to watch), or a general one
+    for that kind of step when there isn't.
+- **I'm having a tough time.** The coach picks one change and says why. The other
+  changes stay on the card as alternatives, plus **Park it**:
+  1. With a kit, if most misses fell in one bar, **break it down** to that bar (or
+     the half of the range it sits in).
+  2. If it's still at 90 % or 100 %, **slow it down** to 75 %.
+  3. If it's already slow and the range has more than one bar, **break it down**:
+     a range of 4 or more bars splits in halves, a shorter one into single bars.
+     It takes the hardest piece not yet practised, by the analysis's ratings.
+     A piece can be broken down again (bars 1–8 → bars 5–8 → bar 6).
+  4. If it can still go slower, **slow it down** to 50 %.
+  5. If the player hasn't listened yet at this point, a **listen round**: the drums
+     play twice while the player watches and air-drums. Then it asks them to play.
+  6. Otherwise **park it**: the step is marked for later and the next step starts.
+     Parked steps come back after the others, before the whole song.
+- **I know this.** A check round at 100 %. With a kit, a pass at 90 % or more
+  ticks the step off; otherwise the coach starts it properly from its start speed.
+  Without a kit, the check-in decides: confident ticks it off.
+- **The whole song.** The ask offers 100 % with the recording, or slower with the
+  app drums. After it, the results show the bars that cost the most. Then the same
+  check-in:
+  - confident (and, with a kit, 90 % or more at full speed): the song is learned;
+  - more practice: again at the same speed;
+  - tough time: loop the bars that cost the most, as an extra step, then the
+    whole song again. With no bars to point at, a notch slower.
 
-  If the player has a kit or keyboard on, the coach scores each pass. If not, it asks
-  how each pass felt.
-- **Returning.** Progress is saved per song: steps done, the speed of each step, and
-  parked spots. The coach offers to pick up where you left off, and first runs a short
-  warm-up at the last step's speed.
-- **Start speed.** A groove starts at 90 %. A spot rated 6–7 starts at 75 %, and one
-  rated 8 or more at 50 %. A player who passes the first two steps at once gets
-  bumped: the coach starts the rest one notch faster.
-- **Passed.** The coach praises and moves one notch faster (50 → 75 → 90 → 100 %). A
-  step is done at 100 %. It never jumps more than one notch.
-- **Getting there.** The loop keeps going without a stop, and the coach shows a tip
-  for that spot (see the lines below). After 6 more passes with no change, it treats
-  this as struggling.
-- **Struggling.** First it makes the step easier, one way at a time:
-  1. One notch slower.
-  2. Only the hardest bar of the spot, chosen from the judge's per-bar misses.
-  3. Listen once with the app drums at 50 %, then play.
+### What the player sees
 
-  If it's still hard after those, it **parks** the spot ("we'll come back to it after
-  the next part") so the player never gets stuck. Parked spots come back after the
-  next step is done, and again before the full song.
-- **Skip.** "I know this one" gets one check at full speed. If it passes, the step is
-  done. If not, it goes back into the tree at the step's start speed. Nobody feels
-  talked down to.
-- **Joining.** Once two neighbouring segments are done, the coach loops them together,
-  so the change between them gets practised. Most songs fall apart at the joins.
-- **Full song.** The last step plays the full song with the recording, scored like
-  Drum Hero.
-  - A good run ends the course, showing the starting speed and accuracy next to the
-    final ones.
-  - If one part falls apart, the coach sends the player back to that part's steps
-    only.
+- **The step bar:** a segment per step across the top of every card, filled when
+  done, hatched when parked, gold for the one being worked on. Under it, "Step 3 of
+  9 · Tricky spot · bars 12–13".
+- **The way in:** when a piece is broken down, a trail shows where it came from:
+  "Bars 4–7 › bars 6–7 › bar 6".
+- **The speed ladder:** 50 · 75 · 90 · 100 %, filled up to the speed of the round,
+  with the target marked. In an ask, tapping a notch changes the round's speed.
+- **Passes:** dots for the passes of a round, filled as they go, coloured by score
+  with a kit.
 
 ## 4. Coach lines
 
@@ -192,9 +232,9 @@ Text first. Voice (speech synthesis) can come later and use the same lines.
 
 ## 5. Keeping it manageable
 
-- **One state machine:** `intro → step → (listen) → play → check → next | easier |
-  park → … → full → end`. Every branch above is an edge in it; there is no free-form
-  dialogue.
+- **One state machine:** each step goes `ask → play → check in → ask …` until it is
+  `done` or parked; the plan sits around it. Every branch above is an edge in it;
+  there is no free-form dialogue.
 - **Saved progress:** the coach stores
   `{ songId, step, steps: [{ id, speed, done, parked, bestAcc }] }` in `store`,
   per song.
@@ -232,9 +272,9 @@ Text first. Voice (speech synthesis) can come later and use the same lines.
   of the step shaded on the score and the rest dimmed. Its cards sit over the
   falling notes. A reload or a shared link starts it again; leaving a link-started
   coach goes to that song's page.
-- **The pass bar:** 90 % on two passes in a row moves a step up a notch
-  (50 → 75 → 90 → 100 %). Under 70 % twice makes it easier, in this order: a notch
-  slower, the hardest focus bar alone, listening, then parking it.
+- **Rounds:** every step is worked as ask → play a set number of passes → "How did
+  that feel?", following the tree in section 3. The player's answer decides; with
+  a kit, the scores can question it ("the last pass was 64 %, one more?").
 - **Count-in:** the coach uses Drum Hero's own count-in for loops and doesn't
   change the player's setting.
 - **Code:** `js/core/song-analysis.js` (sections, ratings, spots and steps;

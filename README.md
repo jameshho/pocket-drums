@@ -158,12 +158,15 @@ the others only when the song uses them.
 **Learn it with the coach** (on any page of a song under Songs, or on a full song's popup in Drum Hero) opens its own screen, the score beside the falling notes, and splits the song into
 small steps. First the main groove, then the tricky spots (each with a bar of
 run-up), then each new section and the joins between sections, and last the
-whole song with the recording. Each step loops at a speed that suits it.
-Two passes at 90% or more move it up a notch, to full speed; two under 70% make
-it easier: slower, then the hardest bar on its own, then listening, then parking
-it for later. Between passes the coach says what to fix: a drum that rushes or
-drags, extra hits, misses or the bar that cost the most. Without a kit you
-mark each step yourself. Progress is kept per song. After the whole song, the
+whole song with the recording. Each step goes in rounds: the coach suggests
+what to play and at what speed, you press OK, the bars loop a few times and
+stop, then it asks how that felt. "I'm confident" moves it a notch faster (and
+then on to the next step), "Still need more practice" plays it again with a tip,
+and "I'm having a tough time" makes it easier: slower, or broken down into a
+smaller piece that goes back in once it's solid, or a listen round, or parked
+for later. With a kit, the scores can question an answer but never overrule
+it. A bar across the top shows every step: done, parked and the one you're on.
+Progress is kept per song. After the whole song, the
 bars that cost the most can be looped from the results.
 
 A countdown shows until the drums come in (with the recording, while the intro
@@ -215,7 +218,7 @@ js/input/midi-kit.js    electronic kit over Web MIDI: pad map, timing calibratio
 js/input/judge.js       scores kit hits against the notes (grades, accuracy, combo)
 js/ui/kit-panel.js      the kit button's panel: pad check, calibration, scoring
 js/ui/play-mode.js      Drum Hero's game screen: setup, run, results
-js/ui/learn-mode.js     the song coach: a guide over Drum Hero (plan, steps, passes)
+js/ui/learn-mode.js     the song coach: a guide over Drum Hero (plan, steps, rounds)
 js/core/song-analysis.js splits a full song into sections, tricky spots and steps
 js/ui/calibrate.js      timing calibration by playing falling notes
 sw.js                   precaches everything for offline use
