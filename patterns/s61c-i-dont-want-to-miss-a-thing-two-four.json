@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "i-dont-want-to-miss-a-thing-two-four",
+ "title": "I Don't Want to Miss a Thing · The 2/4 Bar",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "The end of chorus 2 thins the kick to 1 and 3. Bar 3 is only two beats long: crash + kick, two snare sixteenths, then two on the high tom and two on the mid tom. Bar 4 starts the bridge straight away on the crash, with the hi-hat open for every other eighth.",
+ "focus": [
+  "A 2/4 bar: only two beats",
+  "Sixteenths down the toms",
+  "Open hi-hat eighths"
+ ],
+ "tempo": {
+  "bpm": 60,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Kick on 1 and 3 (bar 23)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Kick on 1 and 3 (bar 24)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1",
+    "16 t2",
+    "16 t2"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "timeSignature": "2/4",
+   "label": "2/4 bar (bar 25)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "timeSignature": "4/4",
+   "label": "Open hi-hat bridge (bar 26)"
+  }
+ ],
+ "song": {
+  "title": "I Don't Want to Miss a Thing",
+  "artist": "Aerosmith",
+  "video": "https://www.youtube.com/watch?v=pLOGfxfeazg",
+  "part": "End of chorus 2, the 2/4 bar and the bridge"
+ }
+}

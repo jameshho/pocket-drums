@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "id": "i-dont-want-to-miss-a-thing-intro",
+ "title": "I Don't Want to Miss a Thing · Intro & Chorus",
+ "difficulty": 2,
+ "style": "Rock",
+ "description": "Bar 1 is just two open hi-hats, on 2 and 4. Bar 2 is the fill: snare on 1 and 2 with a kick on each 'and', two snare eighths on 3 and four snare sixteenths on 4. Bars 3 and 4 are the chorus groove: crash on 1, hi-hat eighths, kick on 1, the 'and' of 2 and 3, snare on 2 and 4. At 60 the eighths are slow, so count them.",
+ "focus": [
+  "Kick on 1, the 'and' of 2 and 3",
+  "Even eighths at 60",
+  "Snare sixteenths into the chorus"
+ ],
+ "tempo": {
+  "bpm": 60,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 ho",
+    "4 r",
+    "4 ho"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Open hi-hat on 2 and 4 (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 s",
+    "8 r",
+    "8 s",
+    "8 r",
+    "8 s",
+    "8 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Snare and kick fill (bar 2)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 3)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Chorus groove (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "I Don't Want to Miss a Thing",
+  "artist": "Aerosmith",
+  "video": "https://www.youtube.com/watch?v=pLOGfxfeazg",
+  "part": "The drums come in, the fill and the chorus"
+ }
+}

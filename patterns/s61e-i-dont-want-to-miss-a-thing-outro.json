@@ -1,0 +1,118 @@
+{
+ "format": 1,
+ "id": "i-dont-want-to-miss-a-thing-outro",
+ "title": "I Don't Want to Miss a Thing · Outro",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "Bar 1 ends chorus 3 with kicks on 3 and its 'and', and crashes on 4 and its 'and', the last with a kick. In the outro the crash plays with the snare on 2 and 4. Bar 4 is the push: the groove to 3, then a snare sixteenth on 4 and a crash + kick on its 'e', and a rest.",
+ "focus": [
+  "Kick on the 'and' of 3 and of 4",
+  "Crash with the snare on 2 and 4",
+  "Crash + kick on the 'e' of 4"
+ ],
+ "tempo": {
+  "bpm": 60,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 cr s",
+    "8 cr"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "4 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Crashes on 4 (bar 40)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 cr s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 cr s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash on the snare (bar 41)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 cr s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 cr s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash on the snare (bar 42)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 cr s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "16 s",
+    "16 cr",
+    "8 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "16 r",
+    "16 k",
+    "8 r"
+   ],
+   "label": "Push on 4 (bar 43)"
+  }
+ ],
+ "song": {
+  "title": "I Don't Want to Miss a Thing",
+  "artist": "Aerosmith",
+  "video": "https://www.youtube.com/watch?v=pLOGfxfeazg",
+  "part": "End of chorus 3 into the outro"
+ }
+}

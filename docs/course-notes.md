@@ -2337,14 +2337,14 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 ## Chapter 9 · Songbook I
 
-- **Goal:** Play four full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.
+- **Goal:** Play five full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.
 - **Coming from:** All of Parts 1 and 2.
 - **What to expect:** Nothing new to learn; longer songs with more sections.
 - **Watch out for:** Skipping the short lessons and going straight to the full score.
-- **Ready when:** You can play all four with the recordings at full speed.
+- **Ready when:** You can play all five with the recordings at full speed.
 - **Next:** Part 3: other styles, triplets and independence.
 
-> You've finished Part 2, and that deserves some music. These four songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.
+> You've finished Part 2, and that deserves some music. These five songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.
 
 ### 9.1 · Song: Boulevard of Broken Dreams
 
@@ -2605,6 +2605,63 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play along with the recording from the pickup to the last crash.
 
 > Now the whole song. Everything is from the lessons: the pickup, the groove, the fill into each chorus, the short bars and the breakdown flams. Start Play with song at 75%, and keep counting so the 2/4 and 3/4 bars don't catch you out.
+
+### 9.5 · Song: I Don't Want to Miss a Thing
+
+- **Why this song:** A slow rock ballad: hi-hat eighths at about 60 BPM, sixteenth fills around the toms, one 2/4 bar, and an outro that crashes with the snare.
+- **How to approach:** The five short lessons first, then the full score with Play with song at 75%.
+- **Watch out for:** Rushing. At 60 every eighth is long, and the fills tempt you to speed up.
+- **Ready when:** You play the whole song with the recording and the fills land on 1 with the band.
+
+> I Don't Want to Miss a Thing is slow, about 60 BPM, so the hard part is patience. Each eighth on the hi-hat is long; keep them even and let the kick sit on 1, the 'and' of 2 and 3. The fills move around the toms in sixteenths, chorus 2 ends with a 2/4 bar, and the outro crashes with the snare. After the five lessons, play the full score at 75%.
+
+#### 9.5a · I Don't Want to Miss a Thing · Intro & Chorus (`i-dont-want-to-miss-a-thing-intro`)
+
+- **New:** The drums come in with two open hi-hats and a snare and kick fill, then the chorus groove.
+- **Tip:** Count "1 and 2 and" slowly through the rests in bar 1; the fill starts right on the next 1.
+- **Ready when:** The fill's sixteenths stay even and the crash lands on 1 of bar 3.
+
+> Bar 1 is nearly empty: an open hi-hat on 2 and on 4. Keep counting through the gaps. The fill alternates snare and kick, then speeds up to snare sixteenths on 4. The chorus groove is hi-hat eighths with the kick on 1, the 'and' of 2 and 3.
+
+#### 9.5b · I Don't Want to Miss a Thing · Into Chorus 2 (`i-dont-want-to-miss-a-thing-pre-chorus`)
+
+- **New:** An open hi-hat fill with sixteenths on 4: snare, snare, high tom, snare.
+- **Tip:** Open the hi-hat on 2 and keep it loose until 4; the kicks stay the same as in the groove.
+- **Ready when:** The sixteenths on 4 are even and the crash lands with the kick on 1.
+
+> Two bars of the groove, then a fill. On beat 2 the hi-hat opens and stays open through beat 3, while the kick plays on the 'and' of 2 and on 3. Beat 4 is four sixteenths: snare, snare, high tom, snare. Then the crash starts chorus 2.
+
+#### 9.5c · I Don't Want to Miss a Thing · The 2/4 Bar (`i-dont-want-to-miss-a-thing-two-four`)
+
+- **New:** A 2/4 bar of snare and tom sixteenths.
+- **Tip:** Count "1 2, 1 2 3 4" across bars 3 and 4.
+- **Ready when:** You start bar 4 on 1 straight after two beats, with no gap.
+
+> The kick drops to 1 and 3 at the end of chorus 2. Bar 3 has only two beats: crash and kick, two snare sixteenths, then two on the high tom and two on the mid tom. Bar 4 starts the bridge on the crash straight away, with the hi-hat open.
+
+#### 9.5d · I Don't Want to Miss a Thing · Bridge Fills (`i-dont-want-to-miss-a-thing-bridge`)
+
+- **New:** Kick and floor tom together on every eighth, then a big fill with snare + floor tom against kick sixteenths.
+- **Tip:** Play bar 4's last two beats slowly first: hands together, then the kicks in between.
+- **Ready when:** Bar 3's eighths are steady and the fill leads straight into the crash.
+
+> Bar 3 plays kick and floor tom on every eighth, with the high tom on top and the snare on 2 and 4. Bar 4 is the song's hardest fill: on 3 and 4 the hands play snare and floor tom together while the kick fills the sixteenths between. Take it slowly.
+
+#### 9.5e · I Don't Want to Miss a Thing · Outro (`i-dont-want-to-miss-a-thing-outro`)
+
+- **New:** Crashes with the snare on 2 and 4, and a crash + kick push on the 'e' of 4.
+- **Tip:** Count "4 e" in bar 4: snare on 4, crash and kick on the 'e', then rest.
+- **Ready when:** The push lands together and you come back in on 1.
+
+> Bar 1 ends chorus 3 with kicks on 3 and its 'and', and crashes on 4 and its 'and'. In the outro the crash plays with the snare on 2 and 4. Bar 4 is the push: the groove to 3, a snare sixteenth on 4, a crash and kick on its 'e', then a short rest.
+
+#### 9.5f · I Don't Want to Miss a Thing · Full Score (`i-dont-want-to-miss-a-thing-full`)
+
+- **New:** The whole song: the entry and fill, two choruses, verse and pre-chorus, the 2/4 bar, the bridge and the outro.
+- **Tip:** Start Play with song at 75% and keep the slow eighths even.
+- **Ready when:** You play along with the recording from the two open hi-hats to the fade.
+
+> Now the whole song. Everything is from the lessons: the fills, the 2/4 bar, the bridge's kick and floor tom, and the outro pushes. At 60 BPM it's easy to rush, so count the eighths. Start Play with song at 75%.
 
 # Part 3 · Styles & Coordination
 

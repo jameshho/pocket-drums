@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 417
+scaling up to iPads and desktops. It works as an interactive reference book: 423
 scaling up to iPads and desktops. It works as an interactive reference book: 402
 scaling up to iPads and desktops. It works as an interactive reference book: 384
 scaling up to iPads and desktops. It works as an interactive reference book: 351
@@ -380,6 +380,7 @@ numbers in a lesson's labels are the full score's.
 | Highway to Hell | 82 bars | intro groove, build, chorus hits, push, stop and fill, bridge hits, flam and break, ending |
 | Numb | 76 bars | intro groove, cross-stick verse, chorus fill, verse fill, high-tom fill, bridge, bridge fill, ending |
 | I Love Rock 'N Roll | 73 bars | intro, verse & a 2/4 bar, fill into the chorus, chorus & a 3/4 bar, breakdown flams, ending |
+| I Don't Want to Miss a Thing | 57 bars | intro fill and chorus, open hi-hat fill into chorus 2, the 2/4 bar, bridge kick-and-floor-tom eighths and fill, outro crash pushes |
 
 ### Play with song
 

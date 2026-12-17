@@ -1214,16 +1214,16 @@
       "skills": [
         "Songs"
       ],
-      "intro": "Four songs to finish Part 2: Boulevard of Broken Dreams, Eye of the Tiger, The Reason and I Love Rock 'N Roll.",
+      "intro": "Five songs to finish Part 2: Boulevard of Broken Dreams, Eye of the Tiger, The Reason, I Love Rock 'N Roll and I Don't Want to Miss a Thing.",
       "brief": {
-        "goal": "Play four full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.",
+        "goal": "Play five full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.",
         "from": "All of Parts 1 and 2.",
         "expect": "Nothing new to learn; longer songs with more sections.",
         "watch": "Skipping the short lessons and going straight to the full score.",
-        "ready": "You can play all four with the recordings at full speed.",
+        "ready": "You can play all five with the recordings at full speed.",
         "next": "Part 3: other styles, triplets and independence."
       },
-      "note": "You've finished Part 2, and that deserves some music. These four songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.",
+      "note": "You've finished Part 2, and that deserves some music. These five songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.",
       "concepts": [
         {
           "term": "Learn the hard bars first",
@@ -1317,6 +1317,25 @@
             "s60e-i-love-rock-n-roll-breakdown.json",
             "s60f-i-love-rock-n-roll-ending.json",
             "s60g-i-love-rock-n-roll-full.json"
+          ]
+        },
+        {
+          "song": "I Don't Want to Miss a Thing",
+          "title": "I Don't Want to Miss a Thing",
+          "brief": {
+            "why": "A slow rock ballad: hi-hat eighths at about 60 BPM, sixteenth fills around the toms, one 2/4 bar, and an outro that crashes with the snare.",
+            "how": "The five short lessons first, then the full score with Play with song at 75%.",
+            "watch": "Rushing. At 60 every eighth is long, and the fills tempt you to speed up.",
+            "ready": "You play the whole song with the recording and the fills land on 1 with the band."
+          },
+          "note": "I Don't Want to Miss a Thing is slow, about 60 BPM, so the hard part is patience. Each eighth on the hi-hat is long; keep them even and let the kick sit on 1, the 'and' of 2 and 3. The fills move around the toms in sixteenths, chorus 2 ends with a 2/4 bar, and the outro crashes with the snare. After the five lessons, play the full score at 75%.",
+          "patterns": [
+            "s61a-i-dont-want-to-miss-a-thing-intro.json",
+            "s61b-i-dont-want-to-miss-a-thing-pre-chorus.json",
+            "s61c-i-dont-want-to-miss-a-thing-two-four.json",
+            "s61d-i-dont-want-to-miss-a-thing-bridge.json",
+            "s61e-i-dont-want-to-miss-a-thing-outro.json",
+            "s61f-i-dont-want-to-miss-a-thing-full.json"
           ]
         }
       ]

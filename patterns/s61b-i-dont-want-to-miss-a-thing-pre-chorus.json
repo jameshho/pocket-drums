@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "id": "i-dont-want-to-miss-a-thing-pre-chorus",
+ "title": "I Don't Want to Miss a Thing · Into Chorus 2",
+ "difficulty": 3,
+ "style": "Rock",
+ "description": "Two bars of the groove, then the fill: the hi-hat opens on 2 and stays open through 3, with kicks on the 'and' of 2 and on 3, snare on the 'and' of 3, then sixteenths on 4: snare, snare, high tom, snare. Bar 4 lands on the crash for chorus 2.",
+ "focus": [
+  "Closed to open hi-hat",
+  "Snare, snare, high tom, snare on 4",
+  "Crash on 1 after the fill"
+ ],
+ "tempo": {
+  "bpm": 60,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Pre-chorus groove (bar 16)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Pre-chorus groove (bar 17)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Open hi-hat fill (bar 18)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "8 k",
+    "8 r",
+    "4 r"
+   ],
+   "label": "Crash into the chorus (bar 19)"
+  }
+ ],
+ "song": {
+  "title": "I Don't Want to Miss a Thing",
+  "artist": "Aerosmith",
+  "video": "https://www.youtube.com/watch?v=pLOGfxfeazg",
+  "part": "End of the pre-chorus, the fill and chorus 2"
+ }
+}

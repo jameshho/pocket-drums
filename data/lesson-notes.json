@@ -3334,5 +3334,53 @@
    "ready": "You play along with the recording from the pickup to the last crash."
   },
   "note": "Now the whole song. Everything is from the lessons: the pickup, the groove, the fill into each chorus, the short bars and the breakdown flams. Start Play with song at 75%, and keep counting so the 2/4 and 3/4 bars don't catch you out."
+ },
+ "i-dont-want-to-miss-a-thing-intro": {
+  "brief": {
+   "new": "The drums come in with two open hi-hats and a snare and kick fill, then the chorus groove.",
+   "tip": "Count \"1 and 2 and\" slowly through the rests in bar 1; the fill starts right on the next 1.",
+   "ready": "The fill's sixteenths stay even and the crash lands on 1 of bar 3."
+  },
+  "note": "Bar 1 is nearly empty: an open hi-hat on 2 and on 4. Keep counting through the gaps. The fill alternates snare and kick, then speeds up to snare sixteenths on 4. The chorus groove is hi-hat eighths with the kick on 1, the 'and' of 2 and 3."
+ },
+ "i-dont-want-to-miss-a-thing-pre-chorus": {
+  "brief": {
+   "new": "An open hi-hat fill with sixteenths on 4: snare, snare, high tom, snare.",
+   "tip": "Open the hi-hat on 2 and keep it loose until 4; the kicks stay the same as in the groove.",
+   "ready": "The sixteenths on 4 are even and the crash lands with the kick on 1."
+  },
+  "note": "Two bars of the groove, then a fill. On beat 2 the hi-hat opens and stays open through beat 3, while the kick plays on the 'and' of 2 and on 3. Beat 4 is four sixteenths: snare, snare, high tom, snare. Then the crash starts chorus 2."
+ },
+ "i-dont-want-to-miss-a-thing-two-four": {
+  "brief": {
+   "new": "A 2/4 bar of snare and tom sixteenths.",
+   "tip": "Count \"1 2, 1 2 3 4\" across bars 3 and 4.",
+   "ready": "You start bar 4 on 1 straight after two beats, with no gap."
+  },
+  "note": "The kick drops to 1 and 3 at the end of chorus 2. Bar 3 has only two beats: crash and kick, two snare sixteenths, then two on the high tom and two on the mid tom. Bar 4 starts the bridge on the crash straight away, with the hi-hat open."
+ },
+ "i-dont-want-to-miss-a-thing-bridge": {
+  "brief": {
+   "new": "Kick and floor tom together on every eighth, then a big fill with snare + floor tom against kick sixteenths.",
+   "tip": "Play bar 4's last two beats slowly first: hands together, then the kicks in between.",
+   "ready": "Bar 3's eighths are steady and the fill leads straight into the crash."
+  },
+  "note": "Bar 3 plays kick and floor tom on every eighth, with the high tom on top and the snare on 2 and 4. Bar 4 is the song's hardest fill: on 3 and 4 the hands play snare and floor tom together while the kick fills the sixteenths between. Take it slowly."
+ },
+ "i-dont-want-to-miss-a-thing-outro": {
+  "brief": {
+   "new": "Crashes with the snare on 2 and 4, and a crash + kick push on the 'e' of 4.",
+   "tip": "Count \"4 e\" in bar 4: snare on 4, crash and kick on the 'e', then rest.",
+   "ready": "The push lands together and you come back in on 1."
+  },
+  "note": "Bar 1 ends chorus 3 with kicks on 3 and its 'and', and crashes on 4 and its 'and'. In the outro the crash plays with the snare on 2 and 4. Bar 4 is the push: the groove to 3, a snare sixteenth on 4, a crash and kick on its 'e', then a short rest."
+ },
+ "i-dont-want-to-miss-a-thing-full": {
+  "brief": {
+   "new": "The whole song: the entry and fill, two choruses, verse and pre-chorus, the 2/4 bar, the bridge and the outro.",
+   "tip": "Start Play with song at 75% and keep the slow eighths even.",
+   "ready": "You play along with the recording from the two open hi-hats to the fade."
+  },
+  "note": "Now the whole song. Everything is from the lessons: the fills, the 2/4 bar, the bridge's kick and floor tom, and the outro pushes. At 60 BPM it's easy to rush, so count the eighths. Start Play with song at 75%."
  }
 }

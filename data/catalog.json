@@ -146,6 +146,7 @@
     "Last Christmas": { "genre": "Pop", "cover": "covers/last-christmas.jpg" },
     "Highway to Hell": { "genre": "Rock", "cover": "covers/highway-to-hell.jpg" },
     "Numb": { "genre": "Rock", "cover": "covers/numb.jpg" },
-    "I Love Rock 'N Roll": { "genre": "Rock", "cover": "covers/i-love-rock-n-roll.jpg" }
+    "I Love Rock 'N Roll": { "genre": "Rock", "cover": "covers/i-love-rock-n-roll.jpg" },
+    "I Don't Want to Miss a Thing": { "genre": "Rock" }
   }
 }
