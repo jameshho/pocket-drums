@@ -8,6 +8,46 @@ sections, then the whole song with the recording.
 It should feel personal, but stay a small state machine with scripted lines, so it
 is easy to build, test and change.
 
+## What the coach does
+
+A quick tour for a player, or anyone new to the app. Each item links to the full
+detail further down.
+
+- **The song coach.** On a full song, **Learn with the coach** (in the strip under
+  the header of the song's pages under Songs) or **Learn it with the coach** (on a
+  full song's popup in Drum Hero) splits the song into small steps: the grooves,
+  the tricky spots, each section, the joins, then the whole song. Every step is
+  worked in short rounds: the coach suggests what to play and how fast, the bars
+  loop a few times, and then you say how it felt. Your answer decides what comes
+  next. [The decision tree](#3-the-decision-tree)
+- **Bonbon.** The coach is Bonbon, a pink pig with drumsticks. Her eyes, brows,
+  arms and a little sign beside her show the moment: waving hello, a stick up
+  ready to go, listening, thinking, cheering, worried, or asleep when a step is
+  parked. [Bonbon](#bonbon)
+- **Spoken lines.** Bonbon can read her lines aloud. Tap the speaker button on her
+  card, or turn on **Bonbon reads her lines aloud** in Settings. It's off until you
+  turn it on, and she stays quiet while anything plays. [Spoken lines](#spoken-lines)
+- **Hands only, feet only.** When the slips are mostly in one part, the coach can
+  suggest playing just the hands or just the feet while the app drums play the
+  rest. You can also pick it yourself any time: **You play: Both · Hands · Feet**
+  sits above OK on every suggestion. [Hands or feet](#the-branches-in-words)
+- **Course lessons.** On the second tough time with a groove or tricky spot, if a
+  five-minute lesson in the course teaches that technique, the coach can suggest
+  it and keep your place. While you're on the lesson, a **Back to the coach** note
+  takes you straight back to that spot. [A course lesson](#the-branches-in-words)
+- **Parked spots.** A spot you park is listed on the plan under **Parked for
+  later**, and in the **Parked with the coach** group at the top of the Songs page.
+  A few days later the coach suggests **Another go**, on the plan or on the song's
+  page. [Parked steps, later](#the-branches-in-words)
+- **Practise with the coach, from Drum Hero.** After a run, the results list the
+  hardest bars and end with **Practise with the coach**: the coach takes you through
+  just those bars, a little slower first, then back to Drum Hero.
+  [Two more ways in](#two-more-ways-in)
+- **Learn with the coach, on a course lesson.** Every chapter pattern and song
+  lesson has **Learn with the coach** in the strip under its header: listen first,
+  then play it slowly and speed up a notch at a time, then on to the next lesson.
+  [Two more ways in](#two-more-ways-in)
+
 ## What it builds on
 
 All of this exists already:
@@ -176,8 +216,8 @@ flowchart TD
     **Just the hands** (or feet) is an alternative on that ask.
 - **I'm having a tough time.** The coach picks one change and says why. The other
   changes stay on the card as alternatives, plus **Park it**:
-  0. On the second tough time in a step, if a course lesson teaches its technique
-     (section 4), the coach offers that lesson instead (**Try the lesson**, **Stay
+  0. On the second tough time in a groove or tricky spot, if a course lesson
+     teaches its technique (section 4), the coach offers that lesson instead (**Try the lesson**, **Stay
      here**, **Park it for now**). Before that, the lesson is the second alternative
      on the card. It is offered once per step.
   1. With a kit, if most of the slips (70 %, and at least 3) were in the hands or
@@ -223,7 +263,8 @@ flowchart TD
     opens the coach on that step.
 
   The Songs page lists up to 3 parked spots across songs under **Parked with the
-  coach**, oldest first, each opening that song's coach. The first park says where
+  coach**, oldest first, each opening that song's coach. The group shows when no
+  search or filter is set. The first park says where
   it went: "It's on the plan under 'Parked for later', and I'll suggest it again
   in a few days."
 - **I know this.** A check round at 100 %. With a kit, a pass at 90 % or more
@@ -301,14 +342,14 @@ The same lines can be read aloud: see [Spoken lines](#spoken-lines) below.
 - **One state machine:** each step goes `ask → play → check in → ask …` until it is
   `done` or parked; the plan sits around it. Every branch above is an edge in it;
   there is no free-form dialogue.
-- **Saved progress:** the coach stores
-  `{ songId, step, steps: [{ id, speed, done, parked, bestAcc }] }` in `store`,
-  per song.
-- **Tunables in one table:** the start speeds, pass and struggle thresholds, the
-  6-pass rule and the rating weights all sit in one table at the top of
-  `learn-mode.js`.
-- **Analysis can be checked offline:** a `tools/` script can print each song's spots
-  and ratings, so the "why" texts can be checked without playing.
+- **Saved progress:** the coach stores, per song, under `learn` in `store`:
+  `{ [songId]: { step, at, title, hard, steps: { [stepId]: { speed, done, parked, … best } } } }`
+  (the full list is under [Code notes](#code-notes)).
+- **Tunables in one place:** the speed notches, the pass and struggle thresholds,
+  the passes per round and the plateau rule sit together at the top of
+  `learn-mode.js`; the rating weights sit in `core/song-analysis.js`.
+- **Analysis can be checked offline:** `node tools/song-plan.mjs <id>` prints a
+  song's spots, ratings and steps, so the "why" texts can be checked without playing.
 
 ## First version vs later
 
@@ -319,18 +360,23 @@ The same lines can be read aloud: see [Spoken lines](#spoken-lines) below.
 - saved progress
 - full songs only
 
-**Later:**
-- spoken coach lines
-- applying the coach to course lessons
-- a "practise this spot" link from Drum Hero results into the coach
+**Built since** (all three were on the "later" list):
+- spoken coach lines: [Spoken lines](#spoken-lines)
+- the coach on course lessons: [Two more ways in](#two-more-ways-in)
+- a "practise this spot" link from Drum Hero results into the coach:
+  [Two more ways in](#two-more-ways-in)
+
+Hands only / feet only, the course-lesson detours and the review of parked steps
+were added along the way; they are part of the tree in section 3.
 
 ## What was built (first version)
 
 - **Where it lives:** in two places. Under Songs, **Learn with the coach** in the
-  strip under the header of any page of a song (its full score or a lesson); leaving
-  the coach comes back to that page. In Drum Hero, **Learn it with the coach** under
-  Play on a full song's popup; leaving comes back to the song list. The onboarding's
-  "Learn a song I pick" opens the Songs page.
+  strip under the header of a song's full score; leaving the coach comes back to
+  that page. (On a song's 4-bar lessons the same button now opens the coach on
+  that lesson: see [Two more ways in](#two-more-ways-in).) In Drum Hero, **Learn it
+  with the coach** under Play on a full song's popup; leaving comes back to the
+  song list. The onboarding's "Learn a song I pick" opens the Songs page.
 - **Its own mode:** the coach has its own address, `#/learn/<song id>`, and its own
   screen: the score beside the falling notes (stacked on a phone), with the bars
   of the step shaded on the score and the rest dimmed. Its cards sit over the
@@ -341,40 +387,37 @@ The same lines can be read aloud: see [Spoken lines](#spoken-lines) below.
   a kit, the scores can question it ("the last pass was 64 %, one more?").
 - **Count-in:** the coach uses Drum Hero's own count-in for loops and doesn't
   change the player's setting.
-- **Code:** `js/core/song-analysis.js` (sections, ratings, spots and steps;
-  `node tools/song-plan.mjs <id>` prints a song's plan) and `js/ui/learn-mode.js`
-  (a guide over Drum Hero's play mode: the plan card, the step card, the checks
-  and the lines). Progress is kept per song in settings under `learn`.
 - **Whole song:** the results show the bars that cost the most as loop chips
-  and "Again at X %". The song counts as learned at 90 % at full speed.
+  and "Again at X %". The song counts as learned at 90 % at full speed; below
+  that, "confident" asks for once more, with **Call it learned** as the
+  alternative.
 
 ## Bonbon
 
 The coach is Bonbon, a pink pig with drumsticks, the same character as the
-onboarding's. She is one traced SVG, `images/coach/bonbon.svg` (a `body` group and
-an `eyes` group), and `js/ui/bonbon.js` draws her moods on top of it in the trace's
-brown strokes and pinks: new arms and sticks, a face, and a small sign.
+onboarding's. She has no mouth: her eyes, brows, arms and a small sign beside her
+carry the mood.
 
 | Mood | Looks | When |
 | --- | --- | --- |
-| hello | waving | the plan card, onboarding lines |
+| hello | waving | the plan card, onboarding lines, the coach's note outside the coach |
 | lets-try | one stick up, ready | an ask: what to play next |
 | listening | eyes up, a music note | while a round plays |
-| think | eyes to the side, dots | "How did that feel?" |
-| cheer | sticks raised, sparkles | "I'm confident", a step or the song done |
+| think | eyes up to the side, dots | "How did that feel?" |
+| cheer | happy eyes, sticks raised, sparkles | "I'm confident", a step or the song done |
 | tough | worried brows, a sweat drop | "I'm having a tough time" |
 | sleepy | eyes closed, "Zz" | a step parked |
 
-A reaction to an answer lasts until the line changes. She bobs gently and hops on
-cheer; both stop under `prefers-reduced-motion`. On the coach cards she is 56 px
-(48 px beside a line); her signs are drawn larger so they still read at that size.
-The first time she appears, in onboarding or the coach, she says who she is
-("Hi, I'm Bonbon, your drum coach!") once.
+A reaction to an answer lasts until the line changes. She bobs gently, blinks, and
+hops on cheer; the movement stops under `prefers-reduced-motion`. On the coach
+cards she is 56 px (48 px beside a line); her signs are drawn larger so they still
+read at that size. The first time she appears, in onboarding or the coach, she says
+who she is ("Hi, I'm Bonbon, your drum coach!") once.
 
 ## Spoken lines
 
-Bonbon can read her lines aloud with the browser's speech synthesis
-(`js/ui/voice.js`). It is off by default.
+Bonbon can read her lines aloud with the browser's speech synthesis. It is off by
+default.
 
 - **Turning it on:** the speaker button on her card (the plan card, the step card,
   the onboarding bubble) or **Bonbon reads her lines aloud** in Settings. Both stay
@@ -389,27 +432,7 @@ Bonbon can read her lines aloud with the browser's speech synthesis
 - **No speech:** where the browser has none, the speaker and the Settings switch are
   hidden and nothing else changes.
 
-## What was added (hands, lessons, parked spots)
-
-- **Hands only / feet only:** the transport has a `quiet` hook (a note is skipped
-  but still reaches the judge's schedule) and a `part` for the lanes view, which
-  dims the lanes outside it. The judge takes a `part` (the lanes it scores) and its
-  summary counts notes and slips per lane, so the coach can tell hands from feet.
-  The feet are the drum map's foot lanes (kick, hi-hat pedal); every other lane is
-  hands. It works with a kit, the keyboard, or no kit at all.
-- **Course lessons:** `COURSE` and `WHY_FEAT` in `learn-mode.js`. The analysis gives
-  bars a `ghost` feature (two or more snare notes at ghost velocity). The way out
-  is kept in settings under `learnDetour` (`{ song, title, step, lesson, name, at }`).
-- **Parked spots:** each parked step stores `parkedAt`, `bars`, `why`, `lesson` and
-  `reviewAt` (when it was last suggested). `dueParked` and `parkedSpots` read them;
-  `coachNote` draws the note outside the coach (called on every route change).
-  "Another go" from a song's page goes through `learnAgain`. First-time lines are
-  remembered under `learnHints`.
-- **Tunables:** `LIMB_SHARE`, `LIMB_SLIPS`, `LIMB_NOTES`, `COURSE_AT`,
-  `REVIEW_AFTER`, `REVIEW_GAP`, `DETOUR_HOURS` sit with the others at the top of
-  `learn-mode.js`.
-
-### Two more ways in
+## Two more ways in
 
 - **Practise this spot, from Drum Hero:** the results card ends its "Hardest bars"
   list with **Practise with the coach**. It opens the coach on those bars, worst
@@ -417,29 +440,88 @@ Bonbon can read her lines aloud with the browser's speech synthesis
   hard part). It starts one notch under the speed of the run (two if fewer than
   half the notes were good, never under 50 %) and works back up to that speed.
   The same rounds and check-ins follow. When a spot is done, the card offers the
-  next spot or Back to Drum Hero; after the last, **Play the song again**
-  (Drum Hero starts at once), **Back to Drum Hero** (the same results come
-  back) and **Learn the rest of the song** (the normal plan). The spots are
-  added to the song's hard bars; they keep no steps of their own.
+  next spot, **Play it again** or **Back to Drum Hero**; after the last, **Play the
+  song again** (Drum Hero starts at once), **Back to Drum Hero** (the same results
+  come back) and **Learn the rest of the song** (the normal plan). After a run of a
+  lesson rather than a full song, these say "lesson" instead ("Play the lesson
+  again", "Learn the whole lesson"). The spots are added to the song's hard bars,
+  so its own plan picks them as tricky spots; they keep no steps of their own.
 - **The coach on course lessons:** every chapter pattern and 4-bar song lesson
-  has **Learn with the coach** in the strip under the header (for a song lesson
-  it now opens that lesson, not the whole song). A short pattern is one step:
-  listen twice, then play it slowly (50 % for hard or high-level lessons, 75 %
-  otherwise, never under about 50 BPM) and go up a notch at a time to full
-  speed. A lesson longer than four bars is learned four bars at a time, then
-  all together from 75 %. When it's learned, the card offers **Next lesson**:
-  the next pattern in the chapter, or the first of the next chapter. The plan
-  card of a song lesson also offers Learn the whole song. Progress is kept per
-  lesson, as for songs, with `learned` set when the last step is done.
-- **Finding them:** each has a one-time hint from the coach. On the first
-  results with hard bars, she points at Practise with the coach ("Show me"
-  opens it). On the first course lesson opened after the loop hint, she points
-  at Learn with the coach.
+  has **Learn with the coach** in the strip under the header, and it opens the
+  coach on that lesson. A lesson of up to four bars is one step: listen twice
+  (**Skip listening** goes straight to playing), then play it slowly (50 % for
+  hard or high-level lessons, 75 % otherwise, never under about 50 BPM) and go up
+  a notch at a time to full speed. A lesson longer than four bars is learned four
+  bars at a time, then all together from 75 % (or the fastest start of its parts).
+  When it's learned, the card offers **Next lesson**: the next pattern in the
+  chapter, or the first of the next chapter. The plan card of a song lesson also
+  offers **Learn the whole song**.
+- **Finding them:** each has a one-time hint from the coach. On the first results
+  with hard bars, she points at Practise with the coach ("Show me" opens it). On
+  the first course lesson opened after the loop hint, she points at Learn with the
+  coach.
 - **Coming back:** leaving the coach goes back in history to where the player
   came from: the lesson page, or Drum Hero's results (kept as they were).
   Next lesson replaces the coach's own entry, so leaving it lands on the new
   lesson's page.
-- **Code:** `js/ui/learn-entries.js` (`LearnSpot` and `LearnLesson`, both
-  subclasses of `LearnSong`, and `lessonSteps`, the lesson plan). Play mode
-  works out the hard spots in its results and hands them on with
-  `d.learnSpot(p, spots, run)`; `app.js` picks the right coach (`coachFor`).
+
+## Code notes
+
+### The coach
+
+- `js/core/song-analysis.js`: sections, ratings, spots and steps;
+  `node tools/song-plan.mjs <id>` prints a song's plan.
+- `js/ui/learn-mode.js`: `LearnSong`, a guide over Drum Hero's play mode (the plan
+  card, the step card, the checks and the lines), plus `dueParked`, `parkedSpots`
+  and `coachNote`.
+- Store keys:
+  - `learn` → `{ [songId]: { step, at, title, hard: [bars], steps: { [stepId]: { speed, done, parked, parkedAt, bars, why, reviewAt, lesson, best, skipped } } } }`.
+    Course lessons are kept the same way, under the lesson's id, with `learned`
+    (a time) set when the last step is done.
+  - `learnDetour` → `{ song, title, step, lesson, name, at }`: the way back from a
+    course lesson.
+  - `learnAgain` → `{ song, step }`: "Another go" on a song's page, for the plan to
+    open on.
+  - `learnHints` → `{ part, course, parked }`: first-time lines already said.
+
+### Hands, feet, lessons and parked steps
+
+- **Hands only / feet only:** the transport has a `quiet` hook (a note is skipped
+  but still reaches the judge's schedule) and a `part` for the lanes view, which
+  dims the lanes outside it. The judge takes a `part` (the lanes it scores) and its
+  summary counts notes and slips per lane, so the coach can tell hands from feet.
+  The feet are the drum map's foot lanes (kick, hi-hat pedal); every other lane is
+  hands. It works with a kit, the keyboard, or no kit at all.
+- **Course lessons:** `COURSE` and `WHY_FEAT` in `learn-mode.js`. Only groove and
+  spot steps are matched, and only until the step has been to a lesson. The
+  analysis gives bars a `ghost` feature (two or more snare notes at ghost
+  velocity). The way out is kept under `learnDetour`.
+- **Parked spots:** each parked step stores `parkedAt`, `bars`, `why`, `lesson` and
+  `reviewAt` (when it was last suggested). `dueParked` and `parkedSpots` read them;
+  `coachNote` draws the note outside the coach (called on every route change).
+  "Another go" from a song's page goes through `learnAgain`.
+- **Tunables:** `LIMB_SHARE`, `LIMB_SLIPS`, `LIMB_NOTES`, `COURSE_AT`,
+  `REVIEW_AFTER`, `REVIEW_GAP`, `DETOUR_HOURS` sit with the others (`NOTCHES`,
+  `PASS`, `STRUGGLE`, `PLATEAU`, `passesFor`) at the top of `learn-mode.js`.
+
+### Bonbon and her voice
+
+- **Picture:** one traced SVG, `images/coach/bonbon.svg` (a `body` group and an
+  `eyes` group). `js/ui/bonbon.js` (`bonbonSVG(mood)`) draws her moods on top of it
+  in the trace's brown strokes and pinks: new arms and sticks, eyes and brows, and
+  a small sign. Older mood names (smile, encourage…) map onto the seven. The
+  animation is the "Bonbon" block in `css/app.css`.
+- **Voice:** `js/ui/voice.js` (`line`, `cancel`, `setVoice`, `voiceButton`); the app
+  tells it when something plays with `setBusy`.
+- Store keys: `coachMet` (she has said who she is), `coachVoice` (the voice is on),
+  `voiceHint` (how many times the speaker tip has shown).
+
+### The two more ways in
+
+- `js/ui/learn-entries.js`: `LearnSpot` and `LearnLesson`, both subclasses of
+  `LearnSong`, and `lessonSteps`, the lesson plan. Play mode works out the hard
+  spots in its results and hands them on with `d.learnSpot(p, spots, run)`;
+  `app.js` picks the right coach (`coachFor`). A spot run adds its bars to the
+  song's `hard` list (the last 12 are kept).
+- The one-time hints are remembered under `coachSpotHintSeen` (`play-mode.js`) and
+  `coachLessonHintSeen` (`app.js`).
