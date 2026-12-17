@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "id": "something-just-like-this-cross-stick",
+ "title": "Something Just Like This · Hi-Hat to Cross-Stick",
+ "difficulty": 1,
+ "style": "Pop",
+ "description": "Verse 1 starts with hi-hat eighths and the kick on 1 and 3, nothing else. Then the cross-stick comes in: a sixteenth on the 'a' of 1, then on the 'and' of 2 and on 4, under the hi-hat. The second kick moves from 3 to the 'and' of 3.",
+ "focus": [
+  "Hi-hat eighths, kick on 1 and 3",
+  "A sixteenth cross-stick on the 'a' of 1",
+  "Kick on the 'and' of 3"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hi-hat (bar 3)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Hi-hat (bar 4)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 sx",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Cross-stick (bar 5)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 sx",
+    "8 hh",
+    "8 hh sx",
+    "8 hh",
+    "8 hh",
+    "8 hh sx",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Cross-stick (bar 6)"
+  }
+ ],
+ "song": {
+  "title": "Something Just Like This",
+  "artist": "The Chainsmokers & Coldplay",
+  "video": "https://www.youtube.com/watch?v=Y_wgzG-qYZ4",
+  "part": "Verse 1"
+ }
+}

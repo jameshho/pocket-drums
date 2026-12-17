@@ -3334,5 +3334,69 @@
    "ready": "You play along with the recording from the pickup to the last crash."
   },
   "note": "Now the whole song. Everything is from the lessons: the pickup, the groove, the fill into each chorus, the short bars and the breakdown flams. Start Play with song at 75%, and keep counting so the 2/4 and 3/4 bars don't catch you out."
+ },
+ "something-just-like-this-cross-stick": {
+  "brief": {
+   "new": "Hi-hat eighths with the kick on 1 and 3, then the cross-stick joins with a sixteenth on the \"a\" of 1.",
+   "tip": "Count \"1 e and a\" on beat 1 so the cross-stick sits just before 2.",
+   "ready": "The cross-stick sounds the same in all three places and the hi-hat stays even."
+  },
+  "note": "The song opens with only hi-hat eighths and the kick on 1 and 3. In bar 3 the cross-stick comes in: lay the stick across the snare and click the rim on the \"a\" of 1, the \"and\" of 2 and on 4. The second kick moves to the \"and\" of 3. Keep the hi-hat steady through it."
+ },
+ "something-just-like-this-four-on-the-floor": {
+  "brief": {
+   "new": "Kick on every beat with the snare on the \"a\" of 1, the \"and\" of 2 and on 4.",
+   "tip": "Let the kick hold the beat; the snare fits around it.",
+   "ready": "The kick stays even on all four beats and the two flams in bar 4 land on time."
+  },
+  "note": "Now the kick plays every beat, the dance-music way, and the snare takes over the cross-stick's notes. Keep the kicks even so the snare has something to sit against. In bar 4 the hi-hat stops after beat 3 for two flams, on the \"and\" of 3 and on 4."
+ },
+ "something-just-like-this-chorus-toms": {
+  "brief": {
+   "new": "Sixteenths and eighths down the toms over four on the floor, then a fill round the kit.",
+   "tip": "Move the hand down the toms with the melody; the kick doesn't change.",
+   "ready": "The tom sixteenths are even and the kick never drops a beat."
+  },
+  "note": "The chorus moves your hands to the toms while the kick keeps every beat. Bars 1 and 3 go high tom, then mid tom. Bar 2 goes high, mid, floor tom, then snare on 4. Bar 4 is a fill: snare sixteenths, a kick alone on 3, then sixteenths on each tom."
+ },
+ "something-just-like-this-drop": {
+  "brief": {
+   "new": "Open hi-hat eighths with the kick on 1, the \"and\" of 2, 3 and the \"and\" of 4.",
+   "tip": "Keep the hi-hat foot up so the open hi-hat rings, and close it for the fill on 3 in bar 4.",
+   "ready": "The kicks on the 'ands' feel natural and the snare stays on 2 and 4."
+  },
+  "note": "The drop is the song's big groove. The hi-hat plays open eighths, the snare stays on 2 and 4, and the kick goes on 1, the \"and\" of 2, 3 and the \"and\" of 4. In bar 4 close the hi-hat on 3 for snare sixteenths and two on the high tom."
+ },
+ "something-just-like-this-floor-toms": {
+  "brief": {
+   "new": "Floor-tom eighths in place of the hi-hat, then snare and floor tom together getting louder.",
+   "tip": "Play the floor tom with the same steady eighths you'd play on the hi-hat.",
+   "ready": "The last bar grows louder evenly and the flam on 4 lands with the kick on time."
+  },
+  "note": "Here your right hand moves from the hi-hat to the floor tom, with the kick still on every beat and the mid tom on the \"and\" of 3. In bar 4 both hands play snare and floor tom together on every eighth, getting louder up to a flam on 4."
+ },
+ "something-just-like-this-breakdown": {
+  "brief": {
+   "new": "Crash stabs between rests, then a whole bar of rest.",
+   "tip": "Count \"1 e and a\" out loud through the rests; the stabs come right after them.",
+   "ready": "You come in on the \"and\" of 2 every time and wait out the silent bar."
+  },
+  "note": "The band stops here and the crash plays the synth's rhythm on its own. Each bar starts with a rest, then two sixteenths on the \"and\" of 2 and more crashes on 3. Count through the gaps, and keep counting through the last bar, which is all rest."
+ },
+ "something-just-like-this-ending": {
+  "brief": {
+   "new": "A bar of the drop, then a bar of crash stabs on the off-beats, and a fill to end.",
+   "tip": "In the stab bars the crash and kick land on every \"and\" from 2; count them out loud.",
+   "ready": "You move between the groove and the stabs without a gap, and the last fill stays even."
+  },
+  "note": "The last drop answers every groove bar with a bar of stabs: crash and kick on 1, then on the \"and\" of 2, 3 and 4, with snare on 2 and 4. The last bar is a fill of sixteenths on the snare, high tom and floor tom, with crash and kick on 1 and 2."
+ },
+ "something-just-like-this-full": {
+  "brief": {
+   "new": "The whole song: verses, the chorus toms, four drops, a breakdown and an interlude.",
+   "tip": "Start Play with song at 75% and say each section's name as it starts.",
+   "ready": "You play along with the recording from the first hi-hat to the last fill."
+  },
+  "note": "Now the whole song. Most of it is in the lessons: the cross-stick, four on the floor, the chorus toms, the drop and the stabs. New here are the verse 2 hi-hat openings, the interlude with no kick and the crescendos. Start Play with song at 75%."
  }
 }

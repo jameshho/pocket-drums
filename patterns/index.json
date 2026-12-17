@@ -1214,16 +1214,16 @@
       "skills": [
         "Songs"
       ],
-      "intro": "Four songs to finish Part 2: Boulevard of Broken Dreams, Eye of the Tiger, The Reason and I Love Rock 'N Roll.",
+      "intro": "Five songs to finish Part 2: Boulevard of Broken Dreams, Eye of the Tiger, The Reason, I Love Rock 'N Roll and Something Just Like This.",
       "brief": {
-        "goal": "Play four full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.",
+        "goal": "Play five full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.",
         "from": "All of Parts 1 and 2.",
         "expect": "Nothing new to learn; longer songs with more sections.",
         "watch": "Skipping the short lessons and going straight to the full score.",
-        "ready": "You can play all four with the recordings at full speed.",
+        "ready": "You can play all five with the recordings at full speed.",
         "next": "Part 3: other styles, triplets and independence."
       },
-      "note": "You've finished Part 2, and that deserves some music. These four songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.",
+      "note": "You've finished Part 2, and that deserves some music. These five songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.",
       "concepts": [
         {
           "term": "Learn the hard bars first",
@@ -1317,6 +1317,27 @@
             "s60e-i-love-rock-n-roll-breakdown.json",
             "s60f-i-love-rock-n-roll-ending.json",
             "s60g-i-love-rock-n-roll-full.json"
+          ]
+        },
+        {
+          "song": "Something Just Like This",
+          "title": "Something Just Like This",
+          "brief": {
+            "why": "A pop song with a new groove in every section: cross-stick, four on the floor, sixteenths down the toms, an open hi-hat drop and crash stabs.",
+            "how": "The seven short lessons first, then the full score with Play with song at 75%.",
+            "watch": "The breakdown and the last drops: the crash plays off-beat stabs with rests between, so count every \"and\".",
+            "ready": "You play the whole song with the recording and change groove on the first bar of each section."
+          },
+          "note": "Something Just Like This keeps a steady 103 BPM but changes groove in almost every section: cross-stick in the verse, then four on the floor, sixteenths down the toms in the chorus, and the drop with open hi-hat eighths. The tricky part is the crash stabs in the breakdown and the last drops, with rests in between, so count every \"and\". After the seven lessons, play the full score at 75%.",
+          "patterns": [
+            "s62a-something-just-like-this-cross-stick.json",
+            "s62b-something-just-like-this-four-on-the-floor.json",
+            "s62c-something-just-like-this-chorus-toms.json",
+            "s62d-something-just-like-this-drop.json",
+            "s62e-something-just-like-this-floor-toms.json",
+            "s62f-something-just-like-this-breakdown.json",
+            "s62g-something-just-like-this-ending.json",
+            "s62h-something-just-like-this-full.json"
           ]
         }
       ]

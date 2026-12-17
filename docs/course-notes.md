@@ -2337,14 +2337,14 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 ## Chapter 9 · Songbook I
 
-- **Goal:** Play four full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.
+- **Goal:** Play five full songs that use Part 2: sixteenth fills, stabs, flams and clear dynamics.
 - **Coming from:** All of Parts 1 and 2.
 - **What to expect:** Nothing new to learn; longer songs with more sections.
 - **Watch out for:** Skipping the short lessons and going straight to the full score.
-- **Ready when:** You can play all four with the recordings at full speed.
+- **Ready when:** You can play all five with the recordings at full speed.
 - **Next:** Part 3: other styles, triplets and independence.
 
-> You've finished Part 2, and that deserves some music. These four songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.
+> You've finished Part 2, and that deserves some music. These five songs use what you've just learned: steady grooves, stabs, flams and fills that land on the crash. Take each one the same way: the short lessons first, then the full score with the recording slowed down. There's nothing new to learn here. This is where the skills settle in, so enjoy it.
 
 ### 9.1 · Song: Boulevard of Broken Dreams
 
@@ -2605,6 +2605,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play along with the recording from the pickup to the last crash.
 
 > Now the whole song. Everything is from the lessons: the pickup, the groove, the fill into each chorus, the short bars and the breakdown flams. Start Play with song at 75%, and keep counting so the 2/4 and 3/4 bars don't catch you out.
+
+### 9.5 · Song: Something Just Like This
+
+- **Why this song:** A pop song with a new groove in every section: cross-stick, four on the floor, sixteenths down the toms, an open hi-hat drop and crash stabs.
+- **How to approach:** The seven short lessons first, then the full score with Play with song at 75%.
+- **Watch out for:** The breakdown and the last drops: the crash plays off-beat stabs with rests between, so count every "and".
+- **Ready when:** You play the whole song with the recording and change groove on the first bar of each section.
+
+> Something Just Like This keeps a steady 103 BPM but changes groove in almost every section: cross-stick in the verse, then four on the floor, sixteenths down the toms in the chorus, and the drop with open hi-hat eighths. The tricky part is the crash stabs in the breakdown and the last drops, with rests in between, so count every "and". After the seven lessons, play the full score at 75%.
+
+#### 9.5a · Something Just Like This · Hi-Hat to Cross-Stick (`something-just-like-this-cross-stick`)
+
+- **New:** Hi-hat eighths with the kick on 1 and 3, then the cross-stick joins with a sixteenth on the "a" of 1.
+- **Tip:** Count "1 e and a" on beat 1 so the cross-stick sits just before 2.
+- **Ready when:** The cross-stick sounds the same in all three places and the hi-hat stays even.
+
+> The song opens with only hi-hat eighths and the kick on 1 and 3. In bar 3 the cross-stick comes in: lay the stick across the snare and click the rim on the "a" of 1, the "and" of 2 and on 4. The second kick moves to the "and" of 3. Keep the hi-hat steady through it.
+
+#### 9.5b · Something Just Like This · Four on the Floor (`something-just-like-this-four-on-the-floor`)
+
+- **New:** Kick on every beat with the snare on the "a" of 1, the "and" of 2 and on 4.
+- **Tip:** Let the kick hold the beat; the snare fits around it.
+- **Ready when:** The kick stays even on all four beats and the two flams in bar 4 land on time.
+
+> Now the kick plays every beat, the dance-music way, and the snare takes over the cross-stick's notes. Keep the kicks even so the snare has something to sit against. In bar 4 the hi-hat stops after beat 3 for two flams, on the "and" of 3 and on 4.
+
+#### 9.5c · Something Just Like This · Chorus Toms (`something-just-like-this-chorus-toms`)
+
+- **New:** Sixteenths and eighths down the toms over four on the floor, then a fill round the kit.
+- **Tip:** Move the hand down the toms with the melody; the kick doesn't change.
+- **Ready when:** The tom sixteenths are even and the kick never drops a beat.
+
+> The chorus moves your hands to the toms while the kick keeps every beat. Bars 1 and 3 go high tom, then mid tom. Bar 2 goes high, mid, floor tom, then snare on 4. Bar 4 is a fill: snare sixteenths, a kick alone on 3, then sixteenths on each tom.
+
+#### 9.5d · Something Just Like This · The Drop (`something-just-like-this-drop`)
+
+- **New:** Open hi-hat eighths with the kick on 1, the "and" of 2, 3 and the "and" of 4.
+- **Tip:** Keep the hi-hat foot up so the open hi-hat rings, and close it for the fill on 3 in bar 4.
+- **Ready when:** The kicks on the 'ands' feel natural and the snare stays on 2 and 4.
+
+> The drop is the song's big groove. The hi-hat plays open eighths, the snare stays on 2 and 4, and the kick goes on 1, the "and" of 2, 3 and the "and" of 4. In bar 4 close the hi-hat on 3 for snare sixteenths and two on the high tom.
+
+#### 9.5e · Something Just Like This · Floor-Tom Crescendo (`something-just-like-this-floor-toms`)
+
+- **New:** Floor-tom eighths in place of the hi-hat, then snare and floor tom together getting louder.
+- **Tip:** Play the floor tom with the same steady eighths you'd play on the hi-hat.
+- **Ready when:** The last bar grows louder evenly and the flam on 4 lands with the kick on time.
+
+> Here your right hand moves from the hi-hat to the floor tom, with the kick still on every beat and the mid tom on the "and" of 3. In bar 4 both hands play snare and floor tom together on every eighth, getting louder up to a flam on 4.
+
+#### 9.5f · Something Just Like This · Breakdown Stabs (`something-just-like-this-breakdown`)
+
+- **New:** Crash stabs between rests, then a whole bar of rest.
+- **Tip:** Count "1 e and a" out loud through the rests; the stabs come right after them.
+- **Ready when:** You come in on the "and" of 2 every time and wait out the silent bar.
+
+> The band stops here and the crash plays the synth's rhythm on its own. Each bar starts with a rest, then two sixteenths on the "and" of 2 and more crashes on 3. Count through the gaps, and keep counting through the last bar, which is all rest.
+
+#### 9.5g · Something Just Like This · Stabs & Ending (`something-just-like-this-ending`)
+
+- **New:** A bar of the drop, then a bar of crash stabs on the off-beats, and a fill to end.
+- **Tip:** In the stab bars the crash and kick land on every "and" from 2; count them out loud.
+- **Ready when:** You move between the groove and the stabs without a gap, and the last fill stays even.
+
+> The last drop answers every groove bar with a bar of stabs: crash and kick on 1, then on the "and" of 2, 3 and 4, with snare on 2 and 4. The last bar is a fill of sixteenths on the snare, high tom and floor tom, with crash and kick on 1 and 2.
+
+#### 9.5h · Something Just Like This · Full Score (`something-just-like-this-full`)
+
+- **New:** The whole song: verses, the chorus toms, four drops, a breakdown and an interlude.
+- **Tip:** Start Play with song at 75% and say each section's name as it starts.
+- **Ready when:** You play along with the recording from the first hi-hat to the last fill.
+
+> Now the whole song. Most of it is in the lessons: the cross-stick, four on the floor, the chorus toms, the drop and the stabs. New here are the verse 2 hi-hat openings, the interlude with no kick and the crescendos. Start Play with song at 75%.
 
 # Part 3 · Styles & Coordination
 
