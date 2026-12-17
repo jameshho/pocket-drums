@@ -228,7 +228,7 @@ has a five-minute lesson on it. Want to try that and come back?"
 - Yes: the coach parks the spot and opens that lesson. Coming back resumes the coach.
 - The tag-to-chapter table is in [onboarding.md](onboarding.md#how-it-joins-the-course).
 
-Text first. Voice (speech synthesis) can come later and use the same lines.
+The same lines can be read aloud: see [Spoken lines](#spoken-lines) below.
 
 ## 5. Keeping it manageable
 
@@ -283,3 +283,44 @@ Text first. Voice (speech synthesis) can come later and use the same lines.
   and the lines). Progress is kept per song in settings under `learn`.
 - **Whole song:** the results show the bars that cost the most as loop chips
   and "Again at X %". The song counts as learned at 90 % at full speed.
+
+## Bonbon
+
+The coach is Bonbon, a pink pig with drumsticks, the same character as the
+onboarding's. She is one traced SVG, `images/coach/bonbon.svg` (a `body` group and
+an `eyes` group), and `js/ui/bonbon.js` draws her moods on top of it in the trace's
+brown strokes and pinks: new arms and sticks, a face, and a small sign.
+
+| Mood | Looks | When |
+| --- | --- | --- |
+| hello | waving | the plan card, onboarding lines |
+| lets-try | one stick up, ready | an ask: what to play next |
+| listening | eyes up, a music note | while a round plays |
+| think | eyes to the side, dots | "How did that feel?" |
+| cheer | sticks raised, sparkles | "I'm confident", a step or the song done |
+| tough | worried brows, a sweat drop | "I'm having a tough time" |
+| sleepy | eyes closed, "Zz" | a step parked |
+
+A reaction to an answer lasts until the line changes. She bobs gently and hops on
+cheer; both stop under `prefers-reduced-motion`. On the coach cards she is 56 px
+(48 px beside a line); her signs are drawn larger so they still read at that size.
+The first time she appears, in onboarding or the coach, she says who she is
+("Hi, I'm Bonbon, your drum coach!") once.
+
+## Spoken lines
+
+Bonbon can read her lines aloud with the browser's speech synthesis
+(`js/ui/voice.js`). It is off by default.
+
+- **Turning it on:** the speaker button on her card (the plan card, the step card,
+  the onboarding bubble) or **Bonbon reads her lines aloud** in Settings. Both stay
+  in step. The first few times the speaker shows after her introduction, a tip points
+  at it: "I can read my lines aloud!"
+- **What she reads:** the bubble's line only, never button labels. A new card stops
+  the line before it; a line is read once, not again on a redraw.
+- **Never over the music:** nothing is read while the song, a pass or Drum Hero plays,
+  and starting playback cuts a line short.
+- **Voice:** a friendly English voice where the device has one (Samantha, Ava,
+  Google US English, Microsoft Aria or Jenny…), slightly brighter than normal.
+- **No speech:** where the browser has none, the speaker and the Settings switch are
+  hidden and nothing else changes.

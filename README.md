@@ -168,6 +168,11 @@ for later. With a kit, the scores can question an answer but never overrule
 it. A bar across the top shows every step: done, parked and the one you're on.
 Progress is kept per song. After the whole song, the
 bars that cost the most can be looped from the results.
+The coach is Bonbon, a pink pig with drumsticks. She shows a face to fit the
+moment (ready to go, listening, thinking, cheering, worried, asleep for a parked
+step), and can read her lines aloud with your device's voice: tap the speaker
+on her card, or turn on **Bonbon reads her lines aloud** in Settings. She stays
+quiet while anything plays.
 
 A countdown shows until the drums come in (with the recording, while the intro
 plays), and the first notes fall from the top. On a wide screen the lanes widen

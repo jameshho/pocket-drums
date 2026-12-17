@@ -22,6 +22,7 @@ import { Onboarding, firstPlaySpots, LEVEL_NAMES } from './ui/onboarding.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
 import { KEY_LANES } from './input/midi-kit.js';
+import * as voice from './ui/voice.js';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
@@ -65,6 +66,11 @@ const VIEW_PARTS = ['score', 'kit', 'lanes'];
 const OLD_VIEWS = { score: ['score'], 'score-kit': ['score', 'kit'], 'lanes-kit': ['lanes', 'kit'] }; // the old single choice
 const VIEW_CYCLE = [['score'], ['score', 'kit'], ['lanes', 'kit'], ['score', 'kit', 'lanes']]; // the V key
 const fewViews = matchMedia('(pointer: coarse), (max-width: 900px)');
+// Bonbon never talks over the music: quiet while anything plays, and hushed when it starts.
+voice.setBusy(() => isPlaying() || play?.state === 'running');
+transport.addEventListener('start', () => voice.cancel());
+sync.addEventListener('state', () => { if (sync.isPlaying()) voice.cancel(); });
+if (!voice.canSpeak) $('setVoice').hidden = true;
 window.pocket = { engine, transport, sync, preview, get renderer() { return renderer; }, get ekit() { return ekit; } }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
