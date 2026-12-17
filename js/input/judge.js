@@ -35,6 +35,7 @@ export class Judge extends EventTarget {
     this.measureOf = new Map();
     this.lanesUsed = new Set();
     this.kitLanes = null; // lanes the kit has pads for; notes on others aren't graded
+    this.part = null; // lanes being practised on their own (the coach's hands or feet); null: all
     this.resetStats();
   }
 
@@ -82,6 +83,7 @@ export class Judge extends EventTarget {
     if (!this.passes.length) this.begin(false);
     const lane = this._lane(e.code);
     if (!lane || (this.kitLanes && !this.kitLanes.has(lane))) return; // a drum this kit doesn't have
+    if (this.part && !this.part.has(lane)) return; // the other limbs' part, which the app plays
     const exp = { time, lane, tick: e.tick, noteId: e.noteId, measure: this.measureOf.get(e.noteId) ?? 0, grace: !!e.grace, buzz: e.buzz ? e.buzz * this.t.secPerTick : 0, kind: null, err: 0 };
     this.passes[this.passes.length - 1].expected.push(exp);
     this._emit('expect', exp); // the score clears the last pass's mark on this note
@@ -105,6 +107,7 @@ export class Judge extends EventTarget {
   /** Returns true when the hit was graded (a note or a wrong drum), false when it wasn't. */
   hit(lane, time, velocity) {
     if (!this.on || !this.t.playing || !lane) return false;
+    if (this.part && !this.part.has(lane)) return false; // playing along on the part the app plays
     let best = null, bestPass = null;
     for (const p of this.passes) {
       for (const x of p.expected) {
@@ -243,5 +246,11 @@ export function summarize(notes, extras, full) {
   let worst = null;
   for (const [m, n] of trouble) if (!worst || n > worst.n) worst = { measure: m, n };
 
-  return { total, ok, early, late, miss, extra: extras.length, score, onTime, leans, worst, full };
+  // Notes and slips (misses and wrong hits) per drum, so the coach can tell hands from feet.
+  const lanes = {};
+  const slot = (l) => (lanes[l] ||= { n: 0, miss: 0 });
+  for (const x of notes) { const o = slot(x.lane); o.n++; if (x.kind === 'miss') o.miss++; }
+  for (const x of extras) slot(x.lane).miss++;
+
+  return { total, ok, early, late, miss, extra: extras.length, score, onTime, leans, worst, full, lanes };
 }

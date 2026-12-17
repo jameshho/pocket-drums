@@ -292,7 +292,7 @@ export class Transport extends EventTarget {
       l += chunk;
       if (!r.loop && hi >= r.end) break;
     }
-    return { playing, spt, events, beats };
+    return { playing, spt, events, beats, part: this.part || null };
   }
 
   _schedule() {
@@ -323,6 +323,10 @@ export class Transport extends EventTarget {
       for (const e of model.events) {
         if (e.tick < pos || e.tick >= hi) continue;
         const t = this.timeOfL(l + (e.tick - pos));
+        // quiet(e): a note the app leaves for the player (the coach's hands- or feet-only
+        // rounds; this.part names their lanes, for the lanes view). It isn't sounded, but
+        // the judge still expects it.
+        if (this.quiet?.(e)) { this.onNote?.(e, t); continue; }
         if (e.grace) {
           const gap = Math.min(0.032, this._spt * model.unitTicks * 0.08);
           const n = e.grace === 'dr' ? 2 : 1;

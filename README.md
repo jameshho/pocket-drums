@@ -163,9 +163,14 @@ what to play and at what speed, you press OK, the bars loop a few times and
 stop, then it asks how that felt. "I'm confident" moves it a notch faster (and
 then on to the next step), "Still need more practice" plays it again with a tip,
 and "I'm having a tough time" makes it easier: slower, or broken down into a
-smaller piece that goes back in once it's solid, or a listen round, or parked
-for later. With a kit, the scores can question an answer but never overrule
-it. A bar across the top shows every step: done, parked and the one you're on.
+smaller piece that goes back in once it's solid, or the hands or the feet on
+their own while the app drums play the other part, or a listen round, or parked
+for later. When a spot uses a technique the course teaches (triplets, ghost
+notes, a double kick…), the coach can send you to that five-minute lesson and
+keep your place, with a "Back to the coach" note to return. Parked spots are
+listed on the plan and on the Songs page, and a few days later the coach
+suggests another go. You can also pick Hands or Feet yourself on any round.
+With a kit, the scores can question an answer but never overrule it. A bar across the top shows every step: done, parked and the one you're on.
 Progress is kept per song. After the whole song, the
 bars that cost the most can be looped from the results.
 

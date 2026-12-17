@@ -1122,6 +1122,34 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .lc-notch.goal::after { content: ''; position: absolute; right: 3px; top: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 .lc-notch.now.goal::after { background: var(--bg, #111); }
 .lc-notch:disabled { cursor: default; }
+/* Hands or feet on their own (the ask card), parked steps on the plan, and the coach's note outside the coach. */
+.lc-parts { display: flex; align-items: center; gap: 4px; }
+.lc-parts > span { font-size: 12px; color: var(--muted); margin-right: 4px; }
+.lc-part { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+.lc-part.now { color: var(--ink); border-color: var(--gold); background: rgba(240, 190, 80, .12); font-weight: 600; }
+.lc-review { justify-content: flex-start; margin-top: -6px; }
+.lc-review .lc-go { color: var(--gold); font-weight: 600; }
+.lc-sub { margin: 0 0 4px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.lc-parked ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.lc-parked li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border: 1px dashed var(--line); border-radius: var(--r-sm); }
+.lc-parked li span { display: flex; flex-direction: column; min-width: 0; }
+.lc-parked li b { font-weight: 600; font-size: 13px; }
+.lc-parked li small { font-size: 12px; color: var(--muted); }
+.lc-parked .text-btn { flex: none; font-size: 12px; }
+.parked-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.parked-list a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: var(--r-sm); color: inherit; text-decoration: none; }
+.parked-list a:hover { border-color: var(--gold); }
+.parked-list b { font-weight: 600; font-size: 14px; }
+.parked-list span { font-size: 13px; }
+.parked-list small { font-size: 12px; color: var(--muted); }
+.coach-note { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 55; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid rgba(240, 190, 80, .45); border-radius: var(--r-md, 12px); background: var(--panel, #1b1b1f); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.coach-note[hidden] { display: none; }
+.coach-note .lc-av { width: 32px; height: 32px; }
+.coach-note p { flex: 1; margin: 0; font-size: 13px; line-height: 1.4; }
+.coach-note .btn-start { flex: none; white-space: nowrap; }
+.coach-note .icon-btn { flex: none; }
+.coach-note .icon-btn svg { width: 18px; height: 18px; }
+@media (max-width: 560px) { .coach-note { flex-wrap: wrap; } .coach-note p { flex-basis: calc(100% - 42px); } .coach-note .btn-start { margin-left: auto; } }
 .lc-notch:not(:disabled):not(.now):hover { border-color: var(--gold); }
 .lc-plan { margin: 0; font-size: 12px; color: var(--muted); }
 .lc-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; }
