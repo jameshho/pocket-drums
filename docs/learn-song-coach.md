@@ -408,3 +408,38 @@ Bonbon can read her lines aloud with the browser's speech synthesis
 - **Tunables:** `LIMB_SHARE`, `LIMB_SLIPS`, `LIMB_NOTES`, `COURSE_AT`,
   `REVIEW_AFTER`, `REVIEW_GAP`, `DETOUR_HOURS` sit with the others at the top of
   `learn-mode.js`.
+
+### Two more ways in
+
+- **Practise this spot, from Drum Hero:** the results card ends its "Hardest bars"
+  list with **Practise with the coach**. It opens the coach on those bars, worst
+  first, with no plan card: each is a step of its own (a bar of run-up, then the
+  hard part). It starts one notch under the speed of the run (two if fewer than
+  half the notes were good, never under 50 %) and works back up to that speed.
+  The same rounds and check-ins follow. When a spot is done, the card offers the
+  next spot or Back to Drum Hero; after the last, **Play the song again**
+  (Drum Hero starts at once), **Back to Drum Hero** (the same results come
+  back) and **Learn the rest of the song** (the normal plan). The spots are
+  added to the song's hard bars; they keep no steps of their own.
+- **The coach on course lessons:** every chapter pattern and 4-bar song lesson
+  has **Learn with the coach** in the strip under the header (for a song lesson
+  it now opens that lesson, not the whole song). A short pattern is one step:
+  listen twice, then play it slowly (50 % for hard or high-level lessons, 75 %
+  otherwise, never under about 50 BPM) and go up a notch at a time to full
+  speed. A lesson longer than four bars is learned four bars at a time, then
+  all together from 75 %. When it's learned, the card offers **Next lesson**:
+  the next pattern in the chapter, or the first of the next chapter. The plan
+  card of a song lesson also offers Learn the whole song. Progress is kept per
+  lesson, as for songs, with `learned` set when the last step is done.
+- **Finding them:** each has a one-time hint from the coach. On the first
+  results with hard bars, she points at Practise with the coach ("Show me"
+  opens it). On the first course lesson opened after the loop hint, she points
+  at Learn with the coach.
+- **Coming back:** leaving the coach goes back in history to where the player
+  came from: the lesson page, or Drum Hero's results (kept as they were).
+  Next lesson replaces the coach's own entry, so leaving it lands on the new
+  lesson's page.
+- **Code:** `js/ui/learn-entries.js` (`LearnSpot` and `LearnLesson`, both
+  subclasses of `LearnSong`, and `lessonSteps`, the lesson plan). Play mode
+  works out the hard spots in its results and hands them on with
+  `d.learnSpot(p, spots, run)`; `app.js` picks the right coach (`coachFor`).
