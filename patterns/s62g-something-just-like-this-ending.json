@@ -1,0 +1,116 @@
+{
+ "format": 1,
+ "id": "something-just-like-this-ending",
+ "title": "Something Just Like This · Stabs & Ending",
+ "difficulty": 3,
+ "style": "Pop",
+ "description": "The last drop answers every groove bar with a bar of stabs: crash and kick on 1, the 'and' of 2, the 'and' of 3 and the 'and' of 4, with a rest on 3 and the snare on 2 and 4. The last bar is sixteenths on the snare, the high tom and the floor tom, with a crash and kick on 1 and 2.",
+ "focus": [
+  "Crash on the 'and' of 4",
+  "Crash stabs on the off-beats",
+  "Sixteenths round the kit to end"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Drop (bar 93)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "8 ho s",
+    "8 cr",
+    "8 r",
+    "8 cr",
+    "8 s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Stabs (bar 94)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Drop (bar 95)"
+  },
+  {
+   "hands": [
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 cr",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1",
+    "16 t1",
+    "16 t1",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "2 r"
+   ],
+   "label": "Last fill (bar 96)"
+  }
+ ],
+ "song": {
+  "title": "Something Just Like This",
+  "artist": "The Chainsmokers & Coldplay",
+  "video": "https://www.youtube.com/watch?v=Y_wgzG-qYZ4",
+  "part": "The last drop"
+ }
+}

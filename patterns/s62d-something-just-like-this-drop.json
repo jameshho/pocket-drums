@@ -1,0 +1,111 @@
+{
+ "format": 1,
+ "id": "something-just-like-this-drop",
+ "title": "Something Just Like This · The Drop",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The drop after the chorus: open hi-hat eighths with the snare on 2 and 4 and the kick on 1, the 'and' of 2, 3 and the 'and' of 4. The fourth bar closes the hi-hat on 3 for snare sixteenths and two on the high tom.",
+ "focus": [
+  "Open hi-hat eighths",
+  "Kick on 1, the 'and' of 2, 3 and the 'and' of 4",
+  "Snare on 2 and 4"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Drop (bar 25)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Drop (bar 26)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Drop (bar 27)"
+  },
+  {
+   "hands": [
+    "8 ho",
+    "8 ho",
+    "8 ho s",
+    "8 ho",
+    "8 hh",
+    "16 s",
+    "16 s",
+    "8 s",
+    "16 t1",
+    "16 t1"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "2 r"
+   ],
+   "label": "Snare fill (bar 28)"
+  }
+ ],
+ "song": {
+  "title": "Something Just Like This",
+  "artist": "The Chainsmokers & Coldplay",
+  "video": "https://www.youtube.com/watch?v=Y_wgzG-qYZ4",
+  "part": "Drop 1"
+ }
+}

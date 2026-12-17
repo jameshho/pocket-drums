@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "something-just-like-this-four-on-the-floor",
+ "title": "Something Just Like This · Four on the Floor",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The kick plays every beat while the snare takes the cross-stick's place: a sixteenth on the 'a' of 1, then the 'and' of 2 and beat 4, with the hi-hat on every eighth. The last bar drops the hi-hat after beat 3 for two flams, on the 'and' of 3 and on 4.",
+ "focus": [
+  "Kick on every beat",
+  "Snare on the 'a' of 1, the 'and' of 2 and on 4",
+  "Two flams to end"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash (bar 13)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Groove (bar 14)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Groove (bar 15)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "16 hh",
+    "16 s",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 s:fl",
+    "8 s:fl",
+    "8 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Flams (bar 16)"
+  }
+ ],
+ "song": {
+  "title": "Something Just Like This",
+  "artist": "The Chainsmokers & Coldplay",
+  "video": "https://www.youtube.com/watch?v=Y_wgzG-qYZ4",
+  "part": "The end of verse 1"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "format": 1,
+ "id": "something-just-like-this-breakdown",
+ "title": "Something Just Like This · Breakdown Stabs",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The band stops and the crash plays the synth's rhythm: two sixteenths on the 'and' of 2, then eighths and sixteenths on 3, with rests in between and only one kick, on 1 of the first bar. The fourth bar is a whole bar's rest: keep counting.",
+ "focus": [
+  "Crash sixteenths after a rest",
+  "Counting through the rests",
+  "A whole bar of silence"
+ ],
+ "tempo": {
+  "bpm": 103,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 r",
+    "16 cr",
+    "16 cr",
+    "8 cr",
+    "16 hh",
+    "16 hh",
+    "4 ho"
+   ],
+   "feet": [
+    "4 k",
+    "2. r"
+   ],
+   "label": "Stabs (bar 57)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 r",
+    "16 cr",
+    "16 cr",
+    "8 cr",
+    "8 cr",
+    "4 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Stabs (bar 58)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "8 r",
+    "16 cr",
+    "16 cr",
+    "8 cr",
+    "16 cr",
+    "16 cr",
+    "4 cr"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Stabs (bar 59)"
+  },
+  {
+   "hands": [
+    "1 r"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Rest (bar 60)"
+  }
+ ],
+ "song": {
+  "title": "Something Just Like This",
+  "artist": "The Chainsmokers & Coldplay",
+  "video": "https://www.youtube.com/watch?v=Y_wgzG-qYZ4",
+  "part": "The breakdown"
+ }
+}
