@@ -26,7 +26,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const pct = (v) => `${Math.round(v * 100)}%`;
 
 // ---------- The tunables ----------
-const NOTCHES = [0.5, 0.75, 0.9, 1];
+export const NOTCHES = [0.5, 0.75, 0.9, 1];
 const PASS = 90, STRUGGLE = 70;
 /** Passes in a round: short loops go round more often. */
 const passesFor = (a, z) => { const n = z - a + 1; return n <= 2 ? 4 : n <= 4 ? 3 : 2; };
@@ -35,7 +35,7 @@ const LISTEN_PASSES = 2;
 /** "Still need more practice" this many times in a row at one setting offers a notch slower. */
 const PLATEAU = 3;
 
-const KIND = { groove: 'Groove', spot: 'Tricky spot', segment: 'Section', join: 'Join', full: 'Whole song' };
+export const KIND = { groove: 'Groove', spot: 'Tricky spot', segment: 'Section', join: 'Join', full: 'Whole song' };
 const AV = '<img class="lc-av" src="images/coach/placeholder.svg" alt="" width="40" height="40">';
 /** Tips for "more practice" with no kit to listen to. */
 const TIPS = {
@@ -61,8 +61,9 @@ const TIPS = {
   ],
 };
 
-/** Where a step starts: grooves just under tempo, hard spots well under. */
+/** Where a step starts: grooves just under tempo, hard spots well under (or where the step says). */
 export function startSpeed(step) {
+  if (step.speed) return step.speed;
   if (step.kind === 'full') return 1;
   if (step.rating >= 8) return 0.5;
   if (step.rating >= 6) return 0.75;
@@ -215,7 +216,7 @@ export class LearnSong {
     const st = this._st(step);
     this.cur = {
       i, step, phase: 'ask', offer: null, round: null, scores: [], last: null, wraps: 0, more: 0, token: 0, hear: true,
-      stack: [{ a: step.a, z: step.z, target: 1, pieces: new Set() }], listened: new Set(), nextI: null, line: '',
+      stack: [{ a: step.a, z: step.z, target: step.target ?? 1, pieces: new Set() }], listened: new Set(), nextI: null, line: '',
     };
     const pre = `${back}${lead ? `${lead} ` : ''}`;
     if (step.kind === 'full') {
@@ -580,7 +581,7 @@ export class LearnSong {
     const big = !!round?.full;
     card.className = `play-card is-learn-step is-${c.phase}${big ? ' is-learn' : ' is-practice'}`;
     const range = round || c.stack.at(-1);
-    const where = c.i >= 0 ? `Step ${c.i + 1} of ${this.steps.length} · ${KIND[c.step.kind]}` : 'Extra practice';
+    const where = this._where(c);
     // The way in, when a piece is broken down.
     const trail = c.stack.map((s) => [s.a, s.z]);
     if (c.phase === 'ask' && round?.push) trail.push([round.a, round.z]);
@@ -598,6 +599,9 @@ export class LearnSong {
     card.onclick = (e) => this._click(e);
     return true;
   }
+
+  /** The card's first line: which step this is. */
+  _where(c) { return c.i >= 0 ? `Step ${c.i + 1} of ${this.steps.length} · ${KIND[c.step.kind]}` : 'Extra practice'; }
 
   _askHTML(round) {
     const { alts, okLabel } = this.cur.offer;
@@ -771,6 +775,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** The first thing said about a step. */
 function firstLine(step, speed) {
+  if (step.first) return step.first(speed); // a step made outside the plan says its own first line
   const at = `at ${pct(speed)}`;
   switch (step.kind) {
     case 'groove': return `How about we start with the groove? It’s most of the ${step.section ? esc(step.section.replace(/ \d+$/, '').toLowerCase()) : 'song'}${step.count > 2 ? `, and it comes round ${step.count} times` : ''}. Let’s loop it ${at}.`;

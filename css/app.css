@@ -1056,6 +1056,15 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .pr-bar > span { flex: 1; display: flex; flex-direction: column; }
 .pr-bar small { font-size: 12px; color: var(--muted); }
 .pr-clean { font-size: 13px; color: var(--muted); }
+/* "Practise with the coach": one row under the hardest bars, in the coach's gold. */
+.pr-coach { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; margin-top: 2px; text-align: left; color: inherit; font: inherit;
+  background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: var(--r-sm); cursor: pointer; }
+.pr-coach:hover { border-color: var(--gold); }
+.pr-coach:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pr-coach svg { width: 20px; height: 20px; flex: none; color: var(--gold); }
+.pr-coach > span { flex: 1; display: flex; flex-direction: column; }
+.pr-coach small { font-size: 12px; color: var(--muted); }
+.pr-coach > i { font-style: normal; font-size: 20px; color: var(--gold); }
 .play-card .btn-start, .play-card .btn-soft, .kit-banner .btn-soft { margin: 0; }
 .play-card .btn-start { padding: 0 22px; }
 .play-card .btn-start:disabled { opacity: .5; }

@@ -11,6 +11,7 @@ import { summarize, GOOD } from '../input/judge.js';
 import { LANE_NAME, KEY_HELP } from '../input/midi-kit.js';
 import { LANE_AHEAD } from '../visual/lanes-view.js';
 import { coverHTML, playStarsHTML } from './views.js';
+import { coach } from './coach.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -23,7 +24,7 @@ export const starsFor = (acc) => (acc >= 95 ? 3 : acc >= 85 ? 2 : acc >= 70 ? 1 
 export class PlayMode {
   /**
    * d: { app, transport, sync, ekit, isPlaying(), restoreView(), restoreTempo(),
-   *      choose(), practise(p, startBar, endBar), calibrate(), learn(p), kitChanged() }
+   *      choose(), practise(p, startBar, endBar), calibrate(), learn(p), learnSpot(p, spots, run), kitChanged() }
    */
   constructor(d) {
     this.d = d;
@@ -98,8 +99,23 @@ export class PlayMode {
     $('playSub').textContent = p.songRef ? `${p.songRef.artist}${p.songRef.full === p ? '' : ` · ${p.title}`}` : p.chapterRef ? `${p.chapterRef.number} · ${p.chapterRef.title}` : '';
     $('playCover').innerHTML = p.songRef ? coverHTML(p.songRef, 'sm') : '';
     $('playCover').hidden = !p.songRef;
-    document.title = `${$('playTitle').textContent} · ${this.guide?.coach ? 'Song coach' : 'Drum Hero'} — Pocket`;
+    document.title = `${$('playTitle').textContent} · ${this.guide?.coach ? (p.songRef?.full === p ? 'Song coach' : 'Coach') : 'Drum Hero'} — Pocket`;
     this._setup();
+    // Back from the coach's "Practise with the coach": the results card as it was left.
+    const kept = this.showKept && this.kept?.id === p.id ? this.kept : null;
+    this.showKept = false;
+    if (kept && !this.guide) {
+      this.opts.speed = kept.speed;
+      this.notes = kept.notes;
+      this.extras = kept.extras;
+      this.spots = kept.spots;
+      this.state = 'results';
+      const card = $('playCard');
+      card.className = 'play-card is-results';
+      card.innerHTML = kept.html;
+      card.hidden = false;
+      this._renderTop();
+    }
     this.guide?.entered(this, p);
   }
 
@@ -223,6 +239,7 @@ export class PlayMode {
       else if (a === 'rewind') this.back();
       else if (a === 'calibrate') this.d.calibrate();
       else if (a === 'learn') this.d.learn(this.p);
+      else if (a === 'coach') this._toCoach();
       else if (a === 'back') this._backToResults();
       else if (a === 'ptoggle') this._togglePractice();
       else if (a === 'setup') this._setup();
@@ -384,6 +401,14 @@ export class PlayMode {
     shown();
   }
 
+  /** "Practise with the coach": the coach works the hardest bars; Back to Drum Hero brings these results back. */
+  _toCoach() {
+    if (!this.spots?.length) return;
+    coach().hide();
+    this.kept = { id: this.p.id, html: this.state === 'results' ? $('playCard').innerHTML : this.resultsHTML, speed: this.opts.speed, notes: this.notes, extras: this.extras, spots: this.spots };
+    this.d.learnSpot(this.p, this.spots, { speed: this.opts.speed });
+  }
+
   _backToResults() {
     const t = this.d.transport;
     this._halt();
@@ -523,10 +548,20 @@ export class PlayMode {
       const ex = extras.filter(inR).length;
       return [miss && `${miss} missed`, off && `${off} off the beat`, ex && `${ex} wrong ${ex === 1 ? 'hit' : 'hits'}`].filter(Boolean).join(' · ');
     };
+    // For the coach: each range with what it cost, the hardest first.
+    this.spots = ranges.map((r) => {
+      const inR = (x) => x.measure >= r.start && x.measure <= r.end;
+      const all = notes.filter(inR);
+      let w = 0;
+      for (let i = r.start; i <= r.end; i++) w += weight.get(i) || 0;
+      return { from: r.start, to: r.end, w, what: why(r), total: all.length, ok: all.filter((x) => x.kind !== 'miss' && Math.abs(x.err) <= GOOD).length };
+    }).sort((x, y) => y.w - x.w || x.from - y.from);
+    const toCoach = this.guide || !this.d.learnSpot ? '' : `<button class="pr-coach" data-a="coach"><svg aria-hidden="true"><use href="#i-path"/></svg>
+      <span><b>Practise with the coach</b><small>${ranges.length > 1 ? 'These bars, the worst first' : `${ranges[0].start === ranges[0].end ? 'This bar' : 'These bars'}`}: slower first, then back up to ${speed < 1 ? pct(speed) : 'speed'}</small></span><i aria-hidden="true">›</i></button>`;
     const barsHTML = ranges.length ? `<div class="pr-bars"><h3>Hardest bars</h3>${ranges.map((r) => {
       const label = r.start === r.end ? `Bar ${num(r.start)}` : `Bars ${num(r.start)}–${num(r.end)}`;
       return `<div class="pr-bar"><span><b>${label}</b><small>${why(r)}</small></span><button class="btn-soft" data-bars="${r.start}-${r.end}">Practise ${r.start === r.end ? 'this bar' : 'these bars'}</button></div>`;
-    }).join('')}</div>` : '<p class="pr-clean">No bar gave you real trouble.</p>';
+    }).join('')}${toCoach}</div>` : '<p class="pr-clean">No bar gave you real trouble.</p>';
     const lean = sum.leans.slice(0, 2).map((l) => `${LANE_NAME[l.lane] || l.lane} ${Math.abs(l.ms)} ms ${l.ms > 0 ? 'late' : 'early'} on average`).join(' · ');
     const cell = (n, label, cls = '') => `<div class="pr-cell ${cls}"><b>${n}</b><span>${label}</span></div>`;
     card.innerHTML = `
@@ -540,5 +575,21 @@ export class PlayMode {
       ${lean ? `<p class="pr-lean">${esc(lean)}</p>` : ''}
       ${barsHTML}
       ${actions}`;
+    if (toCoach) this._coachHint();
+  }
+
+  /** Once: Bonbon points at "Practise with the coach" on the first results that have it. */
+  _coachHint() {
+    if (store.get('coachSpotHintSeen')) return;
+    setTimeout(async () => {
+      const b = $('playCard').querySelector('.pr-coach');
+      if (!b || this.state !== 'results' || store.get('coachSpotHintSeen')) return;
+      store.set('coachSpotHintSeen', true);
+      const r = await coach().say({ spot: b, text: 'These bars cost you the most. I can take you through them: slower first, then back up to speed. When we’re done, I’ll bring you back here.',
+        buttons: [{ label: 'Not now', value: 'no' }, { label: 'Show me', value: 'yes', primary: true }] });
+      if (r === 'cancel') return; // another line took over
+      coach().hide();
+      if (r === 'yes' && this.state === 'results' && b.isConnected) this._toCoach();
+    }, 600);
   }
 }

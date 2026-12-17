@@ -155,7 +155,7 @@ The lanes always run in the same order, left to right: hi-hat, crash, snare,
 tom 1, tom 2, floor tom, ride and the hi-hat pedal. The first three always show;
 the others only when the song uses them.
 
-**Learn it with the coach** (on any page of a song under Songs, or on a full song's popup in Drum Hero) opens its own screen, the score beside the falling notes, and splits the song into
+**Learn it with the coach** (on a song's full score under Songs, or on a full song's popup in Drum Hero) opens its own screen, the score beside the falling notes, and splits the song into
 small steps. First the main groove, then the tricky spots (each with a bar of
 run-up), then each new section and the joins between sections, and last the
 whole song with the recording. Each step goes in rounds: the coach suggests
@@ -168,6 +168,13 @@ for later. With a kit, the scores can question an answer but never overrule
 it. A bar across the top shows every step: done, parked and the one you're on.
 Progress is kept per song. After the whole song, the
 bars that cost the most can be looped from the results.
+
+The coach also works on single course lessons (**Learn with the coach** on any
+chapter pattern or song lesson): listen, then slow, then a notch faster up to
+full speed, four bars at a time on a longer lesson, and on to the next lesson
+when it's learned. And after a Drum Hero run, **Practise with the coach** under
+the hardest bars takes you through just those bars, from a little under the
+speed you played, then back to Drum Hero.
 
 A countdown shows until the drums come in (with the recording, while the intro
 plays), and the first notes fall from the top. On a wide screen the lanes widen
@@ -219,6 +226,7 @@ js/input/judge.js       scores kit hits against the notes (grades, accuracy, com
 js/ui/kit-panel.js      the kit button's panel: pad check, calibration, scoring
 js/ui/play-mode.js      Drum Hero's game screen: setup, run, results
 js/ui/learn-mode.js     the song coach: a guide over Drum Hero (plan, steps, rounds)
+js/ui/learn-entries.js  the coach on a lesson, and on the hard bars from a Drum Hero run
 js/core/song-analysis.js splits a full song into sections, tricky spots and steps
 js/ui/calibrate.js      timing calibration by playing falling notes
 sw.js                   precaches everything for offline use
