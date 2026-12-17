@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "sugar-chorus",
+ "title": "Sugar · Chorus Sixteenths",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The chorus groove, with a crash on 1 of the first bar. In the fourth bar the kick adds the 'and' of 1, the hi-hat keeps going to the snare on 4, then the snare plays two sixteenths on the 'and' of 4.",
+ "focus": [
+  "Crash on 1",
+  "The extra kick on the fourth bar",
+  "Two sixteenths on the 'and' of 4"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Crash (bar 21)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 22)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 23)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Sixteenths on 4 (bar 24)"
+  }
+ ],
+ "song": {
+  "title": "Sugar",
+  "artist": "Maroon 5",
+  "video": "https://www.youtube.com/watch?v=Jzbxy40hO-Q",
+  "part": "The middle of chorus 1"
+ }
+}

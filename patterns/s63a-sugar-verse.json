@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "sugar-verse",
+ "title": "Sugar · Verse",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The groove of the whole song: eighth notes on the hi-hat, kick on 1 and the 'and' of 2, snare on 2 and 4. The first bar has a crash on 1. In the fourth bar the kick also plays the 'and' of 1, the hi-hat opens on the 'and' of 3 and the foot closes it on 4.",
+ "focus": [
+  "Kick on 1 and the 'and' of 2",
+  "Snare on 2 and 4",
+  "Open hi-hat on the 'and' of 3"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Crash (bar 1)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 2)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 3)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 ho",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 hp",
+    "8 r"
+   ],
+   "label": "Extra kick, open hi-hat (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "Sugar",
+  "artist": "Maroon 5",
+  "video": "https://www.youtube.com/watch?v=Jzbxy40hO-Q",
+  "part": "The start of verse 1"
+ }
+}

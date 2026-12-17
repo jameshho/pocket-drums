@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 423
+scaling up to iPads and desktops. It works as an interactive reference book: 433
 scaling up to iPads and desktops. It works as an interactive reference book: 402
 scaling up to iPads and desktops. It works as an interactive reference book: 384
 scaling up to iPads and desktops. It works as an interactive reference book: 351
@@ -381,6 +381,7 @@ numbers in a lesson's labels are the full score's.
 | Numb | 76 bars | intro groove, cross-stick verse, chorus fill, verse fill, high-tom fill, bridge, bridge fill, ending |
 | I Love Rock 'N Roll | 73 bars | intro, verse & a 2/4 bar, fill into the chorus, chorus & a 3/4 bar, breakdown flams, ending |
 | I Don't Want to Miss a Thing | 57 bars | intro fill and chorus, open hi-hat fill into chorus 2, the 2/4 bar, bridge kick-and-floor-tom eighths and fill, outro crash pushes |
+| Sugar | 112 bars | verse & open hi-hat, flam fill into the chorus, chorus sixteenths, high tom & flam, tom fill into the bridge, bridge stop, open hi-hats, ride chorus flams, ending |
 
 ### Play with song
 

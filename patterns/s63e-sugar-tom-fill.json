@@ -1,0 +1,111 @@
+{
+ "format": 1,
+ "id": "sugar-tom-fill",
+ "title": "Sugar · Tom Fill into the Bridge",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The end of chorus 2. The fourth bar plays the groove with the extra kick for two beats, then eighth notes around the drums on 3 and 4: high tom, high tom, snare, floor tom.",
+ "focus": [
+  "Eighths on the toms and snare",
+  "High tom, high tom, snare, floor tom",
+  "Kicks under the first half"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Crash (bar 61)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 62)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 63)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 t1",
+    "8 t1",
+    "8 s",
+    "8 t3"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Tom fill (bar 64)"
+  }
+ ],
+ "song": {
+  "title": "Sugar",
+  "artist": "Maroon 5",
+  "video": "https://www.youtube.com/watch?v=Jzbxy40hO-Q",
+  "part": "The end of chorus 2"
+ }
+}

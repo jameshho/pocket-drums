@@ -316,16 +316,16 @@
         "Feel",
         "Syncopation"
       ],
-      "intro": "Open hi-hats, half time, a snare on every beat and the first off-beat snares. Ends with Yellow, Levitating and The Scientist.",
+      "intro": "Open hi-hats, half time, a snare on every beat and the first off-beat snares. Ends with Yellow, Levitating, The Scientist and Sugar.",
       "brief": {
         "goal": "Open and close the hi-hat in time, and change the feel of a groove by moving the snare.",
         "from": "Grooves, fills and a first full song.",
-        "expect": "The left foot opening the hi-hat, half time, and snare notes off the beat, then three songs.",
+        "expect": "The left foot opening the hi-hat, half time, and snare notes off the beat, then four songs.",
         "watch": "Open hi-hats that ring too long, and extra snares as loud as the backbeat.",
-        "ready": "You can play Yellow, Levitating and The Scientist with the recordings at 75% speed.",
+        "ready": "You can play Yellow, Levitating, The Scientist and Sugar with the recordings at 75% speed.",
         "next": "Part 2 starts with sixteenth notes."
       },
-      "note": "You can play a groove, add a fill and get through a song. This chapter is about making the same beat feel different. You'll open the hi-hat with your left foot for that \"tss\" sound, drop into half time so the groove feels twice as heavy, and place snare notes off the beat. Your left foot is new to all this, so give it time. Three songs close the chapter, Yellow, Levitating and The Scientist, and that completes Part 1.",
+      "note": "You can play a groove, add a fill and get through a song. This chapter is about making the same beat feel different. You'll open the hi-hat with your left foot for that \"tss\" sound, drop into half time so the groove feels twice as heavy, and place snare notes off the beat. Your left foot is new to all this, so give it time. Four songs close the chapter, Yellow, Levitating, The Scientist and Sugar, and that completes Part 1.",
       "concepts": [
         {
           "term": "Open hi-hat",
@@ -442,6 +442,29 @@
             "s55g-the-scientist-outro-sixteenths.json",
             "s55h-the-scientist-ending.json",
             "s55i-the-scientist-full.json"
+          ]
+        },
+        {
+          "song": "Sugar",
+          "title": "Sugar",
+          "brief": {
+            "why": "A pop groove at 120 with the chapter's open hi-hat: the kick on the \"and\" of 2, and every fourth bar an open hi-hat closed by the foot or a short fill.",
+            "how": "Work through the nine short lessons, then play the full score with Play with song at 75%.",
+            "watch": "The open hi-hats in chorus 3, and coming in again after the bridge's six bars of rest.",
+            "ready": "You play from the first crash to the last snare with the recording at 75%."
+          },
+          "note": "Sugar is a bright pop song, and its groove stays the same all the way through: the kick on 1 and the \"and\" of 2, the snare on 2 and 4. The interest is in every fourth bar, where the hi-hat opens and your foot closes it, or a short fill leads on. The bridge rests for six bars, so count them. Do the nine lessons, then the full score at 75%.",
+          "patterns": [
+            "s63a-sugar-verse.json",
+            "s63b-sugar-fill-into-chorus.json",
+            "s63c-sugar-chorus.json",
+            "s63d-sugar-tom-and-flam.json",
+            "s63e-sugar-tom-fill.json",
+            "s63f-sugar-bridge.json",
+            "s63g-sugar-open-hi-hats.json",
+            "s63h-sugar-ride-flams.json",
+            "s63i-sugar-ending.json",
+            "s63j-sugar-full.json"
           ]
         }
       ]

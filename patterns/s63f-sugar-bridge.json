@@ -1,0 +1,109 @@
+{
+ "format": 1,
+ "id": "sugar-bridge",
+ "title": "Sugar · Bridge Stop",
+ "difficulty": 2,
+ "style": "Pop",
+ "description": "The groove comes back after the bridge's six bars of rest. In the fourth bar the kick plays 1 and its 'and', a flam on the snare plays 2, and the hi-hat opens with the kick on the 'and' of 2. The foot closes it on 3, then silence to the end of the bar.",
+ "focus": [
+  "A flam on 2",
+  "Open hi-hat on the 'and' of 2",
+  "Closing it with the foot on 3"
+ ],
+ "tempo": {
+  "bpm": 120,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 cr",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Crash (bar 73)",
+   "dynamic": "f"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 74)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "8 k",
+    "8 r",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Groove (bar 75)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 s:fl",
+    "8 ho",
+    "4 r",
+    "4 r"
+   ],
+   "feet": [
+    "8 k",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 hp",
+    "4 r"
+   ],
+   "label": "Stop (bar 76)"
+  }
+ ],
+ "song": {
+  "title": "Sugar",
+  "artist": "Maroon 5",
+  "video": "https://www.youtube.com/watch?v=Jzbxy40hO-Q",
+  "part": "The second half of the bridge"
+ }
+}
