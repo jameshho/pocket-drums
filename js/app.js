@@ -12,6 +12,7 @@ import { Transport } from './audio/transport.js';
 import { NotationRenderer, DOUBLE_TAP_MS } from './notation/renderer.js';
 import { ScoreFollow } from './ui/score-follow.js';
 import { MixerPanel } from './ui/mixer.js';
+import { RecorderPanel } from './ui/recorder.js';
 import { SongSync } from './ui/song-sync.js';
 import { CardPreview } from './ui/preview.js';
 import { KitPanel } from './ui/kit-panel.js';
@@ -50,6 +51,7 @@ let barHelp = null; // the bar's one-time help overlay
 let follow = null; // keeps the bar playing in view (ui/score-follow.js)
 let visualsDirty = true;
 let play = null; // Drum Hero's game screen (ui/play-mode.js)
+let recorder = null; // Record take: the mic, while you play your kit (ui/recorder.js)
 let songPop = null; // a song's card over Drum Hero's list (ui/song-pop.js)
 let pendingPop = null; // a #/play/<id> link opened from outside: shown as the card
 let onboarding = null; // the first-run welcome, overview and Try it (ui/onboarding.js)
@@ -113,6 +115,22 @@ async function boot() {
   });
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
+  recorder = new RecorderPanel({ btn: $('recBtn'), panel: $('takes'), hooks: {
+    getPiece: () => current && { id: current.id, title: current.title, bpm: Math.round(transport.bpm) },
+    getTick: () => (transport.playing ? transport.position().tick : null),
+    isPlaying: () => isPlaying(),
+    startPlayback: () => { if (!isPlaying()) togglePlay(); },
+    stopPlayback: () => pauseEverything(false),
+    canBack: () => (sync.active ? 'Turn off Play with song to hear a take with the app’s drums.'
+      : !engine.ready ? 'The drums are still loading.' : ''),
+    startBacking: async ({ tick, when, bpm }) => {
+      preview.stop();
+      if (bpm && bpm !== transport.bpm) setTempo(bpm, false);
+      await engine.unlock();
+      await transport.play({ from: tick, at: engine.ctx.currentTime + when() });
+    },
+    stopBacking: () => transport.stop(),
+  } });
   tips = initTips();
   barHelp = new BarHelp($('transport'), $('barHelpBtn'));
   bindUI();
@@ -519,6 +537,7 @@ function openPattern(p) {
   renderContext(p);
   renderInfo(p);
   document.title = `${p.title} — Pocket`;
+  if (recorder && (switching || !recorder.piece)) recorder.show();
   updatePager();
   // Opening the lesson already open (the address read again) keeps its loop and place.
   const fresh = !p.model || transport.model !== p.model;
@@ -1515,6 +1534,7 @@ function updatePlayUI() {
   }
   markParts();
   updateWakeLock();
+  recorder?.playbackChanged(playing);
 }
 
 // ---------------- Progress bar ----------------
@@ -1569,6 +1589,7 @@ function bindProgress() {
 
 // ---------------- Playback UI loop ----------------
 let lastMeasure = -1;
+let takeShown = false; // the score is showing a recorded take's place (ui/recorder.js)
 function frame() {
   requestAnimationFrame(frame);
   if (!current?.model) return;
@@ -1582,6 +1603,25 @@ function frame() {
     // The recording plays before the drums come in: count down to them, so it doesn't look stuck.
     ci.innerHTML = `<div>${Math.ceil(lead)}<small>Drums in</small></div>`;
     ci.classList.add('show');
+    return;
+  }
+  const take = transport.playing ? undefined : recorder?.scoreTick();
+  if (take === undefined && takeShown) {
+    // The take stopped: back to where playback will start.
+    takeShown = false;
+    renderer.highlight(transport.position().tick);
+    drawProgress(null);
+  }
+  if (take !== undefined) {
+    takeShown = true;
+    // A recorded take is playing: the score follows where it was played.
+    ci.classList.remove('show');
+    renderer.highlight(take);
+    if (take != null) {
+      drawProgress(take);
+      const m = barOf(take);
+      if (m && m.index !== lastMeasure) { lastMeasure = m.index; followBar(m.index); markParts(); }
+    }
     return;
   }
   if (!transport.playing) { ci.classList.remove('show'); return; }

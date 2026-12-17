@@ -133,6 +133,8 @@
           <button class="pill" id="songPlayBtn" aria-pressed="false" title="Play the score with the recording" hidden><svg><use href="#i-note"/></svg><span>Play with song</span></button>
           <button class="pill" id="coachBtn" title="The coach takes you through the whole song a piece at a time" hidden><svg><use href="#i-path"/></svg><span>Learn with the coach</span></button>
         </div>
+        <!-- Your recorded takes of this pattern or song (ui/recorder.js) -->
+        <section class="takes" id="takes" aria-label="My takes" hidden></section>
         <!-- Play with song: the recording's player stays on the page (so it keeps playing) but can't be seen or tapped -->
         <div class="song-player" aria-hidden="true"><div id="songYT"></div></div>
 
@@ -186,6 +188,7 @@
               <svg class="ico"><use href="#i-play" id="playIcon"/></svg>
             </button>
             <div class="t-right">
+              <button class="tog rec-btn" id="recBtn" aria-pressed="false" aria-label="Record take" title="Record yourself through the microphone"><span class="rec-dot" aria-hidden="true"></span><span class="rec-label">Rec</span></button>
               <button class="tog" id="metroBtn" aria-pressed="false" aria-label="Metronome" aria-keyshortcuts="M" data-tip=""><svg><use href="#i-metro"/></svg></button>
               <button class="tog kit-btn" id="kitBtn" aria-pressed="false" aria-expanded="false" aria-label="Electronic kit" data-tip="" data-hint="Score your playing" hidden><svg><use href="#i-pad"/></svg></button>
             </div>

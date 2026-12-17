@@ -119,7 +119,7 @@ export class AudioEngine {
   /** Must be called from a user gesture (iOS). */
   async unlock() {
     this.ensureContext();
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+    try { if (navigator.audioSession && navigator.audioSession.type !== 'play-and-record') navigator.audioSession.type = 'playback'; } catch {} // recording (ui/recorder.js) needs the mic
     this.sleeping = false;
     if (this.ctx.state !== 'running') await this._wake();
     const ctx = this.ctx; // _wake() may have replaced it

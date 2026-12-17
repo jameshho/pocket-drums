@@ -1418,3 +1418,22 @@ details.ch-guide dl { padding: 0 14px 14px; }
 @keyframes bb-twinkle { 50% { opacity: .45; transform: scale(.85); } }
 @keyframes bb-float { 0% { transform: translateY(6%); opacity: .6; } 50% { opacity: 1; } 100% { transform: translateY(-8%); opacity: .6; } }
 @keyframes bb-drip { 0% { transform: translateY(-10%); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(14%); opacity: 0; } }
+
+/* Record take (ui/recorder.js) */
+.rec-btn .rec-dot, .take-live .rec-dot { width: 12px; height: 12px; border-radius: 50%; background: #e5534b; flex: none; }
+.rec-btn.recording { color: #e5534b; background: rgba(229, 83, 75, .14); }
+.rec-btn.recording .rec-dot, .take-live .rec-dot { animation: rec-pulse 1s ease-in-out infinite; }
+@keyframes rec-pulse { 50% { opacity: .35; } }
+.takes { margin: 8px 0; padding: 10px 12px; border-radius: var(--r); background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+.takes[hidden] { display: none; }
+.takes-head { font-size: 13px; font-weight: 600; color: var(--muted); }
+.take { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.take-new { padding-bottom: 8px; border-bottom: 1px solid var(--line, rgba(127,127,127,.2)); }
+.take-info { font-size: 13px; color: var(--ink); min-width: 9em; }
+.take audio { height: 36px; flex: 1 1 220px; min-width: 0; }
+.take-acts { display: flex; gap: 4px; }
+.take-live { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #e5534b; }
+.take-clock { font-variant-numeric: tabular-nums; }
+.take-notice { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .rec-btn.recording .rec-dot, .take-live .rec-dot { animation: none; } }
+.take-hint { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
