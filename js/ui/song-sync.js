@@ -59,7 +59,7 @@ function loadAPI() {
 const videoId = (url) => (/[?&]v=([\w-]{11})/.exec(url || '') || [])[1];
 
 export class SongSync extends EventTarget {
-  /** els: { host, note, drums, offset, earlier, later, rate } — note shows problems only; rate holds the speed choices */
+  /** els: { host, note, offset, earlier, later, rate } — note shows problems only; rate holds the speed choices */
   constructor(transport, engine, els) {
     super();
     this.t = transport;
@@ -71,7 +71,6 @@ export class SongSync extends EventTarget {
     this.active = false;
     this.rate = 1;
     this.lag = 0; // see drift()
-    this.drumsOverride = null; // see drumsOn
     this.rateAt = 0;
     this.rates = RATES; // narrowed to what the player supports once it is ready
     this.armTick = null; // tick to start from once the video gets there
@@ -85,10 +84,6 @@ export class SongSync extends EventTarget {
     this.fixAt = 0;
     transport.addEventListener('ended', () => { if (this.active) this.done = true; });
     transport.addEventListener('loop', () => this._loopChanged());
-    els.drums.onclick = () => {
-      store.set('songDrums', !this.drumsOn);
-      this._applyDrums();
-    };
     els.earlier.onclick = () => this._nudge(-0.02);
     els.later.onclick = () => this._nudge(0.02);
     els.rate.onclick = (e) => {
@@ -108,8 +103,6 @@ export class SongSync extends EventTarget {
 
   get songBpm() { return this.p.song.sync.bpm || this.p.model.tempo.bpm; }
   get offset() { return (store.get('songOffsets') || {})[this.p.id] || 0; }
-  // Drum Hero sets drumsOverride to false: there the player is the drummer.
-  get drumsOn() { return this.drumsOverride ?? store.get('songDrums') !== false; }
   /** The speed last chosen for this lesson (1 if none, or if the player can't do it). */
   get savedRate() {
     const r = (store.get('songRates') || {})[this.p?.id] || 1;
@@ -196,9 +189,6 @@ export class SongSync extends EventTarget {
     this.armTick = this.t.pausedPos ?? this.region().start;
     this.done = false;
     this.t.stopAtEnd = !this.looping;
-    // The recording has its own drummer: the app's drums start off each time.
-    store.set('songDrums', false);
-    this._applyDrums();
     this._showOffset();
     this.applyRate(this.savedRate);
     this._note('');
@@ -244,7 +234,6 @@ export class SongSync extends EventTarget {
     this.rate = 1; // the caller puts the practice tempo back
     this._showRate();
     this.t.stopAtEnd = false;
-    this.engine.setDrumsOn(true);
     this._emit();
   }
 
@@ -603,12 +592,6 @@ export class SongSync extends EventTarget {
 
   _showRate() {
     for (const b of this.els.rate.querySelectorAll('button')) b.setAttribute('aria-checked', String(Number(b.dataset.rate) === this.rate));
-  }
-
-  _applyDrums() {
-    const on = this.drumsOn;
-    this.engine.setDrumsOn(on);
-    this.els.drums.setAttribute('aria-pressed', String(on));
   }
 
   /** Problems only (offline, video can't be played): a short message over the score. */

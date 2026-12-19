@@ -56,8 +56,9 @@ sticking, color-coded notes, notation size, count-in and the mixer. Display and
 audio preferences (view, notation options, size, metronome, count-in, mixer,
 loop) are saved on the device and apply to every pattern and chapter.
 
-A slim strip under the header appears only for songs and patterns with named
-parts: Full song, each part (Intro, Verse…) and **Play with song**.
+A slim strip under the header always has **App drums on / off**. Songs and
+patterns with named parts also get Full song, each part (Intro, Verse…) and
+**Play with song** there.
 
 The toolbar keeps play / pause, restart, loop and metronome, the tempo in large
 numbers (type a value or use − / +; the written or original tempo underneath
@@ -91,7 +92,7 @@ Three ways to read a pattern (the view tabs in the toolbar, or press `V`):
   small and faded. An open hi-hat is a hollow ring in ice white and a half-open
   one a half-filled orb; cross-stick and bell are marked inside the note.
 
-Keys: Space play / pause, R restart, L loop, M metronome, + / − tempo, ← / →
+Keys: Space play / pause, R restart, L loop, M metronome, U app drums on / off, + / − tempo, ← / →
 previous / next, V view, F focus mode.
 
 ### Electronic kit (Chrome and Edge)
@@ -131,7 +132,7 @@ Firefox).
   C the hi-hat pedal. Each key plays its drum and shows in a keycap under its
   lane. None of them is a shortcut, so F, V and the rest keep working. Space still starts and pauses, and when nothing
   plays the letters do their usual jobs. Drum Hero's setup card offers it too.
-- **Mute app drums** keeps the click and lets only the kit be heard.
+- Turn **App drums** off (over the score, or U) to hear only the kit and the click.
 - After each pass (or when you stop) a line sums it up: the share on time, any
   drum that leans early or late, misses, extras and the hardest bar. The best
   full pass per lesson is kept.
@@ -231,6 +232,11 @@ js/visual/lanes-view.js falling-note lanes (canvas)
 js/ui/views.js          library pages, cards, rows and the difficulty indicator
 js/ui/*.js, js/app.js   interface: routing, practice screen, toolbar, focus mode, mixer, settings
 js/ui/song-sync.js      Play with song: YouTube recording drives the transport
+js/ui/recorder.js       Record take: the mic while you play, and the list of takes
+js/ui/take-player.js    a take's playback screen: balance with the music, line up, save
+js/audio/take-mix.js    what backs a take, rebuilt from its marks: playing it and the WAV mix
+js/audio/rec-lag.js     measures how late this browser's recordings are, to line takes up
+js/core/takes.js, song-files.js  takes and your own song files, on this device only (IndexedDB)
 js/input/midi-kit.js    electronic kit over Web MIDI: pad map, timing calibration
 js/input/judge.js       scores kit hits against the notes (grades, accuracy, combo)
 js/ui/kit-panel.js      the kit button's panel: pad check, calibration, scoring
@@ -241,6 +247,14 @@ js/core/song-analysis.js splits a full song into sections, tricky spots and step
 js/ui/calibrate.js      timing calibration by playing falling notes
 sw.js                   precaches everything for offline use
 ```
+
+A take's **Open** button shows its playback screen. It plays the recording with
+the song, the app's drums, a click or alone, with a volume for each side and a
+**Line up** nudge for microphone delay. Save gives the recording itself
+(**Drums only**) or a WAV mix at the current volumes. The mix is made with the
+app's drums, the click, or your own audio file of the song (kept on this device,
+with its own start adjustment, full-speed takes only); the video's sound can't
+be saved.
 
 The audio engine and the notation renderer both read the same compiled model.
 Each note has one id, and the transport reports the audible pattern position
@@ -415,8 +429,8 @@ recording too, and the drums re-join on the tapped beat. Loop a section and the
 recording replays from one bar before it each time. The **Speed** buttons
 (100%, 75%, 50%, remembered per lesson) slow the recording down, and the drums
 and the shown tempo follow; the tempo − / + and slider step through the same
-speeds. The app's drums are off each time it starts, so
-you hear only the record; **App drums** turns them back on, and **Sync** nudges the drums earlier or later in 0.02 s steps (saved
+speeds. The app's drums start off with it, so you hear only the record; turn
+**App drums** on to hear both, and it stays that way next time. **Sync** nudges the drums earlier or later in 0.02 s steps (saved
 per lesson). A score can set `song.sync.hideVideo` to play only the sound of
 the recording (every full score does). The video needs an internet connection.
 

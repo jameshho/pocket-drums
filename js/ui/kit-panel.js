@@ -21,10 +21,9 @@ export class KitPanel {
     this.judge = new Judge(deps.transport, deps.drumMap);
     this.taps = []; // hits nothing graded: { time, lane }
     this.scoring = store.get('kitScore') !== false;
-    this.muteDrums = !!store.get('kitMute');
     this.setup = null; // the pad check or calibration on show
     this.reportTimer = 0;
-    this.play = null; // Drum Hero's run: { mute } — scores always, no toast or lesson best
+    this.play = null; // Drum Hero's run: {} — scores always, no toast or lesson best
     $('kitBtn').hidden = !this.supported;
     if (!this.supported) return;
     this._bind();
@@ -86,7 +85,6 @@ export class KitPanel {
       });
     });
     $('kitScore').onclick = () => { this.scoring = !this.scoring; store.set('kitScore', this.scoring); this._update(); };
-    $('kitMute').onclick = () => { this.muteDrums = !this.muteDrums; store.set('kitMute', this.muteDrums); this._applyMute(); this._render(); };
     $('kitPads').onclick = () => this._padCheck();
     $('kitCal').onclick = () => this.d.calibrate?.();
 
@@ -114,7 +112,7 @@ export class KitPanel {
     t.addEventListener('jump', () => { this.judge.halt(engine.audibleTime(), false); this.judge.begin(false); });
     t.addEventListener('state', () => { if (!t.playing) this.judge.halt(engine.audibleTime(), true); });
     t.addEventListener('loop', () => { const p = this.judge.passes.at(-1); if (p) p.full = false; });
-    sync.addEventListener('state', () => { this._applyMute(); this._update(); });
+    sync.addEventListener('state', () => this._update());
 
     this.judge.addEventListener('expect', (e) => this.d.renderer()?.markHead(e.detail.noteId, e.detail.lane, null));
     this.judge.addEventListener('mark', (e) => {
@@ -133,14 +131,7 @@ export class KitPanel {
       this.judge.setOn(on);
       if (!on) this.d.renderer()?.clearMarks();
     }
-    this._applyMute();
     this._render();
-  }
-
-  _applyMute() {
-    if (this.d.sync.active) return; // Play with song has its own App drums switch
-    const mute = this.play ? this.play.mute : this.muteDrums && this.midi.connected;
-    this.d.engine.setDrumsOn(!mute);
   }
 
   /** Drum Hero takes over scoring for a run (null hands it back). */
@@ -180,7 +171,6 @@ export class KitPanel {
     $('kitPads').hidden = !m.hasMidi;
     $('kitCal').hidden = !m.connected;
     pressed('kitScore', this.scoring);
-    pressed('kitMute', this.muteDrums);
     $('kitOpts').hidden = !c;
     $('kitPadsV').textContent = m.mapped ? 'Done' : 'Not yet';
     $('kitCalV').textContent = m.calibrated ? `${Math.round(m.latency * 1000)} ms` : 'Not yet';

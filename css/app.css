@@ -429,7 +429,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .count-seg { padding: 0; }
 .count-seg button { height: var(--hit); padding: 0 10px; }
 
-/* Strip under the header: a song's parts and Play with song (only when there are any) */
+/* Strip under the header: a song's parts, Play with song, App drums (always there) and the coach */
 .ctx {
   flex: none; display: flex; align-items: center; gap: 6px; padding: 2px 8px 2px 12px;
   padding-right: max(8px, env(safe-area-inset-right));
@@ -453,6 +453,16 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .pill svg { width: 16px; height: 16px; flex: none; }
 .pill:hover { background: var(--surface-2); }
 .pill[aria-pressed="true"] { color: var(--on-gold); background: var(--gold); }
+/* App drums: usually on, so on is quiet (a gold drum) and off is crossed out */
+.drums-pill[aria-pressed="true"] { color: var(--ink); background: var(--surface); }
+.drums-pill[aria-pressed="true"]:hover { background: var(--surface-2); }
+.drums-pill svg { width: 18px; height: 18px; }
+.drums-pill[aria-pressed="true"] svg { color: var(--gold); }
+.drums-pill[aria-pressed="false"] { color: var(--muted); position: relative; }
+.drums-pill[aria-pressed="false"]::after { content: ''; position: absolute; left: 11px; top: 50%; width: 24px; height: 2px; border-radius: 1px; background: currentColor; transform: rotate(-45deg); }
+.dp-txt { display: inline-block; min-width: 88px; text-align: left; } /* on and off are as wide: nothing moves */
+.cb-short { display: none; }
+.app.in-play #setDrums { display: none; } /* Drum Hero and the coach choose their own sound */
 .part-chip { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .part-chip.now { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--dim); }
 .part-chip[aria-pressed="true"] { color: var(--on-gold); background: var(--gold); box-shadow: none; }
@@ -781,6 +791,13 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .t-tempo .tog { min-width: var(--hit); width: var(--hit); padding: 0; }
   .tempo-core { min-width: 84px; }
   .bpm-in { font-size: 28px; }
+  /* The song's speed sits above "BPM", not before the number: "+" stays clear of the view buttons */
+  .bpm-box { display: grid; grid-template-columns: auto auto; column-gap: 4px; align-items: center; }
+  .bpm-in { grid-column: 1; grid-row: 1 / span 2; }
+  .bpm-unit { grid-column: 2; grid-row: 1 / span 2; }
+  .bpm-rate { grid-column: 2; grid-row: 1; justify-self: start; padding: 0 2px; font-size: 13px; }
+  .bpm-rate::after { content: none; }
+  .bpm-rate:not([hidden]) ~ .bpm-unit { grid-row: 2; padding-left: 2px; }
   .play { width: 52px; height: 52px; }
   .play .ring { width: 60px; height: 60px; }
   /* Panels: the width of the screen, less a margin */
@@ -799,11 +816,20 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .group + .group { margin-top: 24px; }
   .tiles { grid-template-columns: 1fr; }
 }
+@media (max-width: 640px) {
+  .cb-long { display: none; }
+  .cb-short { display: inline; }
+  /* A song's parts get a row of their own: beside the buttons there's no room to see them */
+  .ctx { flex-wrap: wrap; }
+  .ctx .parts-wrap { flex: 1 0 100%; }
+}
 @media (max-width: 420px) {
   .cards { grid-template-columns: 1fr; }
   .card { min-height: 108px; }
   #songPlayBtn span { display: none; }
   #songPlayBtn { width: var(--hit); padding: 0; justify-content: center; }
+  .ctx .pill { padding: 0 10px; }
+  .drums-pill[aria-pressed="false"]::after { left: 7px; }
 }
 /* Narrow phones (iPhone SE / mini): tighten the transport so everything fits */
 @media (max-width: 380px) {
@@ -812,6 +838,12 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .t-main { column-gap: 4px; }
   .tog { min-width: 44px; padding: 0 6px; }
   .tempo-core { min-width: 72px; }
+  .t-tempo { gap: 0; }
+}
+/* Narrower still: the tempo and the view buttons can't share a row */
+@media (max-width: 374px) {
+  .transport { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "tempo" "tools"; }
+  .t-tempo, .t-tools { justify-self: center; }
 }
 /* Short landscape phones: keep the score visible */
 @media (max-height: 500px) and (orientation: landscape) {
@@ -830,6 +862,13 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .tog { height: 44px; min-width: 44px; }
   .countin { font-size: 64px; }
   .countin > div { min-width: 120px; padding: 6px 20px 12px; }
+}
+/* The smallest of those (iPhone SE): the whole bar on one row */
+@media (max-height: 500px) and (max-width: 700px) and (orientation: landscape) {
+  .transport { --pad-x: max(6px, env(safe-area-inset-left), env(safe-area-inset-right)); gap: 2px; }
+  .tog, .t-tempo .tog { min-width: 44px; width: auto; padding: 0 4px; }
+  .t-tempo { gap: 0; }
+  .t-main { column-gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .pop-panel { animation: none; } }
 
@@ -1424,16 +1463,26 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .rec-btn.recording { color: #e5534b; background: rgba(229, 83, 75, .14); }
 .rec-btn.recording .rec-dot, .take-live .rec-dot { animation: rec-pulse 1s ease-in-out infinite; }
 @keyframes rec-pulse { 50% { opacity: .35; } }
-.takes { margin: 8px 0; padding: 10px 12px; border-radius: var(--r); background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+.takes { margin: 8px 0; padding: 10px 12px; border-radius: var(--r); background: var(--surface); display: flex; flex-direction: column; gap: 8px; flex: none; max-height: min(45vh, 340px); overflow-y: auto; }
+.takes > * { flex: none; }
 .takes[hidden] { display: none; }
 .takes-head { font-size: 13px; font-weight: 600; color: var(--muted); }
 .take { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .take-new { padding-bottom: 8px; border-bottom: 1px solid var(--line, rgba(127,127,127,.2)); }
 .take-info { font-size: 13px; color: var(--ink); min-width: 9em; }
-.take audio { height: 36px; flex: 1 1 220px; min-width: 0; }
-.take-acts { display: flex; gap: 4px; }
-.take-live { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #e5534b; }
+.take audio { height: 44px; flex: 1 1 220px; min-width: 0; }
+.take-acts { display: flex; flex-wrap: wrap; gap: 4px; }
+.take-acts .text-btn:disabled { opacity: .5; }
+.take-keep { color: var(--gold); background: var(--gold-soft); }
+.take-new .take-notice { flex: 1 1 100%; }
+.rec-btn[aria-busy="true"] { opacity: .5; }
+.take-live { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-weight: 600; color: #e5534b; }
 .take-clock { font-variant-numeric: tabular-nums; }
 .take-notice { font-size: 13px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .rec-btn.recording .rec-dot, .take-live .rec-dot { animation: none; } }
-.take-hint { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
+.take-meter { flex: 1 1 60px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.take-meter[hidden] { display: none; }
+.take-meter i { display: block; height: 100%; background: #3fa66a; transform: scaleX(0); transform-origin: left; }
+.take-live.loud .take-meter i { background: #e5534b; }
+.take-hint { flex: 1 1 100%; font-size: 13px; font-weight: 400; color: var(--muted); }
+.take-live.loud .take-hint { color: #e5534b; font-weight: 600; }

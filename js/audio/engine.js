@@ -39,7 +39,13 @@ export class AudioEngine {
     // iOS reports 'interrupted' (Safari) or 'suspended' when a call or another app takes the
     // audio; anything scheduled would then play late or not at all, so let the app pause.
     ctx.onstatechange = () => {
-      if (ctx === this.ctx && ctx.state !== 'running' && !this.sleeping && this.onInterrupt) this.onInterrupt();
+      const lost = () => ctx === this.ctx && ctx.state !== 'running' && !this.sleeping;
+      if (!lost()) return;
+      if (performance.now() < (this.routeUntil || 0)) {
+        // Only the mic opening or closing: carry on, unless the audio really is gone.
+        ctx.resume().catch(() => {});
+        setTimeout(() => { if (lost()) this.onInterrupt?.(); }, 800);
+      } else this.onInterrupt?.();
     };
 
     this.master = ctx.createGain();
@@ -73,6 +79,9 @@ export class AudioEngine {
     for (const inst of Object.values(this.instruments)) this._wire(inst); // after a rebuild
     return ctx;
   }
+
+  /** The mic is about to open or close: on iOS that interrupts the audio for a moment. */
+  expectRouteChange(ms = 2000) { this.routeUntil = performance.now() + ms; }
 
   /** An instrument's level and pan nodes, into its mixer channel. */
   _wire(inst) {

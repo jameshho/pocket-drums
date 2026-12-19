@@ -15,7 +15,8 @@ const defaults = {
   levelFilter: 'all',
   notationSize: 1,
   sideCollapsed: false,
-  songDrums: false,
+  appDrums: true, // the app's drums, practising without the recording (ui/app-drums.js)
+  songDrums: false, // and with Play with song
   songOffsets: {},
   loopHintSeen: false,
   coachVoice: false,
@@ -30,8 +31,8 @@ try { state = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
 migrate();
 
 /**
- * Library filters saved before the Course page was renamed: its state was kept under
- * lib.paths, and the course-order sort was called 'path'. Moved once, then saved.
+ * Settings saved by older versions, moved once, then saved. Library filters from before the Course page was renamed
+ * (its state was kept under lib.paths, and the course-order sort was called 'path'), and the old "Mute app drums".
  */
 function migrate() {
   const lib = state.lib && typeof state.lib === 'object' ? { ...state.lib } : {};
@@ -43,6 +44,12 @@ function migrate() {
   }
   for (const k of Object.keys(lib)) {
     if (lib[k]?.sort === 'path') { lib[k] = { ...lib[k], sort: 'course' }; changed = true; }
+  }
+  // "Mute app drums" in the kit panel became the App drums switch, which is the other way round.
+  if ('kitMute' in state) {
+    if (state.kitMute) state.appDrums = false;
+    delete state.kitMute;
+    changed = true;
   }
   if (!changed) return;
   state.lib = lib;
@@ -56,8 +63,9 @@ function migrate() {
  */
 export const PREFS = [
   'counting', 'sticking', 'colorNotes', 'notationSize', 'metronome', 'countIn', 'loop', 'view', 'views', 'sideCollapsed',
-  'mixer', 'muteAll', 'tempos', 'songDrums', 'songOffsets', 'songRates', 'playOpts',
-  'kitScore', 'kitMute', 'kitKeys', 'kitMap', 'kitLatency', 'coachVoice',
+  'mixer', 'muteAll', 'tempos', 'appDrums', 'songDrums', 'songOffsets', 'songRates', 'playOpts',
+  'kitScore', 'kitKeys', 'kitMap', 'kitLatency', 'coachVoice',
+  'takeLevels', 'takeNudge', 'songFileStarts',
 ];
 
 export const store = {

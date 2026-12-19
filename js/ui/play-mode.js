@@ -23,7 +23,7 @@ export const starsFor = (acc) => (acc >= 95 ? 3 : acc >= 85 ? 2 : acc >= 70 ? 1 
 
 export class PlayMode {
   /**
-   * d: { app, transport, sync, ekit, isPlaying(), restoreView(), restoreTempo(),
+   * d: { app, transport, sync, ekit, drums, isPlaying(), restoreView(), restoreTempo(),
    *      choose(), practise(p, startBar, endBar), calibrate(), learn(p), learnSpot(p, spots, run), kitChanged() }
    */
   constructor(d) {
@@ -125,8 +125,8 @@ export class PlayMode {
     this.state = null;
     this._halt();
     this.pr = null;
-    sync.drumsOverride = null;
     sync.disable();
+    this.d.drums.override('mode', null); // back to the user's own choice
     t.metronome = this.saved.metronome;
     t.setLoop(this.saved.loop);
     ekit.setPlay(null);
@@ -191,16 +191,10 @@ export class PlayMode {
   _applySound() {
     const { sync, transport: t, ekit } = this.d;
     const s = this.opts.sound;
-    if (s === 'song') {
-      sync.drumsOverride = false; // you are the drummer
-      sync.enable();
-      sync._applyDrums?.();
-    } else {
-      sync.drumsOverride = null;
-      sync.disable();
-    }
+    this.d.drums.override('mode', s === 'drums'); // with the recording or a click, you are the drummer
+    if (s === 'song') sync.enable(); else sync.disable();
     t.metronome = s === 'click'; // the score page's metronome doesn't follow you in here
-    ekit.setPlay({ mute: s !== 'drums' });
+    ekit.setPlay({});
   }
 
   _onCard(e) {
@@ -212,8 +206,7 @@ export class PlayMode {
       this._renderPractice();
     } else if (b.dataset.phear) {
       this.pr.hear = !this.pr.hear;
-      this.d.ekit.play.mute = !this.pr.hear;
-      this.d.ekit._applyMute();
+      this.d.drums.override('mode', this.pr.hear);
       this._renderPractice();
     } else if (b.dataset.speed) {
       this.opts.speed = Number(b.dataset.speed);
@@ -257,7 +250,7 @@ export class PlayMode {
     this.notes = [];
     this.extras = [];
     this._applySound();
-    ekit.setPlay({ mute: this.opts.sound !== 'drums' }); // also clears the running totals
+    ekit.setPlay({}); // also clears the running totals
     this.state = 'running';
     this.lastTick = 0;
     this.startedAt = performance.now();
@@ -363,10 +356,10 @@ export class PlayMode {
     const keep = this.pr && this.pr.a === a && this.pr.z === z ? this.pr : null;
     this.pr = { a, z, speed: keep?.speed ?? this.opts.speed, hear: keep?.hear ?? true, scores: [] };
     this.state = 'practice';
-    sync.drumsOverride = null;
     sync.disable(); // the app's own drums, at any speed
+    this.d.drums.override('mode', this.pr.hear);
     t.metronome = true;
-    ekit.setPlay({ mute: !this.pr.hear });
+    ekit.setPlay({});
     t.setLoop({ enabled: true, start: a, end: z });
     t.setTempo(m.tempo.bpm * this.pr.speed);
     const from = m.measures[a].startTick;

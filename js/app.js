@@ -13,7 +13,9 @@ import { NotationRenderer, DOUBLE_TAP_MS } from './notation/renderer.js';
 import { ScoreFollow } from './ui/score-follow.js';
 import { MixerPanel } from './ui/mixer.js';
 import { RecorderPanel } from './ui/recorder.js';
+import { TakePlayer } from './ui/take-player.js';
 import { SongSync } from './ui/song-sync.js';
+import { AppDrums } from './ui/app-drums.js';
 import { CardPreview } from './ui/preview.js';
 import { KitPanel } from './ui/kit-panel.js';
 import { PlayMode } from './ui/play-mode.js';
@@ -33,12 +35,13 @@ const app = $('app');
 const engine = new AudioEngine();
 const transport = new Transport(engine);
 const sync = new SongSync(transport, engine, {
-  host: $('songYT'), note: $('songNote'), drums: $('songDrums'),
+  host: $('songYT'), note: $('songNote'),
   offset: $('songOffset'), earlier: $('songEarlier'), later: $('songLater'), rate: $('songRate'),
 });
+const drums = new AppDrums({ engine, sync, buttons: [$('drumsBtn'), $('setDrums')], unmuteAll: () => mixer.setAllMuted(false) });
 let kitLoaded;
 const kitReady = new Promise((ok) => (kitLoaded = ok));
-const preview = new CardPreview(engine, kitReady);
+const preview = new CardPreview(engine, kitReady, drums);
 let repo = null;
 let current = null;
 let renderer = null;
@@ -52,6 +55,7 @@ let follow = null; // keeps the bar playing in view (ui/score-follow.js)
 let visualsDirty = true;
 let play = null; // Drum Hero's game screen (ui/play-mode.js)
 let recorder = null; // Record take: the mic, while you play your kit (ui/recorder.js)
+let takePlayer = null; // a recorded take's playback screen (ui/take-player.js)
 let songPop = null; // a song's card over Drum Hero's list (ui/song-pop.js)
 let pendingPop = null; // a #/play/<id> link opened from outside: shown as the card
 let onboarding = null; // the first-run welcome, overview and Try it (ui/onboarding.js)
@@ -75,7 +79,7 @@ voice.setBusy(() => isPlaying() || play?.state === 'running');
 transport.addEventListener('start', () => voice.cancel());
 sync.addEventListener('state', () => { if (sync.isPlaying()) voice.cancel(); });
 if (!voice.canSpeak) $('setVoice').hidden = true;
-window.pocket = { engine, transport, sync, preview, get renderer() { return renderer; }, get ekit() { return ekit; } }; // handy for debugging in the console
+window.pocket = { engine, transport, sync, preview, drums, get renderer() { return renderer; }, get ekit() { return ekit; } }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
 async function boot() {
@@ -96,7 +100,7 @@ async function boot() {
   ekit.midi.addEventListener('status', showKeys);
   showKeys();
   play = new PlayMode({
-    app, transport, sync, ekit,
+    app, transport, sync, ekit, drums,
     isPlaying: () => (sync.active ? sync.isPlaying() : transport.playing),
     restoreView: () => applyViews(),
     restoreTempo: () => { if (current?.model) setTempo(store.get('tempos')[current.id] ?? current.model.tempo.bpm, false); },
@@ -116,21 +120,20 @@ async function boot() {
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
   recorder = new RecorderPanel({ btn: $('recBtn'), panel: $('takes'), hooks: {
-    getPiece: () => current && { id: current.id, title: current.title, bpm: Math.round(transport.bpm) },
+    getPiece: () => current && { id: current.id, title: current.title, bpm: Math.round(transport.bpm * 1000) / 1000,
+      source: sync.active ? 'song' : 'app', rate: sync.active ? sync.rate : 1 },
     getTick: () => (transport.playing ? transport.position().tick : null),
     isPlaying: () => isPlaying(),
     startPlayback: () => { if (!isPlaying()) togglePlay(); },
     stopPlayback: () => pauseEverything(false),
-    canBack: () => (sync.active ? 'Turn off Play with song to hear a take with the app’s drums.'
-      : !engine.ready ? 'The drums are still loading.' : ''),
-    startBacking: async ({ tick, when, bpm }) => {
-      preview.stop();
-      if (bpm && bpm !== transport.bpm) setTempo(bpm, false);
-      await engine.unlock();
-      await transport.play({ from: tick, at: engine.ctx.currentTime + when() });
-    },
-    stopBacking: () => transport.stop(),
+    canRecord: () => (!engine.ready ? 'The drums are still loading. Try again in a moment.'
+      : sync.active && !sync.ready ? 'The song is still loading. Try again in a moment.' : ''),
+    unlock: () => engine.unlock().catch(() => {}),
+    micChanging: () => engine.expectRouteChange(),
+    audioContext: () => engine.ensureContext(),
+    openTake: (take) => takePlayer.open(take),
   } });
+  takePlayer = new TakePlayer({ hooks: { engine, sync, pause: () => { preview.stop(); pauseEverything(false); } } });
   tips = initTips();
   barHelp = new BarHelp($('transport'), $('barHelpBtn'));
   bindUI();
@@ -193,7 +196,7 @@ const isSong = (p) => p.songRef?.full === p;
 const coachable = (p) => !!p?.model && (isSong(p) || (!!p.chapterRef && !p.mine));
 function coachFor(p, back, spots = null, run = null) {
   const d = {
-    ekit, transport, sync, play, drumMap: repo.drumMap,
+    ekit, transport, sync, drums, play, drumMap: repo.drumMap,
     navigate: (h) => { if (/^#\/play\//.test(h)) play.showKept = true; leaveTo(h); }, // Drum Hero's results, as they were
     learn: (x, b) => startLearning(x, b),
     hero: (x) => d.navigate(`#/play/${encodeURIComponent(x.id)}`),
@@ -703,7 +706,7 @@ function renderContext(p) {
   updateCtx();
   updateSetThis();
 }
-const updateCtx = () => { $('ctx').hidden = $('parts').hidden && $('songPlayBtn').hidden && $('coachBtn').hidden; };
+const updateCtx = () => { $('ctx').hidden = !current?.model; }; // the App drums switch is always there
 
 // The score is drawn again only when its width or what it shows changes (not when only
 // its height does, as when Safari's toolbar comes and goes). A redraw keeps the loop and
@@ -991,6 +994,7 @@ function bindUI() {
     else if (k === 'r' || k === 'R') $('restartBtn').click();
     else if (k === 'l' || k === 'L') $('loopBtn').click();
     else if (k === 'm' || k === 'M') $('metroBtn').click();
+    else if (k === 'u' || k === 'U') drums.toggle(); // D is the snare when the keyboard is the kit
     else if ((k === 'f' || k === 'F') && !narrow()) setFocus(!app.classList.contains('focus'));
     else if (k === 'v' || k === 'V') {
       const now = shownViews().join(' ');
@@ -1094,6 +1098,7 @@ const closePanels = () => { closePanel('settings'); closePanel('info'); closePan
 
 function updateMixState() {
   $('mixState').textContent = engine.allMuted ? 'Muted' : '';
+  drums.update(); // Mute all silences them too
 }
 
 function holdRepeat(btn, fn) {

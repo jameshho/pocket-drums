@@ -28,6 +28,7 @@
   <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/take-player.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -131,7 +132,8 @@
             <button class="parts-arrow next" data-dir="1" tabindex="-1" aria-hidden="true" title="More parts"><svg><use href="#i-next"/></svg></button>
           </div>
           <button class="pill" id="songPlayBtn" aria-pressed="false" title="Play the score with the recording" hidden><svg><use href="#i-note"/></svg><span>Play with song</span></button>
-          <button class="pill" id="coachBtn" title="The coach takes you through the whole song a piece at a time" hidden><svg><use href="#i-path"/></svg><span>Learn with the coach</span></button>
+          <button class="pill drums-pill" id="drumsBtn" aria-pressed="true" aria-label="App drums" aria-keyshortcuts="U"><svg><use href="#i-pad"/></svg><span class="dp-txt">App drums <span data-state>on</span></span></button>
+          <button class="pill" id="coachBtn" title="The coach takes you through the whole song a piece at a time" aria-label="Learn with the coach" hidden><svg><use href="#i-path"/></svg><span class="cb-long">Learn with the coach</span><span class="cb-short">Coach</span></button>
         </div>
         <!-- Your recorded takes of this pattern or song (ui/recorder.js) -->
         <section class="takes" id="takes" aria-label="My takes" hidden></section>
@@ -244,7 +246,6 @@
             <a class="set-row" id="songLink" target="_blank" rel="noopener" hidden><svg><use href="#i-play-yt"/></svg><span>Watch the song</span><svg class="chev"><use href="#i-next"/></svg></a>
             <a class="set-row" id="fullScoreLink" hidden><svg><use href="#i-note"/></svg><span>Full song score</span><svg class="chev"><use href="#i-next"/></svg></a>
             <div id="setSong" hidden>
-              <button class="set-row" id="songDrums" aria-pressed="true" title="Hear the app's drums along with the recording"><svg><use href="#i-kit"/></svg><span>Play the app's drums too</span><span class="sw" aria-hidden="true"></span></button>
               <div class="set-sync" role="group" aria-labelledby="syncLbl">
                 <div class="set-row"><span class="menu-k" aria-hidden="true">±</span><span id="syncLbl">Line up with the recording</span><output class="menu-v" id="songOffset" title="How far the app's drums are moved">0.00 s</output></div>
                 <div class="sync-btns">
@@ -271,6 +272,7 @@
         </div>
         <div class="set-h">Audio</div>
         <div class="set-group">
+          <button class="set-row" id="setDrums" aria-pressed="true"><svg><use href="#i-pad"/></svg><span>App drums</span><span class="sw" aria-hidden="true"></span></button>
           <div class="set-row set-count"><svg><use href="#i-countin"/></svg><span>Count-in</span>
             <div class="seg count-seg" id="countSeg" role="radiogroup" aria-label="Count-in">
               <button role="radio" data-count="0" aria-checked="true">Off</button>
@@ -328,7 +330,6 @@
           <div id="kitOpts" hidden>
             <div class="set-group">
               <button class="set-row" id="kitScore" aria-pressed="true" title="Mark each hit on the score: green on time, amber early or late, red extra, grey missed"><svg><use href="#i-check"/></svg><span>Score my playing</span><span class="sw" aria-hidden="true"></span></button>
-              <button class="set-row" id="kitMute" aria-pressed="false" title="Play the lesson yourself; the click keeps going"><svg><use href="#i-kit"/></svg><span>Mute app drums</span><span class="sw" aria-hidden="true"></span></button>
               <button class="set-row" id="kitPads"><svg><use href="#i-pad"/></svg><span>Pad check</span><span class="menu-v" id="kitPadsV"></span><svg class="chev"><use href="#i-next"/></svg></button>
               <button class="set-row" id="kitCal"><svg><use href="#i-metro"/></svg><span>Timing calibration</span><span class="menu-v" id="kitCalV"></span><svg class="chev"><use href="#i-next"/></svg></button>
             </div>

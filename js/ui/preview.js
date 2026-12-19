@@ -8,7 +8,8 @@ const BARS = 2;
 
 export class CardPreview {
   /** kitReady: a promise that resolves once the drum samples are loaded. */
-  constructor(engine, kitReady) {
+  constructor(engine, kitReady, drums) {
+    this.drums = drums; // ui/app-drums.js: a preview is heard even with the app's drums off
     this.engine = engine;
     this.kitReady = kitReady;
     this.t = new Transport(engine);
@@ -35,6 +36,7 @@ export class CardPreview {
     const token = ++this.token;
     this.id = p.id;
     this._mark(btn, true);
+    this.drums.override('preview', true);
     // Unlock on the tap itself: iOS only resumes audio inside a user gesture.
     const unlocked = this.engine.unlock().catch(() => {});
     Promise.all([unlocked, this.kitReady]).then(() => {
@@ -63,6 +65,7 @@ export class CardPreview {
     clearInterval(this.poll);
     this.poll = 0;
     if (this.t.playing) this.t.stop();
+    this.drums.override('preview', null);
     if (this.btn) this._mark(this.btn, false);
     this.btn = null;
     this.id = null;

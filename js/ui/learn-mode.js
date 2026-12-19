@@ -504,8 +504,7 @@ export class LearnSong {
     const pr = this.pm.pr;
     if (!pr) return;
     pr.hear = on;
-    this.d.ekit.play.mute = !on;
-    this.d.ekit._applyMute();
+    this.d.drums.override('mode', on);
   }
 
   /** OK: play the round that was asked for. */
