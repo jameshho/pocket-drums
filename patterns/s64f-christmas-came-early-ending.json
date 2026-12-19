@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "christmas-came-early-ending",
- "title": "Christmas Came Early · Ending",
+ "title": "Christmas Came Early · Chorus Fill",
  "difficulty": 3,
  "style": "Pop",
- "description": "The end of the score. Bar 3 is the groove without the crash, and bar 4 plays two beats of shuffle, then three snares on 3 and three on 4 to finish.",
+ "description": "The end of the chorus. Bar 3 is the groove without the crash, and bar 4 plays two beats of shuffle, then three snares on 3 and three on 4, out of the chorus.",
  "focus": [
   "A bar without the crash",
   "Snare triplets on 3 and 4",
-  "Ending together"
+  "Keeping 156 through the fill"
  ],
  "tempo": {
   "bpm": 156,
@@ -43,7 +43,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash (bar 21)",
+   "label": "Crash (bar 38)",
    "dynamic": "mf"
   },
   {
@@ -73,7 +73,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Open hi-hat (bar 22)"
+   "label": "Open hi-hat (bar 39)"
   },
   {
    "hands": [
@@ -102,7 +102,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "No crash (bar 23)"
+   "label": "No crash (bar 40)"
   },
   {
    "hands": [
@@ -138,13 +138,13 @@
     "4 r",
     "4 r"
    ],
-   "label": "Snare triplets (bar 24)"
+   "label": "Snare triplets (bar 41)"
   }
  ],
  "song": {
   "title": "Christmas Came Early",
   "artist": "LISA",
   "video": "https://www.youtube.com/watch?v=DJ4v8fUcTvA",
-  "part": "The last four bars"
+  "part": "The end of chorus 1"
  }
 }

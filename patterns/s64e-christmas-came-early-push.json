@@ -4,7 +4,7 @@
  "title": "Christmas Came Early · Snare Push",
  "difficulty": 3,
  "style": "Pop",
- "description": "The push in the middle of the groove. Bar 3 swings beat 3 with a snare on its last partial, then plays the snare alone on 4, with no hi-hat, and bar 4 lands on the crash.",
+ "description": "The push in the middle of the chorus. Bar 3 swings beat 3 with a snare on its last partial, then plays the snare alone on 4, with no hi-hat, and bar 4 lands on the crash.",
  "focus": [
   "A snare on the swung partial of 3",
   "Snare alone on 4",
@@ -43,7 +43,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Open hi-hat (bar 14)",
+   "label": "Open hi-hat (bar 31)",
    "dynamic": "mf"
   },
   {
@@ -73,7 +73,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash (bar 15)"
+   "label": "Crash (bar 32)"
   },
   {
    "hands": [
@@ -102,7 +102,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Snare push (bar 16)"
+   "label": "Snare push (bar 33)"
   },
   {
    "hands": [
@@ -131,13 +131,13 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash (bar 17)"
+   "label": "Crash (bar 34)"
   }
  ],
  "song": {
   "title": "Christmas Came Early",
   "artist": "LISA",
   "video": "https://www.youtube.com/watch?v=DJ4v8fUcTvA",
-  "part": "The middle of the shuffle groove"
+  "part": "The middle of chorus 1"
  }
 }

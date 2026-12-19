@@ -1755,18 +1755,19 @@
           "title": "Christmas Came Early",
           "brief": {
             "why": "The shuffle as a pop groove: hi-hat on every beat, with beats 2 and 4 swung, an open hi-hat on the swing and snare-triplet fills.",
-            "how": "The five short lessons in order, then the full score with Play with song at 75%.",
-            "watch": "Swinging every beat, when only 2 and 4 swing, and rushing the snare triplets at 156.",
-            "ready": "You play the 24 bars with the recording, the swung notes sit late and the triplet fills stay even."
+            "how": "The six short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "Swinging every beat, when only 2 and 4 swing, and rushing the snare triplets at 156. Bars 42 to 107 are by ear, not from a published score.",
+            "ready": "You play the whole song with the recording and come back in on time after the breakdown."
           },
-          "note": "Christmas Came Early puts the shuffle in a pop song. The hi-hat plays every beat with the kick on 1 and 3 and the snare on 2 and 4, but beats 2 and 4 swing: a second note on the last triplet partial, sometimes an open hi-hat. The fills are snare triplets. Count \"1 trip let\" and keep 1 and 3 straight. Take the five lessons in order, then the full score at 75%.",
+          "note": "Christmas Came Early puts the shuffle in a pop song. The verses are mostly straight quarters; in the choruses beats 2 and 4 swing, with a second hi-hat note on the last triplet partial. Snare triplets lead into new sections. Take the six lessons in order, then the full score at 75%. Bars 42 to 107 were worked out by ear, not taken from a published score, so trust your ears there.",
           "patterns": [
-            "s64a-christmas-came-early-intro.json",
-            "s64b-christmas-came-early-intro-fill.json",
-            "s64c-christmas-came-early-shuffle.json",
-            "s64d-christmas-came-early-push.json",
-            "s64e-christmas-came-early-ending.json",
-            "s64f-christmas-came-early-full.json"
+            "s64a-christmas-came-early-opening.json",
+            "s64b-christmas-came-early-intro.json",
+            "s64c-christmas-came-early-intro-fill.json",
+            "s64d-christmas-came-early-shuffle.json",
+            "s64e-christmas-came-early-push.json",
+            "s64f-christmas-came-early-ending.json",
+            "s64g-christmas-came-early-full.json"
           ]
         }
       ]
