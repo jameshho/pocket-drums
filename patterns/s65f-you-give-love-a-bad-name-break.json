@@ -1,0 +1,89 @@
+{
+ "format": 1,
+ "id": "you-give-love-a-bad-name-break",
+ "title": "You Give Love a Bad Name · Break & 2/4 Bar",
+ "difficulty": 5,
+ "style": "Arena Rock",
+ "description": "The break after the first chorus. Bar 1 pushes a crash onto the 'and' of 2, then plays an open hi-hat on the 'and' of 3 and snare + floor tom on 4. Bar 2 has no kick: rest, open hi-hat on the 'and' of 1, snare + floor tom on 2, and the same again on 3 and 4. Bar 3 has only two beats, a rest and one more snare + floor tom. Bar 4 is verse 2, back in 4/4 with a crash on 1.",
+ "focus": [
+  "Open hi-hat on the 'and'",
+  "Snare and floor tom together",
+  "Counting a 2/4 bar"
+ ],
+ "tempo": {
+  "bpm": 123,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "8 r",
+    "8 ho",
+    "4 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Crash push (bar 38)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 ho",
+    "4 s t3",
+    "8 r",
+    "8 ho",
+    "4 s t3"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Break (bar 39)"
+  },
+  {
+   "timeSignature": "2/4",
+   "hands": [
+    "4 r",
+    "4 s t3"
+   ],
+   "feet": [
+    "2 r"
+   ],
+   "label": "2/4 bar (bar 40)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Verse 2 (bar 41)",
+   "timeSignature": "4/4"
+  }
+ ],
+ "song": {
+  "title": "You Give Love a Bad Name",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=xX1Z6K5tlDY",
+  "part": "The break after the first chorus, into verse 2"
+ }
+}

@@ -1639,12 +1639,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count through a silence and come back in on time, and play written hits, stabs and pushes.
 - **Coming from:** Dynamics and accents, and six songs.
-- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then ten songs that use them.
+- **What to expect:** Band hits, a full bar of silence, short stabs and early crashes, then eleven songs that use them.
 - **Watch out for:** Coming back in early after a stop, and restarting the count on a pushed crash.
 - **Ready when:** You come back in on time after a stop, every time.
 - **Next:** Songbook I: three songs to finish Part 2.
 
-> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come ten songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black, What I've Done and Highway to Hell.
+> Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come eleven songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black, What I've Done, Highway to Hell and You Give Love a Bad Name.
 
 ### 8.1 · Hits and stops
 
@@ -2358,7 +2358,7 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Watch out for:** Playing beat 1 after a pushed crash, when the next bar starts with a rest, and rushing the build.
 - **Ready when:** You play the whole song with the recording and land every hit, push and stop with the band.
 
-> Highway to Hell ends the chapter with hits, pushes and stops in one song. The verses are a plain rock groove, but every second chorus bar hits crashes on 3 and 4 with the band, and each chorus ends on a crash pushed onto the 'and' of 4. Then the drums stop, and beat 1 is a rest, so keep counting. Take the seven lessons, then the full score at 75%.
+> Highway to Hell puts hits, pushes and stops in one song. The verses are a plain rock groove, but every second chorus bar hits crashes on 3 and 4 with the band, and each chorus ends on a crash pushed onto the 'and' of 4. Then the drums stop, and beat 1 is a rest, so keep counting. Take the seven lessons, then the full score at 75%.
 
 #### 8.12a · Highway to Hell · Intro Groove (`highway-to-hell-intro`)
 
@@ -2423,6 +2423,95 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You land every hit, push and stop with the recording at full speed.
 
 > Here's all of Highway to Hell. The grooves are simple, so the song is about the moments with the band: the builds, the hits on 3 and 4, the pushes and the stops after them. Listen for the build and the push, because they tell you what's next. Start at 75%, then move up.
+
+### 8.13 · Song: You Give Love a Bad Name
+
+- **Why this song:** A rock song at 123 whose riff pushes a crash onto the 'and' of 2, with a stop before the verse, hits before the solo and a break with a 2/4 bar.
+- **How to approach:** Take the nine short lessons in song order, then play the full score with Play with song at 75%.
+- **Watch out for:** Playing beat 3 after the pushed crash as if it were late, and losing beat 1 after the 2/4 bar.
+- **Ready when:** You play the whole song with the recording and land on beat 1 of verse 2 after the 2/4 bar.
+
+> You Give Love a Bad Name ends the chapter. Its riff keeps the ride bell on every beat while a crash jumps onto the 'and' of 2, and you'll play it in the intro, every chorus and the solo. The trap is the break after the first chorus: one bar has only two beats, so verse 2 arrives early. Take the nine lessons, then the full score at 75%.
+
+#### 8.13a · You Give Love a Bad Name · Intro Riff (`you-give-love-a-bad-name-riff`)
+
+- **New:** The riff: ride bell on every beat, with a crash and kick pushed onto the 'and' of 2, then two flams.
+- **Tip:** Keep counting through the push; the bell on 3 comes right after it, with no kick.
+- **Ready when:** The pushed crash is early on purpose and the bell on 3 still lands on the beat.
+
+> This riff comes back all through the song, so it's worth your time. The right hand plays the ride bell on every beat. In bars 1 and 3 it jumps to the crash on the "and" of 2, then has to be back on the bell for 3. Bar 4 ends with flams on 3 and 4.
+
+#### 8.13b · You Give Love a Bad Name · Stop & Verse (`you-give-love-a-bad-name-verse`)
+
+- **New:** A stop on beat 3, an open hi-hat pickup with two sixteenth kicks, and the verse groove.
+- **Tip:** Say "3" out loud in the stop, then play the open hi-hat and snare on 4.
+- **Ready when:** You come back in on 4 without rushing, and both sixteenth kicks are clear.
+
+> The riff stops for one beat and you come back in on 4. Say the 3 out loud so you don't jump in early. Bar 2 has two quick kicks on the "and" of 3, the hardest thing here for your foot. Then you crash into a plain verse groove with an open hi-hat on 4.
+
+#### 8.13c · You Give Love a Bad Name · Verse Tom Fill (`you-give-love-a-bad-name-tom-fill`)
+
+- **New:** A one-bar fill in the verse: open hi-hat, snare, a flam, then mid tom and floor tom.
+- **Tip:** Learn bar 3 on its own, slowly, and say "1 and 2, 3 and 4 and".
+- **Ready when:** The fill keeps the verse's speed and the crash lands on 1.
+
+> You know this groove, so put your attention on bar 3. The hi-hat opens on the "and" of 1, the snare answers on 2, a flam lands on 3, and two toms finish the bar. Nothing is fast, but every beat is different. Play it alone until it feels like one phrase.
+
+#### 8.13d · You Give Love a Bad Name · Into the Pre-Chorus (`you-give-love-a-bad-name-pre-chorus`)
+
+- **New:** The snare pickup into the pre-chorus, open hi-hat quarters, and two crash and snare hits.
+- **Tip:** In bar 3 both hands move together: crash and snare on the "and" of 3, then again on 4.
+- **Ready when:** Both hits sound like one stroke and the next crash lands on 1.
+
+> Three snare eighths lift you out of the verse. Then the hi-hat opens and slows to quarter notes, which makes the song sound bigger. In bar 3 your hands hit crash and snare together on the "and" of 3 and on 4, and there's another crash right after, on 1.
+
+#### 8.13e · You Give Love a Bad Name · Snare Fill & Chorus (`you-give-love-a-bad-name-into-chorus`)
+
+- **New:** A whole bar on the snare, sixteenths then eighths, and the move to the ride bell for the chorus.
+- **Tip:** Count "1 e and a, 2 and 3 and 4 and"; only beat 1 is fast.
+- **Ready when:** The eighths don't rush after the sixteenths, and the crash lands on 1.
+
+> This fill is all snare: four sixteenths, then six eighths. The kick drops out, so the beat is up to you. Most people rush the eighths because the sixteenths got them moving. Count it out loud, crash on 1, and move your right hand to the ride bell for the chorus.
+
+#### 8.13f · You Give Love a Bad Name · Break & 2/4 Bar (`you-give-love-a-bad-name-break`)
+
+- **New:** The break: open hi-hat on the "and", snare and floor tom on the beat, then a bar with only two beats.
+- **Tip:** Count "1 2 3 4, 1 2, 1" and crash on that last 1.
+- **Ready when:** You crash into verse 2 right on time, four times in a row.
+
+> Here's the trickiest spot in the song. The kick drops out and your hands trade: open hi-hat on the "and", snare and floor tom on the beat. Then comes a bar with only two beats, so verse 2 starts sooner than your body expects. Count "1 2, 1" until you trust it.
+
+#### 8.13g · You Give Love a Bad Name · Hits into the Solo (`you-give-love-a-bad-name-hits`)
+
+- **New:** The hits before the solo: pairs of sixteenth kicks, two snare eighths, then snare and floor tom on 4.
+- **Tip:** Count bar 3 in eighths; each pair of kicks fills one "and".
+- **Ready when:** The kick pairs sound the same both times and nothing lands on beat 3.
+
+> You met the two sixteenth kicks before the verse. Now bar 3 uses them twice, with snare eighths between and a hole on beat 3. Work on that bar alone and slowly, counting eighth notes. When it feels steady, add the crash push before it and the solo after it.
+
+#### 8.13h · You Give Love a Bad Name · Solo Tom Build (`you-give-love-a-bad-name-tom-build`)
+
+- **New:** A build of nearly two bars on two toms at once, over a kick on every beat.
+- **Tip:** Start the build quieter than you think you should, so there's room to grow.
+- **Ready when:** It gets louder the whole way and the tempo doesn't move.
+
+> Both hands play mid and floor tom together, in eighths, while the kick marks every beat. Start soft and grow through both bars. Louder makes people faster, so listen to the kick. Then it all drops away to one kick and two tom hits, and you count the rests.
+
+#### 8.13i · You Give Love a Bad Name · Snare Run & Last Chorus (`you-give-love-a-bad-name-snare-run`)
+
+- **New:** The sixteenth-note snare run with two crashes inside it, into the last chorus.
+- **Tip:** Play the bar with no crashes first, then move one hand up for the 2 and the "and" of 3.
+- **Ready when:** The run stays even around the crashes and you land on 1.
+
+> This is the biggest fill in the song. It's sixteenths on the snare, but a crash with the kick cuts in on 2 and again on the "and" of 3. After each crash you have an eighth note to get back to the snare. Slow it down until you can count every sixteenth.
+
+#### 8.13j · You Give Love a Bad Name · Full Score (`you-give-love-a-bad-name-full`)
+
+- **New:** The whole song, 108 bars, with every part from the lessons in place.
+- **Tip:** Know the 2/4 bar at bar 40 before you start, then begin with Play with song at 75%.
+- **Ready when:** You play through with the recording and come out of the 2/4 bar on the verse 2 crash.
+
+> The whole song is 108 bars, and most of it is the riff, the verse groove and the open hi-hat pre-chorus you already know. Watch for the short bar at bar 40, and save some energy for the tom build and the snare run. The outro crashes on 2 and 4. Begin at 75%.
 
 ## Chapter 9 · Songbook I
 

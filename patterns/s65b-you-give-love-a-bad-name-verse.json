@@ -1,0 +1,100 @@
+{
+ "format": 1,
+ "id": "you-give-love-a-bad-name-verse",
+ "title": "You Give Love a Bad Name · Stop & Verse",
+ "difficulty": 4,
+ "style": "Arena Rock",
+ "description": "The end of the intro into verse 1. Bar 1 pushes a crash onto the 'and' of 2, leaves beat 3 empty and comes back with an open hi-hat and snare on 4. Bar 2 plays open hi-hat quarters with a kick on the 'and' of 1, two sixteenth kicks on the 'and' of 3 and a snare on the last 'and'. Bar 3 crashes into the verse: closed hi-hat eighths, kick on 1 and 3. Bar 4 adds a kick on the 'and' of 3 and opens the hi-hat on 4.",
+ "focus": [
+  "Counting through the stop",
+  "Two sixteenth kicks",
+  "Open hi-hat on 4"
+ ],
+ "tempo": {
+  "bpm": 123,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 r",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Stop (bar 8)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "4 ho",
+    "8 ho s",
+    "8 s"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat pickup (bar 9)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Verse crash (bar 10)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat on 4 (bar 11)"
+  }
+ ],
+ "song": {
+  "title": "You Give Love a Bad Name",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=xX1Z6K5tlDY",
+  "part": "The end of the intro into verse 1"
+ }
+}

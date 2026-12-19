@@ -959,16 +959,16 @@
         "Reading",
         "Timing"
       ],
-      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black, What I've Done and Highway to Hell.",
+      "intro": "What songs ask for besides a groove: silence, hits with the band and crashes that come early. Ends with Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black, What I've Done, Highway to Hell and You Give Love a Bad Name.",
       "brief": {
         "goal": "Count through a silence and come back in on time, and play written hits, stabs and pushes.",
         "from": "Dynamics and accents, and six songs.",
-        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then ten songs that use them.",
+        "expect": "Band hits, a full bar of silence, short stabs and early crashes, then eleven songs that use them.",
         "watch": "Coming back in early after a stop, and restarting the count on a pushed crash.",
         "ready": "You come back in on time after a stop, every time.",
         "next": "Songbook I: three songs to finish Part 2."
       },
-      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come ten songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black, What I've Done and Highway to Hell.",
+      "note": "Real songs ask for more than a groove and a fill. Bands stop together, hit accents together, and sometimes crash a beat early. This chapter teaches you to play those moments, and to keep counting when you're playing nothing at all. That last part is harder than it sounds. Then come eleven songs that are full of them: Dance Monkey, Thriller, Don't Stop Believin', Still Into You, Blank Space, You Belong With Me, Love Story, Back in Black, What I've Done, Highway to Hell and You Give Love a Bad Name.",
       "concepts": [
         {
           "term": "Stops",
@@ -1216,7 +1216,7 @@
             "watch": "Playing beat 1 after a pushed crash, when the next bar starts with a rest, and rushing the build.",
             "ready": "You play the whole song with the recording and land every hit, push and stop with the band."
           },
-          "note": "Highway to Hell ends the chapter with hits, pushes and stops in one song. The verses are a plain rock groove, but every second chorus bar hits crashes on 3 and 4 with the band, and each chorus ends on a crash pushed onto the 'and' of 4. Then the drums stop, and beat 1 is a rest, so keep counting. Take the seven lessons, then the full score at 75%.",
+          "note": "Highway to Hell puts hits, pushes and stops in one song. The verses are a plain rock groove, but every second chorus bar hits crashes on 3 and 4 with the band, and each chorus ends on a crash pushed onto the 'and' of 4. Then the drums stop, and beat 1 is a rest, so keep counting. Take the seven lessons, then the full score at 75%.",
           "patterns": [
             "s58a-highway-to-hell-intro.json",
             "s58b-highway-to-hell-build.json",
@@ -1226,6 +1226,29 @@
             "s58f-highway-to-hell-break.json",
             "s58g-highway-to-hell-ending.json",
             "s58h-highway-to-hell-full.json"
+          ]
+        },
+        {
+          "song": "You Give Love a Bad Name",
+          "title": "You Give Love a Bad Name",
+          "brief": {
+            "why": "A rock song at 123 whose riff pushes a crash onto the 'and' of 2, with a stop before the verse, hits before the solo and a break with a 2/4 bar.",
+            "how": "Take the nine short lessons in song order, then play the full score with Play with song at 75%.",
+            "watch": "Playing beat 3 after the pushed crash as if it were late, and losing beat 1 after the 2/4 bar.",
+            "ready": "You play the whole song with the recording and land on beat 1 of verse 2 after the 2/4 bar."
+          },
+          "note": "You Give Love a Bad Name ends the chapter. Its riff keeps the ride bell on every beat while a crash jumps onto the 'and' of 2, and you'll play it in the intro, every chorus and the solo. The trap is the break after the first chorus: one bar has only two beats, so verse 2 arrives early. Take the nine lessons, then the full score at 75%.",
+          "patterns": [
+            "s65a-you-give-love-a-bad-name-riff.json",
+            "s65b-you-give-love-a-bad-name-verse.json",
+            "s65c-you-give-love-a-bad-name-tom-fill.json",
+            "s65d-you-give-love-a-bad-name-pre-chorus.json",
+            "s65e-you-give-love-a-bad-name-into-chorus.json",
+            "s65f-you-give-love-a-bad-name-break.json",
+            "s65g-you-give-love-a-bad-name-hits.json",
+            "s65h-you-give-love-a-bad-name-tom-build.json",
+            "s65i-you-give-love-a-bad-name-snare-run.json",
+            "s65j-you-give-love-a-bad-name-full.json"
           ]
         }
       ]

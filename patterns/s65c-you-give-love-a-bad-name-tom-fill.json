@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "you-give-love-a-bad-name-tom-fill",
+ "title": "You Give Love a Bad Name · Verse Tom Fill",
+ "difficulty": 4,
+ "style": "Arena Rock",
+ "description": "The fill halfway through verse 1. Bars 1 and 2 are the verse groove, with the hi-hat open on 4 in bar 1. Bar 3 is the fill: hi-hat on 1, open hi-hat and kick on its 'and', snare on 2, a flam on 3 with a kick on its 'and', then mid tom and floor tom as eighths on 4. Bar 4 crashes back into the groove.",
+ "focus": [
+  "Open hi-hat on the 'and' of 1",
+  "Flam on 3",
+  "Mid tom to floor tom"
+ ],
+ "tempo": {
+  "bpm": 123,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Open hi-hat on 4 (bar 11)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Verse groove (bar 12)"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 ho",
+    "4 s",
+    "4 s:fl",
+    "8 t2",
+    "8 t3"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Tom fill (bar 13)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Verse crash (bar 14)"
+  }
+ ],
+ "song": {
+  "title": "You Give Love a Bad Name",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=xX1Z6K5tlDY",
+  "part": "The fill in the middle of verse 1"
+ }
+}

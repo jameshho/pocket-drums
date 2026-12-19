@@ -1,0 +1,1905 @@
+{
+ "format": 1,
+ "id": "you-give-love-a-bad-name-full",
+ "title": "You Give Love a Bad Name · Full Score",
+ "difficulty": 5,
+ "style": "Arena Rock",
+ "description": "The whole of You Give Love a Bad Name from where the drums come in: the riff on the ride bell with a crash pushed onto the 'and' of 2, hi-hat verses that open on 4, the open hi-hat pre-chorus, a break with a 2/4 bar, a tom build that gets louder, the breakdown on the toms and the last chorus. Practise the You Give Love a Bad Name lessons before this one.",
+ "focus": [
+  "Whole-song form",
+  "Crash pushes on the 'and' of 2",
+  "Counting a 2/4 bar"
+ ],
+ "tempo": {
+  "bpm": 123,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "song": {
+  "title": "You Give Love a Bad Name",
+  "artist": "Bon Jovi",
+  "part": "Full song",
+  "video": "https://www.youtube.com/watch?v=xX1Z6K5tlDY",
+  "map": [
+   {
+    "t": 6,
+    "section": "Intro",
+    "play": "Pickup: hi-hat quarters, two sixteenth kicks, a flam"
+   },
+   {
+    "t": 8,
+    "section": "Intro riff",
+    "play": "Ride bell on every beat, crash pushed onto the 'and' of 2, flams (bar 5), stop (bar 8)"
+   },
+   {
+    "t": 24,
+    "section": "Verse 1",
+    "play": "Hi-hat eighths; open hi-hat on 4 every other bar; tom fill (bar 13)"
+   },
+   {
+    "t": 47,
+    "section": "Pre-chorus",
+    "play": "Open hi-hat quarters, crash + snare hits (bar 23), snare fill (bar 29)"
+   },
+   {
+    "t": 63,
+    "section": "Chorus",
+    "play": "The riff on the ride bell"
+   },
+   {
+    "t": 79,
+    "section": "Break",
+    "play": "Snare + floor tom on the beat, open hi-hat on the 'and'; one 2/4 bar (bar 40)"
+   },
+   {
+    "t": 84,
+    "section": "Verse 2",
+    "play": "Hi-hat eighths; flam fill with a crash on 4 (bar 44)"
+   },
+   {
+    "t": 107,
+    "section": "Pre-chorus",
+    "play": "Open hi-hat quarters, snare fill (bar 60)"
+   },
+   {
+    "t": 123,
+    "section": "Chorus",
+    "play": "The riff on the ride bell"
+   },
+   {
+    "t": 138,
+    "section": "Hits",
+    "play": "Sixteenth kicks, snare eighths, snare + floor tom on 4"
+   },
+   {
+    "t": 142,
+    "section": "Guitar solo",
+    "play": "The riff; then toms in eighths getting louder (bars 78-79)"
+   },
+   {
+    "t": 160,
+    "section": "Breakdown",
+    "play": "Toms on 2 and 4, then open hi-hat; sixteenth-note snare fill with crashes (bar 87)"
+   },
+   {
+    "t": 176,
+    "section": "Last chorus",
+    "play": "The riff; snare sixteenths (bar 95), flams (bar 103)"
+   },
+   {
+    "t": 207,
+    "section": "Outro",
+    "play": "Crash + snare on 2 and 4, then the last hit"
+   }
+  ],
+  "sync": {
+   "start": 6.363,
+   "bpm": 122.71,
+   "hideVideo": true
+  }
+ },
+ "measures": [
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh",
+    "4 s:fl"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Intro",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Intro riff"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 s:fl",
+    "4 s:fl"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 r",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "4 ho",
+    "8 ho s",
+    "8 s"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Verse 1"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 ho",
+    "4 s",
+    "4 s:fl",
+    "8 t2",
+    "8 t3"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 ho",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "8 ho",
+    "8 cr s",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "1 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Chorus"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 s:fl",
+    "4 s:fl"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "8 r",
+    "8 ho",
+    "4 s t3"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Break"
+  },
+  {
+   "hands": [
+    "8 r",
+    "8 ho",
+    "4 s t3",
+    "8 r",
+    "8 ho",
+    "4 s t3"
+   ],
+   "feet": [
+    "1 r"
+   ]
+  },
+  {
+   "timeSignature": "2/4",
+   "hands": [
+    "4 r",
+    "4 s t3"
+   ],
+   "feet": [
+    "2 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Verse 2",
+   "timeSignature": "4/4"
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 s:fl",
+    "4 r",
+    "4 s:fl",
+    "4 cr s"
+   ],
+   "feet": [
+    "8 r",
+    "8 k",
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 ho",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "8 ho",
+    "8 cr s",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "1 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Chorus"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb s",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Hits"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "8 s",
+    "8 s",
+    "4 r",
+    "4 s t3"
+   ],
+   "feet": [
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Guitar solo"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb s",
+    "8 rb s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "8 rb s",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 1,
+     "to": 6,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3",
+    "8 t2 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 7,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 t2 t3",
+    "4 r",
+    "4 t2 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Breakdown"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 t2 t3",
+    "4 r",
+    "4 t2 t3"
+   ],
+   "feet": [
+    "1 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 t2 t3",
+    "4 r",
+    "4 t2 t3"
+   ],
+   "feet": [
+    "1 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 t2 t3",
+    "4 r",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Last chorus"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb s",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb s",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb s",
+    "8 rb s",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb s",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 s:fl",
+    "8 s:fl",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 cr s",
+    "4 rb",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Outro"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 cr s",
+    "4 rb",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 cr s",
+    "4 rb",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 cr s",
+    "4 rb",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 k",
+    "8 k",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "4 r"
+   ]
+  }
+ ]
+}

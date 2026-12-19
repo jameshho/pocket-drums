@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 447
+scaling up to iPads and desktops. It works as an interactive reference book: 457
 scaling up to iPads and desktops. It works as an interactive reference book: 402
 scaling up to iPads and desktops. It works as an interactive reference book: 384
 scaling up to iPads and desktops. It works as an interactive reference book: 351
@@ -416,6 +416,7 @@ numbers in a lesson's labels are the full score's.
 | Sugar | 112 bars | verse & open hi-hat, flam fill into the chorus, chorus sixteenths, high tom & flam, tom fill into the bridge, bridge stop, open hi-hats, ride chorus flams, ending |
 | Something Just Like This | 96 bars | hi-hat to cross-stick, four on the floor, chorus toms, the drop, floor-tom crescendo, breakdown stabs, stabs & ending |
 | Christmas Came Early | 24 bars | intro groove, intro fill, shuffle groove, snare push, ending |
+| You Give Love a Bad Name | 108 bars | intro riff, stop and verse, verse tom fill, into the pre-chorus, snare fill into the chorus, break and 2/4 bar, hits into the solo, solo tom build, snare run into the last chorus |
 
 ### Play with song
 

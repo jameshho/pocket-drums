@@ -1,0 +1,96 @@
+{
+ "format": 1,
+ "id": "you-give-love-a-bad-name-pre-chorus",
+ "title": "You Give Love a Bad Name · Into the Pre-Chorus",
+ "difficulty": 4,
+ "style": "Arena Rock",
+ "description": "The end of verse 1 into the pre-chorus. Bar 1 finishes the verse with an open hi-hat on 3 and three snare eighths. In bar 2 the hi-hat stays open and drops to quarter notes, with kicks on 1, the 'and' of 2 and 3. Bar 3 hits crash and snare together on the 'and' of 3 and on 4. Bar 4 crashes on 1 and goes back to closed hi-hat eighths.",
+ "focus": [
+  "Snare eighths from the 'and' of 3",
+  "Open hi-hat quarters",
+  "Crash + snare on the 'and' of 3 and 4"
+ ],
+ "tempo": {
+  "bpm": 123,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh",
+    "8 ho",
+    "8 s",
+    "8 s",
+    "8 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Snare pickup (bar 21)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Pre-chorus (bar 22)"
+  },
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "8 ho",
+    "8 cr s",
+    "4 cr s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + snare hits (bar 23)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 hh s",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh s",
+    "8 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Crash + groove (bar 24)"
+  }
+ ],
+ "song": {
+  "title": "You Give Love a Bad Name",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=xX1Z6K5tlDY",
+  "part": "The end of verse 1 into the pre-chorus"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "you-give-love-a-bad-name-snare-run",
+ "title": "You Give Love a Bad Name · Snare Run & Last Chorus",
+ "difficulty": 5,
+ "style": "Arena Rock",
+ "description": "The end of the breakdown into the last chorus. Bar 1 is open hi-hat quarters with kicks on 1 and the 'and' of 3. Bar 2 is the fill: sixteenths on the snare, broken by a crash and kick on 2 and another on the 'and' of 3, then four more sixteenths on 4. Bars 3 and 4 are the last chorus: a crash on 1, then the riff on the ride bell.",
+ "focus": [
+  "Sixteenths on the snare",
+  "Crashes on 2 and the 'and' of 3",
+  "Crash on the next 1"
+ ],
+ "tempo": {
+  "bpm": 123,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 ho",
+    "4 ho s",
+    "4 ho",
+    "4 ho s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Breakdown groove (bar 86)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "8 cr",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare run + crashes (bar 87)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Last chorus (bar 88)"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Riff answer (bar 89)"
+  }
+ ],
+ "song": {
+  "title": "You Give Love a Bad Name",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=xX1Z6K5tlDY",
+  "part": "The end of the breakdown into the last chorus"
+ }
+}

@@ -150,6 +150,7 @@
     "I Don't Want to Miss a Thing": { "genre": "Rock" },
     "Sugar": { "genre": "Pop" },
     "Something Just Like This": { "genre": "Pop" },
-    "Christmas Came Early": { "genre": "Pop", "cover": "covers/christmas-came-early.jpg" }
+    "Christmas Came Early": { "genre": "Pop", "cover": "covers/christmas-came-early.jpg" },
+    "You Give Love a Bad Name": { "genre": "Rock" }
   }
 }

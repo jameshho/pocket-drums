@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "id": "you-give-love-a-bad-name-hits",
+ "title": "You Give Love a Bad Name · Hits into the Solo",
+ "difficulty": 5,
+ "style": "Arena Rock",
+ "description": "The end of the second chorus into the guitar solo. Bar 1 is the riff with the kick on the 'and' of 3. Bar 2 pushes a crash onto the 'and' of 2 and leaves the kick out after that. Bar 3 is the hits: ride bell on 1, two sixteenth kicks on its 'and', two snare eighths on 2, then a rest on 3 with two more sixteenth kicks on its 'and', and snare + floor tom on 4. Bar 4 crashes into the solo, with the push on the 'and' of 2.",
+ "focus": [
+  "Two sixteenth kicks",
+  "Snare eighths on 2",
+  "Snare and floor tom together"
+ ],
+ "tempo": {
+  "bpm": 123,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 rb",
+    "4 rb s",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Chorus end (bar 68)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Crash push (bar 69)"
+  },
+  {
+   "hands": [
+    "4 rb",
+    "8 s",
+    "8 s",
+    "4 r",
+    "4 s t3"
+   ],
+   "feet": [
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r",
+    "8 r",
+    "16 k",
+    "16 k",
+    "4 r"
+   ],
+   "label": "Hits (bar 70)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "8 rb s",
+    "8 cr",
+    "4 rb",
+    "4 rb s"
+   ],
+   "feet": [
+    "4 k",
+    "8 r",
+    "8 k",
+    "4 r",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Guitar solo (bar 71)"
+  }
+ ],
+ "song": {
+  "title": "You Give Love a Bad Name",
+  "artist": "Bon Jovi",
+  "video": "https://www.youtube.com/watch?v=xX1Z6K5tlDY",
+  "part": "The end of the second chorus into the guitar solo"
+ }
+}
