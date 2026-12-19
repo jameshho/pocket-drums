@@ -1,9 +1,9 @@
 {
   "chapter": "triplets",
   "genre": "Pop",
-  "lessons": "intro groove, intro fill, shuffle groove, snare push, ending",
+  "lessons": "opening, verse groove, verse fill, shuffle groove, snare push, chorus fill",
   "level": "—",
   "tempo": "156",
   "groove": "Shuffle at 156: hi-hat on every beat, kick on 1 & 3, snare on 2 & 4, with beats 2 and 4 swung (a second hi-hat on the last triplet partial); open hi-hat on the swing, snare-triplet fills",
-  "hardest": "Full score (24 bars, the song's first 24 bars from where the drums come in) and five lessons, each four bars in a row: the intro groove with **two kicks on a swung beat 3**, the **snare-triplet fill** that ends the intro, the shuffle groove with a crash every other bar and an **open hi-hat on the swing**, the snare push, and the snare-triplet ending. The video is the song's visualizer with no score on screen; the sync is a straight fit from the audio's kick and snare onsets (steady 156 BPM)"
+  "hardest": "Full score (107 bars, the whole song from the snare pickup to the last drums) and six lessons, each four bars in a row: the opening pickup, the verse groove with **two kicks on a swung beat 3**, the **snare-triplet fill** into the chorus, the shuffle groove with a crash every other bar and an **open hi-hat on the swing**, the snare push, and the snare triplets that end the chorus. Bars 1–41 follow a written score (1–17 the published preview, 18–41 a one-page score). **Bars 42–107 are by ear**, not from a published score: their fills, crashes and open hi-hats are a best guess. The recording's kick is on all four beats; the score keeps it on 1 and 3 throughout, as the one-page score does. The video is the song's visualizer with no score on screen; the sync is a straight fit (steady 156 BPM, within 0.02 s from start to end)"
 }

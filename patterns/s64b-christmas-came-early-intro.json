@@ -1,10 +1,10 @@
 {
  "format": 1,
  "id": "christmas-came-early-intro",
- "title": "Christmas Came Early · Intro Groove",
+ "title": "Christmas Came Early · Verse Groove",
  "difficulty": 2,
  "style": "Pop",
- "description": "The start of the song. Bars 1 and 3 are straight quarters: hi-hat on every beat, kick on 1 and 3, snare on 2 and 4, with a crash on the first 1. Bars 2 and 4 swing: on 2 the snare and hi-hat, then an open hi-hat on the last triplet partial; on 3 the kick and hi-hat, then both again on the last partial.",
+ "description": "The second half of the verse. Bars 1 and 3 are straight quarters: hi-hat on every beat, kick on 1 and 3, snare on 2 and 4, with a crash on the first 1. Bars 2 and 4 swing: on 2 the snare and hi-hat, then an open hi-hat on the last triplet partial; on 3 the kick and hi-hat, then both again on the last partial.",
  "focus": [
   "Quarter-note groove at 156",
   "An open hi-hat on the swung partial",
@@ -29,7 +29,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash, quarters (bar 1)",
+   "label": "Crash, quarters (bar 18)",
    "dynamic": "mf"
   },
   {
@@ -66,7 +66,7 @@
     },
     "4 r"
    ],
-   "label": "Swung 2 and 3 (bar 2)"
+   "label": "Swung 2 and 3 (bar 19)"
   },
   {
    "hands": [
@@ -81,7 +81,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Quarters (bar 3)"
+   "label": "Quarters (bar 20)"
   },
   {
    "hands": [
@@ -117,13 +117,13 @@
     },
     "4 r"
    ],
-   "label": "Swung 2 and 3 (bar 4)"
+   "label": "Swung 2 and 3 (bar 21)"
   }
  ],
  "song": {
   "title": "Christmas Came Early",
   "artist": "LISA",
   "video": "https://www.youtube.com/watch?v=DJ4v8fUcTvA",
-  "part": "The first four bars"
+  "part": "The middle of verse 1"
  }
 }

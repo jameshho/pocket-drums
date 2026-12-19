@@ -3527,13 +3527,21 @@
   },
   "note": "Now the whole song. Most of it is in the lessons: the cross-stick, four on the floor, the chorus toms, the drop and the stabs. New here are the verse 2 hi-hat openings, the interlude with no kick and the crescendos. Start Play with song at 75%."
  },
+ "christmas-came-early-opening": {
+  "brief": {
+   "new": "A snare-triplet pickup on 3 and 4, a crash on 1, then straight quarters.",
+   "tip": "Count the first two beats out loud so the triplets start on 3.",
+   "ready": "The crash lands on 1 and the quarters stay at 156."
+  },
+  "note": "The drums come in with a pickup: wait two beats, then three snares on 3 and three on 4. Land on the crash and go straight into quarters, hi-hat on every beat, kick on 1 and 3, snare on 2 and 4."
+ },
  "christmas-came-early-intro": {
   "brief": {
    "new": "A quarter-note groove where some beats swing: an open hi-hat on the last partial of 2 and a second kick on the last partial of 3.",
    "tip": "Count \"1 trip let\" and play only the 1 and the let on a swung beat.",
    "ready": "Bars 2 and 4 swing and bars 1 and 3 stay straight."
   },
-  "note": "The drums start with straight quarters: hi-hat on every beat, kick on 1 and 3, snare on 2 and 4. Bars 2 and 4 swing: an open hi-hat on the let of beat 2, and a second kick and hi-hat on the let of 3. Count \"1 trip let\"."
+  "note": "The second half of the verse. Bars 1 and 3 are straight quarters: hi-hat on every beat, kick on 1 and 3, snare on 2 and 4. Bars 2 and 4 swing: an open hi-hat on the let of beat 2, and a second kick and hi-hat on the let of 3."
  },
  "christmas-came-early-intro-fill": {
   "brief": {
@@ -3545,11 +3553,11 @@
  },
  "christmas-came-early-shuffle": {
   "brief": {
-   "new": "The song's groove: hi-hat swung on 2 and 4, a crash every other bar, an open hi-hat on the swing.",
+   "new": "The chorus groove: hi-hat swung on 2 and 4, a crash every other bar, an open hi-hat on the swing.",
    "tip": "Close the hi-hat on the next beat after each open note.",
    "ready": "The groove bounces and the crash lands on 1 every other bar."
   },
-  "note": "The main groove. The hi-hat plays every beat and adds a let on 2 and 4; kick on 1 and 3, snare on 2 and 4. The first bar of each pair crashes on 1, the second opens the hi-hat on the let of 2. Close it on 3."
+  "note": "The chorus groove. The hi-hat plays every beat and adds a let on 2 and 4; kick on 1 and 3, snare on 2 and 4. The first bar of each pair crashes on 1, the second opens the hi-hat on the let of 2. Close it on 3."
  },
  "christmas-came-early-push": {
   "brief": {
@@ -3557,23 +3565,23 @@
    "tip": "Drop the hi-hat on beat 4 and play only the snare.",
    "ready": "The push sits late and the crash lands on 1."
   },
-  "note": "The groove carries on, then bar 3 pushes into the next section: a snare on the let of beat 3 and a snare alone on 4, with no hi-hat. Bar 4 lands on the crash. Play the let late, as in the shuffle, not as a straight eighth."
+  "note": "The groove carries on, then bar 3 pushes into the next half of the chorus: a snare on the let of beat 3 and a snare alone on 4, with no hi-hat. Bar 4 lands on the crash. Play the let late, as in the shuffle, not as a straight eighth."
  },
  "christmas-came-early-ending": {
   "brief": {
-   "new": "A groove bar with no crash, then snare triplets on 3 and 4 to finish.",
+   "new": "A groove bar with no crash, then snare triplets on 3 and 4 to close the chorus.",
    "tip": "Start the triplets with your leading hand and keep them even.",
    "ready": "The last triplet is as even as the first."
   },
-  "note": "The last four bars. Bar 3 is the groove with no crash. Bar 4 plays two beats of shuffle, then three snares on 3 and three on 4 to end the score. Keep the six snares even and stop cleanly."
+  "note": "The last four bars of the first chorus. Bar 3 is the groove with no crash. Bar 4 plays two beats of shuffle, then three snares on 3 and three on 4. Keep the six snares even; the same fill closes the later choruses."
  },
  "christmas-came-early-full": {
   "brief": {
-   "new": "All 24 bars: eight bars of intro with swung beats and a fill, then sixteen bars of shuffle groove.",
-   "tip": "Use Play with song at 75% before going to full speed.",
-   "ready": "You play along with the recording and every crash lands on 1."
+   "new": "All 107 bars: verses in straight quarters, shuffle choruses, a two-bar break and a breakdown with no drums. Bars 42 to 107 are by ear.",
+   "tip": "Keep counting through the rests in the breakdown; the kick returns in bar 90.",
+   "ready": "You play to the last bar with the recording and come back in on time after the breakdown."
   },
-  "note": "The whole score: eight bars of intro that mix straight and swung beats and end on a snare-triplet fill, then sixteen bars of shuffle groove with a crash every other bar, a snare push into bar 17 and a snare-triplet ending. Start at 75% with the song."
+  "note": "The whole song. New here are the break with hi-hat alone (bars 42 and 43) and the breakdown: one hit in bar 84, then count until the kick returns in bar 90. Bars 42 to 107 are by ear, not from a published score. Start at 75%."
  },
  "you-give-love-a-bad-name-riff": {
   "brief": {

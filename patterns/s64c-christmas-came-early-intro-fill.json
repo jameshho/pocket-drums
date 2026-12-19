@@ -1,10 +1,10 @@
 {
  "format": 1,
  "id": "christmas-came-early-intro-fill",
- "title": "Christmas Came Early · Intro Fill",
+ "title": "Christmas Came Early · Verse Fill",
  "difficulty": 3,
  "style": "Pop",
- "description": "The end of the intro. Bar 2 swings beat 2 with the open hi-hat and ends with a kick on the last partial of beat 4. Bar 4 is the fill: hi-hat and kick on 1, snare with the hi-hat on 2 and another snare on its last partial, then three snares on 3 and three on 4.",
+ "description": "The end of the verse. Bar 2 swings beat 2 with the open hi-hat and ends with a kick on the last partial of beat 4. Bar 4 is the fill: hi-hat and kick on 1, snare with the hi-hat on 2 and another snare on its last partial, then three snares on 3 and three on 4.",
  "focus": [
   "A kick on the last partial of 4",
   "Snare triplets from the swung 2",
@@ -29,7 +29,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Quarters (bar 5)",
+   "label": "Quarters (bar 22)",
    "dynamic": "mf"
   },
   {
@@ -66,7 +66,7 @@
      ]
     }
    ],
-   "label": "Kick pickup (bar 6)"
+   "label": "Kick pickup (bar 23)"
   },
   {
    "hands": [
@@ -81,7 +81,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Quarters (bar 7)"
+   "label": "Quarters (bar 24)"
   },
   {
    "hands": [
@@ -117,13 +117,13 @@
     "4 r",
     "4 r"
    ],
-   "label": "Snare triplets (bar 8)"
+   "label": "Snare triplets (bar 25)"
   }
  ],
  "song": {
   "title": "Christmas Came Early",
   "artist": "LISA",
   "video": "https://www.youtube.com/watch?v=DJ4v8fUcTvA",
-  "part": "The end of the intro and its fill"
+  "part": "The end of verse 1 and its fill"
  }
 }

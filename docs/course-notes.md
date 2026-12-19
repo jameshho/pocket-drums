@@ -3677,21 +3677,29 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 ### 11.11 · Song: Christmas Came Early
 
 - **Why this song:** The shuffle as a pop groove: hi-hat on every beat, with beats 2 and 4 swung, an open hi-hat on the swing and snare-triplet fills.
-- **How to approach:** The five short lessons in order, then the full score with Play with song at 75%.
-- **Watch out for:** Swinging every beat, when only 2 and 4 swing, and rushing the snare triplets at 156.
-- **Ready when:** You play the 24 bars with the recording, the swung notes sit late and the triplet fills stay even.
+- **How to approach:** The six short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** Swinging every beat, when only 2 and 4 swing, and rushing the snare triplets at 156. Bars 42 to 107 are by ear, not from a published score.
+- **Ready when:** You play the whole song with the recording and come back in on time after the breakdown.
 
-> Christmas Came Early puts the shuffle in a pop song. The hi-hat plays every beat with the kick on 1 and 3 and the snare on 2 and 4, but beats 2 and 4 swing: a second note on the last triplet partial, sometimes an open hi-hat. The fills are snare triplets. Count "1 trip let" and keep 1 and 3 straight. Take the five lessons in order, then the full score at 75%.
+> Christmas Came Early puts the shuffle in a pop song. The verses are mostly straight quarters; in the choruses beats 2 and 4 swing, with a second hi-hat note on the last triplet partial. Snare triplets lead into new sections. Take the six lessons in order, then the full score at 75%. Bars 42 to 107 were worked out by ear, not taken from a published score, so trust your ears there.
 
-#### 11.11a · Christmas Came Early · Intro Groove (`christmas-came-early-intro`)
+#### 11.11a · Christmas Came Early · Opening (`christmas-came-early-opening`)
+
+- **New:** A snare-triplet pickup on 3 and 4, a crash on 1, then straight quarters.
+- **Tip:** Count the first two beats out loud so the triplets start on 3.
+- **Ready when:** The crash lands on 1 and the quarters stay at 156.
+
+> The drums come in with a pickup: wait two beats, then three snares on 3 and three on 4. Land on the crash and go straight into quarters, hi-hat on every beat, kick on 1 and 3, snare on 2 and 4.
+
+#### 11.11b · Christmas Came Early · Verse Groove (`christmas-came-early-intro`)
 
 - **New:** A quarter-note groove where some beats swing: an open hi-hat on the last partial of 2 and a second kick on the last partial of 3.
 - **Tip:** Count "1 trip let" and play only the 1 and the let on a swung beat.
 - **Ready when:** Bars 2 and 4 swing and bars 1 and 3 stay straight.
 
-> The drums start with straight quarters: hi-hat on every beat, kick on 1 and 3, snare on 2 and 4. Bars 2 and 4 swing: an open hi-hat on the let of beat 2, and a second kick and hi-hat on the let of 3. Count "1 trip let".
+> The second half of the verse. Bars 1 and 3 are straight quarters: hi-hat on every beat, kick on 1 and 3, snare on 2 and 4. Bars 2 and 4 swing: an open hi-hat on the let of beat 2, and a second kick and hi-hat on the let of 3.
 
-#### 11.11b · Christmas Came Early · Intro Fill (`christmas-came-early-intro-fill`)
+#### 11.11c · Christmas Came Early · Verse Fill (`christmas-came-early-intro-fill`)
 
 - **New:** A kick on the last partial of 4, then snare triplets from the swung 2 to the end of the bar.
 - **Tip:** Keep the triplets even and let them end on the next 1.
@@ -3699,37 +3707,37 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 > Bar 2 ends with a kick on the let of beat 4, a pickup into bar 3. Bar 4 is the fill: snare and hi-hat on 2 with a snare on its let, then three snares on 3 and three on 4. Keep them even into the next 1.
 
-#### 11.11c · Christmas Came Early · Shuffle Groove (`christmas-came-early-shuffle`)
+#### 11.11d · Christmas Came Early · Shuffle Groove (`christmas-came-early-shuffle`)
 
-- **New:** The song's groove: hi-hat swung on 2 and 4, a crash every other bar, an open hi-hat on the swing.
+- **New:** The chorus groove: hi-hat swung on 2 and 4, a crash every other bar, an open hi-hat on the swing.
 - **Tip:** Close the hi-hat on the next beat after each open note.
 - **Ready when:** The groove bounces and the crash lands on 1 every other bar.
 
-> The main groove. The hi-hat plays every beat and adds a let on 2 and 4; kick on 1 and 3, snare on 2 and 4. The first bar of each pair crashes on 1, the second opens the hi-hat on the let of 2. Close it on 3.
+> The chorus groove. The hi-hat plays every beat and adds a let on 2 and 4; kick on 1 and 3, snare on 2 and 4. The first bar of each pair crashes on 1, the second opens the hi-hat on the let of 2. Close it on 3.
 
-#### 11.11d · Christmas Came Early · Snare Push (`christmas-came-early-push`)
+#### 11.11e · Christmas Came Early · Snare Push (`christmas-came-early-push`)
 
 - **New:** A snare on the let of 3 and a snare alone on 4, pushing into the crash.
 - **Tip:** Drop the hi-hat on beat 4 and play only the snare.
 - **Ready when:** The push sits late and the crash lands on 1.
 
-> The groove carries on, then bar 3 pushes into the next section: a snare on the let of beat 3 and a snare alone on 4, with no hi-hat. Bar 4 lands on the crash. Play the let late, as in the shuffle, not as a straight eighth.
+> The groove carries on, then bar 3 pushes into the next half of the chorus: a snare on the let of beat 3 and a snare alone on 4, with no hi-hat. Bar 4 lands on the crash. Play the let late, as in the shuffle, not as a straight eighth.
 
-#### 11.11e · Christmas Came Early · Ending (`christmas-came-early-ending`)
+#### 11.11f · Christmas Came Early · Chorus Fill (`christmas-came-early-ending`)
 
-- **New:** A groove bar with no crash, then snare triplets on 3 and 4 to finish.
+- **New:** A groove bar with no crash, then snare triplets on 3 and 4 to close the chorus.
 - **Tip:** Start the triplets with your leading hand and keep them even.
 - **Ready when:** The last triplet is as even as the first.
 
-> The last four bars. Bar 3 is the groove with no crash. Bar 4 plays two beats of shuffle, then three snares on 3 and three on 4 to end the score. Keep the six snares even and stop cleanly.
+> The last four bars of the first chorus. Bar 3 is the groove with no crash. Bar 4 plays two beats of shuffle, then three snares on 3 and three on 4. Keep the six snares even; the same fill closes the later choruses.
 
-#### 11.11f · Christmas Came Early · Full Score (`christmas-came-early-full`)
+#### 11.11g · Christmas Came Early · Full Score (`christmas-came-early-full`)
 
-- **New:** All 24 bars: eight bars of intro with swung beats and a fill, then sixteen bars of shuffle groove.
-- **Tip:** Use Play with song at 75% before going to full speed.
-- **Ready when:** You play along with the recording and every crash lands on 1.
+- **New:** All 107 bars: verses in straight quarters, shuffle choruses, a two-bar break and a breakdown with no drums. Bars 42 to 107 are by ear.
+- **Tip:** Keep counting through the rests in the breakdown; the kick returns in bar 90.
+- **Ready when:** You play to the last bar with the recording and come back in on time after the breakdown.
 
-> The whole score: eight bars of intro that mix straight and swung beats and end on a snare-triplet fill, then sixteen bars of shuffle groove with a crash every other bar, a snare push into bar 17 and a snare-triplet ending. Start at 75% with the song.
+> The whole song. New here are the break with hi-hat alone (bars 42 and 43) and the breakdown: one hit in bar 84, then count until the kick returns in bar 90. Bars 42 to 107 are by ear, not from a published score. Start at 75%.
 
 ## Chapter 12 · Four-Limb Independence
 

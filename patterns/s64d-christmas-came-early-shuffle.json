@@ -4,7 +4,7 @@
  "title": "Christmas Came Early · Shuffle Groove",
  "difficulty": 3,
  "style": "Pop",
- "description": "The groove of the song. The hi-hat plays every beat and swings on 2 and 4, with a second note on the last triplet partial; the kick is on 1 and 3 and the snare on 2 and 4. The first bar of each pair starts with a crash, and the second opens the hi-hat on the swung partial of beat 2.",
+ "description": "The chorus groove. The hi-hat plays every beat and swings on 2 and 4, with a second note on the last triplet partial; the kick is on 1 and 3 and the snare on 2 and 4. The first bar of each pair starts with a crash, and the second opens the hi-hat on the swung partial of beat 2.",
  "focus": [
   "Swung hi-hat on 2 and 4",
   "A crash every other bar",
@@ -43,7 +43,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash (bar 9)",
+   "label": "Crash (bar 26)",
    "dynamic": "mf"
   },
   {
@@ -73,7 +73,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Open hi-hat (bar 10)"
+   "label": "Open hi-hat (bar 27)"
   },
   {
    "hands": [
@@ -102,7 +102,7 @@
     "4 k",
     "4 r"
    ],
-   "label": "Crash (bar 11)"
+   "label": "Crash (bar 28)"
   },
   {
    "hands": [
@@ -131,13 +131,13 @@
     "4 k",
     "4 r"
    ],
-   "label": "Open hi-hat (bar 12)"
+   "label": "Open hi-hat (bar 29)"
   }
  ],
  "song": {
   "title": "Christmas Came Early",
   "artist": "LISA",
   "video": "https://www.youtube.com/watch?v=DJ4v8fUcTvA",
-  "part": "The start of the shuffle groove"
+  "part": "The start of chorus 1"
  }
 }
