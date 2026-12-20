@@ -290,6 +290,37 @@ flowchart TD
 - **Passes:** dots for the passes of a round, filled as they go, coloured by score
   with a kit.
 
+### The small details
+
+Some notes need explaining before they can be played: an open hi-hat and when to
+shut it, a beat split in three, three uneven notes in a beat, a flam. The coach
+finds them in the score and teaches each one once, inside the step where it first
+matters.
+
+- **What she explains:** triplets (even, long-short, with a gap, over two beats,
+  sixteenth triplets, sixes), sixteenths and the uneven threes ("1 &a", "1e&",
+  "1e a"), dotted pairs, off-beat sixteenths, open, half-open and foot hi-hats,
+  early crashes, flams, drags, ghost notes, double kicks, cross-sticks, rimshots,
+  the ride bell, accents, buzzes, thirty-seconds and a bar of another length.
+- **The card:** the sign on the score, what it means, the beat as a small picture
+  (what to count, where the hands and feet land, when the pedal goes up and down)
+  and how to play it. **Try it slowly** loops the easiest bar that has it at 50 %,
+  then goes up like any other piece; **Hear it** plays it first; **Got it, carry on**
+  moves on.
+- **When:** before the step's first round, two at most. The plan lists them under
+  each step as "You'll learn: …". Each detail belongs to the first step with room
+  for it (`placeDetails`), so no step is a lecture.
+- **Later:** the steps that use a detail show it under "In here". Tapping it opens
+  the card again and comes back to the same round. When a piece on a detail is a
+  struggle, the tip is about that detail.
+
+### Where the coach sits
+
+She never covers the music. On a phone she has a row of her own under the score and
+the falling notes; on a computer, a row across the bottom; on a phone held sideways,
+a column on the right. While playing she shrinks to a strip. While she talks, the
+bars she means are at the top of the score.
+
 ## 4. Coach lines
 
 Lines are scripted templates with slots, about two per situation, picked at random so
@@ -379,8 +410,8 @@ were added along the way; they are part of the tree in section 3.
   song list. The onboarding's "Learn a song I pick" opens the Songs page.
 - **Its own mode:** the coach has its own address, `#/learn/<song id>`, and its own
   screen: the score beside the falling notes (stacked on a phone), with the bars
-  of the step shaded on the score and the rest dimmed. Its cards sit over the
-  falling notes. A reload or a shared link starts it again; leaving a link-started
+  of the step shaded on the score and the rest dimmed. Its cards have their own
+  place beside or under them ([Where the coach sits](#where-the-coach-sits)). A reload or a shared link starts it again; leaving a link-started
   coach goes to that song's page.
 - **Rounds:** every step is worked as ask → play a set number of passes → "How did
   that feel?", following the tree in section 3. The player's answer decides; with
@@ -474,7 +505,13 @@ default.
 - `js/ui/learn-mode.js`: `LearnSong`, a guide over Drum Hero's play mode (the plan
   card, the step card, the checks and the lines), plus `dueParked`, `parkedSpots`
   and `coachNote`.
+- `js/core/note-details.js`: finds the small details and holds their words and
+  pictures (`detailsOf`), and picks the step that teaches each (`placeDetails`).
+  Plain data, no page code; `song-plan.mjs` prints them too. `DETAILS_MAX` in
+  `learn-mode.js` is how many come before a step.
 - Store keys:
+  - `learnDetails` → the details already explained, across songs; each song's
+    progress also keeps its own in `seen`. **Start over** forgets the song's.
   - `learn` → `{ [songId]: { step, at, title, hard: [bars], steps: { [stepId]: { speed, done, parked, parkedAt, bars, why, reviewAt, lesson, best, skipped } } } }`.
     Course lessons are kept the same way, under the lesson's id, with `learned`
     (a time) set when the last step is done.

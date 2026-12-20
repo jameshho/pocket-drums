@@ -86,7 +86,7 @@ async function boot() {
   repo = await loadRepository();
   renderer = new NotationRenderer($('sheet'), repo.drumMap, { onMeasureTap, onMeasureDoubleTap, onMeasureDrag });
   follow = new ScoreFollow($('sheetWrap'), { rows: scoreRows, button: $('followBtn'), overlays: () => [$('loopHint'), $('songNote')] });
-  follow.onResume = () => followBar(playingBar(), { reveal: true });
+  follow.onResume = () => { const i = playingBar(); if (i != null) followBar(i, { reveal: true }); };
   kit = new KitView($('kitWrap'), repo.drumMap);
   lanes = new LanesView($('lanes'), repo.drumMap);
   ekit = new KitPanel({
@@ -119,7 +119,7 @@ async function boot() {
   });
   mixer = new MixerPanel(engine, { panel: $('mixer'), rows: $('mixRows'), resetBtn: $('mixReset'), muteAllBtn: $('mixMuteAll'), openBtn: $('mixBtn') });
   $('sideFoot').innerHTML = 'Drum samples: <a href="https://github.com/sfzinstruments/karoryfer.big-rusty-drums" target="_blank" rel="noopener">Big Rusty Drums</a> by Karoryfer (CC0)';
-  recorder = new RecorderPanel({ btn: $('recBtn'), panel: $('takes'), hooks: {
+  recorder = new RecorderPanel({ btn: $('recBtn'), panel: $('takes'), note: $('recNote'), hooks: {
     getPiece: () => current && { id: current.id, title: current.title, bpm: Math.round(transport.bpm * 1000) / 1000,
       source: sync.active ? 'song' : 'app', rate: sync.active ? sync.rate : 1 },
     getTick: () => (transport.playing ? transport.position().tick : null),
@@ -717,18 +717,22 @@ function drawScore() {
   const wrap = $('sheetWrap');
   const opts = { counting: store.get('counting'), sticking: store.get('sticking'), size: store.get('notationSize') };
   const key = JSON.stringify([current.id, wrap.clientWidth, opts]);
-  const place = follow.saved;
   if (key === drawnKey && renderer.model === current.model && $('sheet').querySelector('svg')) {
-    follow.restore(place); // shown again after being hidden: back to the same place
+    follow.shown(); // only its height changed, or it was hidden: never undo a page turn under way
     return;
   }
   drawnKey = key;
+  const place = follow.saved, turning = !!follow.prog;
   follow.ignore();
   renderer.render(current.model, opts);
   renderer.setLoop(transport.loop);
   if (!transport.playing) renderer.highlight(transport.position().tick);
   rowCache = null;
   follow.restore(place);
+  // A new layout can leave the bar playing out of view, and a one-bar loop never enters another line to fix it.
+  const coachLoop = app.classList.contains('in-coach') && transport.loop?.enabled;
+  const at = playingBar() ?? (coachLoop ? transport.loop.start : null);
+  if ((turning || transport.playing) && at != null) followBar(at, { reveal: true });
 }
 
 function step(dir) {
@@ -970,11 +974,12 @@ function bindUI() {
   }).observe($('transport'));
 
   let rt;
-  new ResizeObserver(() => { follow.ignore(400); clearTimeout(rt); rt = setTimeout(drawScore, 120); }).observe($('sheetWrap'));
+  new ResizeObserver(() => { follow.ignore(400); clearTimeout(rt); rt = setTimeout(() => { drawScore(); showCoachBars(); }, 120); }).observe($('sheetWrap'));
   new ResizeObserver(() => { visualsDirty = true; rowCache = null; }).observe($('stage'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { lanes.readColors(); visualsDirty = true; });
   transport.addEventListener('loop', () => (visualsDirty = true));
-  transport.addEventListener('loop', () => { if (app.classList.contains('in-coach')) renderer.setLoop(transport.loop); }); // the bars the coach is on
+  // The bars the coach is on: marked, and while she's talking (not playing) at the top of the score.
+  transport.addEventListener('loop', () => { if (app.classList.contains('in-coach')) { renderer.setLoop(transport.loop); showCoachBars(); } });
   transport.addEventListener('tempo', () => (visualsDirty = true));
 
   document.addEventListener('keydown', (e) => {
@@ -1134,7 +1139,7 @@ function setFocus(on) {
   lastMeasure = -1;
   if (on && current?.model) {
     // After the layout settles (the score redraws for the new width).
-    setTimeout(() => followBar(playingBar(), { force: true }), 260);
+    setTimeout(() => followBar(playingBar() ?? barOf(transport.region().start).index, { force: true }), 260);
   }
 }
 
@@ -1695,8 +1700,17 @@ function followBar(mi, opts = {}) {
   follow.follow(mi, { loop: selection(), pin: app.classList.contains('focus'), ...opts });
 }
 
-/** The bar playing, or where playback will start. */
-const playingBar = () => (current?.model ? barOf(transport.position().tick ?? transport.region().start).index : 0);
+/** In the coach, with nothing playing: the bars she's asking about, at the top of the score. */
+function showCoachBars() {
+  const l = transport.loop;
+  if (app.classList.contains('in-coach') && l?.enabled && !transport.playing) followBar(l.start, { pin: true, force: true, smooth: false });
+}
+
+/** The bar playing, or null when none is (stopped at the start, counting in, or waiting for the recording). */
+const playingBar = () => {
+  const { tick } = transport.position();
+  return current?.model && tick != null ? barOf(tick).index : null;
+};
 
 requestAnimationFrame(frame);
 boot().catch((e) => {

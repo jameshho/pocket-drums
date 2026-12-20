@@ -24,6 +24,11 @@
 // started, finished, key, frame, left, leave), like calibrate.js.
 // Saved: store 'learn' → { [songId]: { step, at, title, hard: [bars],
 //   steps: { [stepId]: { speed, done, parked, parkedAt, bars, why, reviewAt, lesson, best, skipped } } } }
+// The small details (core/note-details.js): a step that brings a sign or rhythm the player
+// hasn't met explains it before its first ask, with a picture of the count, and offers the
+// bar on its own, to hear or to try slowly. It's a piece on the stack like a broken-down
+// one, marked `detail`. Every ask also lists the details in its bars, to open again.
+//   prog.seen: { [detailId]: true }, explained in this song; store 'learnDetails': in any song.
 // store 'learnDetour' → { song, title, step, lesson, name, at }: the way back from a course lesson.
 // store 'learnHints' → { part, course, parked }: first-time lines already said.
 // store 'learnAgain' → { song, step }: "Another go" on a song's page, for the plan to open on.
@@ -32,6 +37,7 @@ import { store } from './store.js';
 import { summarize } from '../input/judge.js';
 import { LANE_NAME } from '../input/midi-kit.js';
 import { analyseSong } from '../core/song-analysis.js';
+import { detailsOf, placeDetails, inRange } from '../core/note-details.js';
 import { bonbonSVG, hello } from './bonbon.js';
 import * as voice from './voice.js';
 
@@ -57,6 +63,10 @@ const LIMB_NOTES = 4;
 const COURSE_AT = 2;
 /** Parked steps: suggested again once parked this many days, then not again for REVIEW_GAP days. */
 const REVIEW_AFTER = 2, REVIEW_GAP = 3;
+/** New details explained in a row before a step's first ask; the rest are a tap away, and the next step brings them up. */
+const DETAILS_MAX = 2;
+/** Names listed under a step on the plan, and buttons on an ask. */
+const DETAILS_LISTED = 4;
 /** The way back from a course lesson stays on show this many hours. */
 const DETOUR_HOURS = 12;
 const DAY = 24 * 3600 * 1000;
@@ -75,6 +85,8 @@ const COURSE = [
 ];
 /** A step's "why" (song-analysis.js's whyOf) → the feature it names. */
 const WHY_FEAT = { triplet: 'tuplet', 'double kick': 'kick-double', 'kick between': 'independence', toms: 'toms', 'snare run': 'snare-run', hits: 'hits', 'fast hands': 'fast-hands' };
+/** A detail (core/note-details.js) → the feature whose course lesson teaches it. */
+const detailFeat = (id) => (/^(trip|sext)/.test(id) ? 'tuplet' : id === 'ghost' ? 'ghost' : id === 'kick-double' ? 'kick-double' : id === 'kick-between' ? 'independence' : id === 'open-hh' ? 'open-hh' : null);
 const OTHER = { hands: 'feet', feet: 'hands' };
 
 export const KIND = { groove: 'Groove', spot: 'Tricky spot', segment: 'Section', join: 'Join', full: 'Whole song' };
@@ -128,6 +140,8 @@ export class LearnSong {
     this.plan = analyseSong(p.model, (c) => d.drumMap.instruments[c]?.lane || 'snare', { hardBars: this.prog.hard || [] });
     this.steps = this.plan.steps;
     if (this.prog.step >= this.steps.length) this.prog.step = 0;
+    this.details = detailsOf(p.model);
+    this.home = placeDetails(this.steps, this.details); // which step explains each
     this.returning = !!this.prog.at && Date.now() - this.prog.at > 30 * 60 * 1000;
     // The lanes each part plays: hands and feet, from the drum map's voices.
     this.limbs = { hands: new Set(), feet: new Set() };
@@ -222,9 +236,10 @@ export class LearnSong {
       : '<p class="pc-kit">No kit connected: after each round you tell me how it felt. <button class="text-btn" data-a="connect">Connect kit</button> <button class="text-btn" data-a="keys">Use the keyboard</button></p>';
     const rows = this.steps.map((s, i) => {
       const st = this._st(s);
+      const learn = st.done ? [] : this.details.filter((d) => this.home[d.id] === i);
       const mark = st.done ? '✓' : st.parked ? '…' : i === at ? '▶' : String(i + 1);
       return `<li><button class="lc-step${st.done ? ' is-done' : ''}${st.parked ? ' is-parked' : ''}${i === at ? ' is-now' : ''}" data-lstep="${i}">
-        <span class="lc-n">${mark}</span><span class="lc-what"><b>${esc(cap(s.why))}</b><small>${KIND[s.kind]} · ${s.kind === 'full' ? `${this.plan.bars.length} bars` : this._bars(s.a, s.z)}${st.parked ? ' · parked for later' : ''}${st.best != null ? ` · best ${st.best}%` : ''}</small></span></button></li>`;
+        <span class="lc-n">${mark}</span><span class="lc-what"><b>${esc(cap(s.why))}</b><small>${KIND[s.kind]} · ${s.kind === 'full' ? `${this.plan.bars.length} bars` : this._bars(s.a, s.z)}${st.parked ? ' · parked for later' : ''}${st.best != null ? ` · best ${st.best}%` : ''}</small>${learn.length ? `<small class="lc-new">You’ll learn: ${esc(names(learn))}</small>` : ''}</span></button></li>`;
     }).join('');
     const card = $('playCard');
     card.className = 'play-card is-learn';
@@ -288,13 +303,14 @@ export class LearnSong {
     if (b.dataset.feel) { this._react = REACT[b.dataset.feel] ? { mood: REACT[b.dataset.feel] } : null; return this.feel(b.dataset.feel); }
     if (b.dataset.lalt) return this.cur?.offer?.alts[Number(b.dataset.lalt)]?.run();
     if (b.dataset.lspeed) return this.setSpeed(Number(b.dataset.lspeed));
+    if (b.dataset.ldetail) return this.openDetail(b.dataset.ldetail);
     if (b.dataset.lpart) return this.setPart(b.dataset.lpart);
     if (b.dataset.lhearpart) return this._hearPart(!this.cur?.hearPart);
     const a = b.dataset.l;
     if (!a) return;
     if (a === 'go') this.begin(this.steps.every((s) => this._st(s).done) ? this.fullIndex : this.prog.step);
     else if (a === 'exit') this.d.navigate(this.back);
-    else if (a === 'reset') { this.prog = { step: 0, steps: {}, hard: [] }; this._save(); this.renderSetup(this.pm); }
+    else if (a === 'reset') { this._forgetDetails(); this.prog = { step: 0, steps: {}, hard: [] }; this._save(); this.renderSetup(this.pm); }
     else if (a === 'plan') this.showPlan();
     else if (a === 'snooze') { this.reviewI = null; this.renderSetup(this.pm); }
     else if (a === 'ok') this.ok();
@@ -336,17 +352,84 @@ export class LearnSong {
     if (step.kind === 'full') {
       const speed = st.speed ?? 1;
       const full = { full: true, a: step.a, z: step.z };
-      return this.ask({ ...full, speed },
+      const whole = (pre) => this.ask({ ...full, speed },
         `${pre}${st.done ? 'The whole song again, with the recording.' : 'This is it: the whole song, start to finish, with the recording. Ready?'}`,
         speed > 0.75 ? [{ label: 'Slower first, at 75%', run: () => this.ask({ ...full, speed: 0.75 }, 'At 75% then. If the recording can’t play that slowly, the app’s drums play instead.') }] : []);
+      return this._teachNew(whole, pre);
     }
     const speed = st.speed ?? startSpeed(step);
-    const line = own ? lead : st.speed && !st.done ? `${pre}Back to ${esc(step.why)}, at ${pct(speed)}, where you left it.` : `${pre}${firstLine(step, speed)}`;
-    this.ask(this.roundAt(speed), line, [
+    const line = (pre) => own ? lead : st.speed && !st.done ? `${pre}Back to ${esc(step.why)}, at ${pct(speed)}, where you left it.` : `${pre}${firstLine(step, speed)}`;
+    const first = (pre) => this.ask(this.roundAt(speed), line(pre), [
       { label: 'Listen first', run: () => this.listen('Good idea. The drums play it while you watch the score and air-drum along on your legs.') },
       { label: 'I know this', run: () => this.skip() },
     ]);
+    return own ? first(pre) : this._teachNew(first, pre);
   }
+
+  // ---------- The small details ----------
+
+  _detail(id) { return this.details.find((d) => d.id === id); }
+
+  /** The details in some bars: the ones this step explains first. */
+  _detailsIn(a, z) {
+    const i = this.cur?.i ?? -1;
+    return this.details.filter((d) => inRange(d, a, z)).sort((x, y) => (this.home[y.id] === i) - (this.home[x.id] === i));
+  }
+
+  /** The step's details the player hasn't met, in this song or another. */
+  _newDetails() {
+    const c = this.cur, seen = this.prog.seen || {}, known = store.get('learnDetails') || {};
+    if (c.i < 0) return [];
+    return this._detailsIn(c.step.a, c.step.z).filter((d) => this.home[d.id] <= c.i && !seen[d.id] && !known[d.id]);
+  }
+
+  /** Explain the step's new details one at a time, then go on to its first ask. first(lead): that ask. */
+  _teachNew(first, pre = '', n = 0) {
+    const next = n < DETAILS_MAX ? this._newDetails()[0] : null;
+    if (!next) return first(pre);
+    this.teach(next.id, (lead) => this._teachNew(first, lead, n + 1), pre);
+  }
+
+  /** Start over: this song's details are explained again. */
+  _forgetDetails() {
+    const known = { ...(store.get('learnDetails') || {}) };
+    for (const d of this.details) delete known[d.id];
+    store.set('learnDetails', known);
+  }
+
+  _seeDetail(id) {
+    (this.prog.seen ||= {})[id] = true;
+    store.set('learnDetails', { ...(store.get('learnDetails') || {}), [id]: true });
+    this._save();
+  }
+
+  /**
+   * Explain one detail, with the easiest of its bars set up to hear or to try slowly.
+   * then(lead): what comes after, said straight after "Got it" or once the bar is solid.
+   */
+  teach(id, then, pre = '') {
+    const c = this.cur, d = this._detail(id), top = c.stack[0];
+    const spots = d.where.filter((w) => w.bar >= top.a && w.z <= top.z);
+    const w = (spots.length ? spots : d.where).reduce((x, y) => (hardness(this.plan.bars, y) < hardness(this.plan.bars, x) ? y : x));
+    const speed = NOTCHES[0], target = c.step.kind === 'full' ? 0.9 : Math.max(speed, startSpeed(c.step));
+    const round = () => ({ a: w.bar, z: w.z, speed, passes: passesFor(w.bar, w.z), part: null, push: { a: w.bar, z: w.z, target, pieces: new Set(), detail: id, pic: w.pic, then } });
+    const known = this.prog.seen?.[id];
+    this.ask(round(), pre.trim(), [
+      { label: known ? 'Back' : 'Got it, carry on', run: () => { this._seeDetail(id); then(''); } },
+      { label: 'Hear it', run: () => { this._seeDetail(id); c.offer.round = { ...round(), listen: true, passes: LISTEN_PASSES }; this.ok(); } },
+    ], 'Try it slowly', null, { id, w });
+  }
+
+  /** A detail's button on an ask: explain it, then come back to the same ask. */
+  openDetail(id) {
+    const c = this.cur;
+    if (c?.phase !== 'ask' || !this._detail(id)) return;
+    const { round, alts, okLabel, okRun } = c.offer, line = c.line;
+    this.teach(id, (lead) => this.ask(round, lead ? `${lead}Back to where we were.` : line, alts, okLabel, okRun));
+  }
+
+  /** The detail being practised on its own bar, if any: its piece on the stack. */
+  _detailPiece() { return this.cur?.stack.findLast((s) => s.detail) || null; }
 
   /** A round on the range being worked (the top of the stack) at a speed. */
   roundAt(speed, range = this.cur.stack.at(-1)) {
@@ -356,11 +439,12 @@ export class LearnSong {
   // ---------- Ask ----------
 
   /** The coach suggests a round and waits. alts: [{ label, run }]; okRun: what OK does when it isn't playing the round. */
-  ask(round, line, alts = [], okLabel = 'OK, let’s go', okRun = null) {
+  ask(round, line, alts = [], okLabel = 'OK, let’s go', okRun = null, detail = null) {
     const c = this.cur, pm = this.pm;
     clearTimeout(this._stopT);
     c.phase = 'ask';
     c.offer = { round, alts, okLabel, okRun };
+    c.detail = detail;
     c.line = line;
     this._part(round && !round.full && !round.listen && !round.check ? round.part : null);
     if (!round || round.full) {
@@ -473,7 +557,9 @@ export class LearnSong {
   /** The course lesson for this step's technique, when it has one and the player hasn't been yet. */
   _course() {
     const c = this.cur, step = c.step;
-    if (c.i < 0 || !['spot', 'groove'].includes(step.kind) || this._st(step).lesson) return null;
+    const own = detailFeat(this._detailPiece()?.detail || '');
+    if (c.i < 0 || (!own && !['spot', 'groove'].includes(step.kind)) || this._st(step).lesson) return null;
+    if (own) { const hit = COURSE.find((x) => x.feats.includes(own)); return { ...hit, line: '', just: true }; }
     const [a, z] = step.focus || [step.a, step.z];
     const f = new Set(this.plan.bars.slice(a, z + 1).flatMap((b) => b.feats));
     // The lesson for what the step is named after ("the triplet fill") comes first; then the table's order.
@@ -513,6 +599,8 @@ export class LearnSong {
     if (!c || c.phase !== 'ask') return;
     const { round, okRun } = c.offer;
     if (okRun) return okRun();
+    if (c.detail) this._seeDetail(c.detail.id);
+    c.detail = null;
     this._enter(round);
     if (round.full) {
       const { sync } = this.d;
@@ -675,6 +763,7 @@ export class LearnSong {
     }
     if (c.stack.length > 1) {
       const piece = c.stack.pop(), parent = c.stack.at(-1);
+      if (piece.detail) return piece.then(`${pre}That’s the ${esc(lower(this._detail(piece.detail).name))} sorted. `);
       if (piece.part && piece.part !== parent.part) return this._partDone(piece, parent, pre);
       parent.pieces.add(`${piece.a}-${piece.z}`);
       return this.ask(this.roundAt(piece.target), `${pre}${cap(this._bars(piece.a, piece.z))} is solid. Now put it back in: ${this._bars(parent.a, parent.z)} at ${pct(piece.target)}.`);
@@ -729,9 +818,16 @@ export class LearnSong {
   }
 
   _tip() {
-    const c = this.cur;
-    if (this.scored && c.last) return tip(c.last, c.last.score, this.p.model);
-    const list = TIPS[c.step.kind] || TIPS.segment;
+    const c = this.cur, top = c.stack.at(-1), piece = this._detailPiece();
+    // On a detail's own bar: its tip first, then the usual ones.
+    if (piece && !piece.tipped) { piece.tipped = true; return this._detail(piece.detail).tip; }
+    if (this.scored && c.last) {
+      const w = c.last.worst, d = w && w.n >= 2 && this._detailsIn(w.measure, w.measure)[0];
+      const said = tip(c.last, c.last.score, this.p.model);
+      return d && said.startsWith('Bar ') ? `${said} It has the ${esc(lower(d.name))}. ${d.tip}` : said;
+    }
+    const own = this._detailsIn(top.a, top.z).filter((d) => this.home[d.id] === c.i).map((d) => `${cap(lower(d.name))}: ${d.tip}`);
+    const list = [...own, ...(TIPS[c.step.kind] || TIPS.segment)];
     c.tipAt = ((c.tipAt ?? -1) + 1) % list.length;
     return list[c.tipAt];
   }
@@ -739,6 +835,9 @@ export class LearnSong {
   /** I'm having a tough time: the coach picks one change and says why; the others stay as alternatives. */
   easier(skipCourse = false) {
     const c = this.cur, sp = c.round.speed, top = c.stack.at(-1);
+    // On a detail's own bar, what usually goes wrong with it is the first thing to say.
+    const det = this._detailPiece();
+    if (det && !det.tipped) { det.tipped = true; return this.again(this._detail(det.detail).tip, [{ label: 'Leave it for now', run: () => this._leaveDetail() }], NOTCHES[0]); }
     c.more = 0;
     if (!skipCourse) c.tough++;
     const slower = sp > 0.75 ? 0.75 : sp > 0.5 ? 0.5 : null;
@@ -773,6 +872,14 @@ export class LearnSong {
     if (!heard) return opts.listen.run('');
     this.ask(null, 'This one’s fighting back, and that’s fine: some spots take a few days. Let’s park it and come back to it after the rest.',
       [{ label: 'Keep trying', run: () => this.again('Once more, then. Breathe out and keep it loose.', [], sp) }], 'Park it, move on', () => this.park());
+  }
+
+  /** Off the detail's own bar, back to the step. */
+  _leaveDetail() {
+    const c = this.cur, piece = this._detailPiece();
+    c.stack.length = c.stack.indexOf(piece);
+    c.tough = 0;
+    piece.then('It often comes by itself once the bars around it are easy. ');
   }
 
   /** The other ways to make it easier, as alternatives on an ask, and parking. */
@@ -889,17 +996,41 @@ export class LearnSong {
     const score = c.result?.score ?? c.scores.at(-1);
     const mood = this._mood(`${c.phase}:${c.line}`, c.phase !== 'check' ? PHASE_MOOD[c.phase]
       : score != null ? (score >= PASS ? 'cheer' : score < STRUGGLE ? 'tough' : 'think') : round?.full ? 'cheer' : 'think');
-    card.innerHTML = `
+    // A detail being explained takes her line's place; on its own bar, the count stays on show.
+    const det = c.phase === 'ask' ? c.detail : null, piece = this._detailPiece();
+    const title = piece && c.phase !== 'done' ? this._detail(piece.detail).name : cap(c.step.why);
+    const said = det ? this._detailHTML(det, mood) : `<div class="lc-say">${av(mood)}<p><b>${esc(title)}.</b> ${c.line}</p></div>
+      ${piece && c.phase !== 'done' ? picHTML(piece.pic) : c.phase === 'ask' ? this._chipsHTML(round) : ''}`;
+    if (det) card.classList.add('is-detail');
+    // Two halves: what she says, and the controls. Side by side in the dock on a wide screen.
+    card.innerHTML = `<div class="lc-main">
       <div class="lc-top">${this._barHTML(c.i)}${voice.voiceButton()}<button class="text-btn" data-l="plan">Plan</button></div>
       <p class="lc-where">${where} · ${range.full ? `${this.plan.bars.length} bars` : this._bars(range.a, range.z)}${round?.part && !round.listen ? ` · ${round.part} only` : ''}</p>
       ${way}
-      <div class="lc-say">${av(mood)}<p><b>${esc(cap(c.step.why))}.</b> ${c.line}</p></div>
-      ${ladder}
-      ${this[`_${c.phase}HTML`](round)}`;
+      ${said}
+      </div><div class="lc-ctl">
+      ${det ? '' : ladder}
+      ${this[`_${c.phase}HTML`](round)}</div>`;
     card.hidden = false;
     card.onclick = (e) => this._click(e);
-    this._speak(`${c.phase === 'play' ? 'ask' : c.phase}:${c.line}`, `${cap(c.step.why)}. ${c.line}`);
+    if (det) { const d = this._detail(det.id); this._speak(`detail:${d.id}`, `${c.line} ${d.name}. ${d.what} ${d.play}`); }
+    else this._speak(`${c.phase === 'play' ? 'ask' : c.phase}:${c.line}`, `${title}. ${c.line}`);
     return true;
+  }
+
+  /** One detail: its sign, what it is, the count as a picture, how to play it. */
+  _detailHTML({ id, w }, mood) {
+    const d = this._detail(id);
+    return `${this.cur.line ? `<p class="lc-lead">${this.cur.line}</p>` : ''}
+      <div class="lc-det-h">${av(mood)}<div><b>${esc(d.name)}</b><small>${this._bars(w.bar, w.z)}${d.where.length > 1 ? ` · in ${d.where.length} bars of the song` : ''}</small></div>${d.tag ? `<span class="lc-tag" aria-hidden="true">${esc(d.tag)}</span>` : ''}</div>
+      <div class="lc-det"><p>${esc(d.what)}</p>${picHTML(w.pic)}<p><b>How to play it:</b> ${esc(d.play)}</p></div>`;
+  }
+
+  /** The details in an ask's bars, to open. */
+  _chipsHTML(round) {
+    const list = !round || round.part ? [] : this._detailsIn(round.a, round.z).slice(0, DETAILS_LISTED);
+    if (!list.length) return '';
+    return `<div class="lc-dets"><span>In here</span>${list.map((d) => `<button class="lc-dchip" data-ldetail="${d.id}" title="What it is and how to play it">${d.tag ? `<i aria-hidden="true">${esc(d.tag)}</i>` : ''}${esc(d.name)}</button>`).join('')}</div>`;
   }
 
   /** Bonbon's mood: the reaction to the last answer while its line is on show, else `mood`. */
@@ -925,7 +1056,7 @@ export class LearnSong {
     const what = !round ? '' : round.full ? `<p class="lc-plan">Once through${round.speed < 1 ? `, at ${pct(round.speed)}` : ''}, then we check in</p>`
       : `<p class="lc-plan">${round.listen ? 'You listen' : round.check ? 'Full speed' : round.part ? `You play the ${round.part}, the app the ${OTHER[round.part]}` : 'You play'} · ${round.passes} time${round.passes > 1 ? 's' : ''} round, then we check in</p>`;
     // Both · Hands · Feet: what the player plays, on a round where both parts have enough notes.
-    const parts = round && !round.full && !round.listen && !round.check && this._hasLimbs(round.a, round.z)
+    const parts = round && !this.cur.detail && !round.full && !round.listen && !round.check && this._hasLimbs(round.a, round.z)
       ? `<div class="lc-parts" role="group" aria-label="What you play"><span>You play</span>${['both', 'hands', 'feet'].map((k) => `<button class="lc-part${(round.part || 'both') === k ? ' now' : ''}" data-lpart="${k}" aria-pressed="${(round.part || 'both') === k}">${cap(k)}</button>`).join('')}</div>` : '';
     return `${what}${parts}
       <div class="lc-acts">${alts.map((x, k) => `<button class="text-btn" data-lalt="${k}">${esc(x.label)}</button>`).join('')}
@@ -1094,6 +1225,20 @@ export class LearnSong {
 }
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const names = (list) => `${list.slice(0, DETAILS_LISTED).map((d) => lower(d.name)).join(', ')}${list.length > DETAILS_LISTED ? ' and more' : ''}`;
+const hardness = (bars, w) => Math.max(...bars.slice(w.bar, w.z + 1).map((b) => b.rating));
+
+/** The count as a picture: the words over a row of slots for the hands and one for the feet. */
+const CELL = { hit: '●', small: '•', big: '⬤', open: 'open', shut: 'shut', up: '↑', down: '↓' };
+function picHTML(pic) {
+  if (!pic) return '';
+  const cls = (i) => (pic.beats.includes(i) ? ' beat' : '');
+  const on = pic.labels.map((_, i) => pic.rows.some((r) => r.cells[i]));
+  return `<div class="lc-pic" style="--n:${pic.labels.length}" aria-hidden="true">
+    <span></span>${pic.labels.map((t, i) => `<b class="${cls(i)}${on[i] ? '' : ' off'}">${esc(t)}</b>`).join('')}
+    ${pic.rows.map((r) => `<span>${r.name}</span>${r.cells.map((x, i) => `<i class="${cls(i)} ${x ? `c-${x}` : ''}">${CELL[x] || ''}</i>`).join('')}`).join('')}</div>`;
+}
 
 /** The first thing said about a step. */
 function firstLine(step, speed) {

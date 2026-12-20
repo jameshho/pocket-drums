@@ -61,7 +61,7 @@ export class ScoreFollow {
   _onScroll() {
     const w = this.wrap;
     if (!w.offsetParent || !w.clientHeight) return; // hidden: keep the saved place
-    this.saved = this.anchor();
+    if (this.rows().length) this.saved = this.anchor(); // no lines: being redrawn, which empties it
     if (this.prog) {
       // Ours until it arrives, or stalls (no step for PROG_MS). Scrolling by hand clears it at once.
       const t = performance.now();
@@ -88,7 +88,8 @@ export class ScoreFollow {
     this.suspended = false;
     this.lastRow = -1;
     this._showButton();
-    this.onResume?.(now);
+    // Stopped, there is nothing to follow: the score stays where it was scrolled to.
+    if (this.playing) this.onResume?.(now);
   }
 
   setPlaying(on) {
@@ -131,9 +132,10 @@ export class ScoreFollow {
   /**
    * The bar `mi` is playing (or was jumped to). opts.loop: { start, end } bars of a loop
    * range, or null; opts.pin: keep its line at the top (focus mode); opts.reveal: only
-   * bring it into view if it is out of view; opts.force: even while suspended.
+   * bring it into view if it is out of view; opts.force: even while suspended;
+   * opts.smooth: false to go there at once (with pin).
    */
-  follow(mi, { loop = null, pin = false, reveal = false, force = false } = {}) {
+  follow(mi, { loop = null, pin = false, reveal = false, force = false, smooth = true } = {}) {
     if (this.suspended && !force) return;
     const rows = this.rows();
     const k = rows.findIndex((r) => mi >= r.start && mi <= r.end);
@@ -147,7 +149,7 @@ export class ScoreFollow {
     const atBottom = (y) => y + BOTTOM_PAD - topInset - height; // …or at the bottom
     const row = rows[k];
     const seen = (r) => r.top >= v.top - 1 && r.bottom <= v.bottom + 1;
-    if (pin) return this.scrollTo(atTop(row.top));
+    if (pin) return this.scrollTo(atTop(row.top), smooth);
     let first = 0, last = rows.length - 1, fits = false;
     if (loop) {
       const f = rows.findIndex((r) => loop.start <= r.end), l = rows.findLastIndex((r) => loop.end >= r.start);
@@ -173,7 +175,9 @@ export class ScoreFollow {
     if (this.prog && Math.abs(this.prog.target - top) < 2) return; // already on its way there
     if (Math.abs(w.scrollTop - top) < 2) return;
     this.prog = { target: top, until: performance.now() + PROG_MS };
-    w.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
+    // Far away, sliding past line after line takes seconds: go straight there.
+    const near = Math.abs(w.scrollTop - top) < 2 * w.clientHeight;
+    w.scrollTo({ top, behavior: smooth && near ? 'smooth' : 'instant' });
   }
 
   /** Where the reader is: the first line in view, as a bar and an offset into its line. */
@@ -202,6 +206,9 @@ export class ScoreFollow {
     this.prog = { target: top, until: performance.now() + PROG_MS };
     w.scrollTo({ top, behavior: 'instant' });
   }
+
+  /** Hiding the score puts its scroll position back to 0: shown again, go back to the saved place. */
+  shown() { if (!this.prog && this.wrap.scrollTop <= 1) this.restore(); }
 
   /** A different lesson: start at the top, following. */
   reset() {

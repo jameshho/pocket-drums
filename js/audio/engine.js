@@ -220,7 +220,10 @@ export class AudioEngine {
     if (c.getOutputTimestamp) {
       const ts = c.getOutputTimestamp();
       if (ts.contextTime > 0 && ts.performanceTime > 0) {
-        return ts.contextTime + (performance.now() - ts.performanceTime) / 1000;
+        const t = ts.contextTime + (performance.now() - ts.performanceTime) / 1000;
+        // While the output changes (the mic opening, headphones) this can be far off for a
+        // moment, and the score would jump there: believe it only near the context's own clock.
+        if (t <= c.currentTime + 0.1 && t >= c.currentTime - 1) return t;
       }
     }
     return c.currentTime - (c.outputLatency || c.baseLatency || 0);

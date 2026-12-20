@@ -166,6 +166,7 @@
           <div class="kit-wrap" id="kitWrap"></div>
           <div class="countin" id="countin" aria-live="polite"></div>
           <div class="loop-hint song-msg" id="songNote" role="status" hidden></div>
+          <div class="loop-hint rec-note" id="recNote" role="status" hidden></div>
           <div class="kit-report" id="kitReport" role="status" hidden></div>
           <button class="follow-btn" id="followBtn" hidden><svg><use href="#i-score"/></svg>Follow playback</button>
           <div class="play-card" id="playCard" role="dialog" aria-label="Play" hidden></div>
@@ -190,7 +191,7 @@
               <svg class="ico"><use href="#i-play" id="playIcon"/></svg>
             </button>
             <div class="t-right">
-              <button class="tog rec-btn" id="recBtn" aria-pressed="false" aria-label="Record take" title="Record yourself through the microphone"><span class="rec-dot" aria-hidden="true"></span><span class="rec-label">Rec</span></button>
+              <button class="tog rec-btn" id="recBtn" aria-pressed="false" aria-label="Record take" title="Record yourself through the microphone"><span class="rec-dot" aria-hidden="true"></span><span class="rec-label">Rec</span><i class="rec-level" aria-hidden="true" hidden><b></b></i></button>
               <button class="tog" id="metroBtn" aria-pressed="false" aria-label="Metronome" aria-keyshortcuts="M" data-tip=""><svg><use href="#i-metro"/></svg></button>
               <button class="tog kit-btn" id="kitBtn" aria-pressed="false" aria-expanded="false" aria-label="Electronic kit" data-tip="" data-hint="Score your playing" hidden><svg><use href="#i-pad"/></svg></button>
             </div>

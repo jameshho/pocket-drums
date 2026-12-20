@@ -41,7 +41,8 @@ export function tickAt(marks, sec) {
 
 export class RecorderPanel {
   /**
-   * btn: the Record button in the transport. panel: an empty element to fill.
+   * btn: the Record button in the transport. panel: an empty element for the list of takes.
+   * note: an empty element over the score, for a short line while recording.
    * hooks from the app:
    *   getPiece() → { id, title, bpm, source, rate } of what's loaded now: source is 'song'
    *   when it plays with the recording (at speed `rate`), else 'app'
@@ -52,8 +53,9 @@ export class RecorderPanel {
    *   open or close; audioContext() for the level meter
    *   openTake(take) opens a take's playback screen (ui/take-player.js)
    */
-  constructor({ btn, panel, hooks }) {
+  constructor({ btn, panel, note, hooks }) {
     this.btn = btn;
+    this.note = note;
     this.panel = panel;
     this.h = hooks;
     this.rec = null; // the recording running now, see _begin()
@@ -87,16 +89,21 @@ export class RecorderPanel {
     this._clearUrls();
     const memory = [...this.unkept.values()].filter((t) => t.piece === piece?.id);
     const all = [...memory, ...stored.filter((t) => !this.unkept.has(t.id))].sort((a, b) => b.created - a.created);
-    const unkept = all.filter((t) => t.unkept), takes = all.filter((t) => !t.unkept);
+    const now = all.filter((t) => t.id === fresh), takes = all.filter((t) => t.id !== fresh);
+    const waiting = takes.filter((t) => t.unkept).length;
     this.panel.replaceChildren(...(this.notice ? [this.notice] : []));
     this.panel.hidden = !all.length && !this.notice;
-    for (const t of unkept) this.panel.append(this._row(t, t.id === fresh));
+    for (const t of now) this.panel.append(this._row(t, true));
     if (takes.length) {
-      const h = document.createElement('div');
-      h.className = 'takes-head';
-      h.textContent = `My takes (${takes.length})`;
-      this.panel.append(h);
-      for (const t of takes) this.panel.append(this._row(t));
+      // One line until it is opened, so the list never pushes the score away.
+      const h = btn(`${now.length ? 'Earlier takes' : 'My takes'} (${takes.length})${waiting ? ` · ${waiting} not kept yet` : ''}`, 'takes-head');
+      const list = document.createElement('div');
+      list.className = 'takes-list';
+      const show = (on) => { this.listOpen = on; list.hidden = !on; h.setAttribute('aria-expanded', String(on)); if (!on) this._pauseIn(list); };
+      h.onclick = () => show(list.hidden);
+      for (const t of takes) list.append(this._row(t));
+      this.panel.append(h, list);
+      show(!!this.listOpen);
     }
   }
 
@@ -193,19 +200,19 @@ export class RecorderPanel {
     return true;
   }
 
-  /** The panel while recording: a clock, the mic's level, and a warning when hits are too loud. */
+  /**
+   * While recording nothing is added above the score, so it never moves: the Record button
+   * shows the time and the mic's level, and a short line over the score's foot says what
+   * matters (headphones, once at the start; hits that are too loud), then goes.
+   */
   _live(rec) {
-    const live = document.createElement('div');
-    live.className = 'take-live';
-    live.innerHTML = '<span class="rec-dot" aria-hidden="true"></span> Recording <span class="take-clock">0:00</span><span class="take-meter" aria-hidden="true"><i></i></span><span class="take-hint"></span>';
-    this.panel.hidden = false;
-    this.panel.replaceChildren(live);
-    const [clock, bar, hint] = ['.take-clock', '.take-meter i', '.take-hint'].map((q) => live.querySelector(q));
-    const HINT = 'Stops when playback stops. The mic also hears the app, so use headphones for a clean take.';
-    hint.textContent = HINT;
+    this.panel.replaceChildren();
+    this.panel.hidden = true;
+    const clock = this.btn.querySelector('.rec-label'), level = this.btn.querySelector('.rec-level'), bar = level.firstElementChild;
     rec.meter = this._meter(rec.stream);
-    live.querySelector('.take-meter').hidden = !rec.meter;
-    let shown = -1, level = 0, loudUntil = 0;
+    level.hidden = !rec.meter;
+    let shown = -1, vol = 0, warned = -Infinity;
+    if (!this.hinted) { this.hinted = true; this._say('The mic hears the app too: headphones give a clean take.', 5000); }
     this.timer = setInterval(() => {
       const now = performance.now(), s = (now - rec.t0) / 1000;
       const t = this.h.getTick();
@@ -213,14 +220,24 @@ export class RecorderPanel {
       if (Math.floor(s) !== shown) { shown = Math.floor(s); clock.textContent = fmtTime(s); }
       if (!rec.meter) return;
       const { peak, clipped } = rec.meter.read();
-      level = Math.max(peak, level * 0.85); // falls slowly enough to see
-      bar.style.transform = `scaleX(${Math.max(0, Math.min(1, 1 + Math.log10(level || 1e-6) / 2.5))})`; // -50 dB to 0
-      if (clipped) { rec.loud++; loudUntil = now + 3000; }
-      const loud = now < loudUntil;
-      if (live.classList.toggle('loud', loud) !== (hint.textContent !== HINT)) {
-        hint.textContent = loud ? 'Too loud for the mic: move it further from the kit.' : HINT;
+      vol = Math.max(peak, vol * 0.85); // falls slowly enough to see
+      bar.style.transform = `scaleX(${Math.max(0, Math.min(1, 1 + Math.log10(vol || 1e-6) / 2.5))})`; // -50 dB to 0
+      if (clipped) {
+        rec.loud++;
+        rec.loudUntil = now + 1500;
+        // Said now and then, not on every hit: the level turning red shows each one.
+        if (rec.loud > 1 && now - warned > 30000) { warned = now; this._say('Too loud for the mic: move it further from the kit.', 4000); }
       }
+      this.btn.classList.toggle('loud', now < (rec.loudUntil || 0));
     }, 50);
+  }
+
+  /** A short line over the foot of the score while recording. */
+  _say(text, ms) {
+    clearTimeout(this.sayTimer);
+    this.note.textContent = text;
+    this.note.hidden = !text;
+    if (text) this.sayTimer = setTimeout(() => this._say(''), ms);
   }
 
   /** Reads the peak of the last moment of `stream`, or null where that can't be done. */
@@ -315,7 +332,11 @@ export class RecorderPanel {
     this.btn.setAttribute('aria-label', on ? 'Stop recording' : 'Record take');
     this.btn.title = on ? 'Stop recording' : 'Record yourself through the microphone (starts playback)';
     const label = this.btn.querySelector('.rec-label');
-    if (label) label.textContent = on ? 'Stop' : 'Rec';
+    if (label) label.textContent = on ? '0:00' : 'Rec';
+    if (on) return;
+    this.btn.classList.remove('loud');
+    this.btn.querySelector('.rec-level').hidden = true;
+    this._say('');
   }
 
   _audio(take) {
@@ -337,6 +358,8 @@ export class RecorderPanel {
     a.addEventListener('ended', end);
     return a;
   }
+
+  _pauseIn(el) { for (const o of el.querySelectorAll('audio')) o.pause(); }
 
   _stopTakes() {
     for (const o of this.panel.querySelectorAll('audio')) o.pause();
