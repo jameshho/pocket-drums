@@ -4,6 +4,7 @@
 
 import { LEVELS, levelOf } from '../core/repo.js';
 import { parkedSpots, dayWord } from './learn-mode.js';
+import { practiceLog, fmtDuration } from '../core/practice-log.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
@@ -111,14 +112,17 @@ export function patternCard(p, ctx) {
 
 export function songCard(s, ctx) {
   const lessons = s.lessons.length ? ` · ${plural(s.lessons.length, 'lesson')}` : '';
+  const st = songStats(s, ctx);
+  const facts = st.plays || st.sec >= 60 ? [st.plays && `Played ${st.plays}×`, st.sec >= 60 && fmtDuration(st.sec)].filter(Boolean).join(' · ') : `${s.bpm} BPM${lessons}`;
+  const kicker = ctx.note || (ctx.byGenre ? (s.full ? 'Full score' : 'Song lessons') : s.genre);
   return `<div class="card-wrap">
     <a class="card is-song" href="#/p/${esc(s.main.id)}" data-open="${esc(s.main.id)}">
       <span class="c-song">${coverHTML(s)}<span class="c-song-t">
-        <span class="c-kicker">${esc(ctx.byGenre ? (s.full ? 'Full score' : 'Song lessons') : s.genre)}</span>
+        <span class="c-kicker${ctx.note ? ' is-note' : ''}">${esc(kicker)}</span>
         <h3>${esc(s.title)}</h3>
         <span class="c-sub">${esc(s.artist)}</span>
       </span></span>
-      <span class="c-foot">${diffHTML(s.difficulty)}<span class="c-facts">${s.bpm} BPM${lessons}</span></span>
+      <span class="c-foot">${diffHTML(s.difficulty)}<span class="c-facts">${esc(facts)}</span></span>
     </a>${favBtn(s.main.id, ctx.favs, s.title)}${listenBtn(s.main)}
   </div>`;
 }
@@ -142,7 +146,7 @@ const byName = (a, b) => a.title.localeCompare(b.title);
 const PATTERN_SORTS = [
   ['course', 'Course order'], ['level-asc', 'Easiest first'], ['level-desc', 'Hardest first'], ['tempo', 'Tempo'], ['name', 'Name'],
 ];
-const SONG_GROUPS = [['genre', 'Genre'], ['artist', 'Artist'], ['level', 'Difficulty'], ['tempo', 'Tempo'], ['name', 'A–Z']];
+const SONG_GROUPS = [['genre', 'Genre'], ['artist', 'Artist'], ['level', 'Difficulty'], ['tempo', 'Tempo'], ['played', 'Played or not'], ['name', 'A–Z']];
 const COURSE_SORTS = [['course', 'Course order'], ['level-asc', 'Easiest first'], ['name', 'Name']];
 const SORTERS = {
   course: (a, b) => a.number - b.number,
@@ -235,16 +239,17 @@ export function renderPage(el, section, st, repo, ctx) {
       artist: (s) => s.artist,
       level: (s) => levelOf(s.difficulty).name,
       tempo: (s) => (s.bpm < 90 ? 'Slow · under 90 BPM' : s.bpm < 110 ? 'Medium · 90–109 BPM' : 'Fast · 110 BPM and up'),
+      played: (s) => (songStats(s, ctx).at ? 'Played' : 'Not played yet'),
       name: () => '',
     }[g] || ((s) => s.genre);
-    const within = { level: (a, b) => a.difficulty - b.difficulty || a.title.localeCompare(b.title), tempo: (a, b) => a.bpm - b.bpm }[g] || ((a, b) => a.title.localeCompare(b.title));
+    const within = { played: (a, b) => songStats(b, ctx).at - songStats(a, ctx).at || a.title.localeCompare(b.title), level: (a, b) => a.difficulty - b.difficulty || a.title.localeCompare(b.title), tempo: (a, b) => a.bpm - b.bpm }[g] || ((a, b) => a.title.localeCompare(b.title));
     list.sort(within);
     for (const s of list) {
       const k = keyOf(s);
       if (!groups.has(k)) groups.set(k, []);
       groups.get(k).push(s);
     }
-    const order = g === 'level' ? LEVELS.map((l) => l.name) : g === 'tempo' ? [...groups.keys()].sort((a, b) => ['S', 'M', 'F'].indexOf(a[0]) - ['S', 'M', 'F'].indexOf(b[0])) : [...groups.keys()].sort();
+    const order = g === 'level' ? LEVELS.map((l) => l.name) : g === 'played' ? ['Played', 'Not played yet'] : g === 'tempo' ? [...groups.keys()].sort((a, b) => ['S', 'M', 'F'].indexOf(a[0]) - ['S', 'M', 'F'].indexOf(b[0])) : [...groups.keys()].sort();
     html = !list.length ? empty('No songs match. Try another search, genre or level.')
       : order.filter((k) => groups.has(k)).map((k) => {
         const songs = groups.get(k);
@@ -252,6 +257,8 @@ export function renderPage(el, section, st, repo, ctx) {
         const body = cards(songs.map((s) => songCard(s, { ...ctx, byGenre: g === 'genre' })).join(''));
         return k ? group(k, '', body) : body;
       }).join('');
+    // Continue and Try next: only on the whole list, not while searching or filtering.
+    if (!st.q && (!st.genre || st.genre === 'all') && (!st.level || st.level === 'all')) html = songsTopHTML(repo, ctx) + html;
     // Steps parked with the song coach, the longest waiting first: a few, and not while searching or filtering.
     const parked = !st.q && (!st.genre || st.genre === 'all') && (!st.level || st.level === 'all') ? parkedSpots().slice(0, 3) : [];
     if (parked.length) {
@@ -280,6 +287,86 @@ export function renderPage(el, section, st, repo, ctx) {
   }
   el.innerHTML = html;
   return ids;
+}
+
+// ---------------- Songs you've played, and what to try next ----------------
+// Simple rules, no learning: see docs/practice-log.md.
+
+/** Practice on a song (its full score and its lessons): seconds, plays, when last, best Drum Hero stars. */
+export function songStats(s, ctx) {
+  let sec = 0, plays = 0, at = 0, stars = 0;
+  for (const p of s.items) {
+    const it = practiceLog.item(p.id);
+    if (it) { sec += it.sec || 0; plays += it.plays || 0; at = Math.max(at, it.at || 0); }
+    at = Math.max(at, ctx.practiced?.[p.id] || 0, ctx.playRecent?.[p.id] || 0, ctx.playBest?.[p.id]?.at || 0);
+    stars = Math.max(stars, ctx.playBest?.[p.id]?.stars || 0);
+  }
+  return { sec, plays, at, stars };
+}
+
+/** Comfortable with a song: played 3 times, 15 minutes on it, or 2 stars in Drum Hero. */
+const comfortable = (st) => st.plays >= 3 || st.sec >= 15 * 60 || st.stars >= 2;
+
+/**
+ * Up to four songs to try next, each with why. The level to aim at is the hardest song you're
+ * comfortable with (or, before any, the easiest one you've played). Then: a step up (up to one
+ * star harder), at your level (up to half a star easier), and easier ones last. In each, the genre
+ * you've practised most comes first. Nothing played yet: the easiest songs.
+ */
+export function recommendSongs(repo, ctx, n = 4) {
+  const stats = new Map(repo.songs.map((s) => [s, songStats(s, ctx)]));
+  const played = repo.songs.filter((s) => stats.get(s).at);
+  const fresh = repo.songs.filter((s) => !stats.get(s).at);
+  const d = (s) => s.difficulty || 1;
+  if (!played.length) return fresh.sort((a, b) => d(a) - d(b) || a.title.localeCompare(b.title)).slice(0, n).map((s) => ({ s, why: 'Good first song' }));
+  const comf = played.filter((s) => comfortable(stats.get(s)));
+  const base = comf.length ? Math.max(...comf.map(d)) : Math.min(...played.map(d));
+  const genreTime = new Map();
+  for (const s of played) genreTime.set(s.genre, (genreTime.get(s.genre) || 0) + stats.get(s).sec + 60);
+  const fav = [...genreTime].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const order = (a, b) => (b.genre === fav) - (a.genre === fav) || d(a) - d(b) || a.title.localeCompare(b.title);
+  const up = fresh.filter((s) => d(s) > base && d(s) <= base + 2).sort(order);
+  const level = fresh.filter((s) => d(s) <= base && d(s) >= base - 1).sort((a, b) => (b.genre === fav) - (a.genre === fav) || d(b) - d(a) || a.title.localeCompare(b.title)); // nearest your level first
+  const easier = fresh.filter((s) => d(s) < base - 1).sort((a, b) => d(b) - d(a));
+  const out = [];
+  const add = (list, why, k) => { for (const s of list.slice(0, k)) if (out.length < n && !out.some((x) => x.s === s)) out.push({ s, why }); };
+  add(up, comf.length ? 'A step up' : 'A step up, when ready', comf.length ? 2 : 1);
+  add(level, 'At your level', n);
+  add(up, 'A step up', n);
+  add(easier, 'Easy win', n);
+  return out;
+}
+
+/** The Songs page's top: Continue (songs played, newest first) and Try next. */
+function songsTopHTML(repo, ctx) {
+  const played = repo.songs.map((s) => ({ s, st: songStats(s, ctx) })).filter((x) => x.st.at).sort((a, b) => b.st.at - a.st.at).slice(0, 4);
+  const rec = recommendSongs(repo, ctx);
+  let html = '';
+  if (played.length) html += group('Continue', 'Songs you’ve been playing, the latest first.', cards(played.map(({ s, st }) => songCard(s, { ...ctx, note: `Played ${dayWord(st.at)}` })).join('')));
+  if (rec.length) html += group('Try next', played.length ? 'Picked from the songs you’ve played and how hard they are.' : 'The easiest songs, to start with.', cards(rec.map(({ s, why }) => songCard(s, { ...ctx, note: why })).join('')));
+  return html;
+}
+
+/** Home's practice line: today, this week, the streak, and the last seven days as bars. */
+function practiceHTML() {
+  const t = practiceLog.totals();
+  if (!t.all) return '';
+  const streak = practiceLog.streak();
+  const days = practiceLog.recentDays(7);
+  const max = Math.max(...days.map((x) => x.sec), 60);
+  const names = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  const bars = days.map((x) => {
+    const [y, m, dd] = x.day.split('-').map(Number);
+    const wd = new Date(y, m - 1, dd).getDay();
+    return `<span class="pr-day" title="${esc(fmtDuration(x.sec))}"><i style="height:${Math.round((x.sec / max) * 100)}%"></i><small>${names[wd]}</small></span>`;
+  }).join('');
+  return `<section class="group practice-sum"><header class="g-head"><h2>Your practice</h2></header>
+    <div class="pr-box"><dl class="pr-stats">
+      <div><dt>Today</dt><dd>${esc(fmtDuration(t.today))}</dd></div>
+      <div><dt>This week</dt><dd>${esc(fmtDuration(t.week))}</dd></div>
+      <div><dt>Streak</dt><dd>${streak ? esc(plural(streak, 'day')) : '–'}</dd></div>
+    </dl><div class="pr-week" aria-label="Practice over the last seven days">${bars}</div></div>
+    <p class="pr-note">Counted while you practise on a lesson, a song or with the coach. Time left idle doesn’t count.</p></section>`;
 }
 
 // ---------------- Play ----------------
@@ -438,6 +525,7 @@ function homeHTML(repo, ctx, take) {
     html += `<section class="group welcome"><header class="g-head"><h2>Start practicing</h2><p>Follow the course from the first lesson, or pick a pattern or a song.</p></header><div class="cards">${patternCard(first, ctx)}</div></section>`;
   }
 
+  html += practiceHTML();
   html += group('Favorites', '', favs.length ? cards(take(favs).map((p) => (p.songRef?.full === p ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join(''))
     : empty('Tap the heart on any pattern or song to keep it here.'));
   if (recent.length) html += group('Recently practiced', '', `<div class="rows">${take(recent.slice(0, 8)).map((p) => rowHTML(p, ctx, { num: false })).join('')}</div>`);

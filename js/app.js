@@ -28,6 +28,7 @@ import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
 import { KEY_LANES } from './input/midi-kit.js';
 import * as voice from './ui/voice.js';
+import { practiceLog, startPracticeClock, RESUME_MIN_BARS, fmtDuration } from './core/practice-log.js';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
@@ -59,6 +60,7 @@ let takePlayer = null; // a recorded take's playback screen (ui/take-player.js)
 let songPop = null; // a song's card over Drum Hero's list (ui/song-pop.js)
 let pendingPop = null; // a #/play/<id> link opened from outside: shown as the card
 let onboarding = null; // the first-run welcome, overview and Try it (ui/onboarding.js)
+let clock = null; // practice time, plays and where you left off (core/practice-log.js)
 const hiddenPatterns = []; // made in memory (onboarding's Try it): openable, never listed
 let section = 'home'; // the library page last shown
 let navList = null; // { title, ids, chapter }: the sections previous / next and the sidebar walk through
@@ -153,7 +155,21 @@ async function boot() {
     redraw: () => (visualsDirty = true),
     makeEntry: makeHidden,
   });
-  onboarding.maybeStart();
+  const firstRun = onboarding.maybeStart();
+  clock = startPracticeClock(practiceNow);
+  ekit.midi.addEventListener('hit', () => clock.touched());
+  transport.addEventListener('start', () => clock.restart());
+  transport.addEventListener('ended', () => { if (current) practiceLog.setBar(current.id, null); });
+  transport.addEventListener('state', () => { // paused: the exact bar, not the last tick's
+    if (transport.playing || !current) return;
+    const bar = resumeBar(current, transport.pausedPos);
+    if (bar !== undefined) practiceLog.setBar(current.id, bar);
+  });
+  if (!firstRun) setTimeout(welcomeBack, 600);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > AWAY_MS) welcomeBack();
+  });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     // On local dev hosts the worker is opt-in (?sw) so edits show up immediately.
     const dev = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]sw\b/.test(location.search);
@@ -562,6 +578,7 @@ function openPattern(p) {
   renderParts(p);
   showTempoRef();
   drawScore();
+  if (fresh) resumeAt(p);
   updateLoopUI();
   updatePlayUI();
   // The first practice screen labels the bar once; the loop hint waits for the next lesson.
@@ -1695,6 +1712,69 @@ function scoreRows() {
 
 // Keep the bar playing in view (see ui/score-follow.js), within the loop range if one is
 // chosen. In focus mode the line playing is always kept at the top.
+// ---------------- Practice log ----------------
+// Practice time, plays and where you left off: see core/practice-log.js and docs/practice-log.md.
+
+/** What the practice clock needs to know about this moment. */
+function practiceNow() {
+  const mode = play?.guide?.coach ? 'coach' : play?.on ? 'play' : 'score';
+  const p = mode === 'coach' ? play.guide.p : current;
+  const practising = !!p && !p.hidden && (app.dataset.screen === 'practice' || !!play?.on);
+  const playing = !!(isPlaying() || takePlayer?.playing);
+  const bar = mode === 'score' && playing ? resumeBar(p, transport.position().tick) : undefined;
+  return { id: practising ? p.id : null, mode, playing, practising, bar };
+}
+
+/**
+ * The bar to reopen `p` at, for the play position `tick`: only a long score, played in the
+ * score view across the whole song (not a loop of a few bars, not with the song's audio).
+ */
+function resumeBar(p, tick) {
+  if (!p?.model || p !== current || tick == null || p.model.measures.length < RESUME_MIN_BARS || sync.active || play?.on) return undefined;
+  const l = transport.loop, whole = !l.enabled || (l.start === 0 && l.end === p.model.measures.length - 1);
+  return whole ? barOf(tick).index : undefined;
+}
+
+/** Opening a long score again: it starts at the bar you left it at, with a note saying so. */
+function resumeAt(p) {
+  if (!/^#\/p\//.test(location.hash) || pendingLoop?.id === p.id || !p.model) return;
+  const bar = practiceLog.item(p.id)?.bar, ms = p.model.measures;
+  if (bar == null || bar < 1 || bar >= ms.length - 1) return;
+  if (transport.loop.enabled && (transport.loop.start !== 0 || transport.loop.end !== ms.length - 1)) return;
+  transport.seek(ms[bar].startTick);
+  requestAnimationFrame(() => { markParts(); followBar(bar, { pin: true, force: true, smooth: false }); });
+  toast(`Back at bar ${bar + 1}, where you stopped`); // Restart (or R) goes back to the top
+}
+
+const AWAY_MS = 30 * 60 * 1000; // back after this long away: the coach offers to carry on
+let hiddenAt = 0;
+/** "Welcome back": on Home, the coach offers to carry on with what you practised last. */
+async function welcomeBack() {
+  const last = practiceLog.last();
+  if (!last || app.dataset.screen !== 'library' || section !== 'home' || play?.on) return;
+  if (coachSays().open || onboarding?.c.pending) return;
+  const p = findPattern(last.id);
+  if (!p?.model) return;
+  const coach = last.mode === 'coach' && coachable(p);
+  const bar = !coach && practiceLog.item(p.id)?.bar;
+  const name = p.songRef ? p.songRef.title : p.title;
+  const where = coach ? ` in the coach` : bar ? `, bar ${bar + 1}` : '';
+  const streak = practiceLog.streak();
+  const today = practiceLog.totals().today;
+  const extra = streak > 1 ? ` You’re on a ${streak}-day streak${today < 120 ? '. A few minutes today keeps it going.' : '.'}` : '';
+  const v = await coachSays().say({
+    mood: 'smile',
+    html: `<b>Welcome back!</b> Last time you were on <b>${escapeHTML(name)}</b>${where}. Want to carry on where you left off?${extra}`,
+    buttons: [{ label: 'Carry on', value: 'go', primary: true }, { label: 'Not now', value: 'no' }],
+  });
+  if (v === 'cancel') return;
+  coachSays().hide();
+  if (v === 'go') {
+    if (coach) startLearning(p, '#/songs');
+    else navigate(`#/p/${encodeURIComponent(p.id)}`);
+  }
+}
+
 function followBar(mi, opts = {}) {
   if (!current?.model || !$('sheetWrap').offsetParent) return;
   follow.follow(mi, { loop: selection(), pin: app.classList.contains('focus'), ...opts });

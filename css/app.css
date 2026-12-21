@@ -1187,6 +1187,19 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .lc-parked li b { font-weight: 600; font-size: 13px; }
 .lc-parked li small { font-size: 12px; color: var(--muted); }
 .lc-parked .text-btn { flex: none; font-size: 12px; }
+/* Home's practice line (core/practice-log.js): today, this week, the streak and seven day bars. */
+.pr-box { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; max-width: 760px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.pr-stats { display: flex; gap: 22px; margin: 0; flex: 1 1 auto; }
+.pr-stats dt { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pr-stats dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.pr-week { display: flex; gap: 6px; height: 54px; align-items: stretch; }
+.pr-day { width: 16px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.pr-day i { display: block; width: 100%; min-height: 2px; border-radius: 3px; background: var(--gold); }
+.pr-day small { font-size: 10px; color: var(--muted); line-height: 1; }
+.pr-note { margin: 8px 2px 0; font-size: 12px; color: var(--muted); max-width: 760px; }
+.c-kicker.is-note { color: var(--gold); }
+@media (max-width: 420px) { .pr-stats { gap: 16px; } .pr-stats dd { font-size: 17px; } }
+
 .parked-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
 .parked-list a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: var(--r-sm); color: inherit; text-decoration: none; }
 .parked-list a:hover { border-color: var(--gold); }
