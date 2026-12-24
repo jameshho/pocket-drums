@@ -614,6 +614,11 @@ function renderHeader(p) {
   $('pTitle').textContent = p.title;
   $('pCover').innerHTML = p.songRef ? coverHTML(p.songRef, 'sm') : ''; // songs only; patterns keep their header
   $('pCover').hidden = !p.songRef;
+  // The song's own colour stands in for the gold (css/app.css); without one, everything stays gold.
+  const color = p.songRef?.color;
+  app.classList.toggle('has-song', !!color);
+  if (color) { app.style.setProperty('--song-d', color[0]); app.style.setProperty('--song-l', color[1]); }
+  app.toggleAttribute('data-cover', !!p.songRef?.cover);
   const where = p.mine ? 'My score' : p.chapterRef ? `${numText(p)} · ${p.song ? p.chapterRef.title : p.sectionRef.title}` : '';
   $('pMeta').innerHTML = `<span class="pm-txt">${escapeHTML(where)}</span>${diffHTML(p.difficulty)}`;
   const back = $('backBtn');

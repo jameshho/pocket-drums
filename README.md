@@ -86,7 +86,7 @@ Every control has a touch target of at least 44 × 44 px.
 Three ways to read a pattern (the view tabs in the toolbar, or press `V`):
 
 - **Score**: notation only.
-- **Score + Kit**: notation beside or above a top-down kit whose pads light up
+- **Score + Kit**: notation beside or above the kit, seen from the drummer's seat, whose pads light up
   per hit (head, rim, bell, open/half-open hi-hat, pedals) with a ring before
   the next hit.
 - **Lanes + Kit**: notes fall toward a gold hit line, one lane per drum, each
@@ -231,7 +231,7 @@ js/core/repo.js         loads drum map, catalog + patterns; builds categories, s
 js/audio/engine.js      Web Audio engine: layered/round-robin samples, hi-hat choke, mixer, room
 js/audio/transport.js   look-ahead scheduler: tempo, looping, count-in, metronome, position
 js/notation/renderer.js VexFlow engraving + counting/sticking/dynamics + highlight/loop display
-js/visual/kit-view.js   top-down kit with per-zone hit glows
+js/visual/kit-view.js   the kit from the drummer's seat, each part in its own colour, with per-zone hits
 js/visual/lanes-view.js falling-note lanes (canvas)
 js/ui/views.js          library pages, cards, rows and the difficulty indicator
 js/ui/*.js, js/app.js   interface: routing, practice screen, toolbar, focus mode, mixer, settings

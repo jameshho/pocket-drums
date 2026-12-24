@@ -119,6 +119,7 @@ function songsOf(patterns, catalog) {
     const song = {
       id: slug(title), title, artist: main.song.artist, genre: catalog.songs[title]?.genre || main.style,
       cover: catalog.songs[title]?.cover || null, // optional album artwork, e.g. "covers/levitating.jpg"
+      color: catalog.songs[title]?.color || null, // its own colour, [dark theme, light theme] (tools/song-colors.py)
       difficulty: main.difficulty, bpm, full, lessons, main, items: full ? [full, ...lessons] : lessons,
     };
     list.forEach((p) => (p.songRef = song));

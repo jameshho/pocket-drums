@@ -86,6 +86,8 @@ def place_in_index(text, chapter_id, title, files):
 def set_genre(text, title, genre, cover=None):
     """Set the song's catalog line; `cover` is its artwork (covers/<slug>.jpg) when that file exists."""
     art = f', "cover": {json.dumps(cover)}' if cover else ''
+    color = json.loads(text)['songs'].get(title, {}).get('color') # tools/song-colors.py picks it: kept
+    if color: art += f', "color": {json.dumps(color)}'
     entry = f'    {json.dumps(title, ensure_ascii=False)}: {{ "genre": {json.dumps(genre)}{art} }}'
     line = re.compile(r'^    ' + re.escape(json.dumps(title, ensure_ascii=False)) + r': \{[^\n]*?\}(,?)$', re.M)
     m = line.search(text)

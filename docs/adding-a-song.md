@@ -115,6 +115,10 @@ running add-song.py, which then adds `"cover"` to the song's entry in
 `data/catalog.json` (see `covers/README.md`). Without it the song shows a
 neutral placeholder.
 
+Then run `python3 tools/song-colors.py`: it picks the song's own colour from the
+cover, which stands in for the gold while the song is practised. Look at it in the
+app; to choose another from the cover, `python3 tools/song-colors.py "<title>" "#rrggbb"`.
+
 add-song.py also writes the song's share link (`share/<slug>.html` and a
 1200 × 630 picture, `share/<slug>.jpg`) with `node tools/share-cards.mjs <slug>`,
 which needs Google Chrome. That is the page the app's Share button sends: it gives

@@ -16,11 +16,10 @@
   --gold: #c9a54c;
   --gold-soft: rgba(201, 165, 76, 0.14);
   --on-gold: #0a0a0a;
-  --kit-shell: #303030;
+  --now: #c9a54c; /* the note playing: gold in every song, so it never looks like a drum, right or wrong */
   --kit-head: #1b1b1b;
-  --kit-cym: #262624;
-  --kit-cym-line: #383835;
-  --kit-label: #6e6e69;
+  --kit-metal: #55554f;
+  --kit-light: #d9d9d4;
   /* Color-coded notes (opt-in). Eight separate hues, cymbals cool and drums
      warm, spread in lightness too so they stay apart with red-green color
      blindness: cyan, blue, lavender; red, yellow, orange, pink; green kick. */
@@ -33,6 +32,8 @@
   --c-floor: #c0628f;
   --c-kick: #34c77b;
   --c-hhopen: #d4f8ff; /* open hi-hat in the lanes: ice, near white */
+  /* A name on the lit drum: the one of black and white that reads on its colour */
+  --on-tom1: #0a0a0a; --on-tom2: #0a0a0a; --on-floor: #0a0a0a; --on-kick: #0a0a0a; --on-snare: #ffffff;
   /* One scale for corners, icons and touch targets */
   --r-sm: 8px;
   --r: 12px;
@@ -57,11 +58,10 @@
     --gold: #a8812a;
     --gold-soft: rgba(168, 129, 42, 0.12);
     --on-gold: #ffffff;
-    --kit-shell: #1c1c1c;
-    --kit-head: #f3f3f1;
-    --kit-cym: #2a2a28;
-    --kit-cym-line: #3d3d3a;
-    --kit-label: #8a8a85;
+    --now: #a8812a;
+    --kit-head: #f5f5f3;
+    --kit-metal: #a9a9a3;
+    --kit-light: #55554f;
     /* The same eight hues, deep enough for 3:1 against white: teal, royal
        blue, violet; hot pink, dark gold, amber, crimson; green kick. */
     --c-hihat: #0b9b98;
@@ -73,6 +73,7 @@
     --c-floor: #8a1031;
     --c-kick: #16775a;
     --c-hhopen: #065453;
+    --on-tom1: #ffffff; --on-tom2: #0a0a0a; --on-floor: #ffffff; --on-kick: #ffffff; --on-snare: #0a0a0a;
     color-scheme: light;
   }
 }
@@ -519,27 +520,41 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .kit-wrap { padding: 8px 12px; display: none; }
 .kit-wrap .kit { width: 100%; height: 100%; }
 
-/* Kit drawing */
-.kit .shell { fill: var(--kit-shell); }
+/* Kit drawing: every part in its own colour (--pc), always. Lit: the whole head or cymbal fills
+   with it; on the rim: a thick ring; next: a thin ring outside. Flat colour, no blur: it repaints while playing. */
+.kit-wrap { container: kit / size; }
+.kit .pole, .kit .leg { stroke: var(--kit-metal); stroke-width: 5; stroke-linecap: round; }
+.kit .rod { stroke: var(--kit-light); stroke-width: 4; stroke-linecap: round; }
+.kit .beater, .kit .nut { fill: var(--kit-light); }
+.kit .shell { fill: var(--pc); }
+.kit .shade { fill: url(#kitShade); }
+.kit .lug { stroke: #fff; stroke-opacity: .5; stroke-width: 3; stroke-linecap: round; }
 .kit .head { fill: var(--kit-head); }
-.kit .cym { fill: var(--kit-cym); }
-.kit .groove, .kit .lift { fill: none; stroke: var(--kit-cym-line); stroke-width: 1.5; }
-.kit .bell { fill: var(--kit-cym-line); }
-.kit .nut { fill: var(--muted); }
-.kit .lift { stroke: var(--gold); stroke-width: 2; opacity: 0; }
-.kit .pedal-plate { fill: var(--kit-shell); }
-.kit .glow { fill: var(--gold); opacity: 0; }
-.kit .glow-ring { fill: none; stroke: var(--gold); stroke-width: 7; opacity: 0; }
-.kit .next { fill: none; stroke: var(--gold); stroke-width: 2; opacity: 0; }
-.kit .lbl { font: 600 13px Inter, sans-serif; text-anchor: middle; fill: var(--kit-label); pointer-events: none; }
-.kit .lbl-cym { fill: #8d8d88; }
+.kit .hoop { fill: none; stroke: color-mix(in srgb, var(--pc) 72%, #fff); stroke-width: 5; }
+.kit .kick-hoop { fill: none; stroke: var(--pc); stroke-width: 11; }
+.kit .cym { fill: color-mix(in srgb, var(--pc) 26%, var(--kit-head)); stroke: var(--pc); stroke-width: 3; }
+.kit .cym.under { fill: color-mix(in srgb, var(--pc) 45%, #000); }
+.kit .groove { fill: none; stroke: var(--pc); stroke-opacity: .5; stroke-width: 1.5; }
+.kit .bell { fill: color-mix(in srgb, var(--pc) 55%, var(--kit-head)); }
+.kit .pedal-plate { fill: var(--kit-metal); }
+.kit .glow, .kit .fill { fill: var(--pc); }
+.kit .edge { stroke: var(--ink); stroke-width: 3; }
+.kit .lit .groove { stroke: #0a0a0a; stroke-opacity: .35; }
+.kit .bell-lit { fill: var(--pc); stroke: var(--ink); stroke-width: 3; }
+.kit .glow-ring { fill: none; stroke: var(--ink); stroke-width: 7; }
+.kit .next { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.kit .glow, .kit .lit, .kit .bell-lit, .kit .glow-ring, .kit .next { opacity: 0; }
+.kit .lbl { font: 700 18px Inter, sans-serif; text-anchor: middle; fill: var(--ink); pointer-events: none; }
+.kit .lit .lbl { fill: var(--on-pc); }
+.kit .lbl-cym { paint-order: stroke; stroke: var(--bg); stroke-width: 7; stroke-linejoin: round; }
+@media (prefers-color-scheme: light) { .kit .shade { opacity: .45; } } /* these colours are deep already */
+/* A small kit (a strip, a phone): larger names, thinner detail */
+@container kit (max-width: 430px) or (max-height: 280px) {
+  .kit .lbl { font-size: 27px; }
+  .kit .groove { stroke-opacity: .3; }
+}
 
-/* Color-coded notes (html.notes-colored). Each kit part carries --pc; the
-   rest of the drawing stays neutral. Gold remains the playback color. */
-.notes-colored .kit .shell, .notes-colored .kit .cym, .notes-colored .kit .pedal-plate { stroke: var(--pc); stroke-width: 2; }
-.notes-colored .kit .glow { fill: var(--pc); filter: drop-shadow(0 0 6px var(--pc)); }
-.notes-colored .kit .glow-ring { stroke: var(--pc); filter: drop-shadow(0 0 4px var(--pc)); }
-.notes-colored .kit .next, .notes-colored .kit .lift { stroke: var(--pc); }
+/* Color-coded notes (html.notes-colored): the score's noteheads in the drums' colours too. */
 /* Score: only noteheads take the color (the glyph is the head group's first
    path; stems, beams, rests, ledger lines and modifiers keep theirs). */
 .notes-colored .score .vf-notehead > path:first-child { fill: var(--nc, currentColor); }
@@ -555,7 +570,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .score { overflow: visible; margin: 0 auto; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-y pinch-zoom; }
 .score.dragging, .score.dragging .hit { cursor: ew-resize; }
 .score .vf-stave, .score .staff { color: var(--staff); }
-.score .vf-stavenote.on { color: var(--gold); }
+.score .vf-stavenote.on { color: var(--now); }
 .score .count, .score .stick, .score .mnum, .score .mlabel { font-family: Inter, sans-serif; text-anchor: middle; fill: var(--muted); }
 .score .count { font-size: 13px; font-weight: 500; }
 .score .count.beat { fill: var(--ink); font-weight: 600; }
@@ -570,7 +585,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .score .tempo-txt { font: 600 12px Inter, sans-serif; fill: currentColor; }
 .score .mnum.mid { display: none; }
 .score .mnum.mid.sel { display: inline; }
-.score .count.on, .score .stick.on { fill: var(--gold); }
+.score .count.on, .score .stick.on { fill: var(--now); }
 .score .mnum { font-size: 12px; font-weight: 600; text-anchor: start; fill: var(--dim); }
 .score .mnum.sel { fill: var(--gold); }
 .score .mlabel { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-anchor: start; fill: var(--muted); }
@@ -994,7 +1009,7 @@ details.ch-guide dl { padding: 0 14px 14px; }
   color: var(--ink); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
   transition: opacity .6s;
 }
-.kit-report b { color: var(--gold); font-size: 15px; }
+.kit-report b { color: var(--now); font-size: 15px; }
 .kit-report.fade { opacity: 0; pointer-events: none; }
 /* In the lanes view the hit line is at the bottom, so the report goes to the top. */
 .stage[data-view~="lanes"] .kit-report { top: 12px; bottom: auto; }
@@ -1354,7 +1369,7 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .bh-head span { font-size: 12px; color: #a8a8a2; }
 @media (prefers-color-scheme: light) { .bh-hole { box-shadow: 0 0 0 200vmax rgba(10, 10, 10, .6); } }
 /* The chosen view stands out from the other two: gold fill and ring, not only a gold icon. */
-.view-seg button[aria-pressed="true"] { color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 1.5px rgba(201, 165, 76, .55); }
+.view-seg button[aria-pressed="true"] { color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 55%, transparent); }
 .view-seg button[aria-pressed="false"] svg { opacity: .8; }
 
 /* ---------- The coach (js/ui/coach.js): an avatar and a speech bubble ---------- */
@@ -1679,7 +1694,7 @@ details.ch-guide dl { padding: 0 14px 14px; }
 /* The light theme's note colours, a little deeper where the cream asks for it. Flat colour: nothing to repaint while playing. */
 .paper .sheet-wrap {
   --bg: #f6f0e2; --surface: #ece4d2; --line: #d9cfb9; --ink: #17130c; --muted: #5f5747; --dim: #857b67; --staff: #968b75;
-  --gold: #96690c; --gold-soft: rgba(150, 105, 12, .14);
+  --gold: #96690c; --gold-soft: rgba(150, 105, 12, .14); --now: #96690c;
   --c-hihat: #08807d; --c-crash: #1d4ed8; --c-ride: #9a47e0; --c-snare: #dc0f73; --c-tom1: #7d6200; --c-tom2: #a9692a; --c-floor: #8a1031; --c-kick: #16775a;
   margin: 6px 10px; border-radius: 12px; background: var(--bg); color-scheme: light;
 }
@@ -1687,3 +1702,34 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .menu-k.swatch-paper { display: flex; align-items: center; justify-content: center; }
 .menu-k.swatch-paper::before { content: ''; width: 13px; height: 16px; border-radius: 2px; background: repeating-linear-gradient(#f6f0e2 0 3px, #968b75 3px 4px); box-shadow: 0 0 0 1px var(--dim); }
 @media (max-width: 760px) { .paper .sheet-wrap { margin: 4px 6px; } }
+
+/* ---------- A song's own colour ---------- */
+/* While a song or its lesson is open, one flat colour from its cover (data/catalog.json, [dark, light];
+   tools/song-colors.py checks both for contrast) stands in for the gold. Drum Hero and the coach keep
+   gold: there it means Perfect. The kit, the lanes and the note playing never take it. */
+.app[data-screen="practice"].has-song:not(.in-play) {
+  --gold: var(--song-d); --gold-soft: color-mix(in srgb, var(--song-d) 14%, transparent); --on-gold: #0a0a0a;
+}
+.has-song .p-top, .has-song .ctx { background: color-mix(in srgb, var(--gold) 14%, var(--bg)); --muted: color-mix(in srgb, var(--ink) 70%, transparent); }
+.has-song .p-top { border-bottom-color: transparent; }
+.has-song .ctx { padding-bottom: 8px; border-bottom: 2px solid var(--gold); }
+.has-song .play { box-shadow: none; }
+@media (prefers-color-scheme: light) {
+  .app[data-screen="practice"].has-song:not(.in-play) {
+    --gold: var(--song-l); --gold-soft: color-mix(in srgb, var(--song-l) 14%, transparent); --on-gold: #fff;
+  }
+}
+.paper .has-song:not(.in-play) .sheet-wrap { --gold: var(--song-l); --gold-soft: color-mix(in srgb, var(--song-l) 14%, transparent); }
+/* Settings and the kit's panel stay gold: a red switch would look like off, a red score like wrong */
+.app.has-song .pop-panel { --gold: var(--now); --gold-soft: color-mix(in srgb, var(--now) 14%, transparent); }
+/* The bigger cover, where there is height for it */
+@media (min-height: 501px) {
+  .app[data-screen="practice"][data-cover]:not(.in-play) { --top-h: 64px; }
+  .app[data-cover] .sidebar { --top-h: 52px; }
+  [data-cover] .p-cover .cover { width: 48px; height: 48px; border-radius: 7px; }
+}
+@media (min-height: 501px) and (max-width: 760px) {
+  .app[data-screen="practice"][data-cover]:not(.in-play) { --top-h: 58px; }
+  [data-cover] .p-cover .cover { width: 44px; height: 44px; }
+}
+.has-song .p-top .stars { color: color-mix(in srgb, var(--ink) 25%, transparent); }
