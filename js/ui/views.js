@@ -97,14 +97,40 @@ function sideItem(p, currentId, under = false, head = '') {
 const favBtn = (id, favs, title) => `<button class="fav" type="button" data-fav="${esc(id)}" aria-pressed="${favs.has(id)}" aria-label="${favs.has(id) ? 'Remove from' : 'Add to'} favorites: ${esc(title)}" title="${favs.has(id) ? 'Remove from favorites' : 'Add to favorites'}"><svg><use href="#i-heart"/></svg></button>`;
 const listenBtn = (p) => (p.model ? `<button class="listen" type="button" data-preview="${esc(p.id)}" data-title="${esc(p.title)}" aria-pressed="false" aria-label="Listen to ${esc(p.title)}" title="Listen to the first 2 bars"><svg><use href="#i-play"/></svg></button>` : '');
 
+/**
+ * A pattern's rhythm as a small picture: one bar, cymbals over drums over the feet, a faint
+ * line on each beat. It shows the first bar; for a fill, the bar with the most different drums.
+ */
+export function beatHTML(p, cls = '') {
+  const ms = p.model?.measures;
+  if (!ms?.length) return '';
+  const evs = p.model.events.filter((e) => !e.grace);
+  const of = (m) => evs.filter((e) => e.tick >= m.startTick && e.tick < m.startTick + m.ticks);
+  let m = ms[0];
+  if (p.category === 'fills') {
+    const kinds = (x) => new Set(of(x).map((e) => e.code)).size;
+    for (const x of ms) if (kinds(x) > kinds(m)) m = x;
+  }
+  const list = of(m);
+  if (!list.length) return '';
+  const X = (t) => +(4 + (t / m.ticks) * 192).toFixed(1);
+  const row = (e) => (/kick|pedal/.test(e.sound) ? 'f' : /hh|ride|crash/.test(e.sound) ? 'c' : 'd');
+  const marks = { c: new Set(), d: new Set(), g: new Set(), f: new Set() };
+  for (const e of list) { const k = row(e); marks[k === 'd' && e.velocity < 0.35 ? 'g' : k].add(X(e.tick - m.startTick)); }
+  const path = (k, y, h) => (marks[k].size ? `<path class="bt-${k}" d="${[...marks[k]].map((x) => `M${x} ${y}v${h}`).join('')}"/>` : '');
+  const beats = m.groups.map((g) => `M${X(g.start)} 0v36`).join('');
+  return `<svg class="beat ${cls}" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path class="bt-b" d="${beats}"/>${path('c', 5, 0.01)}${path('d', 15, 6)}${path('g', 18, 0.01)}${path('f', 28, 5)}</svg>`;
+}
+
 export function patternCard(p, ctx) {
   const tech = (p.json?.focus || [])[0] || p.style;
-  const cat = p.mine ? 'My score' : p.song ? `${p.song.title} · Lesson` : ctx.inCategory ? p.style : ctx.catTitle(p.category);
+  const cat = ctx.note ? ctx.note : p.mine ? 'My score' : p.song ? `${p.song.title} · Lesson` : ctx.inCategory ? p.style : ctx.catTitle(p.category);
   return `<div class="card-wrap">
     <a class="card" href="#/p/${esc(p.id)}" data-open="${esc(p.id)}" title="${esc(p.description || '')}">
-      <span class="c-kicker">${esc(cat)}</span>
+      <span class="c-kicker${ctx.note ? ' is-note' : ''}">${esc(cat)}</span>
       <h3>${esc(p.title)}</h3>
       <span class="c-sub">${esc(tech)}</span>
+      ${beatHTML(p)}
       <span class="c-foot">${diffHTML(p.difficulty)}<span class="c-facts">${p.model ? plural(p.model.measures.length, 'bar') : ''}</span></span>
     </a>${favBtn(p.id, ctx.favs, p.title)}${listenBtn(p)}${p.mine ? `<button class="mine-rm" data-remove="${esc(p.id)}" aria-label="Remove ${esc(p.title)} from this device" title="Remove from this device"><svg><use href="#i-trash"/></svg></button>` : ''}
   </div>`;
@@ -450,7 +476,7 @@ function chapterHTML(c, list, ctx, flat) {
       ${diffHTML(top)}
     </a>`;
   }).join('');
-  return `<section class="group chapter-group" id="chapter-${esc(c.id)}"><header class="g-head"><span class="g-kicker">Chapter ${c.number}${skills}</span><h2><a class="u-link" href="#/c/${esc(c.id)}">${esc(c.title)}<svg><use href="#i-next"/></svg></a></h2><p>${esc(c.intro)}</p></header><div class="rows">${rows}</div></section>`;
+  return `<section class="group chapter-group" id="chapter-${esc(c.id)}"><header class="g-head"><span class="ch-num" aria-hidden="true">${c.number}</span><span class="g-kicker">Chapter ${c.number}${skills}</span><h2><a class="u-link" href="#/c/${esc(c.id)}">${esc(c.title)}<svg><use href="#i-next"/></svg></a></h2><p>${esc(c.intro)}</p></header><div class="rows">${rows}</div></section>`;
 }
 
 /** The course's parts in one slim row: each jumps to its place in the list below. */
@@ -508,6 +534,28 @@ export function renderChapter(el, c, repo, ctx) {
   </article>`;
 }
 
+/** Home's big card: what you practised last, and one button back to where you stopped. */
+function resumeHTML(p, logged, ctx) {
+  const song = p.songRef, it = practiceLog.item(p.id);
+  const coach = logged?.id === p.id && logged.mode === 'coach';
+  const at = logged?.id === p.id ? logged.at : ctx.practiced[p.id];
+  const title = song?.full === p ? song.title : p.title;
+  const sub = song ? song.artist : p.chapterRef ? `${numText(p)} · ${p.sectionRef?.title || p.chapterRef.title}` : p.style || '';
+  const facts = [it?.plays && `Played ${it.plays}×`, it?.sec >= 60 && fmtDuration(it.sec)].filter(Boolean).join(' · ');
+  const go = coach ? 'Back to the coach' : it?.bar ? `Carry on at bar ${it.bar + 1}` : 'Carry on';
+  return `<div class="card-wrap resume">
+    ${song?.cover ? `<img class="rs-glow" src="${esc(song.cover)}" alt="">` : ''}
+    ${song ? coverHTML(song, 'rs-art') : `<span class="cover rs-art rs-beat" aria-hidden="true">${beatHTML(p) || '<svg><use href="#i-score"/></svg>'}</span>`}
+    <div class="rs-t">
+      <span class="c-kicker is-note">${at ? `Played ${esc(dayWord(at))}` : 'Last played'}</span>
+      <h3>${esc(title)}</h3>
+      <span class="c-sub">${esc(sub)}</span>
+      <span class="rs-facts">${diffHTML(p.difficulty)}<span>${esc(facts)}</span></span>
+      <a class="btn-start" href="#/${coach ? 'learn' : 'p'}/${encodeURIComponent(p.id)}"><svg><use href="#i-play"/></svg>${go}</a>
+    </div>${favBtn(p.id, ctx.favs, title)}${listenBtn(p)}
+  </div>`;
+}
+
 function homeHTML(repo, ctx, take) {
   const all = [...repo.patterns, ...repo.mine.patterns];
   const find = (id) => all.find((p) => p.id === id);
@@ -515,11 +563,12 @@ function homeHTML(repo, ctx, take) {
   const favs = [...ctx.favs].map(find).filter(Boolean);
   let html = '';
 
-  const last = recent[0];
+  const logged = practiceLog.last();
+  const last = (logged && find(logged.id)) || recent[0];
   if (last) {
     const nextUp = !last.mine && repo.patterns.find((p) => p.number === last.number + 1 && !ctx.practiced[p.id]);
-    html += `<section class="group"><header class="g-head"><h2>Continue</h2></header><div class="cards">${
-      [last, nextUp].filter(Boolean).map((p) => (p.songRef?.full === p ? songCard(p.songRef, ctx) : patternCard(p, ctx))).join('')}</div></section>`;
+    html += `<section class="group"><header class="g-head"><h2>Continue</h2></header><div class="continue">${resumeHTML(last, logged, ctx)}${
+      nextUp ? (nextUp.songRef?.full === nextUp ? songCard(nextUp.songRef, { ...ctx, note: 'Next up' }) : patternCard(nextUp, { ...ctx, note: 'Next up' })) : ''}</div></section>`;
   } else {
     const first = repo.patterns[0];
     html += `<section class="group welcome"><header class="g-head"><h2>Start practicing</h2><p>Follow the course from the first lesson, or pick a pattern or a song.</p></header><div class="cards">${patternCard(first, ctx)}</div></section>`;

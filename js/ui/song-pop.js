@@ -77,7 +77,7 @@ export class SongPop {
           <div class="sp-meta">${diffHTML(p.difficulty || song?.difficulty)}<span>${bars} bars · ${bpm} BPM</span></div></div></div>
       <div class="sp-best${best ? '' : ' none'}">${best
         ? `<span class="sp-lbl">High score</span><span class="sp-score">${best.score != null ? best.score.toLocaleString() : `${best.acc}%`}</span>
-           <span class="sp-row">${playStarsHTML(best.stars)}<b>${best.acc}%</b>${best.combo ? `<span>Combo ${best.combo}</span>` : ''}${best.speed < 1 ? `<span>at ${pct(best.speed)}</span>` : ''}</span>`
+           <span class="sp-row">${playStarsHTML(best.stars)}${best.score != null ? `<b>${best.acc}%</b>` : ''}${best.combo ? `<span>Combo ${best.combo}</span>` : ''}${best.speed < 1 ? `<span>at ${pct(best.speed)}</span>` : ''}</span>`
         : '<span class="sp-lbl">High score</span><span class="sp-score">—</span><span class="sp-row"><span>Not played yet. Set the first one.</span></span>'}
         ${played ? `<small class="sp-when">Last played ${ago(played)}</small>` : ''}</div>
       <button class="sp-play" data-a="play"><svg><use href="#i-play"/></svg><span>${this.opts.speed < 1 ? `Play at ${pct(this.opts.speed)}` : 'Play'}</span></button>

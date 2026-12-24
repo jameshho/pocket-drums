@@ -1571,3 +1571,80 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .rec-level b { display: block; height: 100%; background: #3fa66a; transform: scaleX(0); transform-origin: left; }
 .rec-btn.loud .rec-level b { background: #e5534b; }
 .rec-note { pointer-events: none; width: max-content; white-space: normal; padding: 6px 12px; font-size: 12px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+
+/* ---------- Rhythm pictures on pattern cards (beatHTML in js/ui/views.js) ---------- */
+.beat { display: block; width: 100%; height: 34px; margin-top: 8px; overflow: visible; }
+.beat path { fill: none; stroke-width: 5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.beat .bt-b { stroke: var(--line); stroke-width: 1px; }
+.beat .bt-c { stroke: var(--muted); }
+.beat .bt-d { stroke: var(--ink); }
+.beat .bt-g { stroke: var(--muted); stroke-width: 3.5px; }
+.beat .bt-f { stroke: var(--gold); }
+.notes-colored .beat .bt-c { stroke: var(--c-hihat); }
+.notes-colored .beat .bt-d { stroke: var(--c-snare); }
+.notes-colored .beat .bt-f { stroke: var(--c-kick); }
+
+/* ---------- Home: Continue ---------- */
+.continue { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 260px); gap: 12px; }
+.resume {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 22px; padding: 20px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+}
+.rs-glow { position: absolute; z-index: -1; inset: -30%; width: 160%; height: 160%; object-fit: cover; filter: blur(44px) saturate(1.3); opacity: .3; pointer-events: none; }
+.cover.rs-art { width: 148px; height: 148px; border-radius: 12px; box-shadow: 0 10px 28px rgb(0 0 0 / .3); }
+.rs-beat { padding: 16px; }
+.rs-beat .beat { width: 100%; height: 64px; margin: 0; }
+.rs-t { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.rs-t h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; overflow-wrap: anywhere; padding-right: 28px; }
+.rs-t .c-sub { max-width: 100%; font-size: 14px; }
+.rs-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.resume .c-sub, .resume .rs-facts { color: color-mix(in srgb, var(--ink) 78%, transparent); }
+.card-wrap.resume .listen, .card-wrap.resume .fav:not([aria-pressed="true"]) { color: var(--ink); background: none; }
+.card-wrap.resume .listen:hover { background: var(--surface-2); }
+.card-wrap.resume .listen[aria-pressed="true"] { color: var(--on-gold); background: var(--gold); }
+.resume .stars { color: rgb(128 128 128 / .35); }
+@media (max-width: 760px) {
+  .continue { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .resume { gap: 16px; padding: 16px; }
+  .cover.rs-art { width: 112px; height: 112px; }
+  .rs-t h3 { font-size: 21px; }
+  .card-wrap.resume .listen { top: 44px; bottom: auto; right: 2px; } /* clear of a long "Carry on at bar 12" */
+  .rs-t .c-sub { padding-right: 24px; }
+  .resume .btn-start { white-space: nowrap; }
+}
+
+/* ---------- Course: each chapter a card with its number ---------- */
+.chapter-group { max-width: 860px; padding: 16px 16px 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.chapter-group .g-head { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; margin: 0 0 8px; }
+.chapter-group .g-head > * { grid-column: 2; }
+.chapter-group .ch-num {
+  grid-column: 1; grid-row: 1 / span 3; align-self: start; display: grid; place-items: center; height: 52px; border-radius: 14px;
+  font-size: 24px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--gold); background: var(--gold-soft);
+}
+.chapter-group .u-link { min-height: 32px; }
+.chapter-group .g-head p { margin-top: 0; }
+.chapter-group .row-item { border-radius: 0; }
+.chapter-group .row-item:hover { background: var(--surface-2); border-radius: var(--r-sm); }
+.chapter-group > .g-head.is-recent { margin: 0 0 8px; padding: 0; background: none; }
+.chapter-group:has(> .is-recent) { border-color: var(--gold); }
+.part-jump + .part-head { margin-top: 24px; padding-top: 0; border-top: 0; }
+
+/* Phone: the filters over Patterns share one row, and so do the course's parts */
+@media (max-width: 760px) {
+  .lib-tools:has(.sel-chapter) .selects { flex-wrap: nowrap; gap: 6px; }
+  .lib-tools:has(.sel-chapter) .sel { flex: 1 1 0; padding: 0 2px 0 4px; }
+  .lib-tools:has(.sel-chapter) .sel > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lib-tools:has(.sel-chapter) .sel select { width: 100%; padding: 0 2px; font-size: 12px; }
+  .part-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+  .part-jump::-webkit-scrollbar { display: none; }
+  .chapter-group { padding: 14px 10px 6px; }
+}
+
+/* Pop-ups: Bonbon's buttons line up as a pair; the coach link under Play stays on one line */
+.cb-btns .btn-soft, .cb-btns .btn-start { margin: 0; min-height: var(--hit); height: auto; padding: 0 18px; border-radius: 22px; }
+.sp-learn { flex-wrap: wrap; justify-content: center; white-space: nowrap; }
+/* The song card is dark in both themes, so its words keep the dark theme's colours */
+.song-pop .sp-card {
+  --ink: #f5f5f3; --muted: #a3a39d; --dim: #77776f; --line: #333; --surface: #1c1c1c; --surface-2: #262626;
+  --gold: #c9a54c; --gold-soft: rgba(201, 165, 76, .14); --on-gold: #0a0a0a; color: var(--ink);
+}

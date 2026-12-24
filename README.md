@@ -11,7 +11,8 @@ tracking or progress display.
 
 The sidebar (collapsible on desktop, a drawer on phones) has five sections:
 
-- **Home**: Continue (the last pattern played and the one after it),
+- **Home**: Continue (a big card for the last thing practised, whose button goes back to
+  the bar or the coach where you stopped, and the pattern after it),
   **Favorites** and **Recently practiced** (a pattern counts once playback starts).
 - **Patterns**: every pattern without a song, in five categories: Fundamentals,
   Grooves, Fills, Rudiments, and Coordination & Techniques.
@@ -28,7 +29,8 @@ The sidebar (collapsible on desktop, a drawer on phones) has five sections:
 
 Each page has search (press `/`), filters (category, genre, level) and a sort or
 group-by menu. Categories, genres and album covers live in `data/catalog.json`.
-The ▶ on each card plays the first two bars.
+The ▶ on each card plays the first two bars. Pattern cards draw their rhythm: one bar with
+cymbals on top, drums in the middle and feet at the bottom (`beatHTML` in `js/ui/views.js`).
 
 Difficulty is 1–10, shown everywhere as five stars in half stars (level 3 = 1½
 stars); the level and its tier name (Beginner … Expert) are in the tooltip.
