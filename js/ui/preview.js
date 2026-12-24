@@ -75,7 +75,7 @@ export class CardPreview {
     if (!btn) return;
     this.btn = on ? btn : null;
     btn.setAttribute('aria-pressed', String(on));
-    btn.querySelector('use')?.setAttribute('href', on ? '#i-stop' : '#i-play');
+    btn.querySelector('use')?.setAttribute('href', on ? '#i-stop' : btn.dataset.icon || '#i-play');
     const title = btn.dataset.title || '';
     btn.setAttribute('aria-label', on ? `Stop preview of ${title}` : `Listen to ${title}`);
   }

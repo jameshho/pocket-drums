@@ -345,6 +345,7 @@ h1, h2, h3 { margin: 0; }
 .p-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .p-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; line-height: 1.3; color: var(--muted); white-space: nowrap; min-width: 0; }
 .pm-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 761px) { .pm-song { display: none; } }
 /* Previous / Next: a matched pair, same size and weight. Gold only for Next chapter. */
 .pager { display: flex; flex: none; gap: 2px; margin: 0 2px; }
 .pager-btn {
@@ -386,6 +387,8 @@ h1, h2, h3 { margin: 0; }
 .settings { right: max(12px, env(safe-area-inset-right)); width: 320px; }
 .info-panel { left: var(--x, 12px); width: min(400px, calc(100vw - 24px)); }
 .pop-panel > .info-body { padding: 0 18px 16px; }
+.info-where { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+@media (min-width: 761px) { .info-where { display: none; } }
 .info-note { margin: 0 0 12px; font-size: 14px; line-height: 1.55; color: var(--ink); }
 .info-list { margin: 0; display: grid; gap: 10px; }
 .info-list dt { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
@@ -438,6 +441,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 /* The parts row and the arrows that show it carries on past an edge (see fadeRow in app.js) */
 .parts-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
 .parts-wrap .parts { flex: 1; }
+.part-all { margin: 2px 0; } /* "Full song" stands before the row and never scrolls away */
 .parts-arrow {
   position: absolute; top: 50%; z-index: 1; display: none; place-items: center; width: 28px; height: 28px; margin-top: -14px;
   border-radius: 50%; color: var(--ink); background: var(--surface-2); box-shadow: 0 1px 6px rgba(0, 0, 0, .35);
@@ -793,6 +797,10 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .topbar { padding: 0 4px; gap: 0; }
   .title { font-size: 18px; }
   .p-name { font-size: 15px; }
+  /* A lesson of a song: the song in the small line, the lesson's own name below it, on two lines if it needs them */
+  .pn-song, .pm-song ~ .pm-txt, .pm-song ~ .stars { display: none; }
+  .pm-song { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; font-weight: 600; }
+  .p-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.15; }
   .p-top .p-menu, #focusBtn, .fav-btn, .share-btn { display: none !important; }
   /* Narrow: the pair collapses to arrows (Next chapter keeps its gold to stand out) */
   .pager-btn { padding: 0; width: var(--hit); }
@@ -831,12 +839,11 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .group + .group { margin-top: 24px; }
   .tiles { grid-template-columns: 1fr; }
 }
+@media (max-width: 1200px) { .cb-long { display: none; } .cb-short { display: inline; } } /* more room for the song's parts */
 @media (max-width: 640px) {
-  .cb-long { display: none; }
-  .cb-short { display: inline; }
   /* A song's parts get a row of their own: beside the buttons there's no room to see them */
   .ctx { flex-wrap: wrap; }
-  .ctx .parts-wrap { flex: 1 0 100%; }
+  .ctx .parts-wrap { flex: 1 0 calc(100% - 110px); } /* the rest of the row is "Full song"; the buttons go below */
 }
 @media (max-width: 420px) {
   .cards { grid-template-columns: 1fr; }
@@ -1212,7 +1219,7 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .pr-day i { display: block; width: 100%; min-height: 2px; border-radius: 3px; background: var(--gold); }
 .pr-day small { font-size: 10px; color: var(--muted); line-height: 1; }
 .pr-note { margin: 8px 2px 0; font-size: 12px; color: var(--muted); max-width: 760px; }
-.c-kicker.is-note { color: var(--gold); }
+.c-kicker.is-note { color: var(--gold); white-space: normal; } /* "Good first song": never cut off */
 @media (max-width: 420px) { .pr-stats { gap: 16px; } .pr-stats dd { font-size: 17px; } }
 
 .parked-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
@@ -1600,7 +1607,11 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .notes-colored .beat .bt-f { stroke: var(--c-kick); }
 
 /* ---------- Home: Continue ---------- */
-.continue { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 260px); gap: 12px; }
+/* Everything on Home ends at the same right edge */
+.home { max-width: 1120px; }
+.home .rows, .home .pr-box { max-width: none; }
+@media (min-width: 761px) { .home .tiles { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+.continue { display: grid; grid-template-columns: minmax(0, 1fr) minmax(224px, 27%); gap: 12px; }
 .resume {
   position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 22px; padding: 20px;
   border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
@@ -1614,8 +1625,15 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .rs-t .c-sub { max-width: 100%; font-size: 14px; }
 .rs-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 4px; font-size: 12px; color: var(--muted); }
 .resume .c-sub, .resume .rs-facts { color: color-mix(in srgb, var(--ink) 78%, transparent); }
-.card-wrap.resume .listen, .card-wrap.resume .fav:not([aria-pressed="true"]) { color: var(--ink); background: none; }
-.card-wrap.resume .listen:hover { background: var(--surface-2); }
+.card-wrap.resume .fav:not([aria-pressed="true"]) { color: var(--ink); background: none; }
+.rs-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.rs-go .btn-start { margin-top: 0; }
+/* Hearing it first: a quiet button with its name, so "Carry on" is the only play button */
+.card-wrap.resume .listen {
+  position: static; display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 16px 0 12px; border-radius: 22px;
+  font-size: 14px; font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.card-wrap.resume .listen:hover { background: color-mix(in srgb, var(--ink) 20%, transparent); }
 .card-wrap.resume .listen[aria-pressed="true"] { color: var(--on-gold); background: var(--gold); }
 .resume .stars { color: rgb(128 128 128 / .35); }
 @media (max-width: 760px) {
@@ -1623,9 +1641,9 @@ details.ch-guide dl { padding: 0 14px 14px; }
   .resume { gap: 16px; padding: 16px; }
   .cover.rs-art { width: 112px; height: 112px; }
   .rs-t h3 { font-size: 21px; }
-  .card-wrap.resume .listen { top: 44px; bottom: auto; right: 2px; } /* clear of a long "Carry on at bar 12" */
-  .rs-t .c-sub { padding-right: 24px; }
   .resume .btn-start { white-space: nowrap; }
+  .card-wrap.resume .listen { width: var(--hit); padding: 0; justify-content: center; }
+  .rs-go .listen span { display: none; }
 }
 
 /* ---------- Course: each chapter a card with its number ---------- */

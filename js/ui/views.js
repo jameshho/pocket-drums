@@ -236,7 +236,7 @@ export function renderPage(el, section, st, repo, ctx) {
   let html = '';
 
   if (section === 'home') {
-    html = homeHTML(repo, ctx, take);
+    html = `<div class="home">${homeHTML(repo, ctx, take)}</div>`;
   } else if (section === 'patterns') {
     let list = repo.patterns.filter((p) => !p.song && inLevel(p.difficulty, st.level) && matches(hay(p, ctx), st.q));
     if (st.cat && st.cat !== 'all') list = list.filter((p) => p.category === st.cat);
@@ -558,8 +558,8 @@ function resumeHTML(p, logged, ctx) {
       <h3>${esc(title)}</h3>
       <span class="c-sub">${esc(sub)}</span>
       <span class="rs-facts">${diffHTML(p.difficulty)}<span>${esc(facts)}</span></span>
-      <a class="btn-start" href="#/${coach ? 'learn' : 'p'}/${encodeURIComponent(p.id)}"><svg><use href="#i-play"/></svg>${go}</a>
-    </div>${favBtn(p.id, ctx.favs, title)}${listenBtn(p)}
+      <div class="rs-go"><a class="btn-start" href="#/${coach ? 'learn' : 'p'}/${encodeURIComponent(p.id)}"><svg><use href="#i-play"/></svg>${go}</a>${listenBtn(p).replace('</button>', '<span>Listen</span></button>').replace('#i-play', '#i-speaker').replace('data-preview', 'data-icon="#i-speaker" data-preview')}</div>
+    </div>${favBtn(p.id, ctx.favs, title)}
   </div>`;
 }
 

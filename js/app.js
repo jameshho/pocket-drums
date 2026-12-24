@@ -611,7 +611,9 @@ function updatePager() {
 }
 
 function renderHeader(p) {
-  $('pTitle').textContent = p.title;
+  // "Yellow · Verse Groove": on a phone the song's name goes in the small line and the lesson's name gets the title.
+  const song = p.songRef?.title, inSong = song && p.title.startsWith(`${song} · `);
+  $('pTitle').innerHTML = inSong ? `<span class="pn-song">${escapeHTML(song)} · </span>${escapeHTML(p.title.slice(song.length + 3))}` : escapeHTML(p.title);
   $('pCover').innerHTML = p.songRef ? coverHTML(p.songRef, 'sm') : ''; // songs only; patterns keep their header
   $('pCover').hidden = !p.songRef;
   // The song's own colour stands in for the gold (css/app.css); without one, everything stays gold.
@@ -620,7 +622,7 @@ function renderHeader(p) {
   if (color) { app.style.setProperty('--song-d', color[0]); app.style.setProperty('--song-l', color[1]); }
   app.toggleAttribute('data-cover', !!p.songRef?.cover);
   const where = p.mine ? 'My score' : p.chapterRef ? `${numText(p)} · ${p.song ? p.chapterRef.title : p.sectionRef.title}` : '';
-  $('pMeta').innerHTML = `<span class="pm-txt">${escapeHTML(where)}</span>${diffHTML(p.difficulty)}`;
+  $('pMeta').innerHTML = `${inSong ? `<span class="pm-song">${escapeHTML(song)}</span>` : ''}<span class="pm-txt">${escapeHTML(where)}</span>${diffHTML(p.difficulty)}`;
   const back = $('backBtn');
   const up = upOf(location.hash);
   back.href = up;
@@ -635,9 +637,11 @@ function renderHeader(p) {
 // (data/lesson-notes.json), or the score's own description when it has no note.
 const INFO_LINES = [['new', 'What you play'], ['tip', 'Tip'], ['ready', 'Ready when']];
 function renderInfo(p) {
+  const where = p.chapterRef ? `${numText(p)} · ${p.song ? p.chapterRef.title : p.sectionRef.title}` : '';
   const text = p.note || p.description || '';
   const lines = INFO_LINES.filter(([k]) => p.brief?.[k]);
-  $('infoBody').innerHTML = (text ? `<p class="info-note">${escapeHTML(text)}</p>` : '')
+  $('infoBody').innerHTML = `<p class="info-where"><span>${escapeHTML(where)}</span>${diffHTML(p.difficulty)}</p>` // on a phone the header has no room for these
+    + (text ? `<p class="info-note">${escapeHTML(text)}</p>` : '')
     + (lines.length ? `<dl class="info-list">${lines.map(([k, label]) => `<div><dt>${label}</dt><dd>${escapeHTML(p.brief[k])}</dd></div>`).join('')}</dl>` : '');
   $('infoBtn').hidden = !text && !lines.length;
   if ($('infoBtn').hidden) closeInfo();
@@ -1119,7 +1123,8 @@ function askReset(on) {
 }
 
 function scrollCue(id) {
-  const panel = $(id), body = panel.querySelector('.set-body');
+  const panel = $(id), body = panel.querySelector('.set-body, .info-body');
+  if (!body) return;
   panel.classList.toggle('more', body.scrollTop + body.clientHeight < body.scrollHeight - 12);
 }
 
@@ -1447,12 +1452,12 @@ function chipNames(list) {
 function renderParts(p) {
   const row = $('parts');
   parts = p.model ? partsOf(p.model) : [];
-  row.hidden = $('partsWrap').hidden = !parts.length;
+  row.hidden = $('partsWrap').hidden = $('partAll').hidden = !parts.length;
+  $('partAll').textContent = p.song ? 'Full song' : 'All bars'; // stands before the row, so it never scrolls away
   updateCtx();
   const names = chipNames(parts);
   const bars = (s) => (s.start === s.end ? `bar ${s.start + 1}` : `bars ${s.start + 1}–${s.end + 1}`);
-  row.innerHTML = !parts.length ? '' : `<button class="chip part-chip part-all" data-k="all" title="Play every bar">${p.song ? 'Full song' : 'All bars'}</button>`
-    + parts.map((s, k) => `<button class="chip part-chip" data-k="${k}" title="Practise ${escapeHTML(names[k])}: loop ${bars(s)}">${escapeHTML(names[k])}</button>`).join('');
+  row.innerHTML = parts.map((s, k) => `<button class="chip part-chip" data-k="${k}" title="Practise ${escapeHTML(names[k])}: loop ${bars(s)}">${escapeHTML(names[k])}</button>`).join('');
   row.scrollLeft = 0;
   fadeRow(row);
   activePart = -2;
@@ -1461,11 +1466,11 @@ function renderParts(p) {
 
 function bindParts() {
   const row = $('parts');
+  $('partAll').addEventListener('click', () => { hideLoopHint(); playWhole(); });
   row.addEventListener('click', (e) => {
     const b = e.target.closest('.part-chip');
     if (!b) return;
     hideLoopHint();
-    if (b.dataset.k === 'all') { playWhole(); return; }
     const k = Number(b.dataset.k);
     if (isLoopedPart(k)) playWhole();
     else loopPart(k);
@@ -1522,8 +1527,8 @@ function markParts() {
   const bar = pos == null ? -1 : barOf(pos).index;
   const k = parts.findIndex((s) => bar >= s.start && bar <= s.end);
   const { start, end } = transport.loop;
-  row.querySelector('.part-all')?.setAttribute('aria-pressed', String(start === 0 && end === barCount() - 1));
-  const chips = row.querySelectorAll('.part-chip:not(.part-all)');
+  $('partAll').setAttribute('aria-pressed', String(start === 0 && end === barCount() - 1));
+  const chips = row.querySelectorAll('.part-chip');
   chips.forEach((b, j) => b.setAttribute('aria-pressed', String(isLoopedPart(j))));
   if (k === activePart) return;
   activePart = k;
