@@ -15,6 +15,10 @@ const DOUBLE_TAP_PX = 30; // …and within this distance of the first
 const TAP_PX = 12; // a press that moves further than this is not a tap
 const DRAG_PX = 10; // a drag across bars starts after this much movement
 
+// Short lessons fill the screen: this many lines or fewer, up to this much bigger.
+const SHORT_LINES = 2;
+const FILL_MAX = 1.5;
+
 function keyLine(key) {
   const [l, o] = key.split('/');
   return Number(o) * 7 + LETTERS.indexOf(l.toLowerCase());
@@ -246,7 +250,7 @@ export class NotationRenderer {
     const VF = this.VF;
     const model = this.model;
     const box = this.container;
-    box.innerHTML = '';
+    box.innerHTML = ''; // first, so an old score can't hold the width open
     const cw = Math.max(280, box.clientWidth);
     // Natural widths from VexFlow's minimum formatting width.
     const nat = model.measures.map((m, i) => {
@@ -268,26 +272,66 @@ export class NotationRenderer {
     const base = cw < 520 ? 0.74 : cw < 820 ? 0.86 : cw < 1080 ? 1 : 1.1;
     // Larger sizes zoom until the widest bar fills a line; never squeeze a bar below its natural width.
     const widest = Math.max(...model.measures.map((m, i) => nat[i] + extra(m, true))) + 12;
-    const scale = Math.min(base * (this.opts.size || 1), Math.max(base, cw / widest));
-    const W = Math.floor(cw / scale);
+    const most = Math.max(base, cw / widest);
+    const size = this.opts.size || 1;
     const marginX = 6;
-    const usable = W - marginX * 2;
 
-    // Greedy fit, then balance measures per line.
-    const lines = [];
-    let cur = [], wsum = 0;
-    model.measures.forEach((m, i) => {
-      const w = nat[i] + extra(m, cur.length === 0);
-      if (cur.length && wsum + w > usable) { lines.push(cur); cur = []; wsum = 0; }
-      cur.push(i); wsum += nat[i] + extra(m, cur.length === 1);
-    });
-    if (cur.length) lines.push(cur);
-    const maxPer = Math.max(...lines.map((l) => l.length));
-    const per = Math.ceil(model.measures.length / Math.ceil(model.measures.length / maxPer));
-    let balanced = [];
-    for (let i = 0; i < model.measures.length; i += per) balanced.push(model.measures.slice(i, i + per).map((m) => m.index));
-    const fits = balanced.every((l) => l.reduce((s, i, k) => s + nat[i] + extra(model.measures[i], k === 0), 0) <= usable);
-    const systems = fits ? balanced : lines;
+    /** The bars of each line at a scale. */
+    const systemsAt = (scale) => {
+      const usable = Math.floor(cw / scale) - marginX * 2;
+      // Greedy fit, then balance measures per line.
+      const lines = [];
+      let cur = [], wsum = 0;
+      model.measures.forEach((m, i) => {
+        const w = nat[i] + extra(m, cur.length === 0);
+        if (cur.length && wsum + w > usable) { lines.push(cur); cur = []; wsum = 0; }
+        cur.push(i); wsum += nat[i] + extra(m, cur.length === 1);
+      });
+      if (cur.length) lines.push(cur);
+      const maxPer = Math.max(...lines.map((l) => l.length));
+      const per = Math.ceil(model.measures.length / Math.ceil(model.measures.length / maxPer));
+      const balanced = [];
+      for (let i = 0; i < model.measures.length; i += per) balanced.push(model.measures.slice(i, i + per).map((m) => m.index));
+      const fits = balanced.every((l) => l.reduce((s, i, k) => s + nat[i] + extra(model.measures[i], k === 0), 0) <= usable);
+      return fits ? balanced : lines;
+    };
+
+    let scale = Math.min(base * size, most);
+    let systems = systemsAt(scale);
+    this.short = systems.length <= SHORT_LINES;
+    // A short lesson grows to fill the height it has (opts.fill, px), unless the player chose a size.
+    if (this.opts.fill && size === 1 && this.short) {
+      const biggest = (lines) => {
+        for (let s = Math.min(base * FILL_MAX, most); s > base; s -= 0.02) if (systemsAt(s).length <= lines) return s;
+        return base;
+      };
+      scale = biggest(systems.length);
+      // One full line can't grow: two lines of half the bars can.
+      if (systems.length === 1 && scale < base * 1.25 && model.measures.length % 2 === 0) scale = Math.max(scale, biggest(SHORT_LINES));
+      for (;;) {
+        systems = systemsAt(scale);
+        this._drawAt(scale, systems, { cw, nat, extra, marginX });
+        const h = parseFloat(this.svg.style.height);
+        if (scale <= base || (h <= this.opts.fill && this._labelsFit(cw / scale))) break;
+        scale = Math.max(base, scale * Math.min(0.95, this.opts.fill / h));
+      }
+    } else this._drawAt(scale, systems, { cw, nat, extra, marginX });
+    this.grown = scale / base; // how much bigger than the plain size it is drawn
+  }
+
+  /** Whether every section label ends before the next one on its line, and before the right edge. */
+  _labelsFit(width) {
+    const ls = [...this.svg.querySelectorAll('.mlabel')].map((e) => ({ x: Number(e.getAttribute('x')), y: e.getAttribute('y'), w: e.getComputedTextLength() }));
+    return ls.every((l, i) => l.x + l.w <= (ls[i + 1]?.y === l.y ? ls[i + 1].x - 6 : width));
+  }
+
+  _drawAt(scale, systems, { cw, nat, extra, marginX }) {
+    const VF = this.VF;
+    const model = this.model;
+    const box = this.container;
+    box.innerHTML = '';
+    const W = Math.floor(cw / scale);
+    const usable = W - marginX * 2;
 
     // SVG via VexFlow renderer
     const renderer = new VF.Renderer(box, VF.Renderer.Backends.SVG);

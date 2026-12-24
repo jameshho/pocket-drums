@@ -92,7 +92,7 @@
     <main class="main">
       <section class="screen library" id="library" aria-label="Library">
         <header class="topbar">
-          <button class="icon-btn only-drawer" data-action="menu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+          <button class="icon-btn only-drawer lib-menu" data-action="menu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
           <button class="icon-btn only-wide" data-action="side" aria-label="Hide sidebar" aria-expanded="true"><svg><use href="#i-sidebar"/></svg></button>
           <a class="icon-btn" id="libBack" href="#/course" aria-label="Back to the course" title="Back to the course" hidden><svg><use href="#i-back"/></svg></a>
           <h1 class="title" id="libTitle"></h1>
@@ -101,6 +101,8 @@
           <div class="lib-tools" id="libTools" hidden></div>
           <div class="grid" id="grid"></div>
         </div>
+        <!-- Phones: the pages, one tap away. Part of the library, so it is gone while practising. -->
+        <nav class="tabbar" id="tabbar" aria-label="Pages"></nav>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
       </section>
 
@@ -264,6 +266,7 @@
           <button class="set-row" data-toggle="counting" aria-pressed="true"><span class="menu-k">1e&amp;a</span><span>Counting</span><span class="sw" aria-hidden="true"></span></button>
           <button class="set-row" data-toggle="sticking" aria-pressed="true"><span class="menu-k">RL</span><span>Sticking</span><span class="sw" aria-hidden="true"></span></button>
           <button class="set-row" data-toggle="colorNotes" aria-pressed="false" title="Color each drum in the score and kit (the lanes are always in color)"><span class="menu-k swatch" aria-hidden="true"></span><span>Color-coded notes</span><span class="sw" aria-hidden="true"></span></button>
+          <button class="set-row" data-toggle="paper" aria-pressed="false" title="Show the notes in black on cream paper"><span class="menu-k swatch-paper" aria-hidden="true"></span><span>Sheet music on paper</span><span class="sw" aria-hidden="true"></span></button>
           <div class="set-row set-size" role="group" aria-label="Notation size">
             <svg><use href="#i-size"/></svg><span>Size</span>
             <button class="icon-btn" id="sizeDown" aria-label="Smaller notation"><svg><use href="#i-minus"/></svg></button>

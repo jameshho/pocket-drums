@@ -27,6 +27,9 @@ The sidebar (collapsible on desktop, a drawer on phones) has five sections:
   notes (see [Play](#play) below), each with its best result.
 - **My Scores**: scores you import (see below).
 
+On an upright phone the first five are a bar at the bottom of the library (`renderTabs` in `js/ui/views.js`),
+My Scores is a tile on Home, and the bar is gone while you practise. On its side a phone keeps the menu button.
+
 Each page has search (press `/`), filters (category, genre, level) and a sort or
 group-by menu. Categories, genres and album covers live in `data/catalog.json`.
 The ▶ on each card plays the first two bars. Pattern cards draw their rhythm: one bar with
@@ -50,9 +53,12 @@ pattern, Next becomes
 **Settings** (the sliders icon) is one overlay — a bottom sheet on phones — that
 floats over the practice screen, so the layout, playback and scroll position do
 not change. It holds the pattern's teaching note, Favorite, song links (full score, video), counting,
-sticking, color-coded notes, notation size, count-in and the mixer. Display and
+sticking, color-coded notes, sheet music on paper (the score in black on cream), notation size, count-in and the mixer. Display and
 audio preferences (view, notation options, size, metronome, count-in, mixer,
 loop) are saved on the device and apply to every pattern and chapter.
+
+A lesson of one or two lines grows to fill the screen, up to one and a half times, and sits in the middle
+(`_draw` in `js/notation/renderer.js`); longer scores, the coach's score and a notation size of your own are left alone.
 
 A slim strip under the header always has **App drums on / off**. Songs and
 patterns with named parts also get Full song, each part (Intro, Verse…) and

@@ -5,6 +5,7 @@ const defaults = {
   counting: true,
   sticking: true,
   colorNotes: false,
+  paper: false, // the score in black on cream paper
   metronome: false,
   countIn: 1,
   loop: true,
@@ -62,7 +63,7 @@ function migrate() {
  * filters), loopHintSeen, coachMet and voiceHint (hints already shown) and kitOn (reconnect the kit next time).
  */
 export const PREFS = [
-  'counting', 'sticking', 'colorNotes', 'notationSize', 'metronome', 'countIn', 'loop', 'view', 'views', 'sideCollapsed',
+  'counting', 'sticking', 'colorNotes', 'paper', 'notationSize', 'metronome', 'countIn', 'loop', 'view', 'views', 'sideCollapsed',
   'mixer', 'muteAll', 'tempos', 'appDrums', 'songDrums', 'songOffsets', 'songRates', 'playOpts',
   'kitScore', 'kitKeys', 'kitMap', 'kitLatency', 'coachVoice',
   'takeLevels', 'takeNudge', 'songFileStarts',

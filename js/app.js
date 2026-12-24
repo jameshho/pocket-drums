@@ -20,7 +20,7 @@ import { CardPreview } from './ui/preview.js';
 import { KitPanel } from './ui/kit-panel.js';
 import { PlayMode } from './ui/play-mode.js';
 import { SongPop } from './ui/song-pop.js';
-import { SECTIONS, renderNav, renderSideList, renderPage, renderChapter, toolsHTML, diffHTML, numText, coverHTML } from './ui/views.js';
+import { SECTIONS, renderNav, renderTabs, renderSideList, renderPage, renderChapter, toolsHTML, diffHTML, numText, coverHTML } from './ui/views.js';
 import { store, PREFS } from './ui/store.js';
 import { initTips, BarHelp } from './ui/tips.js';
 import { Onboarding, firstPlaySpots, LEVEL_NAMES } from './ui/onboarding.js';
@@ -513,6 +513,8 @@ function markRecent(reveal = true) {
 }
 
 function renderNavs() {
+  const at = section === 'chapter' ? 'course' : section;
+  renderTabs($('tabbar'), at);
   renderNav($('nav'), current ? null : section === 'chapter' ? 'course' : section, {
     patterns: repo.patterns.filter((p) => !p.song).length, songs: repo.songs.length, course: repo.chapters.length,
     mine: repo.mine.patterns.length || null,
@@ -732,16 +734,21 @@ let drawnKey = '';
 function drawScore() {
   if (!current?.model || !$('sheetWrap').offsetParent) return;
   const wrap = $('sheetWrap');
+  // A lesson of a line or two grows to the height there is (not beside the coach, whose card
+  // changes height as she talks). In steps, so a few pixels more or less don't redraw it.
+  const fill = app.classList.contains('in-coach') ? 0 : Math.floor((wrap.clientHeight - 8) / 24) * 24;
   const opts = { counting: store.get('counting'), sticking: store.get('sticking'), size: store.get('notationSize') };
-  const key = JSON.stringify([current.id, wrap.clientWidth, opts]);
+  const short = renderer.model !== current.model || renderer.short; // a long score doesn't care about the height
+  const key = JSON.stringify([current.id, wrap.clientWidth, opts, short && fill]);
   if (key === drawnKey && renderer.model === current.model && $('sheet').querySelector('svg')) {
     follow.shown(); // only its height changed, or it was hidden: never undo a page turn under way
     return;
   }
-  drawnKey = key;
   const place = follow.saved, turning = !!follow.prog;
   follow.ignore();
-  renderer.render(current.model, opts);
+  renderer.render(current.model, { ...opts, fill });
+  drawnKey = JSON.stringify([current.id, wrap.clientWidth, opts, renderer.short && fill]);
+  wrap.classList.toggle('is-short', renderer.short && !!fill);
   renderer.setLoop(transport.loop);
   if (!transport.playing) renderer.highlight(transport.position().tick);
   rowCache = null;
@@ -860,7 +867,11 @@ function bindUI() {
   const toggleFav = () => { if (current) { toggleFavorite(current.id); updateFavBtn(); renderNavs(); } };
   $('favBtn').onclick = toggleFav;
   $('sizeDown').onclick = () => setNotationSize(store.get('notationSize') - 0.1);
-  $('sizeUp').onclick = () => setNotationSize(store.get('notationSize') + 0.1);
+  // From a short lesson grown to fill the screen, the next size up is above what is on screen.
+  $('sizeUp').onclick = () => {
+    const size = store.get('notationSize'), grown = size === 1 && renderer.model === current?.model ? renderer.grown || 1 : 1;
+    setNotationSize(Math.floor(size * grown * 10 + 1e-6) / 10 + 0.1);
+  };
   $('sizeVal').onclick = () => setNotationSize(1);
   $('sideClose').onclick = closeDrawer;
   $('scrim').onclick = closeDrawer;
@@ -1236,6 +1247,7 @@ function applySettings() {
   $('countSeg').querySelectorAll('[data-count]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.count) === ci)));
   document.querySelectorAll('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(!!store.get(b.dataset.toggle))));
   document.documentElement.classList.toggle('notes-colored', !!store.get('colorNotes'));
+  document.documentElement.classList.toggle('paper', !!store.get('paper'));
   lanes?.setOptions({ sticking: store.get('sticking'), colored: !!store.get('colorNotes') });
   updateMixState();
   visualsDirty = true;

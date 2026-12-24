@@ -1648,3 +1648,42 @@ details.ch-guide dl { padding: 0 14px 14px; }
   --ink: #f5f5f3; --muted: #a3a39d; --dim: #77776f; --line: #333; --surface: #1c1c1c; --surface-2: #262626;
   --gold: #c9a54c; --gold-soft: rgba(201, 165, 76, .14); --on-gold: #0a0a0a; color: var(--ink);
 }
+
+/* ---------- Phones: the pages in a bar at the bottom of the library ---------- */
+/* Upright phones only: on its side a phone has no height to spare, so the menu stays there. */
+.tabbar, .app .only-tabs { display: none; }
+@media (max-width: 760px) and (min-height: 501px) {
+  .tabbar {
+    flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--bg); border-top: 1px solid var(--line);
+    padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+  }
+  .tabbar a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 58px;
+    font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--muted); border-radius: var(--r-sm);
+  }
+  .tabbar svg { width: 22px; height: 22px; }
+  .tabbar a[aria-current] { color: var(--gold); }
+  .tabbar a:focus-visible { outline-offset: -3px; }
+  .app .lib-menu { display: none; }
+  .library .topbar { padding-left: 12px; }
+  .library .topbar:has(#libBack:not([hidden])) { padding-left: 4px; }
+  .app .only-tabs { display: flex; }
+  .library .grid { padding-bottom: 24px; }
+}
+
+/* ---------- Short lessons: a line or two sits in the middle of the screen ---------- */
+.sheet-wrap.is-short { display: grid; grid-template-columns: minmax(0, 1fr); align-content: safe center; }
+.is-short .sheet { min-height: 0; }
+
+/* ---------- Sheet music on paper (Settings): only the score, in either theme ---------- */
+/* The light theme's note colours, a little deeper where the cream asks for it. Flat colour: nothing to repaint while playing. */
+.paper .sheet-wrap {
+  --bg: #f6f0e2; --surface: #ece4d2; --line: #d9cfb9; --ink: #17130c; --muted: #5f5747; --dim: #857b67; --staff: #968b75;
+  --gold: #96690c; --gold-soft: rgba(150, 105, 12, .14);
+  --c-hihat: #08807d; --c-crash: #1d4ed8; --c-ride: #9a47e0; --c-snare: #dc0f73; --c-tom1: #7d6200; --c-tom2: #a9692a; --c-floor: #8a1031; --c-kick: #16775a;
+  margin: 6px 10px; border-radius: 12px; background: var(--bg); color-scheme: light;
+}
+.paper .app.focus .sheet-wrap { margin-top: max(6px, env(safe-area-inset-top)); padding-top: 8px; }
+.menu-k.swatch-paper { display: flex; align-items: center; justify-content: center; }
+.menu-k.swatch-paper::before { content: ''; width: 13px; height: 16px; border-radius: 2px; background: repeating-linear-gradient(#f6f0e2 0 3px, #968b75 3px 4px); box-shadow: 0 0 0 1px var(--dim); }
+@media (max-width: 760px) { .paper .sheet-wrap { margin: 4px 6px; } }

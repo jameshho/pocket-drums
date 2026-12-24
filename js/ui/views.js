@@ -51,6 +51,13 @@ export function renderNav(el, active, counts) {
     </a>`).join('');
 }
 
+/** The bar at the bottom of the library on phones. My Scores is reached from Home there. */
+export function renderTabs(el, active) {
+  const on = active === 'mine' ? 'home' : active;
+  el.innerHTML = SECTIONS.filter((s) => s.id !== 'mine').map((s) => `
+    <a href="#/${s.id === 'home' ? '' : s.id}" ${s.id === on ? `aria-current="${s.id === active ? 'page' : 'true'}"` : ''}><svg><use href="#${s.icon}"/></svg><span>${s.title}</span></a>`).join('');
+}
+
 /**
  * The list beside the practice screen: the lessons around the open one. With `grouped`, a
  * chapter's patterns are shown under their sections ("2.2 Kick variations", then
@@ -583,6 +590,7 @@ function homeHTML(repo, ctx, take) {
     <a class="tile" href="#/patterns"><svg><use href="#i-score"/></svg><b>Patterns</b><small>${repo.patterns.filter((p) => !p.song).length} grooves, fills, rudiments and techniques</small></a>
     <a class="tile" href="#/songs"><svg><use href="#i-note"/></svg><b>Songs</b><small>${repo.songs.length} songs with full scores and section lessons</small></a>
     <a class="tile" href="#/course"><svg><use href="#i-path"/></svg><b>Course</b><small>${repo.chapters.length} chapters from your first count to odd meters, each with a goal, a teacher's note and a song to play</small></a>
+    <a class="tile only-tabs" href="#/mine"><svg><use href="#i-folder"/></svg><b>My Scores</b><small>${repo.mine.patterns.length ? plural(repo.mine.patterns.length, 'score') + ' you imported' : 'Scores you import yourself'}</small></a>
   </div></section>`;
   return html;
 }
