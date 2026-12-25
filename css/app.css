@@ -475,6 +475,13 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 /* Play with song: the recording's player is kept on the page but out of sight and out of the layout */
 .song-player { position: fixed; left: 0; top: 0; width: 200px; aspect-ratio: 16 / 9; opacity: 0; pointer-events: none; z-index: -1; overflow: hidden; }
 .song-player > * { display: block; width: 100%; height: 100%; border: 0; }
+/* A song that shows its video (sync.hideVideo: false): the picture fills the stage, behind the score,
+   the notes and the kit, a little oversized so a widescreen film's black bars fall outside */
+.has-video .stage { isolation: isolate; }
+.has-video .song-player { position: absolute; inset: 0; width: auto; aspect-ratio: auto; opacity: 1; container-type: size; background: var(--bg); }
+.has-video .song-player > * { position: absolute; left: 50%; top: 50%; width: max(114cqw, 202.67cqh); height: max(114cqh, 64.13cqw); transform: translate(-50%, -50%); }
+.has-video .song-player::after { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: .76; } /* dimmed, so everything over it reads */
+.app.has-video .sheet-wrap, .app.has-video .lanes-wrap { --dim: color-mix(in srgb, var(--ink) 62%, var(--bg)); --staff: var(--dim); } /* still read over a bright scene */
 .song-msg { white-space: normal; text-align: center; }
 .set-size output.ms-v { display: grid; place-items: center; width: 64px; font-variant-numeric: tabular-nums; }
 
@@ -1716,6 +1723,7 @@ details.ch-guide dl { padding: 0 14px 14px; }
   --c-hihat: #08807d; --c-crash: #1d4ed8; --c-ride: #9a47e0; --c-snare: #dc0f73; --c-tom1: #7d6200; --c-tom2: #a9692a; --c-floor: #8a1031; --c-kick: #16775a;
   margin: 6px 10px; border-radius: 12px; background: var(--bg); color-scheme: light;
 }
+.paper .app.has-video .sheet-wrap { background: color-mix(in srgb, var(--bg) 86%, transparent); } /* a hint of the song's video through the paper */
 .paper .app.focus .sheet-wrap { margin-top: max(6px, env(safe-area-inset-top)); padding-top: 8px; }
 .menu-k.swatch-paper { display: flex; align-items: center; justify-content: center; }
 .menu-k.swatch-paper::before { content: ''; width: 13px; height: 16px; border-radius: 2px; background: repeating-linear-gradient(#f6f0e2 0 3px, #968b75 3px 4px); box-shadow: 0 0 0 1px var(--dim); }

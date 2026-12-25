@@ -86,7 +86,7 @@ Someone going from the first count to advanced pieces. Parts 1 and 2 need nothin
 | Perfect | Pop | 11 | 4 | 63 | 55 | 5 |
 | Livin' On A Prayer | Rock | 11 | 5 | 122 | 110 | 7 |
 | Believer | Pop | 11 | 5 | 125 | 104 | 7 |
-| All I Want For Christmas Is You | Pop | 11 | 4 | 150 | 113 | 8 |
+| All I Want For Christmas Is You | Pop | 11 | 4 | 150 | 126 | 8 |
 | Christmas Came Early | Pop | 11 | 3 | 156 | 107 | 6 |
 | Fly Me to the Moon | Jazz | 12 | 5 | 119 | 72 | 6 |
 | From The Start | Jazz | 12 | 3 | 150 | 98 | 4 |

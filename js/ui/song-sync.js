@@ -11,7 +11,8 @@
 // interpolated between neighbouring points (and extrapolated past the ends with
 // the first and last segment), and the drums follow each segment's tempo.
 // `start` and `bpm` stay as the overall fit, shown as the song's tempo.
-// `song.sync.hideVideo` plays the recording without showing the picture.
+// `song.sync.hideVideo` plays the recording without showing the picture; false
+// shows it behind the score, the falling notes and the kit (see showsVideo).
 //
 // With a loop range selected the drums lead instead: the recording starts just
 // before the first selected bar with its sound off (under the count-in, if any),
@@ -95,6 +96,9 @@ export class SongSync extends EventTarget {
 
   available(p) { return !!(p?.song?.sync && p.model && videoId(p.song.video)); }
 
+  /** The recording's picture is the stage's background just now. */
+  get showsVideo() { return this.active && this.ready && this.p.song.sync.hideVideo === false; }
+
   /** A lesson was opened. */
   attach(p) {
     if (this.active) this.disable();
@@ -152,6 +156,12 @@ export class SongSync extends EventTarget {
     return this.offset + P[i].t + (tick - P[i].tick) * this.sptAt(tick);
   }
 
+  /** The recording's times for the falling notes, in real seconds, when its tempo changes. */
+  _tempoMap() {
+    if (!this.points) return null;
+    return { time: (tick) => this.timeOf(tick) / this.rate, tick: (time) => this.tickOf(time * this.rate) };
+  }
+
   /** The drum tempo that matches the recording at `tick` and the current speed. */
   tempoAt(tick) { return (60 / (this.sptAt(tick) * this.p.model.unitTicks)) * this.rate; }
 
@@ -184,6 +194,7 @@ export class SongSync extends EventTarget {
   async enable() {
     if (this.active || !this.available(this.p)) return;
     this.active = true;
+    this.t.tempoMap = this._tempoMap();
     this.lag = 0;
     if (this.t.playing) this.t.pause();
     this.armTick = this.t.pausedPos ?? this.region().start;
@@ -203,10 +214,11 @@ export class SongSync extends EventTarget {
     if (!this.player) {
       this.player = new YT.Player(this.els.host, {
         videoId: id,
-        playerVars: { playsinline: 1, rel: 0, controls: 1, disablekb: 1 },
+        playerVars: { playsinline: 1, rel: 0, controls: 0, disablekb: 1 },
         events: {
           onReady: () => { this.ready = true; this._ready(); },
           onStateChange: () => { this._checkRates(); this._emit(); },
+          onApiChange: () => this.player.unloadModule?.('captions'), // no subtitles over the score
           onPlaybackRateChange: (e) => this._rateChanged(e.data),
           onError: (e) => this._note(e.data === 101 || e.data === 150 ? 'This video cannot be played inside the app. Use Play along instead.' : 'The video could not be loaded.'),
         },
@@ -223,11 +235,13 @@ export class SongSync extends EventTarget {
     this.applyRate(this.savedRate);
     this._cue(this.armTick);
     this.player.pauseVideo();
+    this._emit(); // the picture can be shown now
   }
 
   disable() {
     if (!this.active) return;
     this.active = false;
+    this.t.tempoMap = null;
     if (this.ready) { this.player.pauseVideo(); this.player.setPlaybackRate(1); }
     this._unmute();
     if (this.t.playing) this.t.pause();
@@ -437,7 +451,9 @@ export class SongSync extends EventTarget {
       this._unmute();
       if (Math.abs(vt - this.timeOf(pos.tick)) / this.rate > MAX_DRIFT) { this._rejoin(); return; } // in real seconds
       if (this.points) {
-        const want = this.tempoAt(pos.tick); // follow the recording's tempo, segment by segment
+        // Follow the recording's tempo, segment by segment, and ease out what a change left behind (up to 3%).
+        const ease = Math.abs(this.lag) < 0.006 ? 0 : Math.round(Math.max(-0.03, Math.min(0.03, this.lag / 2)) * 400) / 400;
+        const want = this.tempoAt(this.t.cursorPos ?? pos.tick) * (1 + ease);
         if (Math.abs(want - this.t.bpm) > 0.005) this.t.setTempo(want, true);
       }
       return;
@@ -495,7 +511,7 @@ export class SongSync extends EventTarget {
     if (pos.tick == null) return; // count-in
     this._unmute();
     if (this.points) {
-      const want = this.tempoAt(pos.tick);
+      const want = this.tempoAt(this.t.cursorPos ?? pos.tick);
       if (Math.abs(want - this.t.bpm) > 0.005) this.t.setTempo(want, true);
     }
     const r = this.region();

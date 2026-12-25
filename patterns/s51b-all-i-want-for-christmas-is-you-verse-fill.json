@@ -29,7 +29,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Verse groove (bar 16)",
+   "label": "Verse groove (bar 29)",
    "dynamic": "mf"
   },
   {
@@ -45,7 +45,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Verse groove (bar 17)"
+   "label": "Verse groove (bar 30)"
   },
   {
    "hands": [
@@ -88,7 +88,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Triplet fill (bar 18)"
+   "label": "Triplet fill (bar 31)"
   },
   {
    "hands": [
@@ -103,13 +103,13 @@
     "4 k",
     "4 k"
    ],
-   "label": "Chorus crash (bar 19)"
+   "label": "Chorus crash (bar 32)"
   }
  ],
  "song": {
   "title": "All I Want For Christmas Is You",
   "artist": "Mariah Carey",
-  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "video": "https://www.youtube.com/watch?v=aAkMkVFwAoo",
   "part": "The end of verse 1 and its fill into the chorus"
  }
 }

@@ -29,7 +29,7 @@
     "4 r",
     "4 r"
    ],
-   "label": "Break (bar 90)",
+   "label": "Break (bar 103)",
    "dynamic": "mf"
   },
   {
@@ -81,7 +81,7 @@
      "voice": "hands"
     }
    ],
-   "label": "Snare build (bar 91)"
+   "label": "Snare build (bar 104)"
   },
   {
    "hands": [
@@ -124,7 +124,7 @@
     "4 r",
     "4 r"
    ],
-   "label": "Flam and toms (bar 92)"
+   "label": "Flam and toms (bar 105)"
   },
   {
    "hands": [
@@ -139,13 +139,13 @@
     "4 k",
     "4 k"
    ],
-   "label": "Last chorus crash (bar 93)"
+   "label": "Last chorus crash (bar 106)"
   }
  ],
  "song": {
   "title": "All I Want For Christmas Is You",
   "artist": "Mariah Carey",
-  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "video": "https://www.youtube.com/watch?v=aAkMkVFwAoo",
   "part": "The break before the last chorus"
  }
 }

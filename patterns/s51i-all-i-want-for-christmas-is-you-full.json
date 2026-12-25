@@ -4,7 +4,7 @@
  "title": "All I Want For Christmas Is You · Full Score",
  "difficulty": 4,
  "style": "Pop",
- "description": "The whole of All I Want For Christmas Is You from the first drum fill: a fast four-on-the-floor groove with the kick and hi-hat on every beat and the snare on 2 and 4, and eighth-note triplet fills on the snare and toms at the end of almost every phrase, from a single triplet on 4 to whole bars of shuffle. A break and a snare build come before the last chorus. Practise the All I Want For Christmas Is You lessons before this one.",
+ "description": "The whole of All I Want For Christmas Is You: a slow, free-tempo intro of crashes and hi-hat led by the voice, then a fast four-on-the-floor groove with the kick and hi-hat on every beat and the snare on 2 and 4, and eighth-note triplet fills on the snare and toms at the end of almost every phrase, from a single triplet on 4 to whole bars of shuffle. A break and a snare build come before the last chorus. Practise the All I Want For Christmas Is You lessons before this one.",
  "focus": [
   "Four on the floor at 150",
   "Eighth-note triplet fills",
@@ -19,73 +19,401 @@
   "title": "All I Want For Christmas Is You",
   "artist": "Mariah Carey",
   "part": "Full song",
-  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "video": "https://www.youtube.com/watch?v=aAkMkVFwAoo",
   "map": [
    {
-    "t": 71,
+    "t": 4,
     "section": "Intro",
-    "play": "Tom triplets, then a snare shuffle"
+    "play": "Follow the voice: crash on 1, hi-hat building into the next bar"
    },
    {
-    "t": 74,
+    "t": 54,
+    "section": "Fills",
+    "play": "Hi-hat with the sleigh bells, then tom triplets and a snare shuffle"
+   },
+   {
+    "t": 61,
     "section": "Verse 1",
     "mark": "A",
     "play": "Kick and hi-hat on every beat, snare on 2 and 4; triplet fill (bar 16)"
    },
    {
-    "t": 100,
+    "t": 86,
     "section": "Chorus 1",
     "mark": "C",
     "play": "Triplet fill on 3 and 4 (bar 8); a bar of shuffle (bar 12)"
    },
    {
-    "t": 119,
+    "t": 105,
     "section": "Verse 2",
     "mark": "A",
     "play": "Triplet fills (bars 8 and 16)"
    },
    {
-    "t": 144,
+    "t": 131,
     "section": "Chorus 2",
     "mark": "C",
     "play": "A triplet fill every four bars"
    },
    {
-    "t": 164,
+    "t": 150,
     "section": "Verse 3",
     "mark": "A",
     "play": "Crashes (bars 9 and 11); two-bar fill, getting louder (bars 15-16)"
    },
    {
-    "t": 189,
+    "t": 176,
     "section": "Chorus 3",
     "mark": "C",
     "play": "Triplet fills (bars 8 and 12)"
    },
    {
-    "t": 208,
+    "t": 195,
     "section": "Break",
     "play": "Crash on 2, the kick stops; snare triplets build, then flam and toms"
    },
    {
-    "t": 218,
+    "t": 205,
     "section": "Last chorus",
     "mark": "C",
     "play": "Triplet fills (bars 4 and 8)"
    },
    {
-    "t": 231,
+    "t": 217,
     "section": "Outro",
     "play": "Fills every four bars, then a last crash"
    }
   ],
   "sync": {
-   "start": 70.85,
-   "bpm": 150.05,
-   "hideVideo": true
+   "start": 3.51,
+   "bpm": 150.04,
+   "points": [
+    [
+     1,
+     3.51
+    ],
+    [
+     2,
+     6.87
+    ],
+    [
+     3,
+     10.5
+    ],
+    [
+     4,
+     15.95
+    ],
+    [
+     5,
+     20.34
+    ],
+    [
+     6,
+     24.0
+    ],
+    [
+     7,
+     27.98
+    ],
+    [
+     8,
+     32.16
+    ],
+    [
+     9,
+     36.5
+    ],
+    [
+     10,
+     42.46
+    ],
+    [
+     11,
+     48.33
+    ],
+    [
+     12,
+     54.26
+    ],
+    [
+     14,
+     57.46
+    ],
+    [
+     127,
+     238.21
+    ]
+   ],
+   "hideVideo": false
   }
  },
  "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Intro (free tempo)",
+   "dynamic": "mp"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 2,
+     "to": 5,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 2,
+     "to": 5,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 2,
+     "to": 5,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 2,
+     "to": 5,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 2,
+     "to": 5,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "4 r",
+    "4 cr"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 2,
+     "to": 5,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 2,
+     "to": 5,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "8 hh",
+    "8 hh",
+    "8 hh",
+    "8 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 2,
+     "to": 5,
+     "voice": "hands"
+    }
+   ]
+  },
+  {
+   "hands": [
+    "4 cr",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ]
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ],
+   "label": "Sleigh bells"
+  },
+  {
+   "hands": [
+    "4 hh",
+    "4 hh",
+    "4 hh",
+    "4 hh"
+   ],
+   "feet": [
+    "4 r",
+    "4 r",
+    "4 r",
+    "4 r"
+   ]
+  },
   {
    "hands": [
     {

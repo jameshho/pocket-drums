@@ -3668,11 +3668,11 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 #### 11.10i · All I Want For Christmas Is You · Full Score (`all-i-want-for-christmas-is-you-full`)
 
-- **New:** The whole song, 113 bars, with every fill from the lessons in place.
-- **Tip:** Start at 75% with Play with song and look ahead to each fill.
-- **Ready when:** You play all 113 bars with the recording and every crash lands on 1.
+- **New:** The whole song, 126 bars: a free-tempo intro, then every fill from the lessons in place.
+- **Tip:** Start at 75% with Play with song, and in the intro follow the voice instead of counting ahead.
+- **Ready when:** You play all 126 bars with the recording and every crash lands on 1.
 
-> Here's the whole song from the first drum fill. The groove hardly changes; the fills do, nearly every four or eight bars, and each one is from the lessons. Start at 75% with Play with song and look ahead to the next fill.
+> Here's the whole song. The intro has no steady beat: crash on 1, let it ring, and let the hi-hat grow into the next bar as you follow the voice. Then the groove hardly changes; the fills do, and each one is from the lessons. Start at 75% with Play with song.
 
 ### 11.11 · Song: Christmas Came Early
 

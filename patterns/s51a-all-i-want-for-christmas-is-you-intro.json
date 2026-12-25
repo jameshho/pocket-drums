@@ -57,7 +57,7 @@
     "4 r",
     "4 r"
    ],
-   "label": "Tom triplets (bar 1)",
+   "label": "Tom triplets (bar 14)",
    "dynamic": "mf"
   },
   {
@@ -101,7 +101,7 @@
     "4 r",
     "4 r"
    ],
-   "label": "Snare shuffle (bar 2)"
+   "label": "Snare shuffle (bar 15)"
   },
   {
    "hands": [
@@ -116,7 +116,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Verse crash (bar 3)"
+   "label": "Verse crash (bar 16)"
   },
   {
    "hands": [
@@ -131,13 +131,13 @@
     "4 k",
     "4 k"
    ],
-   "label": "Four on the floor (bar 4)"
+   "label": "Four on the floor (bar 17)"
   }
  ],
  "song": {
   "title": "All I Want For Christmas Is You",
   "artist": "Mariah Carey",
-  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "video": "https://www.youtube.com/watch?v=aAkMkVFwAoo",
   "part": "The intro fills into verse 1"
  }
 }

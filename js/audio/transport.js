@@ -34,6 +34,8 @@ export class Transport extends EventTarget {
     this.countInBars = 0;
     this.metronome = false;
     this.playing = false;
+    this._past = []; // the last few tempos: { anchorTime, anchorL, spt }
+    this.tempoMap = null; // { time(tick), tick(time) }: a recording's own timing, in real seconds
     this.pausedPos = null;
     this.stopAtEnd = false; // play the loop range once, then end (used with the song video)
     this.ticker = makeTicker(() => this._schedule());
@@ -72,7 +74,17 @@ export class Transport extends EventTarget {
     return this._wrap(this.basePos + (L - this.baseL));
   }
   timeOfL(L) { return this.anchorTime + (L - this.anchorL) * this._spt; }
-  LAt(time) { return this.anchorL + (time - this.anchorTime) / this._spt; }
+  LAt(time) {
+    // Just after a tempo change the audible time is still before it: use the tempo of then.
+    for (let i = this._past.length - 1; i >= 0 && time < (this._past[i + 1]?.anchorTime ?? this.anchorTime); i--) {
+      const a = this._past[i];
+      if (i === 0 || time >= a.anchorTime) return a.anchorL + (time - a.anchorTime) / a.spt;
+    }
+    return this.anchorL + (time - this.anchorTime) / this._spt;
+  }
+
+  /** Where the scheduler is, a moment ahead of what is heard: a new tempo takes effect here. */
+  get cursorPos() { return this.playing && Number.isFinite(this.cursorL) ? this.posOf(this.cursorL) : null; }
 
   /** exact: keep a fractional tempo (the song video's playback rate times its tempo). */
   setTempo(bpm, exact = false) {
@@ -80,7 +92,9 @@ export class Transport extends EventTarget {
     if (this.playing) {
       // Re-anchor at the scheduler cursor so already-queued audio stays valid.
       const L = Number.isFinite(this.cursorL) ? this.cursorL : this.LAt(this.engine.ctx.currentTime);
-      this.anchorTime = this.timeOfL(L);
+      const at = this.timeOfL(L);
+      if (at > this.anchorTime) this._past = [...this._past.slice(-7), { anchorTime: this.anchorTime, anchorL: this.anchorL, spt: this._spt }];
+      this.anchorTime = at;
       this.anchorL = L;
       this.bpm = bpm;
       this._spt = this.secPerTick;
@@ -151,6 +165,7 @@ export class Transport extends EventTarget {
     const bars = opts.countIn ?? (opts.at != null ? 0 : this.countInBars);
     this.countIn = { ticks: m.ticks * bars, measure: m, bars };
     this._spt = this.secPerTick;
+    this._past = [];
     this.anchorL = -this.countIn.ticks;
     if (opts.at == null) this.anchorTime = ctx.currentTime + 0.08;
     else if (bars) this.anchorTime = opts.at - this.countIn.ticks * this._spt; // clicks already due are skipped
@@ -254,6 +269,7 @@ export class Transport extends EventTarget {
    * Events and beats around the audible position, in seconds relative to "now"
    * (negative = already sounded). Follows looping exactly like the scheduler.
    * When stopped, previews from the paused position / loop start.
+   * With a tempoMap (a recording whose tempo changes), what is ahead is spaced by its times.
    */
   window(pastSec, aheadSec) {
     const model = this.model;
@@ -280,13 +296,26 @@ export class Transport extends EventTarget {
     if (sw != null) maps.push({ until: Infinity, baseL: sw, basePos: this.region(this.loop).start, r: this.region(this.loop) });
     let r = this.region();
     let guard = 0;
-    while (l < L1 && guard++ < 64) {
+    const map = this.tempoMap;
+    let ahead = Math.max(0, -Lnow) * spt; // seconds from now to l, once l is past now
+    while ((map && l >= Lnow ? ahead < aheadSec - 1e-6 : l < L1) && guard++ < 64) {
       const mp = maps.find((x) => l < x.until - 1e-6) || maps[maps.length - 1];
       r = mp.r;
       const pos = this._wrap(mp.basePos + (l - mp.baseL), r);
       if (pos == null) break;
-      const chunk = Math.min(L1 - l, r.end - pos, mp.until - l);
+      const mapped = map && l >= Lnow;
+      const span = mapped ? map.tick(map.time(pos) + aheadSec - ahead) - pos : (map ? Lnow : L1) - l;
+      const chunk = Math.min(span, r.end - pos, mp.until - l);
       const hi = pos + chunk;
+      if (mapped) {
+        const t0 = map.time(pos) - ahead;
+        for (const e of model.events) if (e.tick >= pos && e.tick < hi) events.push({ dt: map.time(e.tick) - t0, e });
+        for (const b of model.beats) if (b.tick >= pos && b.tick < hi) beats.push({ dt: map.time(b.tick) - t0, b });
+        ahead += map.time(hi) - map.time(pos);
+        l += chunk;
+        if (!r.loop && hi >= r.end) break;
+        continue;
+      }
       for (const e of model.events) if (e.tick >= pos && e.tick < hi) events.push({ dt: (l + e.tick - pos - Lnow) * spt, e });
       for (const b of model.beats) if (b.tick >= pos && b.tick < hi) beats.push({ dt: (l + b.tick - pos - Lnow) * spt, b });
       l += chunk;
