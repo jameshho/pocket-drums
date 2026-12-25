@@ -470,6 +470,13 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 /* Play with song: the recording's player is kept on the page but out of sight and out of the layout */
 .song-player { position: fixed; left: 0; top: 0; width: 200px; aspect-ratio: 16 / 9; opacity: 0; pointer-events: none; z-index: -1; overflow: hidden; }
 .song-player > * { display: block; width: 100%; height: 100%; border: 0; }
+/* A song that shows its video (sync.hideVideo: false): the picture fills the stage, behind the score,
+   the notes and the kit, a little oversized so a widescreen film's black bars fall outside */
+.has-video .stage { isolation: isolate; }
+.has-video .song-player { position: absolute; inset: 0; width: auto; aspect-ratio: auto; opacity: 1; container-type: size; background: var(--bg); }
+.has-video .song-player > * { position: absolute; left: 50%; top: 50%; width: max(114cqw, 202.67cqh); height: max(114cqh, 64.13cqw); transform: translate(-50%, -50%); }
+.has-video .song-player::after { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: .76; } /* dimmed, so everything over it reads */
+.app.has-video .sheet-wrap, .app.has-video .lanes-wrap { --dim: color-mix(in srgb, var(--ink) 62%, var(--bg)); --staff: var(--dim); } /* still read over a bright scene */
 .song-msg { white-space: normal; text-align: center; }
 .set-size output.ms-v { display: grid; place-items: center; width: 64px; font-variant-numeric: tabular-nums; }
 

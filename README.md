@@ -398,7 +398,7 @@ numbers in a lesson's labels are the full score's.
 | Love Story | 115 bars | into the pre-chorus, build into the chorus, break into verse 2, chorus build, bridge build, ending |
 | The Reason | 76 bars | pre-chorus open hi-hat lead-in, first chorus crashes & open hi-hats, ride chorus, chorus kicks & hits on 4, flam-and-tom fill & stop, build into the last chorus, ending |
 | How To Save A Life | 120 bars | verse into the chorus, the break, verse 2 pickup, chorus stop, ghost-note fill and stop, sixteenth fill, ending |
-| All I Want For Christmas Is You | 113 bars | intro fills and groove, verse fill, chorus half-bar fill, shuffle fill, three-beat fill, two-bar fill, break and build, ending |
+| All I Want For Christmas Is You | 126 bars | intro fills and groove, verse fill, chorus half-bar fill, shuffle fill, three-beat fill, two-bar fill, break and build, ending |
 | Sunflower | 54 bars | intro, snare on the 'e' of 3, verse tom fill, pre-chorus hi-hats, back into the chorus, chorus break, ending fill |
 | Back in Black | 94 bars | intro riff, verse ending, chorus pushes, chorus end and break, flams and stop, solo groove and fill, stabs, stop and flam fill |
 | Wonderwall | 74 bars | drums in & verse groove, verse fill, pre-chorus crashes & fill, 2/4 bar & break, second pre-chorus fill, chorus tom fill, outro & last hit |

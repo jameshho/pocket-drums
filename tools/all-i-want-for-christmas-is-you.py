@@ -3,9 +3,17 @@
 Christmas Is You by Mariah Carey, from the score video.
 
 Source: https://www.youtube.com/watch?v=H05WVvkZQvk (126 bars, a scrolling score with
-a cursor). The video's bars 1-11 are the free-tempo intro led by the vocals
-(cymbal swells, no beat) and bars 12-13 are sleigh bells alone, so our bar 1 is
-the video's bar 14, the first drum fill in tempo: our bar = video bar - 13.
+a cursor); our bars are numbered as in that video. Bars 1-11 are the free-tempo
+intro led by the vocals and bars 12-13 are sleigh bells alone. The score's intro
+is cymbal rolls swelling into each bar; they are simplified here to a crash on 1
+and hi-hat eighths getting louder on 3 and 4, with hi-hat quarters under the
+opening bells, so there is something to play from the first note.
+
+Play with song uses the official video (OFFICIAL below), shown behind the score.
+It has the same recording, 13.57 s earlier than the score video (matched by
+comparing the sound of the two). The times are measured from the recording's
+sound: the first beat of each free-tempo bar, then a straight line through the
+kick from bar 14 (steady 150.04 BPM, within 0.01 s to the end).
 
 Reading of the video's notation: triangle above the staff = sleigh bells,
 played here on the closed hi-hat (the drummer covers the quarter-note bell
@@ -70,7 +78,15 @@ def bar(*beats, hairpin=None):
 G = bar('hh k', 'hh s k', 'hh k', 'hh s k')
 CR = bar('cr k', 'hh s k', 'hh k', 'hh s k')
 
-# Intro fills (video bars 14-15): high tom, mid tom, floor tom, then a snare shuffle.
+# Free-tempo intro (bars 1-13): the crash rings, then the hi-hat builds into the next bar.
+OPENING = bar('cr', 'hh', 'hh', 'hh')
+BELLS = bar('hh', 'hh', 'hh', 'hh')                                       # with the sleigh bells
+FIRST_SWELL = bar('hh', 'hh', 'hh|hh', 'hh|hh', hairpin=(2, 5))
+SWELL = bar('cr', 'r', 'hh|hh', 'hh|hh', hairpin=(2, 5))
+TWO_CRASHES = bar('cr', 'r', 'r', 'cr')
+HOLD = bar('cr', 'r', 'r', 'r')
+
+# Intro fills (bars 14-15): high tom, mid tom, floor tom, then a snare shuffle.
 INTRO_TOMS = bar('t1|t1|r', 't1|r|t1', 't2|t2|(t2)', 't2|t3|t3')
 INTRO_SHUFFLE = bar('t3|r|s', 's|r|s', 's|r|s', 's|r|s')
 
@@ -101,6 +117,8 @@ FILL_125 = bar('hh k', 'hh s k', 't1 k|r|t2', 's k|t3|t3')
 END = bar('cr k', 'r', 'r', 'r')
 
 SECTIONS = [
+    ('Intro (free tempo)', [OPENING, FIRST_SWELL] + [SWELL] * 4 + [TWO_CRASHES] + [SWELL] * 3 + [HOLD]),
+    ('Sleigh bells', [BELLS, BELLS]),
     ('Intro fills', [INTRO_TOMS, INTRO_SHUFFLE]),
     ('Verse 1', [CR] + [G] * 14 + [FILL_31]),
     ('Chorus 1', [CR] + [G] * 6 + [FILL_HALF] + [G] * 3 + [FILL_SWING]),
@@ -120,13 +138,18 @@ for label, bars in SECTIONS:
         if i == 0:
             b['label'] = label
         measures.append(b)
-measures[0]['dynamic'] = 'mf'
-assert len(measures) == 113, len(measures)
+measures[0]['dynamic'] = 'mp'
+measures[13]['dynamic'] = 'mf'
+assert len(measures) == 126, len(measures)
 
-START, BPM = 70.85, 150.05
-BAR = 240 / BPM
+OFFICIAL = 'https://www.youtube.com/watch?v=aAkMkVFwAoo'
+FREE = [3.51, 6.87, 10.50, 15.95, 20.34, 24.00, 27.98, 32.16, 36.50, 42.46, 48.33]  # bars 1-11
+BEAT_FROM, BPM = 57.46, 150.04  # bar 14, and the tempo from bar 12 on
+def time(n):
+    return FREE[n - 1] if n <= len(FREE) else round(BEAT_FROM + (n - 14) * 240 / BPM, 2)
 def at(n):
-    return round(START + (n - 1) * BAR)
+    return round(time(n))
+POINTS = [[n, time(n)] for n in [*range(1, 13), 14, len(measures) + 1]]
 
 score = {
     'format': 1,
@@ -134,8 +157,8 @@ score = {
     'title': 'All I Want For Christmas Is You · Full Score',
     'difficulty': 4,
     'style': 'Pop',
-    'description': ("The whole of All I Want For Christmas Is You from the first drum fill: a fast "
-                    "four-on-the-floor groove with the kick and hi-hat on every beat and the snare on 2 "
+    'description': ("The whole of All I Want For Christmas Is You: a slow, free-tempo intro of crashes "
+                    "and hi-hat led by the voice, then a fast four-on-the-floor groove with the kick and hi-hat on every beat and the snare on 2 "
                     "and 4, and eighth-note triplet fills on the snare and toms at the end of almost every "
                     "phrase, from a single triplet on 4 to whole bars of shuffle. A break and a snare build "
                     "come before the last chorus. Practise the All I Want For Christmas Is You lessons "
@@ -145,20 +168,21 @@ score = {
     'timeSignature': '4/4',
     'song': {
         'title': 'All I Want For Christmas Is You', 'artist': 'Mariah Carey', 'part': 'Full song',
-        'video': 'https://www.youtube.com/watch?v=H05WVvkZQvk',
+        'video': OFFICIAL,
         'map': [
-            {'t': at(1), 'section': 'Intro', 'play': 'Tom triplets, then a snare shuffle'},
-            {'t': at(3), 'section': 'Verse 1', 'mark': 'A', 'play': 'Kick and hi-hat on every beat, snare on 2 and 4; triplet fill (bar 16)'},
-            {'t': at(19), 'section': 'Chorus 1', 'mark': 'C', 'play': 'Triplet fill on 3 and 4 (bar 8); a bar of shuffle (bar 12)'},
-            {'t': at(31), 'section': 'Verse 2', 'mark': 'A', 'play': 'Triplet fills (bars 8 and 16)'},
-            {'t': at(47), 'section': 'Chorus 2', 'mark': 'C', 'play': 'A triplet fill every four bars'},
-            {'t': at(59), 'section': 'Verse 3', 'mark': 'A', 'play': 'Crashes (bars 9 and 11); two-bar fill, getting louder (bars 15-16)'},
-            {'t': at(75), 'section': 'Chorus 3', 'mark': 'C', 'play': 'Triplet fills (bars 8 and 12)'},
-            {'t': at(87), 'section': 'Break', 'play': 'Crash on 2, the kick stops; snare triplets build, then flam and toms'},
-            {'t': at(93), 'section': 'Last chorus', 'mark': 'C', 'play': 'Triplet fills (bars 4 and 8)'},
-            {'t': at(101), 'section': 'Outro', 'play': 'Fills every four bars, then a last crash'},
+            {'t': at(1), 'section': 'Intro', 'play': 'Follow the voice: crash on 1, hi-hat building into the next bar'},
+            {'t': at(12), 'section': 'Fills', 'play': 'Hi-hat with the sleigh bells, then tom triplets and a snare shuffle'},
+            {'t': at(16), 'section': 'Verse 1', 'mark': 'A', 'play': 'Kick and hi-hat on every beat, snare on 2 and 4; triplet fill (bar 16)'},
+            {'t': at(32), 'section': 'Chorus 1', 'mark': 'C', 'play': 'Triplet fill on 3 and 4 (bar 8); a bar of shuffle (bar 12)'},
+            {'t': at(44), 'section': 'Verse 2', 'mark': 'A', 'play': 'Triplet fills (bars 8 and 16)'},
+            {'t': at(60), 'section': 'Chorus 2', 'mark': 'C', 'play': 'A triplet fill every four bars'},
+            {'t': at(72), 'section': 'Verse 3', 'mark': 'A', 'play': 'Crashes (bars 9 and 11); two-bar fill, getting louder (bars 15-16)'},
+            {'t': at(88), 'section': 'Chorus 3', 'mark': 'C', 'play': 'Triplet fills (bars 8 and 12)'},
+            {'t': at(100), 'section': 'Break', 'play': 'Crash on 2, the kick stops; snare triplets build, then flam and toms'},
+            {'t': at(106), 'section': 'Last chorus', 'mark': 'C', 'play': 'Triplet fills (bars 4 and 8)'},
+            {'t': at(114), 'section': 'Outro', 'play': 'Fills every four bars, then a last crash'},
         ],
-        'sync': {'start': START, 'bpm': BPM, 'hideVideo': True},
+        'sync': {'start': time(1), 'bpm': BPM, 'points': POINTS, 'hideVideo': False},
     },
     'measures': measures,
 }

@@ -73,7 +73,8 @@ ASCII; pinyin for Chinese titles).
 - `tools/<slug>.py` writes `patterns/sNNe-<slug>-full.json`: id `<slug>-full`,
   title `<Song> · Full Score`, every bar from where the drums come in, with
   section labels; `song` with `title`, `artist`, `part`, `video`, `map`, and
-  `sync: {start, bpm, hideVideo: true}` (plus `points` if the recording drifts).
+  `sync: {start, bpm, hideVideo: true}` (plus `points` if the recording drifts;
+  `hideVideo: False` shows the video behind the score, as `tools/all-i-want-for-christmas-is-you.py` does).
 - `tools/<slug>-lessons.py` writes `sNNa-<slug>-<part>.json`, `sNNb-…` and so on: four
   consecutive bars each from the full score (e.g. bars 41–44, never 5, 6, 10,
   16), labelled `"<label> (bar N)"`, titled `<Song> · <Part>`, ordered by where

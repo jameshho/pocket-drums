@@ -29,7 +29,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Outro groove (bar 110)",
+   "label": "Outro groove (bar 123)",
    "dynamic": "mf"
   },
   {
@@ -45,7 +45,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Outro groove (bar 111)"
+   "label": "Outro groove (bar 124)"
   },
   {
    "hands": [
@@ -74,7 +74,7 @@
     "4 k",
     "4 k"
    ],
-   "label": "Toms on 3 and 4 (bar 112)"
+   "label": "Toms on 3 and 4 (bar 125)"
   },
   {
    "hands": [
@@ -89,13 +89,13 @@
     "4 r",
     "4 r"
    ],
-   "label": "Last crash (bar 113)"
+   "label": "Last crash (bar 126)"
   }
  ],
  "song": {
   "title": "All I Want For Christmas Is You",
   "artist": "Mariah Carey",
-  "video": "https://www.youtube.com/watch?v=H05WVvkZQvk",
+  "video": "https://www.youtube.com/watch?v=aAkMkVFwAoo",
   "part": "The last four bars"
  }
 }
