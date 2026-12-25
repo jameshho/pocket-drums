@@ -1000,7 +1000,6 @@ function bindUI() {
   transport.addEventListener('seek', updatePlayUI);
   transport.addEventListener('state', () => { if (transport.playing && current) markPracticed(current.id); });
   sync.addEventListener('state', updatePlayUI);
-  sync.addEventListener('state', () => app.classList.toggle('has-video', sync.showsVideo));
   sync.addEventListener('state', () => { updateSetThis(); showTempoRef(); });
   sync.addEventListener('rate', () => showTempo(transport.bpm));
   transport.addEventListener('ended', () => renderer.highlight(null));

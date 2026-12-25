@@ -125,7 +125,7 @@ def check_songs():
         bad = []
         if not p['title'].endswith(' · Full Score'): bad.append('title should end " · Full Score"')
         if not p['id'].endswith('-full'): bad.append('id should end "-full"')
-        if not isinstance(sy.get('hideVideo'), bool): bad.append('sync.hideVideo should be true (or false, to show the video behind the score)')
+        if sy.get('hideVideo') is not True: bad.append('sync.hideVideo should be true')
         if not s.get('map'): bad.append('no song.map')
         if s.get('title') not in cat['songs']: bad.append('no genre in data/catalog.json')
         if fn not in order:

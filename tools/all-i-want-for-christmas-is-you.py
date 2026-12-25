@@ -9,8 +9,7 @@ is cymbal rolls swelling into each bar; they are simplified here to a crash on 1
 and hi-hat eighths getting louder on 3 and 4, with hi-hat quarters under the
 opening bells, so there is something to play from the first note.
 
-Play with song uses the official video (OFFICIAL below), shown behind the score.
-It has the same recording, 13.57 s earlier than the score video (matched by
+Play with song uses the sound of the official video (OFFICIAL below). It has the same recording, 13.57 s earlier than the score video (matched by
 comparing the sound of the two). The times are measured from the recording's
 sound: the first beat of each free-tempo bar, then a straight line through the
 kick from bar 14 (steady 150.04 BPM, within 0.01 s to the end).
@@ -187,7 +186,7 @@ score = {
             {'t': at(106), 'section': 'Last chorus', 'mark': 'C', 'play': 'Triplet fills (bars 4 and 8)'},
             {'t': at(114), 'section': 'Outro', 'play': 'Fills every four bars, then a last crash'},
         ],
-        'sync': {'start': time(1), 'bpm': BPM, 'points': POINTS, 'hideVideo': False},
+        'sync': {'start': time(1), 'bpm': BPM, 'points': POINTS, 'hideVideo': True},
     },
     'measures': measures,
 }

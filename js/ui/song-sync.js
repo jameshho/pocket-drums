@@ -11,8 +11,7 @@
 // interpolated between neighbouring points (and extrapolated past the ends with
 // the first and last segment), and the drums follow each segment's tempo.
 // `start` and `bpm` stay as the overall fit, shown as the song's tempo.
-// `song.sync.hideVideo` plays the recording without showing the picture; false
-// shows it behind the score, the falling notes and the kit (see showsVideo).
+// `song.sync.hideVideo` plays the recording without showing the picture.
 //
 // With a loop range selected the drums lead instead: the recording starts just
 // before the first selected bar with its sound off (under the count-in, if any),
@@ -95,9 +94,6 @@ export class SongSync extends EventTarget {
   }
 
   available(p) { return !!(p?.song?.sync && p.model && videoId(p.song.video)); }
-
-  /** The recording's picture is the stage's background just now. */
-  get showsVideo() { return this.active && this.ready && this.p.song.sync.hideVideo === false; }
 
   /** A lesson was opened. */
   attach(p) {
@@ -218,7 +214,7 @@ export class SongSync extends EventTarget {
         events: {
           onReady: () => { this.ready = true; this._ready(); },
           onStateChange: () => { this._checkRates(); this._emit(); },
-          onApiChange: () => this.player.unloadModule?.('captions'), // no subtitles over the score
+          onApiChange: () => this.player.unloadModule?.('captions'),
           onPlaybackRateChange: (e) => this._rateChanged(e.data),
           onError: (e) => this._note(e.data === 101 || e.data === 150 ? 'This video cannot be played inside the app. Use Play along instead.' : 'The video could not be loaded.'),
         },
@@ -235,7 +231,6 @@ export class SongSync extends EventTarget {
     this.applyRate(this.savedRate);
     this._cue(this.armTick);
     this.player.pauseVideo();
-    this._emit(); // the picture can be shown now
   }
 
   disable() {

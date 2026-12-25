@@ -53,8 +53,7 @@ with song**, which plays the score locked to the embedded video:
 `start` is the time in seconds in the video where bar 1 begins. `bpm` is
 optional: the recording's exact tempo when it differs slightly from the
 written one. `"hideVideo": true` (optional) plays only the recording's sound:
-the player stays on the page but is invisible. `false` shows the picture behind
-the score, the falling notes and the kit while Play with song is on. To measure both, pause the video at the downbeat of an early bar
+the player stays on the page but is invisible. To measure both, pause the video at the downbeat of an early bar
 and a late bar (the video's score cursor shows it), then fit a straight line
 through the two.
 
