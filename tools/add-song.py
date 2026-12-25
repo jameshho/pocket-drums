@@ -133,7 +133,9 @@ def check_songs():
         else:
             prefix = re.match(r's\d+', fn).group(0)
             lessons = [x for x in order if re.match(prefix + r'[a-z]?-', x) and x != fn]
-            if not lessons: bad.append('no lessons listed')
+            info = P('tools', 'songs', re.sub(r'^s\d+[a-z]?-|-full\.json$', '', fn) + '.json')
+            version = os.path.exists(info) and json.loads(read(info)).get('version_of')  # another recording of a song: its lessons serve both
+            if not lessons and not version: bad.append('no lessons listed')
             if any(order.index(x) > order.index(fn) for x in lessons): bad.append('a lesson comes after the full score')
             if [x for x in order if x in lessons] != sorted(lessons, key=lambda x: (first_bar(x), x)):
                 bad.append('lessons are not in song order (by their first bar)')

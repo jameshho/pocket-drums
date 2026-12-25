@@ -1,7 +1,7 @@
 # Pocket — drum practice
 
 An offline-first drum practice PWA, designed for a phone held upright first and
-scaling up to iPads and desktops. It works as an interactive reference book: 458
+scaling up to iPads and desktops. It works as an interactive reference book: 459
 patterns organised into 17 chapters, each split into named sections, with engraved
 drum notation and synced highlighting, a sampled acoustic kit, tempo from 30 to
 240 BPM, bar looping, count-in, a metronome and a mixer. There is no completion
@@ -421,6 +421,7 @@ numbers in a lesson's labels are the full score's.
 | Something Just Like This | 96 bars | hi-hat to cross-stick, four on the floor, chorus toms, the drop, floor-tom crescendo, breakdown stabs, stabs & ending |
 | Christmas Came Early | 107 bars | opening, verse groove, verse fill, shuffle groove, snare push, chorus fill |
 | You Give Love a Bad Name | 108 bars | intro riff, stop and verse, verse tom fill, into the pre-chorus, snare fill into the chorus, break and 2/4 bar, hits into the solo, solo tom build, snare run into the last chorus |
+| All I Want For Christmas Is You (Music Only) | 126 bars | none of its own: use All I Want For Christmas Is You's |
 
 ### Play with song
 

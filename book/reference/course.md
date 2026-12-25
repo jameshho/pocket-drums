@@ -1,14 +1,14 @@
 ---
 title: Course and songs
 kind: part
-line: The 17 chapters, all 88 lessons and all 51 songs, with their levels.
+line: The 17 chapters, all 88 lessons and all 52 songs, with their levels.
 from: patterns/index.json, data/catalog.json, data/lesson-notes.json, js/core/repo.js, tools/course.py, tools/beginner-path.py, tools/song-path.py, tools/add-song.py, docs/course-notes.md, docs/adding-a-song.md
 checked: 1a784fd
 ---
 ## At a glance
 - Course: 17 chapters in 4 parts.
 - Lessons without a song: 88.
-- Songs: 51, with 319 short lessons and 51 full scores.
+- Songs: 52, with 319 short lessons and 52 full scores.
 - Levels: 1 to 10, shown as five stars in half stars.
 - Kinds of music: Rock 23, Pop 20, Funk & Disco 4, Jazz 2, Cantopop 1, Mandopop 1.
 - Slowest and fastest: I Don't Want to Miss a Thing (60) and Basket Case (175).
@@ -87,6 +87,7 @@ Someone going from the first count to advanced pieces. Parts 1 and 2 need nothin
 | Livin' On A Prayer | Rock | 11 | 5 | 122 | 110 | 7 |
 | Believer | Pop | 11 | 5 | 125 | 104 | 7 |
 | All I Want For Christmas Is You | Pop | 11 | 4 | 150 | 126 | 8 |
+| All I Want For Christmas Is You (Music Only) | Pop | 11 | 4 | 150 | 126 | 0 |
 | Christmas Came Early | Pop | 11 | 3 | 156 | 107 | 6 |
 | Fly Me to the Moon | Jazz | 12 | 5 | 119 | 72 | 6 |
 | From The Start | Jazz | 12 | 3 | 150 | 98 | 4 |

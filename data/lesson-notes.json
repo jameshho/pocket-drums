@@ -2743,6 +2743,14 @@
   },
   "note": "Here's the whole song. The intro has no steady beat: crash on 1, let it ring, and let the hi-hat grow into the next bar as you follow the voice. Then the groove hardly changes; the fills do, and each one is from the lessons. Start at 75% with Play with song."
  },
+ "all-i-want-for-christmas-is-you-music-only-full": {
+  "brief": {
+   "new": "The whole song again, 126 bars, with the instrumental in place of the singing.",
+   "tip": "Count the bars of each section; a fill nearly always ends a group of four or eight.",
+   "ready": "You play all 126 bars and land the break before the last chorus without help."
+  },
+  "note": "The same score with the voice taken out. In the intro, follow the bells and piano into each crash. After that, count in groups of four and eight bars, because the fills come at the end of them. Watch for the break: the kick stops there."
+ },
  "sunflower-intro": {
   "brief": {
    "new": "Sixteenth hi-hats on beat 1, then eighths, with the kick on 1 and the 'and' of 2.",

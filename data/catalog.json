@@ -151,6 +151,7 @@
     "Sugar": { "genre": "Pop" },
     "Something Just Like This": { "genre": "Pop" },
     "Christmas Came Early": { "genre": "Pop", "cover": "covers/christmas-came-early.jpg", "color": ["#e87069", "#a12f2f"] },
-    "You Give Love a Bad Name": { "genre": "Rock" }
+    "You Give Love a Bad Name": { "genre": "Rock" },
+    "All I Want For Christmas Is You (Music Only)": { "genre": "Pop", "cover": "covers/all-i-want-for-christmas-is-you-music-only.jpg", "color": ["#ef696a", "#a72530"] }
   }
 }

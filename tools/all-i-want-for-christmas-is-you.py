@@ -22,6 +22,11 @@ staff = closed hi-hat; notes in the top space, on the 4th line and in the 2nd
 space = high, mid and floor tom. The two-tom chords in video bar 105 (2nd
 line and 2nd space) are written as mid + floor tom.
 
+It also writes the same score as a song of its own without the singing, All I Want
+For Christmas Is You (Music Only), played with the instrumental of the same
+recording (INSTRUMENTAL below, a still picture, so its video stays hidden). That
+one starts about 2.1 s earlier and runs at 150.00 BPM.
+
 Each bar is written as four beats. A beat is one string:
   "hh k"         a quarter note (all the hits on the beat)
   "hh|t3|t3"     an eighth-note triplet ("r" for a rest inside it)
@@ -188,4 +193,27 @@ score = {
 }
 out = ROOT / 'patterns' / 's51i-all-i-want-for-christmas-is-you-full.json'
 out.write_text(json.dumps(score, indent=1, ensure_ascii=False) + '\n')
+print(f'{out.name}: {len(measures)} bars')
+
+# Music only: the same bars with the instrumental. Its times are the official video's,
+# 2.112 s earlier and stretched by 0.0275 % (both measured from the sound, start to end).
+INSTRUMENTAL = 'https://www.youtube.com/watch?v=MvNX5X-Dxbo'
+def inst(t):
+    return round(t * 1.000275 - 2.112, 2)
+music = json.loads(json.dumps(score))
+music['id'] = 'all-i-want-for-christmas-is-you-music-only-full'
+music['title'] = 'All I Want For Christmas Is You (Music Only) · Full Score'
+music['description'] = ("All I Want For Christmas Is You without the singing: the same drum part as the original, "
+                        "played with the instrumental. With no voice to follow, the slow intro is led by the bells "
+                        "and piano, and you keep your place in the song by counting bars and hearing the fills come round. "
+                        "Learn the song with its lessons first.")
+music['focus'] = ['Playing without a voice to follow', 'Counting the form', 'Four on the floor at 150']
+song = music['song']
+song['title'], song['video'] = 'All I Want For Christmas Is You (Music Only)', INSTRUMENTAL
+for row in song['map']:
+    row['t'] = round(inst(row['t']))
+song['map'][0]['play'] = 'Follow the bells and piano: crash on 1, hi-hat building into the next bar'
+song['sync'] = {'start': inst(time(1)), 'bpm': 150, 'points': [[n, inst(t)] for n, t in POINTS], 'hideVideo': True}
+out = ROOT / 'patterns' / 's66a-all-i-want-for-christmas-is-you-music-only-full.json'
+out.write_text(json.dumps(music, indent=1, ensure_ascii=False) + '\n')
 print(f'{out.name}: {len(measures)} bars')

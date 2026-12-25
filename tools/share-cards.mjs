@@ -50,7 +50,7 @@ function songs() {
   });
 }
 
-const blurb = (s) => `Full score and ${s.lessons} short lessons, with sheet music and sampled drums. ${s.bpm} BPM.`;
+const blurb = (s) => `Full score${s.lessons ? ` and ${s.lessons} short lessons` : ''}, with sheet music and sampled drums. ${s.bpm} BPM.`;
 
 // ---------------- The picture ----------------
 const RING = `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="19.2" fill="none" stroke="#c9a54c" stroke-width="4"/><circle cx="32" cy="32" r="5.2" fill="#c9a54c"/></svg>`;
@@ -66,7 +66,7 @@ function cardHTML(s) {
     ? `<div class="kicker">Practice with me</div>
        <div class="title${long ? ' long' : ''}">${esc(s.title)}</div>
        <div class="artist">${esc(s.artist)}</div>
-       <div class="meta">Full score · ${s.lessons} lessons · ${s.bpm} BPM</div>`
+       <div class="meta">Full score ${s.lessons ? `· ${s.lessons} lessons ` : ''}· ${s.bpm} BPM</div>`
     : `<div class="kicker">Drum practice</div>
        <div class="title">Learn real songs on the drums</div>
        <div class="meta">Sheet music · sampled drums · a course from the first beat</div>`;

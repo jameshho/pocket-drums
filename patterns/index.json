@@ -1774,6 +1774,20 @@
           ]
         },
         {
+          "song": "All I Want For Christmas Is You (Music Only)",
+          "title": "All I Want For Christmas Is You (Music Only)",
+          "brief": {
+            "why": "The same song and drum part without the singing, so you have to know the form yourself.",
+            "how": "After the original's eight lessons and full score; start at 75% with Play with song.",
+            "watch": "Losing count in the long stretches of groove, and guessing in the free-tempo intro.",
+            "ready": "You reach every fill and the break on time with no voice to guide you."
+          },
+          "note": "Once you know All I Want For Christmas Is You, play it without the singing. The drum part is exactly the same, but the voice no longer tells you where you are. Count the bars and let the fills mark the end of each phrase. In the slow intro, listen to the bells and piano. If you get lost, go back to the original's lessons, then try again at 75%.",
+          "patterns": [
+            "s66a-all-i-want-for-christmas-is-you-music-only-full.json"
+          ]
+        },
+        {
           "song": "Christmas Came Early",
           "title": "Christmas Came Early",
           "brief": {
