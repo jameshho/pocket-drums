@@ -35,7 +35,6 @@ export class LanesView {
     this.flash = new Map();
     this.opts = { sticking: true, colored: false };
     this.readColors();
-    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => this.readColors());
   }
 
   readColors() {

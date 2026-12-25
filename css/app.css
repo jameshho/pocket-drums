@@ -45,8 +45,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: dark;
 }
-@media (prefers-color-scheme: light) {
-  :root {
+:root.light {
     --bg: #ffffff;
     --surface: #f5f5f3;
     --surface-2: #ebebe8;
@@ -76,7 +75,6 @@
     --on-tom1: #ffffff; --on-tom2: #0a0a0a; --on-floor: #ffffff; --on-kick: #ffffff; --on-snare: #0a0a0a;
     color-scheme: light;
   }
-}
 
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -283,7 +281,7 @@ h1, h2, h3 { margin: 0; }
 }
 .card:hover { background: var(--surface-2); }
 .card:active { transform: scale(.99); }
-@media (prefers-color-scheme: light) { .card { box-shadow: inset 0 0 0 1px var(--line); background: var(--bg); } .card:hover { background: var(--surface); } }
+:where(.light) .card { box-shadow: inset 0 0 0 1px var(--line); background: var(--bg); } :where(.light) .card:hover { background: var(--surface); }
 .c-kicker { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-right: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; padding-right: 28px; }
 .c-sub { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -327,7 +325,7 @@ h1, h2, h3 { margin: 0; }
 .tile svg { width: 24px; height: 24px; color: var(--muted); margin-bottom: 8px; }
 .tile b { font-size: 16px; font-weight: 600; }
 .tile small { font-size: 13px; color: var(--muted); }
-@media (prefers-color-scheme: light) { .tile { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); } .tile:hover { background: var(--surface); } }
+:where(.light) .tile { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); } :where(.light) .tile:hover { background: var(--surface); }
 
 .btn-soft {
   margin: 0 2px 16px; height: var(--hit); padding: 0 14px 0 10px; border-radius: var(--r-sm); display: inline-flex; align-items: center; gap: 6px;
@@ -478,6 +476,15 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .song-msg { white-space: normal; text-align: center; }
 .set-size output.ms-v { display: grid; place-items: center; width: 64px; font-variant-numeric: tabular-nums; }
 
+/* Snow (visual/snow.js): flakes behind the notes, faint over the library, and a drift along the top of the controls */
+.snow, .snow-drift { position: absolute; left: 0; width: 100%; pointer-events: none; }
+.snow { top: 0; height: 100%; }
+.library { position: relative; }
+.library > .snow { z-index: 1; opacity: .6; }
+.snow-drift { bottom: 0; height: 23px; z-index: 1; }
+.snow[hidden], .snow-drift[hidden], .app.in-play .snow, .app.in-play .snow-drift { display: none; }
+@media (max-height: 500px) { .snow-drift { height: 10px; } }
+
 /* Stage: any of score, kit and lanes, switched on and off (data-view="score kit lanes") */
 .stage { flex: 1; min-height: 0; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "main"; }
 .stage > * { min-height: 0; min-width: 0; }
@@ -551,7 +558,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .kit .lbl { font: 700 18px Inter, sans-serif; text-anchor: middle; fill: var(--ink); pointer-events: none; }
 .kit .lit .lbl { fill: var(--on-pc); }
 .kit .lbl-cym { paint-order: stroke; stroke: var(--bg); stroke-width: 7; stroke-linejoin: round; }
-@media (prefers-color-scheme: light) { .kit .shade { opacity: .45; } } /* these colours are deep already */
+:where(.light) .kit .shade { opacity: .45; } /* these colours are deep already */
 /* A small kit (a strip, a phone): larger names, thinner detail */
 @container kit (max-width: 430px) or (max-height: 280px) {
   .kit .lbl { font-size: 27px; }
@@ -604,7 +611,7 @@ button.set-row:hover, a.set-row:hover { background: var(--surface-2); }
 .score .playhead.show { opacity: .16; }
 .score .playline { fill: var(--gold); opacity: 0; pointer-events: none; }
 .score .playline.show { opacity: .9; }
-@media (prefers-color-scheme: light) { .score .playhead.show { opacity: .14; } .score .barnow.show { opacity: .04; } }
+:where(.light) .score .playhead.show { opacity: .14; } :where(.light) .score .barnow.show { opacity: .04; }
 /* Loop range: selected bars keep full contrast with a gold bar on top; the rest fade */
 .score .loopbar { fill: var(--gold); }
 .score .loopshade .shade { fill: var(--gold); opacity: .07; }
@@ -1374,7 +1381,7 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .bh-head { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: 0 16px; color: #f5f5f3; }
 .bh-head b { font-size: 15px; font-weight: 700; color: var(--gold); }
 .bh-head span { font-size: 12px; color: #a8a8a2; }
-@media (prefers-color-scheme: light) { .bh-hole { box-shadow: 0 0 0 200vmax rgba(10, 10, 10, .6); } }
+:where(.light) .bh-hole { box-shadow: 0 0 0 200vmax rgba(10, 10, 10, .6); }
 /* The chosen view stands out from the other two: gold fill and ring, not only a gold icon. */
 .view-seg button[aria-pressed="true"] { color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 55%, transparent); }
 .view-seg button[aria-pressed="false"] svg { opacity: .8; }
@@ -1732,11 +1739,9 @@ details.ch-guide dl { padding: 0 14px 14px; }
 .has-song .p-top { border-bottom-color: transparent; }
 .has-song .ctx { padding-bottom: 8px; border-bottom: 2px solid var(--gold); }
 .has-song .play { box-shadow: none; }
-@media (prefers-color-scheme: light) {
-  .app[data-screen="practice"].has-song:not(.in-play) {
+:where(.light) .app[data-screen="practice"].has-song:not(.in-play) {
     --gold: var(--song-l); --gold-soft: color-mix(in srgb, var(--song-l) 14%, transparent); --on-gold: #fff;
   }
-}
 .paper .has-song:not(.in-play) .sheet-wrap { --gold: var(--song-l); --gold-soft: color-mix(in srgb, var(--song-l) 14%, transparent); }
 /* Settings and the kit's panel stay gold: a red switch would look like off, a red score like wrong */
 .app.has-song .pop-panel { --gold: var(--now); --gold-soft: color-mix(in srgb, var(--now) 14%, transparent); }

@@ -26,6 +26,7 @@ import { initTips, BarHelp } from './ui/tips.js';
 import { Onboarding, firstPlaySpots, LEVEL_NAMES } from './ui/onboarding.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
+import { Snow } from './visual/snow.js';
 import { KEY_LANES } from './input/midi-kit.js';
 import * as voice from './ui/voice.js';
 import { practiceLog, startPracticeClock, RESUME_MIN_BARS, fmtDuration } from './core/practice-log.js';
@@ -1013,7 +1014,6 @@ function bindUI() {
   let rt;
   new ResizeObserver(() => { follow.ignore(400); clearTimeout(rt); rt = setTimeout(() => { drawScore(); showCoachBars(); }, 120); }).observe($('sheetWrap'));
   new ResizeObserver(() => { visualsDirty = true; rowCache = null; }).observe($('stage'));
-  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { lanes.readColors(); visualsDirty = true; });
   transport.addEventListener('loop', () => (visualsDirty = true));
   // The bars the coach is on: marked, and while she's talking (not playing) at the top of the score.
   transport.addEventListener('loop', () => { if (app.classList.contains('in-coach')) { renderer.setLoop(transport.loop); showCoachBars(); } });
@@ -1258,10 +1258,25 @@ function applySettings() {
   document.querySelectorAll('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(!!store.get(b.dataset.toggle))));
   document.documentElement.classList.toggle('notes-colored', !!store.get('colorNotes'));
   document.documentElement.classList.toggle('paper', !!store.get('paper'));
+  applyTheme();
   lanes?.setOptions({ sticking: store.get('sticking'), colored: !!store.get('colorNotes') });
   updateMixState();
   visualsDirty = true;
 }
+
+/** Dark or light, and the snow. index.html sets the same class before the first paint. */
+function applyTheme() {
+  const dark = store.get('dark') !== false;
+  document.documentElement.classList.toggle('light', !dark);
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0a0a0a' : '#ffffff';
+  lanes?.readColors();
+  for (const s of snow) s.set(!!store.get('snow'));
+}
+// Beside the falling notes no flakes fall: only the drift stays.
+const snow = [
+  new Snow({ flakes: $('snow'), drift: $('snowDrift'), quiet: () => $('stage').dataset.view.includes('lanes') }),
+  new Snow({ flakes: $('snowLib') }),
+];
 
 function storedViews() {
   let v = store.get('views');

@@ -16,8 +16,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a">
+  <!-- Dark unless Settings says otherwise; set before anything is drawn (see applyTheme in js/app.js) -->
+  <script>try { if (JSON.parse(localStorage.getItem('pocket.settings.v1') || '{}').dark === false) document.documentElement.classList.add('light'); } catch {}</script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -34,6 +35,8 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3.5v17M4.6 7.75l14.8 8.5M19.4 7.75l-14.8 8.5M9.8 5l2.2 2 2.2-2M9.8 19l2.2-2 2.2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor"/></symbol>
       <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></symbol>
       <symbol id="i-back15" viewBox="0 0 24 24"><path d="M5.5 9.5A7.5 7.5 0 1 1 5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.5 5.5 5.5 9.8 9.6 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="12.6" y="15.6" font-size="7.4" font-weight="700" text-anchor="middle" fill="currentColor" font-family="system-ui,sans-serif">15</text></symbol>
@@ -91,6 +94,7 @@
 
     <main class="main">
       <section class="screen library" id="library" aria-label="Library">
+        <canvas class="snow" id="snowLib" aria-hidden="true" hidden></canvas>
         <header class="topbar">
           <button class="icon-btn only-drawer lib-menu" data-action="menu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
           <button class="icon-btn only-wide" data-action="side" aria-label="Hide sidebar" aria-expanded="true"><svg><use href="#i-sidebar"/></svg></button>
@@ -153,6 +157,8 @@
           <button class="play-pause" id="playPause" aria-label="Pause" title="Pause (Space or Esc)"><svg><use id="playPauseIcon" href="#i-pause"/></svg><span id="playPauseTxt">Pause</span></button>
         </header>
         <div class="stage" id="stage" data-view="score">
+          <canvas class="snow" id="snow" aria-hidden="true" hidden></canvas>
+          <canvas class="snow-drift" id="snowDrift" aria-hidden="true" hidden></canvas>
           <!-- Play with song: the recording's player stays on the page (so it keeps playing) but can't be seen or tapped -->
           <div class="song-player" aria-hidden="true"><div id="songYT"></div></div>
           <div class="sheet-wrap" id="sheetWrap">
@@ -262,6 +268,11 @@
         </div>
         <!-- All songs: preferences kept for every lesson and song -->
         <div class="set-sec" id="setAllH">All songs</div>
+        <div class="set-h">Look</div>
+        <div class="set-group">
+          <button class="set-row" data-toggle="dark" aria-pressed="true"><svg><use href="#i-moon"/></svg><span>Dark mode</span><span class="sw" aria-hidden="true"></span></button>
+          <button class="set-row" data-toggle="snow" aria-pressed="true"><svg><use href="#i-snow"/></svg><span>Snow</span><span class="sw" aria-hidden="true"></span></button>
+        </div>
         <div class="set-h">Notation</div>
         <div class="set-group">
           <button class="set-row" data-toggle="counting" aria-pressed="true"><span class="menu-k">1e&amp;a</span><span>Counting</span><span class="sw" aria-hidden="true"></span></button>

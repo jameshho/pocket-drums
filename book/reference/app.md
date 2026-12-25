@@ -93,7 +93,7 @@ Scoring and coach numbers are on the page Playing, scoring and the coach.
 | Preview on a card | 2 bars | Longer plays more |
 
 ## Look and art
-- Black and white, with gold for what is active or playing. It follows the device's light or dark setting.
+- Black and white, with gold for what is active or playing. It is dark unless you turn off Dark mode in Settings.
 - **One colour for each drum**, the same on the kit, in the falling notes and in coloured notes: hi-hat light cyan, crash blue, ride lavender, snare red, tom 1 yellow, tom 2 orange, floor tom pink, kick green. Chosen so they stay apart for red-green colour blindness.
 - **Songs**: one flat colour from the cover replaces the gold while you practise. 12 songs stay gold.
 - **The kit** is drawn from the drummer's seat, in code, not a picture file.

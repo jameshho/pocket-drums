@@ -6,6 +6,8 @@ const defaults = {
   sticking: true,
   colorNotes: false,
   paper: false, // the score in black on cream paper
+  dark: true, // the app's own choice, not the device's
+  snow: true, // a few flakes, and a drift above the practice controls (visual/snow.js)
   metronome: false,
   countIn: 1,
   loop: true,
@@ -63,7 +65,7 @@ function migrate() {
  * filters), loopHintSeen, coachMet and voiceHint (hints already shown) and kitOn (reconnect the kit next time).
  */
 export const PREFS = [
-  'counting', 'sticking', 'colorNotes', 'paper', 'notationSize', 'metronome', 'countIn', 'loop', 'view', 'views', 'sideCollapsed',
+  'dark', 'snow', 'counting', 'sticking', 'colorNotes', 'paper', 'notationSize', 'metronome', 'countIn', 'loop', 'view', 'views', 'sideCollapsed',
   'mixer', 'muteAll', 'tempos', 'appDrums', 'songDrums', 'songOffsets', 'songRates', 'playOpts',
   'kitScore', 'kitKeys', 'kitMap', 'kitLatency', 'coachVoice',
   'takeLevels', 'takeNudge', 'songFileStarts',
