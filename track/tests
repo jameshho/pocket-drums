@@ -1,0 +1,6 @@
+# Pocket's tests, run on the merged result before Merge puts a change into main. One command per line, from this folder.
+# Pocket has no test suite of its own: these are its checks. About a second.
+# Every pattern and song file parses and is valid.
+node tools/validate-patterns.mjs
+# Every chapter, section and pattern has a teaching note within length.
+python3 tools/course-notes.py --check
