@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Hysteria score, transcribed from the video's scrolling score.
 
 Score source: https://www.youtube.com/watch?v=Ngpri-GPGOI (written 93.3 BPM, 83 bars:

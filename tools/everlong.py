@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Everlong (Foo Fighters) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=4AggxesLc1k (158 BPM). The video's

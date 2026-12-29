@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Fit a song's `sync` from downbeats timed from the video's score cursor.
 
-    python3 tools/fit-sync.py DOWNBEATS --first VIDEO_BAR [--from BAR] [--to BAR] [--every N]
+    python3.13 tools/fit-sync.py DOWNBEATS --first VIDEO_BAR [--from BAR] [--to BAR] [--every N]
 
 DOWNBEATS is a JSON file (or `-` for stdin, or the JSON text itself) holding
 [[video bar, seconds], ...], or an object with a "downbeats" list, as

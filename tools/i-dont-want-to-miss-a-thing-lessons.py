@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the I Don't Want to Miss a Thing lessons from the full score.
 
 Each lesson takes four bars of patterns/s61f-i-dont-want-to-miss-a-thing-full.json with
 the hard parts of the song, so they can be practised on their own before the
 full song.
 
-    python3 tools/i-dont-want-to-miss-a-thing-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/i-dont-want-to-miss-a-thing-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

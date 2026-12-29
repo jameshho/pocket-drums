@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Adds a transcribed song to the app in one step.
 
 A song session leaves its scripts and pattern files (lessons of four bars in a
@@ -17,8 +17,8 @@ file, `tools/songs/<slug>.json`:
 
 Then:
 
-    python3 tools/add-song.py zombie            # or several slugs at once
-    python3 tools/add-song.py zombie --dry-run  # show what would change
+    python3.13 tools/add-song.py zombie            # or several slugs at once
+    python3.13 tools/add-song.py zombie --dry-run  # show what would change
 
 It (re)places the song in `patterns/index.json` as a song section (lessons, then
 the full score) at the end of that chapter, sets the genre in `data/catalog.json`, adds or
@@ -218,7 +218,7 @@ def main():
         print(f'\nChapter {chapter_id} ("{c["title"]}"): its intro and note name its songs; update them by hand:\n  {c.get("intro", "")}')
     print('\nThen write the teaching notes (docs/course-notes.md says how): the song section\'s "brief" and "note"\n'
           'in patterns/index.json, and an entry for each new pattern in data/lesson-notes.json.\n'
-          'Finish with: python3 tools/course-notes.py')
+          'Finish with: python3.13 tools/course-notes.py')
     if ok.returncode or problems:
         sys.exit(1)
 

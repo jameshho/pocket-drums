@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full From The Start (Laufey) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=NQYFcebfnTE (the recording runs at
@@ -145,7 +145,7 @@ measures[0]['dynamic'] = 'mp'
 assert len(measures) == 105 - FIRST + 1, len(measures)
 
 # Timed from the score cursor (.captures/from-the-start/downbeats.json) with
-#   python3 tools/fit-sync.py .captures/from-the-start/downbeats.json --first 8 --from 9 --to 105
+#   python3.13 tools/fit-sync.py .captures/from-the-start/downbeats.json --first 8 --from 9 --to 105
 # 97 downbeats, max residual 0.11 s, so no points. (The cursor reached the
 # video's bar 8 0.19 s early, so it is left out of the fit.)
 START = 11.64   # video time of our bar 1 (the video's bar 8)

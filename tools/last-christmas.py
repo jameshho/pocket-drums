@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Last Christmas (Wham!) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=QAyuZnTLRjI (107 BPM, as the score marks

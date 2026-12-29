@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Yellow (Coldplay) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=Ssz69tFTS7Y (86.8 BPM). The video

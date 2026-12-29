@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full You Belong With Me score, transcribed from the video's scrolling score.
 
 Score source: https://www.youtube.com/watch?v=DPZ2kn-ipgU (written 130 BPM).

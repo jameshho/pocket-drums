@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full 海闊天空 (Beyond) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=O6_NyhVGsQA (76.9 BPM). The drums come

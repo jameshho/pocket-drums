@@ -143,6 +143,6 @@ Written down for the next batch: songs with a half-time chorus, a shuffle or a s
 
 ## For Claude
 - The course order is `patterns/index.json`; the songs' kinds, covers and colours are `data/catalog.json`; notes are `data/lesson-notes.json` with a `brief` beside each `note` (change both together).
-- For a song never hand-edit those lists: use `python3 tools/add-song.py <slug>` with `tools/songs/<slug>.json` (`chapter` sets its place). Then write its notes by hand.
-- `docs/course-notes.md` is generated: run `python3 tools/course-notes.py`, then `node tools/build-sw.mjs`.
+- For a song never hand-edit those lists: use `python3.13 tools/add-song.py <slug>` with `tools/songs/<slug>.json` (`chapter` sets its place). Then write its notes by hand.
+- `docs/course-notes.md` is generated: run `python3.13 tools/course-notes.py`, then `node tools/build-sw.mjs`.
 - `docs/pattern-format.md` explains the lesson files. Each lesson file is written by a script in `tools/`.

@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Each song's own colour, picked from its album cover: replaces the gold while the song is practised.
 
-    python3 tools/song-colors.py            fill in songs that have a cover but no "color" yet
-    python3 tools/song-colors.py "Yellow" "#f0a030"    set one by hand from its cover (still made readable)
+    python3.13 tools/song-colors.py            fill in songs that have a cover but no "color" yet
+    python3.13 tools/song-colors.py "Yellow" "#f0a030"    set one by hand from its cover (still made readable)
 
 Writes "color": ["<dark theme>", "<light theme>"] beside the cover in data/catalog.json. Both are checked:
 4.5:1 as text on the page and on the tinted bar, and as the button under its label. A cover without a

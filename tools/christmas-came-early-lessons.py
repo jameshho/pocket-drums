@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Christmas Came Early lessons from the full score.
 
 Each lesson takes four bars in a row of
 patterns/s64g-christmas-came-early-full.json, so the shuffle and its fills can be
 practised on their own before the full song.
 
-    python3 tools/christmas-came-early-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/christmas-came-early-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

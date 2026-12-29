@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Back in Black lessons from the full score.
 
 Each lesson takes four bars in a row of
 patterns/s53h-back-in-black-full.json, so the riff, the stabs and
 the stops can be practised on their own before the full song.
 
-    python3 tools/back-in-black-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/back-in-black-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

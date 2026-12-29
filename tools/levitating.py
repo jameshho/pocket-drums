@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Levitating score, transcribed from the video's score.
 
 Source: https://www.youtube.com/watch?v=KvWTOEVOeno (103 BPM, 86 bars).

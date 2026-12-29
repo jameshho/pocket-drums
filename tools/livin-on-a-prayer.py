@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Livin' On A Prayer score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=aMqfqDeUo0Q (marked 122 BPM, 110 bars).

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full You Give Love a Bad Name score, transcribed from the video's on-screen score.
 
 Score source: https://www.youtube.com/watch?v=xX1Z6K5tlDY (111 bars). The video's

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Don't Stop Believin' (Journey) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=dar0A6JQcSY (121 BPM written). The video

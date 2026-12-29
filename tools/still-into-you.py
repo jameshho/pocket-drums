@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Still Into You (Paramore) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=qp8etdQjHPo (about 136 BPM). The drums

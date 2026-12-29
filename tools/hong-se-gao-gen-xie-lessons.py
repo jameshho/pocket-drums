@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the 红色高跟鞋 lessons from the full score.
 
 Each lesson is four bars in a row of
@@ -6,7 +6,7 @@ patterns/s26f-hong-se-gao-gen-xie-full.json, a real passage of the song, so it
 can be practised on its own (and played along with the recording) before the
 full song.
 
-    python3 tools/hong-se-gao-gen-xie-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/hong-se-gao-gen-xie-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

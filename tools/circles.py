@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Circles (Post Malone) score, transcribed from the video's score.
 
 Source: https://www.youtube.com/watch?v=P69ooyukIKs (120 BPM). The video opens

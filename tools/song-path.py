@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Generates the song chapters (patterns/s01-*.json … s20-*.json).
 
 Each song gets a "prep" pattern that teaches the hard part on its own, then a
 short drill of that part as it appears in the song (with a `song` block that
 links the play-along video). See docs/song-research.md for how the songs were researched.
 
-    python3 tools/song-path.py && node tools/validate-patterns.mjs
+    python3.13 tools/song-path.py && node tools/validate-patterns.mjs
 """
 import importlib.util, os
 

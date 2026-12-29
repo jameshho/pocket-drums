@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Sugar lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s63j-sugar-full.json, so the verse
 groove, each kind of fill, the bridge stop, the open hi-hats, the ride chorus and the
 ending can be practised on their own before the full song.
 
-    python3 tools/sugar-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/sugar-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

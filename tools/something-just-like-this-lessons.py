@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Something Just Like This lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s62h-something-just-like-this-full.json:
 the change from hi-hat to cross-stick, four on the floor and its flams, the chorus toms,
 the drop, the floor-tom crescendo, the breakdown stabs and the ending.
 
-    python3 tools/something-just-like-this-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/something-just-like-this-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

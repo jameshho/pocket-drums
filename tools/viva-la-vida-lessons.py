@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Viva la Vida lessons from the full score.
 
 Each lesson is four bars in a row of patterns/s23e-viva-la-vida-full.json,
 a real passage of the song, so it can be practised on its own (and played
 along with the recording) before the full song.
 
-    python3 tools/viva-la-vida-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/viva-la-vida-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

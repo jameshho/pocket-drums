@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the I Love Rock 'N Roll lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s60g-i-love-rock-n-roll-full.json,
 so the intro, the dropped beats, the fill into the chorus, the breakdown flams and
 the ending can be practised on their own before the full song.
 
-    python3 tools/i-love-rock-n-roll-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/i-love-rock-n-roll-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 
