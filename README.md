@@ -212,7 +212,7 @@ dependency is VexFlow, bundled locally.
 ## Run
 
 ```bash
-python3 tools/serve.py        # http://localhost:8173 (no-cache dev server)
+python3.13 tools/serve.py        # http://localhost:8173 (no-cache dev server)
 ```
 
 Any static file server works. On `localhost` the service worker is skipped so
@@ -312,7 +312,7 @@ will feel hard and what to aim for. Chapter and section notes are in
 `patterns/index.json`; pattern notes are in `data/lesson-notes.json`. Each note
 sits beside the labelled lines (`brief`) it was written from.
 [docs/course-notes.md](docs/course-notes.md) lists them all and says how to
-change one; `python3 tools/course-notes.py` regenerates it.
+change one; `python3.13 tools/course-notes.py` regenerates it.
 
 The order follows the sequence that graded syllabi and method books share
 (RSL Rockschool and Trinity Rock & Pop grades, Alfred's Drum Method, Reed's

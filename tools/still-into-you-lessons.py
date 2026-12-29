@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Still Into You lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s43j-still-into-you-full.json,
 a real passage of the song, so it can be practised on its own (and played
 with the recording) before the full song.
 
-    python3 tools/still-into-you-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/still-into-you-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

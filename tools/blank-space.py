@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Blank Space (Taylor Swift) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=JpWt3ydGxX8 (the score is marked 80 BPM;

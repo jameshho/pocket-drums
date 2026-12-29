@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Local dev server with caching disabled. Usage: python3 tools/serve.py [port]"""
+#!/usr/bin/env python3.13
+"""Local dev server with caching disabled. Usage: python3.13 tools/serve.py [port]"""
 import http.server, sys, os
 
 class Handler(http.server.SimpleHTTPRequestHandler):

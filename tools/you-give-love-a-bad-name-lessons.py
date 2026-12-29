@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the You Give Love a Bad Name lessons from the full score.
 
 Each lesson takes four bars in a row of
 patterns/s65j-you-give-love-a-bad-name-full.json with the hard parts of the song, so
 they can be practised on their own before the full song.
 
-    python3 tools/you-give-love-a-bad-name-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/you-give-love-a-bad-name-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

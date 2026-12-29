@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Generates the course's core-skill lessons (patterns/c01-*.json … c34-*.json).
 
 These fill the gaps between the grooves and songs: counting, subdivisions,
 rudiments, accents, independence, triplets and swing. Each bar is written on a
 beat grid so bar lengths always add up. Re-run after editing:
 
-    python3 tools/course.py && node tools/validate-patterns.mjs
+    python3.13 tools/course.py && node tools/validate-patterns.mjs
 """
 import json, os, re
 

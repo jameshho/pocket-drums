@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Dance Monkey lessons from the full score.
 
 Each lesson is four bars in a row of patterns/s11f-dance-monkey-full.json, a
@@ -6,7 +6,7 @@ real passage of the song, labelled "(bar N)" so the app can play it along with
 the recording. The lessons are in song order. The verse 2 stops (s11) used to
 be written by tools/song-path.py; this script now writes them.
 
-    python3 tools/dance-monkey-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/dance-monkey-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

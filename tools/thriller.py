@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Thriller score, transcribed from the video's score.
 
 Source: https://www.youtube.com/watch?v=SPAd-4dzFu0 (118.4 BPM, 161 bars).

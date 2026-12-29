@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Just The Way You Are lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s47f-just-the-way-you-are-full.json
 with the hard parts of the song, so they can be practised on their own before
 the full song.
 
-    python3 tools/just-the-way-you-are-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/just-the-way-you-are-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

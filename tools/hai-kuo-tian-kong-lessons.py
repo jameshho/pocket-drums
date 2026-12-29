@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the 海闊天空 lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s22g-hai-kuo-tian-kong-full.json with
 the hard parts of the song, so they can be practised on their own before the
 full song. Bar numbers are the full score's (the video's bar number minus 32).
 
-    python3 tools/hai-kuo-tian-kong-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/hai-kuo-tian-kong-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

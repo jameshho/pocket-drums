@@ -10,7 +10,7 @@ sips -s format jpeg -s formatOptions 85 -Z 256 original.png --out covers/<slug>.
 ```
 
 Crop a non-square image to a square first (`sips -c <side> <side>`).
-`python3 tools/add-song.py <slug>` adds `"cover": "covers/<slug>.jpg"` to the song's
+`python3.13 tools/add-song.py <slug>` adds `"cover": "covers/<slug>.jpg"` to the song's
 entry in `data/catalog.json` when the file exists; for a song already added, re-run it.
 Songs without a `cover` show a neutral placeholder. Patterns never show a cover.
 Run `node tools/build-sw.mjs` afterwards so the artwork works offline.

@@ -55,7 +55,7 @@ or Play with song can't play it. Then read the score video with
    page) and `sc.zoom(i, {x0, x1, y0, y1})` enlarges part of one, for bars the
    cursor never reached.
 5. Fit the sync:
-   `python3 tools/fit-sync.py .captures/<slug>/downbeats.json --first <video bar of our bar 1>`.
+   `python3.13 tools/fit-sync.py .captures/<slug>/downbeats.json --first <video bar of our bar 1>`.
    Use `--from`/`--to` to leave out count-ins or bars after the drums stop.
    Paste the printed `sync`; if the max residual is over 0.15 s it also prints
    `points`: paste those too.
@@ -94,7 +94,7 @@ lesson summary and the research-doc cells; see the top of
 `tools/add-song.py`), then run:
 
 ```sh
-python3 tools/add-song.py <slug>
+python3.13 tools/add-song.py <slug>
 ```
 
 It adds the song as a section (lessons, then the full score) at the end of that
@@ -107,17 +107,17 @@ they name its songs.
 Then write the teaching notes, as [course-notes.md](course-notes.md) describes:
 `brief` and `note` for the song's section in `patterns/index.json`, and an entry
 for each of its patterns in `data/lesson-notes.json`. Run
-`python3 tools/course-notes.py --check` to see what is missing, then
-`python3 tools/course-notes.py` and `node tools/build-sw.mjs`. Use `--dry-run` to see what it would change.
+`python3.13 tools/course-notes.py --check` to see what is missing, then
+`python3.13 tools/course-notes.py` and `node tools/build-sw.mjs`. Use `--dry-run` to see what it would change.
 
 Album artwork is optional: save it as `covers/<slug>.jpg`, 256 × 256, before
 running add-song.py, which then adds `"cover"` to the song's entry in
 `data/catalog.json` (see `covers/README.md`). Without it the song shows a
 neutral placeholder.
 
-Then run `python3 tools/song-colors.py`: it picks the song's own colour from the
+Then run `python3.13 tools/song-colors.py`: it picks the song's own colour from the
 cover, which stands in for the gold while the song is practised. Look at it in the
-app; to choose another from the cover, `python3 tools/song-colors.py "<title>" "#rrggbb"`.
+app; to choose another from the cover, `python3.13 tools/song-colors.py "<title>" "#rrggbb"`.
 
 add-song.py also writes the song's share link (`share/<slug>.html` and a
 1200 × 630 picture, `share/<slug>.jpg`) with `node tools/share-cards.mjs <slug>`,
@@ -127,7 +127,7 @@ the song. Re-run it after adding or changing a cover.
 
 ## 4. Check it in the app
 
-`python3 tools/serve.py`, open `#/p/<slug>-full`, turn on Play with song and
+`python3.13 tools/serve.py`, open `#/p/<slug>-full`, turn on Play with song and
 check it lands on the right bar early and late, then open the lessons and
 check Play with song starts each one at its bars.
 No console errors.
@@ -135,7 +135,7 @@ No console errors.
 In a worktree, serve that worktree on a port of its own, or you test another
 checkout: `preview_start` by name always runs the main checkout's
 `.claude/launch.json` and reuses a server of that name. Start
-`python3 <absolute path to the worktree>/tools/serve.py <port>` with Bash in the
+`python3.13 <absolute path to the worktree>/tools/serve.py <port>` with Bash in the
 background (pick a free port, not 8173), open
 `preview_start` with `url: http://localhost:<port>/#/p/<slug>-full`, and stop
 the server when done. Don't add a launch.json entry for it.

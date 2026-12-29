@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Uptown Funk (Mark Ronson ft. Bruno Mars) score, transcribed from the video's score.
 
 Source: https://www.youtube.com/watch?v=SSQg-jrD3yA (115 BPM, 128 bars). The

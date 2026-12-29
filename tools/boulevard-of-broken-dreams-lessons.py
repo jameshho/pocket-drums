@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Boulevard of Broken Dreams lessons from the full score.
 
 Each lesson is four bars in a row of
@@ -6,7 +6,7 @@ patterns/s24f-boulevard-of-broken-dreams-full.json, a real passage of the song,
 so it can be practised on its own (and played along with the recording) before
 the full song.
 
-    python3 tools/boulevard-of-broken-dreams-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/boulevard-of-broken-dreams-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

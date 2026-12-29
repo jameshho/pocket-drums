@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Highway to Hell lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s58h-highway-to-hell-full.json,
 so the build, the chorus hits, the pushes and stops and the bridge can be
 practised on their own before the full song.
 
-    python3 tools/highway-to-hell-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/highway-to-hell-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

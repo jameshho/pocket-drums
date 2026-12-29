@@ -165,7 +165,7 @@ Written down as not built yet:
 - "Put the newest Pocket online."
 
 ## For Claude
-- Plain HTML, CSS and JavaScript, no build step. `python3 tools/serve.py` (port 8173).
+- Plain HTML, CSS and JavaScript, no build step. `python3.13 tools/serve.py` (port 8173).
 - After any change: `node tools/validate-patterns.mjs`, then `node tools/build-sw.mjs` (offline list).
 - Adding a song: follow `docs/adding-a-song.md`; `tools/add-song.py` does the shared edits. Never put YouTube channel names in files.
 - Colours: top of `css/app.css`; a song's colour: `tools/song-colors.py`, saved in `data/catalog.json`. First-start pictures: `tools/tour-shots.mjs`.

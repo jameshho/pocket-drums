@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds patterns/s40h-believer-full.json, Believer by Imagine Dragons, from the score video.
 
 Each bar is written as four beats. A beat is one string:
@@ -8,7 +8,7 @@ Each bar is written as four beats. A beat is one string:
   "r"            a quarter rest
 Kick goes to the feet voice and everything else to the hands.
 
-    python3 tools/believer.py && node tools/validate-patterns.mjs
+    python3.13 tools/believer.py && node tools/validate-patterns.mjs
 """
 import json, pathlib
 

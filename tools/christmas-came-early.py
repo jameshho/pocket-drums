@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds patterns/s64g-christmas-came-early-full.json, Christmas Came Early by LISA:
 107 bars, from the snare pickup where the drums come in to the last bar with drums.
 
@@ -24,7 +24,7 @@ Kick goes to the feet voice and everything else to the hands.
 The recording is the song's official visualizer, with no score on screen; the sync is
 fitted to downbeats measured from bar 2 to bar 107.
 
-    python3 tools/christmas-came-early.py && node tools/validate-patterns.mjs
+    python3.13 tools/christmas-came-early.py && node tools/validate-patterns.mjs
 """
 import json, pathlib
 

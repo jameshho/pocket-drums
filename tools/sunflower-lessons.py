@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Sunflower lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s52h-sunflower-full.json
 with the hard parts of the song, so they can be practised on their own before
 the full song.
 
-    python3 tools/sunflower-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/sunflower-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 
