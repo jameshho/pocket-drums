@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds patterns/s53h-back-in-black-full.json, Back in Black by AC/DC, from the
 score video.
 
@@ -15,7 +15,7 @@ flam, notes in the second space = floor tom.
 The band plays without a click and drifts between 92 and 97 BPM, so the sync
 lists `points`, the downbeats timed from the score cursor every four bars.
 
-    python3 tools/back-in-black.py && node tools/validate-patterns.mjs
+    python3.13 tools/back-in-black.py && node tools/validate-patterns.mjs
 """
 import bisect, json, pathlib
 

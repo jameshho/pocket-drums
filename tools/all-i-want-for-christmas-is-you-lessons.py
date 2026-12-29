@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the All I Want For Christmas Is You lessons from the full score.
 
 Each lesson takes four bars in a row of
 patterns/s51i-all-i-want-for-christmas-is-you-full.json, so the fills can be
 practised on their own before the full song.
 
-    python3 tools/all-i-want-for-christmas-is-you-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/all-i-want-for-christmas-is-you-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

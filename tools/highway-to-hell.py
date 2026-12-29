@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds patterns/s58h-highway-to-hell-full.json, Highway to Hell by AC/DC, from the
 score video.
 
@@ -16,7 +16,7 @@ flam, a note in the top space = high tom.
 The fit drifts up to 0.31 s from a straight line, so the sync lists `points`,
 the downbeats timed from the score cursor every four bars.
 
-    python3 tools/highway-to-hell.py && node tools/validate-patterns.mjs
+    python3.13 tools/highway-to-hell.py && node tools/validate-patterns.mjs
 """
 import bisect, json, pathlib
 

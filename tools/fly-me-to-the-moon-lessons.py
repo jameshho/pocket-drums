@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Fly Me to the Moon lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s34g-fly-me-to-the-moon-full.json,
 a real passage of the song, so it can be practised on its own (and played
 along with the recording) before the full song.
 
-    python3 tools/fly-me-to-the-moon-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/fly-me-to-the-moon-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

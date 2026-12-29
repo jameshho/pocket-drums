@@ -8,7 +8,7 @@ Every teaching note in the course, with the labelled lines it was written from. 
 2. `brief` holds the facts as short labelled lines. `note` is the message the student reads: written from those lines, in the voice of an encouraging teacher talking to "you".
 3. Keep notes short: chapters up to about 80 words, sections about 60 (songs 70), patterns about 45.
 4. Each note says, as far as it applies: what the student already knows that this builds on, what is new, the one thing that will feel hard, how they know they have it, and what comes next.
-5. Run `python3 tools/course-notes.py`, then `node tools/build-sw.mjs`.
+5. Run `python3.13 tools/course-notes.py`, then `node tools/build-sw.mjs`.
 
 Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Ready when, Next. Sections use Goal, Watch out for, Ready when. Song sections use Why this song, How to approach, Watch out for, Ready when. Patterns use New, Tip, Ready when.
 

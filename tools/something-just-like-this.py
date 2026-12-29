@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds patterns/s62h-something-just-like-this-full.json, Something Just Like This by
 The Chainsmokers & Coldplay, from the score video.
 
@@ -15,7 +15,7 @@ a crossed x side by side on one beat, both play: hi-hat and crash together.
 
 The cursor keeps a steady 103 BPM (max residual 0.14 s), so the sync has no points.
 
-    python3 tools/something-just-like-this.py && node tools/validate-patterns.mjs
+    python3.13 tools/something-just-like-this.py && node tools/validate-patterns.mjs
 """
 import json, pathlib
 
@@ -154,7 +154,7 @@ for label, bars in SECTIONS:
 measures[0]['dynamic'] = 'mf'
 assert len(measures) == 96, len(measures)
 
-# python3 tools/fit-sync.py .captures/something-just-like-this/downbeats.json --first 3 --from 3
+# python3.13 tools/fit-sync.py .captures/something-just-like-this/downbeats.json --first 3 --from 3
 START, BPM = 9.60, 103.05
 
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full 24K Magic (Bruno Mars) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=alwsITVslys (about 107 BPM). The drums

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Fly Me to the Moon (Frank Sinatra) score, transcribed from the video's score.
 
 Source: https://www.youtube.com/watch?v=yqEGaqdqbhI (about 119 BPM; the

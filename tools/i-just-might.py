@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full I Just Might (Bruno Mars) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=zVvh5rkeiDI (the score is marked 103 BPM).

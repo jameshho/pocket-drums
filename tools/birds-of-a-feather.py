@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full BIRDS OF A FEATHER score, transcribed from the video's scrolling score.
 
 Score source: https://www.youtube.com/watch?v=7M81R1MEEC0 (written 105 BPM, 92 bars).

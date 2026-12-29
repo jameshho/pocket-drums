@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Wonderwall (Oasis) score, transcribed from the video's paged score.
 
 Source: https://www.youtube.com/watch?v=gdJzQ0hhOSU (about 87 BPM), a drum

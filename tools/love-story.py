@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Love Story (Taylor Swift) score, transcribed from the video's page-by-page score.
 
 Source: https://www.youtube.com/watch?v=xNPv5ESnmgg (119 BPM). The video's bar 1

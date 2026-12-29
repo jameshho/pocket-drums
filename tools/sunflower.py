@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Sunflower (Post Malone & Swae Lee) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=vjX4Ve8yXgc (the score is marked 90 BPM).

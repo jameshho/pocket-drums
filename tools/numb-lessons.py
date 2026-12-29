@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Numb lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s59i-numb-full.json with the
 hard parts of the song, so they can be practised on their own before the full
 song.
 
-    python3 tools/numb-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/numb-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

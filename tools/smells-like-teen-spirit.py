@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Smells Like Teen Spirit (Nirvana) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=DEQtno7BEUU (118 BPM written). The video opens

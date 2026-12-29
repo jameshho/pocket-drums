@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full 红色高跟鞋 (蔡健雅) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=Jthqi1P7UUo (88 BPM). The video opens

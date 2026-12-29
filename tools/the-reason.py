@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full The Reason (Hoobastank) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=HKqHlIwaO6c (one line of score that turns pages, with a

@@ -1,11 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the You Belong With Me lessons from the full score.
 
 Each lesson is four bars in a row of patterns/s44k-you-belong-with-me-full.json,
 in song order, so the parts can be practised on their own before the full
 song. The cowbell is played on the ride bell (see tools/you-belong-with-me.py).
 
-    python3 tools/you-belong-with-me.py && python3 tools/you-belong-with-me-lessons.py
+    python3.13 tools/you-belong-with-me.py && python3.13 tools/you-belong-with-me-lessons.py
 """
 import copy, json, os
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Californication (Red Hot Chili Peppers) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=PcpC2ZsRFBI (written at 97 BPM). The

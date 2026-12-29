@@ -196,7 +196,7 @@ Then add both files to a chapter in `patterns/index.json`, at the right
 difficulty point, and re-run:
 
 ```sh
-python3 tools/song-path.py && node tools/validate-patterns.mjs && node tools/build-sw.mjs
+python3.13 tools/song-path.py && node tools/validate-patterns.mjs && node tools/build-sw.mjs
 ```
 
 ### Song maps

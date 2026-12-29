@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds patterns/s63j-sugar-full.json, Sugar by Maroon 5, from the score video.
 
 Source: https://www.youtube.com/watch?v=Jzbxy40hO-Q (a drum cover over the recording
@@ -19,7 +19,7 @@ Each bar is written as eight eighth-note slots. A slot holds the hits on that ei
 'r' for a rest, '-' to hold the slot before it (a quarter note), or two sixteenths
 joined with ','. Kick and hi-hat foot go to the feet; everything else to the hands.
 
-    python3 tools/sugar.py && node tools/validate-patterns.mjs
+    python3.13 tools/sugar.py && node tools/validate-patterns.mjs
 """
 import json, pathlib
 

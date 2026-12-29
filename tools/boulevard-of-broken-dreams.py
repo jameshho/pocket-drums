@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Boulevard of Broken Dreams (Green Day) score, transcribed from the video's paged score.
 
 Source: https://www.youtube.com/watch?v=78Rnh_yKE3I ([Lv.04], 83.5 BPM). The

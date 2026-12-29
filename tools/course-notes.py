@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Writes docs/course-notes.md: every teaching note in the course with the labelled
 lines it was written from.
 
@@ -10,8 +10,8 @@ The notes live in two files:
 "note" is what the student reads. "brief" is the short, factual source: change a line
 there, rewrite the note to match, then run this to refresh the doc:
 
-    python3 tools/course-notes.py          # write docs/course-notes.md
-    python3 tools/course-notes.py --check  # list missing or over-long notes, write nothing
+    python3.13 tools/course-notes.py          # write docs/course-notes.md
+    python3.13 tools/course-notes.py --check  # list missing or over-long notes, write nothing
 """
 import json, os, sys
 
@@ -43,7 +43,7 @@ def main():
            '3. Keep notes short: chapters up to about 80 words, sections about 60 (songs 70), patterns about 45.\n',
            '4. Each note says, as far as it applies: what the student already knows that this builds on, '
            'what is new, the one thing that will feel hard, how they know they have it, and what comes next.\n',
-           '5. Run `python3 tools/course-notes.py`, then `node tools/build-sw.mjs`.\n\n',
+           '5. Run `python3.13 tools/course-notes.py`, then `node tools/build-sw.mjs`.\n\n',
            'Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Ready when, Next. '
            'Sections use Goal, Watch out for, Ready when. Song sections use Why this song, How to approach, '
            'Watch out for, Ready when. Patterns use New, Tip, Ready when.\n']

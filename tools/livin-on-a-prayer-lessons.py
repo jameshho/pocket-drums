@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Livin' On A Prayer lessons from the full score.
 
 Each lesson takes four bars in a row of patterns/s20h-livin-on-a-prayer-full.json with
@@ -6,7 +6,7 @@ the hard parts of the song, so they can be practised on their own before the
 full song. The pre-chorus triplet fill keeps its older file name and id
 (s20-livin-on-a-prayer-triplets.json, first written by tools/song-path.py).
 
-    python3 tools/livin-on-a-prayer-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/livin-on-a-prayer-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

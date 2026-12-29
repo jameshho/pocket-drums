@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds the Levitating lessons from the full score.
 
 Each lesson is four bars in a row of patterns/s02f-levitating-full.json, a real
@@ -6,7 +6,7 @@ passage of the song, labelled "(bar N)" so the app can play it along with the
 recording. The lessons are in song order. The first one (s02, the pre-chorus
 build) used to be written by tools/song-path.py; this script now writes it.
 
-    python3 tools/levitating-lessons.py && node tools/validate-patterns.mjs
+    python3.13 tools/levitating-lessons.py && node tools/validate-patterns.mjs
 """
 import copy, json, os
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Mr. Brightside (The Killers) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=NcHlfMHVSaM (148 BPM). The video's score

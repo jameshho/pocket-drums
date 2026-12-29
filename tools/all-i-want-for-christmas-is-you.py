@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds patterns/s51i-all-i-want-for-christmas-is-you-full.json, All I Want For
 Christmas Is You by Mariah Carey, from the score video.
 
@@ -31,7 +31,7 @@ Each bar is written as four beats. A beat is one string:
   "hh|t3|t3"     an eighth-note triplet ("r" for a rest inside it)
 Kick goes to the feet voice and everything else to the hands.
 
-    python3 tools/all-i-want-for-christmas-is-you.py && node tools/validate-patterns.mjs
+    python3.13 tools/all-i-want-for-christmas-is-you.py && node tools/validate-patterns.mjs
 """
 import json, pathlib
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full Dance Monkey score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=EAmgEaQ3fCk (98 BPM). The video's

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Builds patterns/s60g-i-love-rock-n-roll-full.json, I Love Rock 'N Roll by Joan Jett &
 the Blackhearts, from the score video.
 
@@ -22,7 +22,7 @@ sync lists `points`: every bar's downbeat. The score cursor ran up to 0.3 s ahea
 music, so the points come from the recording's audio instead (see POINTS). The app
 interpolates between the points by ticks, so the short bars come out right.
 
-    python3 tools/i-love-rock-n-roll.py && node tools/validate-patterns.mjs
+    python3.13 tools/i-love-rock-n-roll.py && node tools/validate-patterns.mjs
 """
 import bisect, json, pathlib
 

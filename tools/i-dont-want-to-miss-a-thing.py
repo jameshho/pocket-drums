@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full I Don't Want to Miss a Thing (Aerosmith) score, transcribed from the video's score.
 
 Source: https://www.youtube.com/watch?v=pLOGfxfeazg (about 60.5 BPM). The video's
@@ -17,7 +17,7 @@ crash, third space = snare, bottom space = kick, top space = high tom, fourth
 line = mid tom, second space = floor tom. The section names come from the lyrics
 the video prints under the staff.
 
-    python3 tools/i-dont-want-to-miss-a-thing.py && node tools/validate-patterns.mjs
+    python3.13 tools/i-dont-want-to-miss-a-thing.py && node tools/validate-patterns.mjs
 """
 import bisect, json, pathlib
 

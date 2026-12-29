@@ -1,10 +1,10 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Generates the 20-step beginner path (patterns/b01-*.json … b20-*.json).
 
 Each groove is written on a beat grid (8ths or 16ths) so bar lengths always add
 up, then emitted in the normal pattern format. Re-run after editing:
 
-    python3 tools/beginner-path.py && node tools/validate-patterns.mjs
+    python3.13 tools/beginner-path.py && node tools/validate-patterns.mjs
 """
 import json, os, re
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 """Full The Scientist (Coldplay) score, transcribed from the video's scrolling score.
 
 Source: https://www.youtube.com/watch?v=9wgOzA90qs4 (about 73 BPM). The first
