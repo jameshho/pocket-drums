@@ -7,6 +7,9 @@ The first time Pocket opens, Bonbon says hello, shows what's inside and asks wha
 
 ```mermaid
 flowchart TD
+  Phone[On a phone] -->|Play a song| Songs
+  Phone -->|Take a lesson| Level
+  Phone -->|Just look around| Home
   Hello[Welcome card] -->|Show me| Cards[Overview cards]
   Hello -->|Skip setup| Home[Home]
   Cards -->|Got it| Choose[What do you want to do?]
@@ -33,6 +36,7 @@ flowchart TD
 | It asks | your level, what you play on, where to start |
 | It keeps | your level, what you play on, your goal, and that the overview was seen |
 | Takes | about two minutes; every card can be skipped |
+| On a phone | a welcome, a tour you swipe and one choice |
 | Ends at | Home, a chapter, the Songs page or Drum Hero |
 
 ## How it goes
@@ -44,6 +48,8 @@ flowchart TD
 6. What will you play on? Electronic kit (only in Chrome or Edge), Computer keyboard, or Acoustic kit, practice pad or nothing yet.
 7. The keyboard try-out: hit D for the snare. Done or Skip this goes on.
 8. Where do you want to start? Follow the course opens a chapter, Learn a song I pick opens Songs, Just have fun opens Drum Hero.
+
+9. On a phone it is shorter: Bonbon on a full screen, a tour of three pages you swipe, then Play a pattern, Play a song or Take a lesson. Take a lesson asks your level and opens the chapter for it.
 
 ## When it goes wrong
 - No kit found: Bonbon says to check it's plugged in and switched on, with Look again, Use the keyboard and Back.

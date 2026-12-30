@@ -30,10 +30,12 @@
   <link rel="preload" href="fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/take-player.css">
+  <link rel="stylesheet" href="css/phone.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></g></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
       <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3.5v17M4.6 7.75l14.8 8.5M19.4 7.75l-14.8 8.5M9.8 5l2.2 2 2.2-2M9.8 19l2.2-2 2.2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -120,6 +122,9 @@
             <div class="p-meta" id="pMeta"></div>
             <h1 class="p-name" id="pTitle"></h1>
           </div>
+          <!-- While the microphone records, on every screen size: it takes the title's place, so nothing below moves -->
+          <div class="rec-sign" id="recSign" hidden><i class="rec-dot" aria-hidden="true"></i><b>Recording</b><span id="recSignTime" aria-hidden="true">0:00</span><i class="rec-sign-level" aria-hidden="true"><b id="recSignLevel"></b></i><button id="recSignStop" aria-label="Stop recording"><svg><use href="#i-stop"/></svg>Stop</button></div>
+          <span class="sr-only" id="recSay" role="status"></span>
           <button class="icon-btn info-btn" id="infoBtn" aria-label="Lesson info" title="Lesson info" aria-expanded="false" aria-controls="info"><svg><use href="#i-info"/></svg></button>
           <button class="icon-btn share-btn" id="shareBtn" aria-label="Share this song" title="Share this song" hidden><svg><use href="#i-share"/></svg></button>
           <button class="icon-btn fav-btn" id="favBtn" aria-pressed="false" aria-label="Add to favorites"><svg><use href="#i-heart"/></svg></button>
@@ -219,6 +224,8 @@
             </div>
             <button class="tog" id="tempoUp" aria-label="Faster" title="Faster (+)"><svg><use href="#i-plus"/></svg></button>
           </div>
+          <!-- Phones: everything that isn't needed while playing (moreSheet in app.js) -->
+          <button class="tog" id="moreBtn" aria-label="More" aria-haspopup="dialog"><svg><use href="#i-more"/></svg></button>
           <div class="t-tools">
             <div class="seg view-seg" id="viewSeg" role="group" aria-label="Show">
               <button data-view="score" aria-pressed="true" aria-label="Score" aria-keyshortcuts="V" data-tip=""><svg><use href="#i-score"/></svg></button>

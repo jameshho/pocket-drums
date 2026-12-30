@@ -18,6 +18,10 @@ flowchart LR
   Home -->|Carry on| Practice[Practice screen]
   Patterns -->|a card| Practice
   Songs -->|a card| Practice
+  Songs -->|a song, on a phone| Phone[On a phone]
+  Home -->|Play a pattern, on a phone| Phone
+  Patterns -->|a set, on a phone| Phone
+  Phone -->|Just the score| Practice
   Chapter -->|a pattern| Practice
   Mine -->|an imported score| Practice
 ```
@@ -37,6 +41,8 @@ flowchart LR
 1. The sidebar opens Home, Patterns, Songs, Course, My Scores and Drum Hero. On an upright phone the bottom tab bar does the same.
 2. A chapter on the Course page opens its chapter overview.
 3. Carry on on Home, a card on Patterns or Songs, a pattern in a chapter, or an imported score opens the practice screen.
+4. On a phone, Home and the Patterns page also lead to four sets of six patterns: pick a level, swipe, play four rounds, and tell Bonbon how it felt.
+5. On a phone a song opens a screen of its own first: Play with the song, Learn it with Bonbon, Drum Hero or Just the score.
 
 ## When it goes wrong
 - A file that isn't a Pocket score, or that the app can't play, is refused with a message. So is any score when the device's storage is full or blocked, as in a private window.
@@ -44,6 +50,7 @@ flowchart LR
 ## Good to know
 - Home lines up behind one clear Carry on card (24 December 2026). No practice calendar on Home, and Songs are not a wall of album covers: you said no to both.
 - The sidebar folds away on a computer and is a drawer on a phone turned on its side. The tab bar is gone while you practise.
+- A set you leave halfway is kept, and Carry on on Home goes back to it.
 - Imported scores stay in that browser on that device.
 
 ## From

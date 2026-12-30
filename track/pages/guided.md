@@ -8,6 +8,7 @@ shot: First start > … > Try it
 film: First start > … > Try it
 seconds: 16
 wait: 20
+checked: 2026-12-30
 ---
 A short Drum Hero where Bonbon calls out each drum as it falls and the key to press for it.
 

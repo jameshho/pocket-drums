@@ -5,12 +5,13 @@ A drum practice app in the browser, on phone, tablet and computer: a course from
 
 ## Main features
 - **Library:** Home (Carry on, your practice, Favorites, Recently practiced), Patterns in five groups, Songs with covers, the Course of 17 chapters in four parts, and My Scores you import yourself.
+- **On a phone:** Bonbon's welcome on a full screen, then Play a pattern, Play a song or Take a lesson. Four sets of six short patterns to swipe through, about ten minutes each; a screen for each song; a practice bar with the rest behind three dots.
 - **Practice:** the score with a gold line that follows the sound; add the kit seen from the drummer's seat, or falling notes. Play, loop by tapping bars, metronome, count-in, tempo from 30 to 240, Focus mode.
 - **Play with song:** the real recording leads and the score and the app's drums follow it, at 100, 75 or 50% speed. Sound only.
 - **Drum Hero:** a whole song or lesson with only the falling notes, scored on a kit, with one to three stars and the hardest bars to practise.
 - **Learn with the coach:** Bonbon splits a song into small steps and goes in rounds: she suggests, you play, you tell her how it felt. Single lessons and the hardest bars of a Drum Hero run can be coached too.
 - **Electronic kit:** over USB MIDI in Chrome or Edge, or the computer keyboard as a kit. Pad check, timing calibration, every note graded early, late or on time.
-- **Takes:** record yourself through the microphone and play it back with the song.
+- **Takes:** record yourself through the microphone and play it back with the song. A red sign and a red edge show while it records.
 - **First start:** Bonbon's welcome, a look at what's inside, then Look around, a two-minute Drum Hero try, or Learn drums (your level, what you play on, where to start).
 
 ## Always true
@@ -20,6 +21,8 @@ A drum practice app in the browser, on phone, tablet and computer: a course from
 - Bonbon stays quiet while anything plays.
 
 ## Decisions
+- 2026-12-30: Recording must be impossible to miss: a red sign with the time and Stop, and a red edge round the score. Record stays behind the three dots on a phone, not on the song screen.
+- 2026-12-30: On a phone the three view buttons stay at the bottom right; the rest of the bar goes behind the three dots.
 - 2026-12-28: Pocket is in Atlas, with a page and a picture for every box of its flows.
 - 2026-12-25: No video behind the score: songs play the recording as sound only, because the video was distracting.
 - 2026-12-24: Home lines up behind one clear Carry on card.

@@ -21,6 +21,16 @@ Like the [song coach](learn-song-coach.md), it is a small state machine with scr
 lines. It takes about two minutes, every screen can be skipped, and every answer can
 be changed later in Settings.
 
+## On a phone
+
+A phone gets a shorter first run (`js/ui/phone.js`, started by `startPhone` in
+`js/ui/onboarding.js`; the screen sizes are `PHONE` in that file and the same line in
+`css/phone.css`): Bonbon on a full screen, three tour pages you swipe, then one choice.
+**Play a pattern** picks one of four sets (`js/core/sets.js`) and opens the cards to swipe,
+**Play a song** opens Songs, and **Take a lesson** asks the level and opens its chapter.
+The tour's pictures come from `tools/tour-shots.mjs` (`ONLY_PHONE=1`). The rest of this
+page is the computer and tablet version.
+
 ## The decision tree
 
 ```mermaid

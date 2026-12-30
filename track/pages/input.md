@@ -5,6 +5,7 @@ from: js/ui/onboarding.js
 picture: first-input.jpg
 shows: Kit, keyboard or nothing
 shot: First start > … > Learn drums > Never played
+checked: 2026-12-30
 ---
 Bonbon asks what you will play on, and sets that up.
 

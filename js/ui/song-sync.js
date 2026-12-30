@@ -202,7 +202,7 @@ export class SongSync extends EventTarget {
     this._emit();
     let YT;
     try { YT = await loadAPI(); } catch {
-      this._note('The song recording needs an internet connection.');
+      this._problem('The song recording needs an internet connection.');
       return;
     }
     if (!this.active) return;
@@ -216,7 +216,7 @@ export class SongSync extends EventTarget {
           onStateChange: () => { this._checkRates(); this._emit(); },
           onApiChange: () => this.player.unloadModule?.('captions'),
           onPlaybackRateChange: (e) => this._rateChanged(e.data),
-          onError: (e) => this._note(e.data === 101 || e.data === 150 ? 'This video cannot be played inside the app. Use Play along instead.' : 'The video could not be loaded.'),
+          onError: (e) => this._problem(e.data === 101 || e.data === 150 ? 'This video cannot be played inside the app. Use Play along instead.' : 'The video could not be loaded.'),
         },
       });
     } else if (this.ready) {
@@ -603,6 +603,12 @@ export class SongSync extends EventTarget {
 
   _showRate() {
     for (const b of this.els.rate.querySelectorAll('button')) b.setAttribute('aria-checked', String(Number(b.dataset.rate) === this.rate));
+  }
+
+  /** The recording can't play here: said over the score, and the app may offer something else ('problem'). */
+  _problem(text) {
+    this._note(text);
+    this.dispatchEvent(new CustomEvent('problem', { detail: { offline: !this.player } }));
   }
 
   /** Problems only (offline, video can't be played): a short message over the score. */

@@ -5,6 +5,7 @@ The whole app on one page. You start in the library, open a lesson or a song to 
 ```mermaid
 flowchart LR
   Welcome[First start] -.->|the first time| Library[Library]
+  Library -->|on a phone| Phone[On a phone]
   Library -.->|on opening, or back after half an hour| Back[Welcome back bubble]
   Back -->|Carry on| Practice[Practice screen]
   Library -->|a lesson or a song| Practice
