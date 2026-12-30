@@ -7,6 +7,7 @@ risk: Medium, it changes the first start, Home and the practice buttons on phone
 started: 2026-12-30
 boxes: phonehello, phonetour, phonechoose, sets, deck, feltsheet, songscreen, songend, more, recsign, hello, level, home, tabs, patterns, songs, song, score
 covers: none
+outcome: Phones get their own welcome, four sets of patterns to swipe, a screen per song and a simpler practice bar; recording shows as a red sign and edge on every device
 ---
 ## What you asked for
 A better welcome for people on a phone, with Bonbon saying welcome on a big screen, and then they choose: play a pattern, play a song or take a lesson. A welcome tour made for phones. An easy way to scroll left and right through patterns to practise, for someone who may only have ten minutes; they must be challenging at every level, and fun. Reuse what we have or add to it. A better phone experience overall.
