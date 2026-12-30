@@ -1,0 +1,128 @@
+{
+ "format": 1,
+ "id": "gei-ni-yi-ping-mo-fa-yao-shui-bridge",
+ "title": "給你一瓶魔法藥水 · Bridge",
+ "difficulty": 3,
+ "style": "Mandopop",
+ "description": "Three bars of the floor-tom groove: the floor tom in eighths and sixteenths, the snare on 2 and 4 and on the 'e' of 3, the kick on every beat. Bar 4 plays sixteenths on the snare all through the bar, getting louder, into the build.",
+ "focus": [
+  "Floor-tom sixteenths",
+  "Kick on every beat",
+  "Crescendo"
+ ],
+ "tempo": {
+  "bpm": 99,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "8 t3",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t3",
+    "16 t3",
+    "16 s",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Floor-tom groove (bar 76)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "8 t3",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t3",
+    "16 t3",
+    "16 s",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Floor-tom groove (bar 77)"
+  },
+  {
+   "hands": [
+    "8 t3",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t3",
+    "16 t3",
+    "16 s",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Floor-tom groove (bar 78)"
+  },
+  {
+   "hands": [
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "hairpins": [
+    {
+     "type": "<",
+     "from": 0,
+     "to": 15,
+     "voice": "hands"
+    }
+   ],
+   "label": "Snare sixteenths, getting louder (bar 79)"
+  }
+ ],
+ "song": {
+  "title": "給你一瓶魔法藥水",
+  "artist": "告五人",
+  "video": "https://www.youtube.com/watch?v=9_olEq_0FLA",
+  "part": "The end of the bridge"
+ }
+}

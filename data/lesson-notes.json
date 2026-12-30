@@ -3670,5 +3670,69 @@
    "ready": "You play through with the recording and come out of the 2/4 bar on the verse 2 crash."
   },
   "note": "The whole song is 108 bars, and most of it is the riff, the verse groove and the open hi-hat pre-chorus you already know. Watch for the short bar at bar 40, and save some energy for the tom build and the snare run. The outro crashes on 2 and 4. Begin at 75%."
+ },
+ "gei-ni-yi-ping-mo-fa-yao-shui-intro": {
+  "brief": {
+   "new": "The kick on every beat under sixteenth hi-hats, and a roll on the snare and high tom together.",
+   "tip": "Let the kick play quarter notes like a click, and keep the hi-hat light on top.",
+   "ready": "Bars 3 and 4 loop with four even kicks and sixteen even hi-hat notes."
+  },
+  "note": "The song opens with a few snare and kick hits, and bar 2 ends on a short roll across the snare and high tom. Then the crash brings in the groove: sixteenth hi-hats, snare on 2 and 4, and the kick on every beat. That kick is new, and it drives the whole song."
+ },
+ "gei-ni-yi-ping-mo-fa-yao-shui-floor-tom": {
+  "brief": {
+   "new": "The right hand moves from the hi-hat to the floor tom, with the snare on the 'e' of 3.",
+   "tip": "Play the floor tom with the same hand and the same height as the hi-hat.",
+   "ready": "You move onto the floor tom and back without the kick missing a beat."
+  },
+  "note": "After a bar of groove and four snare sixteenths, your right hand moves to the floor tom. It plays eighths and a few sixteenths, the snare adds the 'e' of 3, and the kick stays on every beat. Bar 4 ends on a crash with the snare."
+ },
+ "gei-ni-yi-ping-mo-fa-yao-shui-chorus": {
+  "brief": {
+   "new": "A two-beat fill on the snare and toms, then a stop with a flam on 4.",
+   "tip": "Count the rest in bar 4 out loud so the flam doesn't come in early.",
+   "ready": "The fill ends on beat 4 and the flam and crash land together with the click."
+  },
+  "note": "Two bars of groove, then a short fill on beats 3 and 4 around the snare and toms. Bar 4 stops the band: kick on 1, snare on 2, a beat of rest, then a flam on 4 and a crash with the kick on its 'and'."
+ },
+ "gei-ni-yi-ping-mo-fa-yao-shui-interlude": {
+  "brief": {
+   "new": "A one-bar fill with a flam and a sixteenth-note triplet on the floor tom.",
+   "tip": "Say \"tri-po-let\" for the triplet beat: three even notes where you'd play two sixteenths.",
+   "ready": "The fill flows from the flam through the triplet and lands on the next 1."
+  },
+  "note": "Bars 2 and 3 open the hi-hat on the last sixteenth and close it on the next 1. Bar 4 is the hardest fill in the song: a flam on 2 into snare sixteenths, three quick notes on the floor tom in beat 3, then snare and toms. The kick stops after beat 3."
+ },
+ "gei-ni-yi-ping-mo-fa-yao-shui-bridge": {
+  "brief": {
+   "new": "The floor-tom groove for three bars, then sixteen snare notes getting louder.",
+   "tip": "Start the snare bar quietly so you have room to get louder.",
+   "ready": "The crescendo grows evenly through bar 4 without speeding up."
+  },
+  "note": "The bridge brings back the floor-tom groove you met in the verse, three bars of it, with the kick on every beat. Bar 4 is sixteenths on the snare all the way through, starting soft and getting louder into the build."
+ },
+ "gei-ni-yi-ping-mo-fa-yao-shui-tom-fill": {
+  "brief": {
+   "new": "Open hi-hat eighths, then a whole bar of sixteenths around the toms with no kick.",
+   "tip": "Lead each tom move with the right hand so the sticking stays simple.",
+   "ready": "The tom fill stays even and the crash on the next 1 lands on time."
+  },
+  "note": "The first phrase of the last chorus. Bar 2 opens the hi-hat on the 'and' of 3 and on the last sixteenth, bar 3 only on the last. Bar 4 drops the kick and runs sixteenths around the snare and all three toms."
+ },
+ "gei-ni-yi-ping-mo-fa-yao-shui-ending": {
+  "brief": {
+   "new": "Two fills in a row, then the song's stop with a flam and crash.",
+   "tip": "Keep the sixteenths in bar 3 the same speed as the hi-hat in bar 1.",
+   "ready": "You play the last four bars at full tempo and end with the crash on the 'and' of 4."
+  },
+  "note": "The last four bars. A bar of groove with an open hi-hat, a half-bar snare fill with the floor tom on 4, then a whole bar on the snare and toms. The last bar is the stop you learned in the chorus: kick, snare, rest, flam, crash."
+ },
+ "gei-ni-yi-ping-mo-fa-yao-shui-full": {
+  "brief": {
+   "new": "The whole song, 106 bars, with the repeats written out.",
+   "tip": "Practise at 75% with Play with song until the sections follow each other easily.",
+   "ready": "You play the full song with the recording at full speed and the kick stays on every beat."
+  },
+  "note": "The whole song: intro, verse, chorus, interlude, second verse and chorus, the floor-tom bridge, the build and the last chorus. Every fill is one you've practised in the lessons. Start at 75% and speed up once the kick feels steady under all of it."
  }
 }
