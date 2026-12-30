@@ -42,3 +42,5 @@ Start: `python3.13 ~/Documents/Projects/apps/drum-mo-fa-yao-shui/tools/serve.py 
 1. The full score opens: 106 bars, starting with snare and kick hits
 2. Turn on Play with song and press Play: the recording plays as sound only and the cursor keeps step
 3. In the side list, open 5.13a Intro to 5.13g Ending: four bars each
+Before: ![Before](../pictures/mo-fa-yao-shui-before.jpg)
+After: ![After](../pictures/mo-fa-yao-shui-after.jpg)
