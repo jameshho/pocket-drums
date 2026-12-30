@@ -1,11 +1,11 @@
 ---
 title: Add 給你一瓶魔法藥水
 goal: 告五人's 給你一瓶魔法藥水 as a song in Pocket: a full score and seven 4-bar lessons
-stage: Build 1
-turn: you
+stage: Done 1
 outcome: Full score (106 bars) and seven lessons at the end of Sixteenth Notes, with Play with song
 risk: Low, only new pattern files, their notes and the generated lists; no app code
 started: 2026-12-30
+completed: 2026-12-30
 boxes: song, songs, score
 ---
 ## What you asked for
