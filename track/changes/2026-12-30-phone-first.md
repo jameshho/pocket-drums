@@ -2,7 +2,7 @@
 title: A phone welcome and patterns you swipe
 goal: On a phone, Bonbon welcomes you, you choose what to play, and you swipe through short, fun patterns for ten minutes
 stage: Plan 1
-turn: claude
+turn: you
 risk: Medium, it changes the first start, Home and the practice buttons on phones
 started: 2026-12-30
 boxes: hello, cards, choose, home, patterns
