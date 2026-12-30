@@ -5,7 +5,7 @@ stage: Plan 1
 turn: you
 risk: Medium, it changes the first start, Home and the practice buttons on phones
 started: 2026-12-30
-boxes: hello, cards, choose, home, patterns
+boxes: hello, cards, choose, home, patterns, songs, song
 ---
 ## What you asked for
 A better welcome for people on a phone, with Bonbon saying welcome on a big screen, and then they choose: play a pattern, play a song or take a lesson. A welcome tour made for phones. An easy way to scroll left and right through patterns to practise, for someone who may only have ten minutes; they must be challenging at every level, and fun. Reuse what we have or add to it. A better phone experience overall.
@@ -53,10 +53,27 @@ Playing all six at both speeds takes 7 to 9 minutes, so about ten with the swipi
 - **The end:** Bonbon cheers and offers the next level, a song or a lesson.
 - **Home on a phone:** Carry on stays first and remembers a set you left halfway. Under it are the same three choices, then Favorites.
 
-### 4. The rest of the phone
+### 4. Play a song
+![The Songs page, a song's own screen, and playing with the recording](../pictures/phone-first-song.jpg)
+
+- **The Songs page:** as it is today, easiest songs first.
+- **Tap a song:** new on phones. Today a tap drops you into the full score under three rows of buttons. Now the song gets a screen of its own, and Bonbon asks how you want to play it: Play with the song, Learn it with Bonbon, Drum Hero, or Just the score.
+- **Play with the song:** the recording plays as sound only and the score follows. The song's parts stay on top, and the speed goes in steps the recording allows.
+
+![Learning a song with Bonbon, and the end of a song](../pictures/phone-first-song-next.jpg)
+
+- **Learn it with Bonbon:** her plan as it is today, without the line about connecting a kit on phones that can't.
+- **The end of the song:** new. Play it again, Practise a tricky part (pick a part of the song to loop), or Pick another song.
+- With no internet, or a recording that can't be played, Play with the song says so and offers the app's drums instead.
+
+### 5. The rest of the phone
 ![The practice screen today and planned](../pictures/phone-first-controls.jpg)
 
 - **Practice screen:** Play, speed and loop stay in reach, and the three view buttons (score, kit, falling notes) stay at the bottom right, as you asked on 30 December. The metronome, recording, the app's drums, the coach and help move behind the three dots.
+- **The three dots:** a sheet slides up. On top the four you switch or tap while playing: Metronome, App drums, Record, Restart. Under them a list: Learn it with Bonbon, About this pattern, Previous, Next, Settings and What the buttons do. Electronic kit is added only on phones that can connect one.
+
+![The practice screen, and what the three dots open](../pictures/phone-first-more.jpg)
+
 - **Patterns page:** the four sets come first, to swipe; the long list of 88 (about 20 screens of scrolling today) moves behind See all.
 - **Hints that don't fit a phone:** the tip about the Space key and the Connect kit over USB card no longer show on phones.
 
@@ -67,7 +84,8 @@ On a phone, someone new gets from the welcome to a playing pattern in four taps 
 - [ ] The welcome, the tour and the choice, for phones
 - [ ] The four sets, and the swipe screen with its two speeds
 - [ ] How did that feel, the end of a set, and remembering where you were
+- [ ] A song's own screen, and the end of a song
 - [ ] Home and the Patterns page on phones
-- [ ] The practice buttons on phones, and the hints that don't fit
+- [ ] The practice buttons and the three-dots sheet on phones, and the hints that don't fit
 - [ ] Tried on small and large phones, upright and sideways, light and dark
 - [ ] Flows, pages, pictures and spec
