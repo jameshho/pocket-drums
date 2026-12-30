@@ -478,16 +478,16 @@
         "Fills",
         "Grooves"
       ],
-      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.",
+      "intro": "Four notes to a beat: counting them, playing them on the hi-hat, and using them in fills and kick patterns. Ends with Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas, Numb and 給你一瓶魔法藥水.",
       "brief": {
         "goal": "Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.",
         "from": "Eighth-note grooves and fills, open hi-hats, three songs.",
-        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.",
+        "expect": "Counting \"1 e and a\", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas, Numb and 給你一瓶魔法藥水.",
         "watch": "Playing faster than you can play evenly.",
         "ready": "Encore runs top to bottom without the tempo wobbling.",
         "next": "Chapter 6 trains your hands with rudiments."
       },
-      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then six songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.",
+      "note": "Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted \"1 e and a\". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then seven songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas, Numb and 給你一瓶魔法藥水.",
       "concepts": [
         {
           "term": "Sixteenth notes",
@@ -704,6 +704,27 @@
             "s59g-numb-bridge-fill.json",
             "s59h-numb-ending.json",
             "s59i-numb-full.json"
+          ]
+        },
+        {
+          "song": "給你一瓶魔法藥水",
+          "title": "給你一瓶魔法藥水",
+          "brief": {
+            "why": "Sixteenth hi-hats over a kick on every beat at a steady 99 BPM, with floor-tom grooves and short fills: the chapter's sixteenths in a whole song.",
+            "how": "Play the seven short lessons in order, then the full score with Play with song at 75%.",
+            "watch": "The kick on every beat staying even, the move to the floor tom, and the flams at the stops.",
+            "ready": "You play every fill and stop with the recording at full speed and the kick never drops out of the groove."
+          },
+          "note": "給你一瓶魔法藥水 keeps sixteenth hi-hats going over a kick on every beat, like a click under the band. At the end of the verses and in the bridge your right hand moves to the floor tom, and the fills are short runs on the snare and toms, with a flam at each stop. Learn the seven lessons, then play the full score at 75%.",
+          "patterns": [
+            "s67a-gei-ni-yi-ping-mo-fa-yao-shui-intro.json",
+            "s67b-gei-ni-yi-ping-mo-fa-yao-shui-floor-tom.json",
+            "s67c-gei-ni-yi-ping-mo-fa-yao-shui-chorus.json",
+            "s67d-gei-ni-yi-ping-mo-fa-yao-shui-interlude.json",
+            "s67e-gei-ni-yi-ping-mo-fa-yao-shui-bridge.json",
+            "s67f-gei-ni-yi-ping-mo-fa-yao-shui-tom-fill.json",
+            "s67g-gei-ni-yi-ping-mo-fa-yao-shui-ending.json",
+            "s67h-gei-ni-yi-ping-mo-fa-yao-shui-full.json"
           ]
         }
       ]

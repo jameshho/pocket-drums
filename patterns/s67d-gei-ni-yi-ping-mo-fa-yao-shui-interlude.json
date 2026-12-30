@@ -1,0 +1,141 @@
+{
+ "format": 1,
+ "id": "gei-ni-yi-ping-mo-fa-yao-shui-interlude",
+ "title": "給你一瓶魔法藥水 · Interlude Fill",
+ "difficulty": 4,
+ "style": "Mandopop",
+ "description": "The groove, then two bars that open the hi-hat on the last sixteenth and close it on the next 1. Bar 4 is a one-bar fill: hi-hat, snare and high toms, a flam on 2 into snare sixteenths, a sixteenth-note triplet on the floor tom in beat 3, and snare and toms on 4. The kick stops after beat 3.",
+ "focus": [
+  "Open hi-hat on the last sixteenth",
+  "Sixteenth-note triplet",
+  "Flam in a fill"
+ ],
+ "tempo": {
+  "bpm": 99,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Groove (bar 42)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Open hi-hat at the end (bar 43)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Open hi-hat at the end (bar 44)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 s",
+    "16 t1",
+    "16 t1",
+    "16 s:fl",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    {
+     "tuplet": "3:2",
+     "notes": [
+      "16 t3",
+      "16 t3",
+      "16 t3"
+     ]
+    },
+    "16 s",
+    "16 t3",
+    "16 s",
+    "16 t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 r"
+   ],
+   "label": "Fill with a triplet (bar 45)"
+  }
+ ],
+ "song": {
+  "title": "給你一瓶魔法藥水",
+  "artist": "告五人",
+  "video": "https://www.youtube.com/watch?v=9_olEq_0FLA",
+  "part": "The end of the interlude"
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "format": 1,
+ "id": "gei-ni-yi-ping-mo-fa-yao-shui-floor-tom",
+ "title": "給你一瓶魔法藥水 · Verse Floor-Tom Groove",
+ "difficulty": 3,
+ "style": "Mandopop",
+ "description": "Bar 1 is the groove. Bar 2 ends with four sixteenths on the snare. Then the right hand moves to the floor tom: eighth notes, with the snare on 2 and 4 and on the 'e' of 3, and the kick still on every beat. Bar 4 puts a crash with the snare on 4 and a kick on its 'and'.",
+ "focus": [
+  "Floor tom in eighths",
+  "Snare on the e of 3",
+  "Moving from hi-hat to floor tom"
+ ],
+ "tempo": {
+  "bpm": 99,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Groove (bar 16)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare sixteenths on 4 (bar 17)"
+  },
+  {
+   "hands": [
+    "8 t3",
+    "8 t3",
+    "8 s t3",
+    "8 t3",
+    "16 t3",
+    "16 s",
+    "8 t3",
+    "8 s t3",
+    "16 t3",
+    "16 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Floor-tom groove (bar 18)"
+  },
+  {
+   "hands": [
+    "16 t3",
+    "16 t3",
+    "8 t3",
+    "8 s t3",
+    "8 t3",
+    "16 t3",
+    "16 s",
+    "8 t3",
+    "8 cr s",
+    "8 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "8 r",
+    "8 k"
+   ],
+   "label": "Floor-tom groove, crash on 4 (bar 19)"
+  }
+ ],
+ "song": {
+  "title": "給你一瓶魔法藥水",
+  "artist": "告五人",
+  "video": "https://www.youtube.com/watch?v=9_olEq_0FLA",
+  "part": "The end of the first verse"
+ }
+}

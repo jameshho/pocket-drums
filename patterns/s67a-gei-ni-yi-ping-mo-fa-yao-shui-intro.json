@@ -1,0 +1,113 @@
+{
+ "format": 1,
+ "id": "gei-ni-yi-ping-mo-fa-yao-shui-intro",
+ "title": "給你一瓶魔法藥水 · Intro",
+ "difficulty": 2,
+ "style": "Mandopop",
+ "description": "The song starts with the snare on 2 and 4 and the kick on 1 and around 3. Bar 2 ends with a roll on the snare and high tom together. Bar 3 brings in the groove with a crash: sixteenth notes on the hi-hat, the snare on 2 and 4 and the kick on all four beats, with an extra kick right after 1.",
+ "focus": [
+  "Kick on every beat",
+  "Sixteenth-note hi-hat",
+  "Snare + high-tom roll"
+ ],
+ "tempo": {
+  "bpm": 99,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 r",
+    "4 s",
+    "4 r",
+    "4 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "16 r",
+    "16 k",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare and kick hits (bar 1)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s",
+    "16 r",
+    "16 s",
+    "8 r",
+    "4 s:z t1"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "8 r",
+    "8 k",
+    "4 r"
+   ],
+   "label": "Snare + high-tom roll (bar 2)"
+  },
+  {
+   "hands": [
+    "4 cr",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash, groove starts (bar 3)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Groove (bar 4)"
+  }
+ ],
+ "song": {
+  "title": "給你一瓶魔法藥水",
+  "artist": "告五人",
+  "video": "https://www.youtube.com/watch?v=9_olEq_0FLA",
+  "part": "The start of the intro"
+ }
+}

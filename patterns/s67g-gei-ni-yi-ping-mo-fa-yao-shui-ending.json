@@ -1,0 +1,123 @@
+{
+ "format": 1,
+ "id": "gei-ni-yi-ping-mo-fa-yao-shui-ending",
+ "title": "給你一瓶魔法藥水 · Ending",
+ "difficulty": 4,
+ "style": "Mandopop",
+ "description": "Bar 1 is the groove with an open hi-hat on the 'and' of 3. Bar 2 plays snare sixteenths on beats 3 and 4, with the floor tom on 4. Bar 3 is a whole-bar fill on the snare and toms, ending on the floor tom. Bar 4 is the stop: kick on 1, snare on 2, rest, flam on 4 and the crash on its 'and'.",
+ "focus": [
+  "Two fills in a row",
+  "Snare + floor tom on 4",
+  "Flam and crash to end"
+ ],
+ "tempo": {
+  "bpm": 99,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Open hi-hat on 3 (bar 101)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 t1",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s t3",
+    "16 s",
+    "16 s",
+    "16 s"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare fill (bar 102)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 s",
+    "16 s",
+    "16 t1",
+    "16 t1",
+    "16 s",
+    "16 t1",
+    "8 t3"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Snare-tom fill (bar 103)"
+  },
+  {
+   "hands": [
+    "4 r",
+    "4 s",
+    "4 r",
+    "8 s:fl",
+    "8 cr"
+   ],
+   "feet": [
+    "4 k",
+    "4 r",
+    "4 r",
+    "8 k",
+    "8 k"
+   ],
+   "label": "Last stop (bar 104)"
+  }
+ ],
+ "song": {
+  "title": "給你一瓶魔法藥水",
+  "artist": "告五人",
+  "video": "https://www.youtube.com/watch?v=9_olEq_0FLA",
+  "part": "The last four bars"
+ }
+}

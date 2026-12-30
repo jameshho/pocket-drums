@@ -1,0 +1,128 @@
+{
+ "format": 1,
+ "id": "gei-ni-yi-ping-mo-fa-yao-shui-tom-fill",
+ "title": "給你一瓶魔法藥水 · Last-Chorus Tom Fill",
+ "difficulty": 4,
+ "style": "Mandopop",
+ "description": "The first phrase of the last chorus. Bar 2 opens the hi-hat on the 'and' of 3 and on the last sixteenth; bar 3 only on the last. Bar 4 is a fill of sixteenth notes around the snare and all three toms, with no kick.",
+ "focus": [
+  "Open hi-hat eighths",
+  "Sixteenths around the toms",
+  "Fill without the kick"
+ ],
+ "tempo": {
+  "bpm": 99,
+  "unit": "q"
+ },
+ "timeSignature": "4/4",
+ "measures": [
+  {
+   "hands": [
+    "4 cr",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Crash + groove (bar 88)",
+   "dynamic": "mf"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "8 ho",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Open hi-hats (bar 89)"
+  },
+  {
+   "hands": [
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh",
+    "16 hh s",
+    "16 hh",
+    "16 hh",
+    "16 ho"
+   ],
+   "feet": [
+    "4 k",
+    "4 k",
+    "4 k",
+    "4 k"
+   ],
+   "label": "Open hi-hat at the end (bar 90)"
+  },
+  {
+   "hands": [
+    "16 t3",
+    "16 s",
+    "16 t1",
+    "16 t3",
+    "16 s",
+    "16 t2",
+    "16 s",
+    "16 t2",
+    "16 s",
+    "16 t3",
+    "16 t3",
+    "16 t1",
+    "16 t1",
+    "16 t2",
+    "16 t3",
+    "16 s"
+   ],
+   "feet": [
+    "1 r"
+   ],
+   "label": "Tom fill (bar 91)"
+  }
+ ],
+ "song": {
+  "title": "給你一瓶魔法藥水",
+  "artist": "告五人",
+  "video": "https://www.youtube.com/watch?v=9_olEq_0FLA",
+  "part": "The first phrase of the last chorus"
+ }
+}

@@ -717,12 +717,12 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 
 - **Goal:** Count and play sixteenth notes evenly, switch between quarters, eighths and sixteenths without changing tempo, and place a kick between two hi-hat notes.
 - **Coming from:** Eighth-note grooves and fills, open hi-hats, three songs.
-- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.
+- **What to expect:** Counting "1 e and a", sixteenth hi-hats with one hand and two, sixteenth fills, kicks between the hats, an eight-bar song section, then Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas, Numb and 給你一瓶魔法藥水.
 - **Watch out for:** Playing faster than you can play evenly.
 - **Ready when:** Encore runs top to bottom without the tempo wobbling.
 - **Next:** Chapter 6 trains your hands with rudiments.
 
-> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then six songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas and Numb.
+> Welcome to Part 2. So far the smallest note you've played is an eighth. Now we split the beat in four: sixteenth notes, counted "1 e and a". They open up faster fills, busier hi-hats and kicks that fall between your hands. Start slower than you think you need to, because evenness matters far more than speed. By the end you'll play a full eight-bar song section, then seven songs: Get Lucky, BIRDS OF A FEATHER, Just The Way You Are, Sunflower, Last Christmas, Numb and 給你一瓶魔法藥水.
 
 ### 5.1 · Counting sixteenths
 
@@ -1265,6 +1265,79 @@ Brief labels: chapters use Goal, Coming from, What to expect, Watch out for, Rea
 - **Ready when:** You play the full song with the recording at full speed and keep the early snare steady.
 
 > The whole song: intro, cross-stick verse, chorus on open hi-hats, second verse on the snare, second chorus, the bridge on the crash, the last chorus and the outro. Every fill is one you've practised in the lessons. Start at 75% and speed up when the early snare sits in the same place every bar.
+
+### 5.13 · Song: 給你一瓶魔法藥水
+
+- **Why this song:** Sixteenth hi-hats over a kick on every beat at a steady 99 BPM, with floor-tom grooves and short fills: the chapter's sixteenths in a whole song.
+- **How to approach:** Play the seven short lessons in order, then the full score with Play with song at 75%.
+- **Watch out for:** The kick on every beat staying even, the move to the floor tom, and the flams at the stops.
+- **Ready when:** You play every fill and stop with the recording at full speed and the kick never drops out of the groove.
+
+> 給你一瓶魔法藥水 keeps sixteenth hi-hats going over a kick on every beat, like a click under the band. At the end of the verses and in the bridge your right hand moves to the floor tom, and the fills are short runs on the snare and toms, with a flam at each stop. Learn the seven lessons, then play the full score at 75%.
+
+#### 5.13a · 給你一瓶魔法藥水 · Intro (`gei-ni-yi-ping-mo-fa-yao-shui-intro`)
+
+- **New:** The kick on every beat under sixteenth hi-hats, and a roll on the snare and high tom together.
+- **Tip:** Let the kick play quarter notes like a click, and keep the hi-hat light on top.
+- **Ready when:** Bars 3 and 4 loop with four even kicks and sixteen even hi-hat notes.
+
+> The song opens with a few snare and kick hits, and bar 2 ends on a short roll across the snare and high tom. Then the crash brings in the groove: sixteenth hi-hats, snare on 2 and 4, and the kick on every beat. That kick is new, and it drives the whole song.
+
+#### 5.13b · 給你一瓶魔法藥水 · Verse Floor-Tom Groove (`gei-ni-yi-ping-mo-fa-yao-shui-floor-tom`)
+
+- **New:** The right hand moves from the hi-hat to the floor tom, with the snare on the 'e' of 3.
+- **Tip:** Play the floor tom with the same hand and the same height as the hi-hat.
+- **Ready when:** You move onto the floor tom and back without the kick missing a beat.
+
+> After a bar of groove and four snare sixteenths, your right hand moves to the floor tom. It plays eighths and a few sixteenths, the snare adds the 'e' of 3, and the kick stays on every beat. Bar 4 ends on a crash with the snare.
+
+#### 5.13c · 給你一瓶魔法藥水 · Chorus Fill & Stop (`gei-ni-yi-ping-mo-fa-yao-shui-chorus`)
+
+- **New:** A two-beat fill on the snare and toms, then a stop with a flam on 4.
+- **Tip:** Count the rest in bar 4 out loud so the flam doesn't come in early.
+- **Ready when:** The fill ends on beat 4 and the flam and crash land together with the click.
+
+> Two bars of groove, then a short fill on beats 3 and 4 around the snare and toms. Bar 4 stops the band: kick on 1, snare on 2, a beat of rest, then a flam on 4 and a crash with the kick on its 'and'.
+
+#### 5.13d · 給你一瓶魔法藥水 · Interlude Fill (`gei-ni-yi-ping-mo-fa-yao-shui-interlude`)
+
+- **New:** A one-bar fill with a flam and a sixteenth-note triplet on the floor tom.
+- **Tip:** Say "tri-po-let" for the triplet beat: three even notes where you'd play two sixteenths.
+- **Ready when:** The fill flows from the flam through the triplet and lands on the next 1.
+
+> Bars 2 and 3 open the hi-hat on the last sixteenth and close it on the next 1. Bar 4 is the hardest fill in the song: a flam on 2 into snare sixteenths, three quick notes on the floor tom in beat 3, then snare and toms. The kick stops after beat 3.
+
+#### 5.13e · 給你一瓶魔法藥水 · Bridge (`gei-ni-yi-ping-mo-fa-yao-shui-bridge`)
+
+- **New:** The floor-tom groove for three bars, then sixteen snare notes getting louder.
+- **Tip:** Start the snare bar quietly so you have room to get louder.
+- **Ready when:** The crescendo grows evenly through bar 4 without speeding up.
+
+> The bridge brings back the floor-tom groove you met in the verse, three bars of it, with the kick on every beat. Bar 4 is sixteenths on the snare all the way through, starting soft and getting louder into the build.
+
+#### 5.13f · 給你一瓶魔法藥水 · Last-Chorus Tom Fill (`gei-ni-yi-ping-mo-fa-yao-shui-tom-fill`)
+
+- **New:** Open hi-hat eighths, then a whole bar of sixteenths around the toms with no kick.
+- **Tip:** Lead each tom move with the right hand so the sticking stays simple.
+- **Ready when:** The tom fill stays even and the crash on the next 1 lands on time.
+
+> The first phrase of the last chorus. Bar 2 opens the hi-hat on the 'and' of 3 and on the last sixteenth, bar 3 only on the last. Bar 4 drops the kick and runs sixteenths around the snare and all three toms.
+
+#### 5.13g · 給你一瓶魔法藥水 · Ending (`gei-ni-yi-ping-mo-fa-yao-shui-ending`)
+
+- **New:** Two fills in a row, then the song's stop with a flam and crash.
+- **Tip:** Keep the sixteenths in bar 3 the same speed as the hi-hat in bar 1.
+- **Ready when:** You play the last four bars at full tempo and end with the crash on the 'and' of 4.
+
+> The last four bars. A bar of groove with an open hi-hat, a half-bar snare fill with the floor tom on 4, then a whole bar on the snare and toms. The last bar is the stop you learned in the chorus: kick, snare, rest, flam, crash.
+
+#### 5.13h · 給你一瓶魔法藥水 · Full Score (`gei-ni-yi-ping-mo-fa-yao-shui-full`)
+
+- **New:** The whole song, 106 bars, with the repeats written out.
+- **Tip:** Practise at 75% with Play with song until the sections follow each other easily.
+- **Ready when:** You play the full song with the recording at full speed and the kick stays on every beat.
+
+> The whole song: intro, verse, chorus, interlude, second verse and chorus, the floor-tom bridge, the build and the last chorus. Every fill is one you've practised in the lessons. Start at 75% and speed up once the kick feels steady under all of it.
 
 ## Chapter 6 · Sticking & Rudiments
 
