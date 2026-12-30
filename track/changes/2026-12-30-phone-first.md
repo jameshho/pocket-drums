@@ -56,7 +56,7 @@ Playing all six at both speeds takes 7 to 9 minutes, so about ten with the swipi
 ### 4. The rest of the phone
 ![The practice screen today and planned](../pictures/phone-first-controls.jpg)
 
-- **Practice screen:** Play, speed and loop stay in reach. The metronome, recording, the app's drums, the kit and falling notes views, the coach and help move behind the three dots.
+- **Practice screen:** Play, speed and loop stay in reach, and the three view buttons (score, kit, falling notes) stay at the bottom right, as you asked on 30 December. The metronome, recording, the app's drums, the coach and help move behind the three dots.
 - **Patterns page:** the four sets come first, to swipe; the long list of 88 (about 20 screens of scrolling today) moves behind See all.
 - **Hints that don't fit a phone:** the tip about the Space key and the Connect kit over USB card no longer show on phones.
 
