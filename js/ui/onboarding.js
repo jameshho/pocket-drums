@@ -7,11 +7,15 @@
 //   Learn drums  level → what you'll play on → where to start (course, songs, Drum Hero)
 //   Look around  straight to Home
 //
-// Stored: onboarded, path (try / learn / skip), level, input (kit / keys / none), goal, toured.
+// On a phone the welcome, the tour and the choice are screens of their own (ui/phone.js):
+// play a pattern, play a song, take a lesson, or look around.
+//
+// Stored: onboarded, path (try / pattern / song / learn / skip), level, input (kit / keys / none), goal, toured.
 // Settings has Run setup again and Show the tour again.
 
 import { store } from './store.js';
 import { coach } from './coach.js';
+import { onPhone } from './phone.js';
 import { KEY_LANES, LANE_NAME, LANE_SOUND } from '../input/midi-kit.js';
 
 const KEY_OF = Object.fromEntries(Object.entries(KEY_LANES).map(([code, lane]) => [lane, code.replace(/^Key/, '')]));
@@ -52,7 +56,7 @@ const CALLS = [[0, 'kick'], [1, 'snare'], [2, 'hihat']];
 export class Onboarding {
   /**
    * d: { repo, ekit, engine, transport, sync, kitReady, play, lanes, navigate(hash),
-   *      makeEntry(json), redraw() }
+   *      makeEntry(json), redraw(), phone }
    */
   constructor(d) {
     this.d = d;
@@ -78,6 +82,7 @@ export class Onboarding {
   }
 
   async start() {
+    if (onPhone()) return this.startPhone();
     const v = await this.c.say({
       place: 'center', mood: 'smile',
       html: '<b>Welcome to Pocket.</b> Learn to play drums along with real songs, one groove at a time. Here’s a quick look at what’s inside.',
@@ -91,8 +96,46 @@ export class Onboarding {
     return this.choose();
   }
 
+  // ---------------- On a phone ----------------
+
+  async startPhone() {
+    const { phone } = this.d;
+    const v = await phone.welcome();
+    if (v === 'cancel') return;
+    if (v === 'go' && (await this.tour({ then: true })) === 'cancel') return;
+    return this.choosePhone();
+  }
+
+  async choosePhone() {
+    const { phone, navigate } = this.d;
+    const v = await phone.choose();
+    if (v === 'cancel') return;
+    if (v === 'pattern' || v === 'song') {
+      this.finish({ path: v });
+      phone.close();
+      return navigate(v === 'song' ? '#/songs' : '#/sets');
+    }
+    if (v === 'lesson') {
+      const level = await phone.level();
+      if (level === 'cancel') return;
+      if (level === 'back') return this.choosePhone();
+      this.finish({ path: 'learn', level, goal: 'course' });
+      phone.close();
+      return this.goTo('course', level);
+    }
+    phone.close();
+    return this.finish({ path: 'skip' });
+  }
+
   /** The overview cards. Resolves 'done', 'skip' or 'cancel'. */
   async tour({ then = false } = {}) {
+    if (onPhone()) {
+      const v = await this.d.phone.tour({ then });
+      if (v === 'cancel') return v;
+      store.set('toured', true);
+      if (!then) this.d.phone.close();
+      return 'done';
+    }
     for (let i = 0; i < CARDS.length; i++) {
       const k = CARDS[i];
       const v = await this.c.say({
@@ -541,16 +584,17 @@ function easiestSong(repo) {
   return repo.songs.filter((s) => s.full?.model).sort((a, b) => a.difficulty - b.difficulty || a.bpm - b.bpm)[0]?.full || null;
 }
 
-/** The first practice screen: the coach points at Play, Tempo and Loop (once, like the old bar help). */
+/** The first practice screen: the coach points at Play, Tempo and Loop (once, like the old bar help); on a phone, at the three dots too. */
 const SPOTS = [
-  ['#playBtn', 'Play starts the lesson. Space does the same.'],
+  ['#playBtn', () => (onPhone() ? 'Play starts it, after a bar of counting in.' : 'Play starts the lesson. Space does the same.')],
   ['.t-tempo', 'Too fast? Slow it down here. Speed it up as it gets easy.'],
   ['#loopBtn', 'Loop a few bars to practise just that part. Tap a bar on the score to start from it.'],
+  ['#moreBtn', 'The metronome, recording yourself and everything else is in here.'],
 ];
 export async function firstPlaySpots(bar) {
   if (store.get('barHelpSeen') || !bar.getClientRects().length) return false;
   store.set('barHelpSeen', true);
-  const list = SPOTS.map(([sel, text]) => [bar.querySelector(sel), text]).filter(([e]) => e && e.getClientRects().length);
+  const list = SPOTS.map(([sel, text]) => [bar.querySelector(sel), typeof text === 'function' ? text() : text]).filter(([e]) => e && e.getClientRects().length);
   const c = coach();
   for (let i = 0; i < list.length; i++) {
     const [spot, text] = list[i];

@@ -1,6 +1,8 @@
 // The onboarding tour pictures (images/onboarding/*.png): drives headless Chrome over CDP.
 // Run the app (port 8173), then: node tools/tour-shots.mjs http://localhost:8173 <out dir>
 // and downsize: sips -Z 960 <out>/<name>.png --out images/onboarding/<name>.png
+// The phone's tour has its own three (phone-*.jpg): ONLY_PHONE=1 node tools/tour-shots.mjs <url> <out dir>, then
+// sips -Z 1200 -s format jpeg -s formatOptions 80 <out>/<name>.png --out images/onboarding/<name>.jpg
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,6 +30,16 @@ await cmd('Page.enable');
 await go('#/');
 await ev(`localStorage.setItem('pocket.settings.v1', JSON.stringify({onboarded:true, barHelpSeen:true, toured:true, playOpts:{speed:1,sound:'drums'}})); 1`);
 await cmd('Page.reload'); await w(2500);
+
+// The phone's pages (ui/phone.js, TOUR): a pattern in a set, a song with its recording, the course.
+if (process.env.ONLY_PHONE) {
+  await cmd('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await go('?phone#/sets/the-pocket'); await ev(`document.querySelector('#phone [data-a="next"]').click(); 1`); await w(1200); await shot('phone-patterns');
+  await go('?song#/song/yellow-full'); await ev(`document.querySelector('#phone [data-v="song"]').click(); 1`); await w(700);
+  await ev(`document.getElementById('songNote').hidden = true; pocket.phone.closeSheet(); { const m = pocket.renderer.model.measures[1]; pocket.renderer.highlight(m.startTick + m.ticks / 2); } 1`); await shot('phone-songs');
+  await go('?course#/course'); await shot('phone-lessons');
+  chrome.kill(); process.exit(0);
+}
 
 if (!process.env.ONLY_DH) {
 await go('#/course'); await shot('course');

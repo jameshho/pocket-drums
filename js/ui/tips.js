@@ -130,6 +130,7 @@ const ITEMS = [
   ['#restartBtn', 'Restart'],
   ['#playBtn', 'Play / Pause'],
   ['#metroBtn', 'Metronome'],
+  ['#moreBtn', 'Metronome, recording and more'],
   ['#kitBtn', 'Electronic kit'],
   ['.t-tempo', 'Tempo', ['−', '+']],
   ['[data-view="score"]', 'Show the score'],

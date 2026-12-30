@@ -24,6 +24,9 @@ import { SECTIONS, renderNav, renderTabs, renderSideList, renderPage, renderChap
 import { store, PREFS } from './ui/store.js';
 import { initTips, BarHelp } from './ui/tips.js';
 import { Onboarding, firstPlaySpots, LEVEL_NAMES } from './ui/onboarding.js';
+import { Phone, onPhone, onPhoneChange, choice } from './ui/phone.js';
+import { unfinished } from './core/sets.js';
+import { bonbonSVG } from './ui/bonbon.js';
 import { KitView } from './visual/kit-view.js';
 import { LanesView, LANE_AHEAD } from './visual/lanes-view.js';
 import { Snow } from './visual/snow.js';
@@ -61,6 +64,8 @@ let takePlayer = null; // a recorded take's playback screen (ui/take-player.js)
 let songPop = null; // a song's card over Drum Hero's list (ui/song-pop.js)
 let pendingPop = null; // a #/play/<id> link opened from outside: shown as the card
 let onboarding = null; // the first-run welcome, overview and Try it (ui/onboarding.js)
+let phone = null; // the phone's own screens: welcome, pattern sets, a song's screen (ui/phone.js)
+let withSong = null; // the id of a song to open with its recording (the song's screen on a phone)
 let clock = null; // practice time, plays and where you left off (core/practice-log.js)
 const hiddenPatterns = []; // made in memory (onboarding's Try it): openable, never listed
 let section = 'home'; // the library page last shown
@@ -78,11 +83,11 @@ const OLD_VIEWS = { score: ['score'], 'score-kit': ['score', 'kit'], 'lanes-kit'
 const VIEW_CYCLE = [['score'], ['score', 'kit'], ['lanes', 'kit'], ['score', 'kit', 'lanes']]; // the V key
 const fewViews = matchMedia('(pointer: coarse), (max-width: 900px)');
 // Bonbon never talks over the music: quiet while anything plays, and hushed when it starts.
-voice.setBusy(() => isPlaying() || play?.state === 'running');
+voice.setBusy(() => isPlaying() || phone?.playing || play?.state === 'running');
 transport.addEventListener('start', () => voice.cancel());
 sync.addEventListener('state', () => { if (sync.isPlaying()) voice.cancel(); });
 if (!voice.canSpeak) $('setVoice').hidden = true;
-window.pocket = { engine, transport, sync, preview, drums, get renderer() { return renderer; }, get ekit() { return ekit; } }; // handy for debugging in the console
+window.pocket = { engine, transport, sync, preview, drums, get renderer() { return renderer; }, get ekit() { return ekit; }, get phone() { return phone; } }; // handy for debugging in the console
 
 // ---------------- Boot ----------------
 async function boot() {
@@ -135,10 +140,23 @@ async function boot() {
     micChanging: () => engine.expectRouteChange(),
     audioContext: () => engine.ensureContext(),
     openTake: (take) => takePlayer.open(take),
+    live: showRecording,
   } });
   takePlayer = new TakePlayer({ hooks: { engine, sync, pause: () => { preview.stop(); pauseEverything(false); } } });
   tips = initTips();
   barHelp = new BarHelp($('transport'), $('barHelpBtn'));
+  phone = new Phone({
+    repo, app, engine, drums, kitReady, navigate, goUp, songCount: repo.songs.length,
+    favs: favorites, toggleFav: toggleFavorite, openSong: openSongAs,
+    onPlay: (p) => { voice.cancel(); markPracticed(p.id); clock?.restart(); updateWakeLock(); },
+    onStop: () => updateWakeLock(),
+  });
+  // Turned, or resized across the line: the page on show is drawn again for the other layout.
+  onPhoneChange(() => {
+    phone.closeSheet();
+    if (app.dataset.screen === 'library' && !play.on) route();
+    else if (current) { renderHeader(current); updateCtx(); }
+  });
   bindUI();
   bindLibrary();
   bindParts();
@@ -151,16 +169,18 @@ async function boot() {
   document.addEventListener('click', onLinkClick);
   route();
   loadKit();
+  document.documentElement.classList.toggle('no-kit', !ekit.supported); // nothing to connect: the hints about it go (css/phone.css)
   onboarding = new Onboarding({
     repo, ekit, engine, transport, sync, kitReady, play, lanes, navigate,
     redraw: () => (visualsDirty = true),
     makeEntry: makeHidden,
+    phone,
   });
   const firstRun = onboarding.maybeStart();
   clock = startPracticeClock(practiceNow);
   ekit.midi.addEventListener('hit', () => clock.touched());
   transport.addEventListener('start', () => clock.restart());
-  transport.addEventListener('ended', () => { if (current) practiceLog.setBar(current.id, null); });
+  transport.addEventListener('ended', () => { if (current) practiceLog.setBar(current.id, null); songEnded(); });
   transport.addEventListener('state', () => { // paused: the exact bar, not the last tick's
     if (transport.playing || !current) return;
     const bar = resumeBar(current, transport.pausedPos);
@@ -252,6 +272,7 @@ const catTitle = (id) => repo.categories.find((c) => c.id === id)?.title || '';
 const favorites = () => new Set(store.get('favorites') || []);
 const practiced = () => store.get('practiced') || {};
 const viewCtx = () => ({
+  phone: onPhone() && phone ? { sets: () => phone.setCards(), choice, pig: `<span class="ph-pig" style="--w:44px">${bonbonSVG('hello', {})}</span>` } : null,
   favs: favorites(), practiced: practiced(), catTitle, playBest: store.get('playBest') || {}, playRecent: store.get('playRecent') || {},
   kit: { supported: !!ekit?.supported, connected: !!ekit?.midi.connected, name: ekit?.midi.names.join(', ') || '' },
 });
@@ -293,7 +314,9 @@ function markPracticed(id) {
 //   replaces the current entry with the parent.
 // Each entry's state is { pocket, key, prev }: prev is the address of the entry behind it
 // (null when there is none of ours), key names it for the scroll position kept below.
-const LEVEL = (h) => (/^#\/(p|play)\//.test(h) ? 2 : /^#\/c\//.test(h) ? 1 : 0);
+// Phones have three more pages in between: the sets (and a set), a song's screen, and the long list of patterns.
+const SETS_AT = /^#\/sets(\/|$)/, SONG_AT = /^#\/song\/(.+)$/, ALL_AT = /^#\/patterns\/all$/;
+const LEVEL = (h) => (/^#\/(p|play|sets)\//.test(h) ? 2 : /^#\/(c|song)\//.test(h) || SETS_AT.test(h) || ALL_AT.test(h) ? 1 : 0);
 const normHash = (h) => (!h || h === '#' ? '#/' : h);
 const chapterOf = (h) => /^#\/c\/([^/]+)/.exec(h)?.[1] ?? null;
 // The same page, give or take the section a chapter's overview opens at.
@@ -301,6 +324,9 @@ const samePage = (a, b) => !!a && !!b && (normHash(a) === normHash(b) || (chapte
 function parentOf(h) {
   h = normHash(h);
   if (/^#\/play\//.test(h)) return '#/play';
+  if (/^#\/sets\//.test(h)) return '#/sets';
+  if (SETS_AT.test(h) || ALL_AT.test(h)) return '#/patterns';
+  if (SONG_AT.test(h)) return '#/songs';
   const m = /^#\/p\/(.+)$/.exec(h);
   if (m) { const p = findPattern(decodeURIComponent(m[1])); return p ? overviewHref(p) : '#/'; }
   return LEVEL(h) === 1 ? '#/course' : null;
@@ -308,7 +334,9 @@ function parentOf(h) {
 // Where Back goes from the page on show: a lesson opened from a top-level page (Patterns,
 // Songs, Home, My Scores) goes back to that page; otherwise up to its parent.
 function upOf(h, prev = history.state?.prev) {
-  if (LEVEL(normHash(h)) === 2 && prev && LEVEL(prev) === 0) return normHash(prev);
+  const lv = LEVEL(normHash(h)), was = prev && normHash(prev);
+  if (was && lv === 2 && (LEVEL(was) === 0 || SETS_AT.test(was) || SONG_AT.test(was) || ALL_AT.test(was))) return was;
+  if (was && lv === 1 && LEVEL(was) === 0 && (SETS_AT.test(h) || SONG_AT.test(h))) return was; // opened from Home, Patterns or Songs
   return parentOf(h);
 }
 const newKey = () => Math.random().toString(36).slice(2, 10);
@@ -378,6 +406,8 @@ function onLinkClick(e) {
   if (!a || a.target) return;
   e.preventDefault();
   if (a.id === 'backBtn' || a.id === 'libBack') goUp();
+  // On a phone a song's card asks how to play it first.
+  else if (onPhone() && a.matches('.card.is-song') && isSong(findPattern(a.dataset.open) || {})) navigate(`#/song/${encodeURIComponent(a.dataset.open)}`);
   else navigate(a.getAttribute('href'));
 }
 
@@ -407,6 +437,7 @@ function route() {
   if (!pp) play.showKept = false; // only for the way back into Drum Hero
   if (play.on && (!pp || pp !== play.p || coach !== !!play.guide?.coach)) play.exit();
   songPop?.close();
+  phone?.close();
   // The coach, its own mode: a link straight to it (or a reload) starts it, and leaving goes to the lesson.
   if (coach && pp?.model && !(play.guide?.coach && play.guide.p === pp)) {
     if (!coachable(pp)) return replaceTo('#/songs');
@@ -420,6 +451,24 @@ function route() {
   if (m) {
     const p = findPattern(decodeURIComponent(m[1]));
     if (p) { openPattern(p); applyPendingLoop(p); return; }
+  }
+  // The phone's own pages, over the library. Anywhere else the same thing in the usual place.
+  if (SETS_AT.test(h)) {
+    if (!onPhone()) return replaceTo('#/patterns');
+    showLibrary('patterns');
+    const id = /^#\/sets\/(.+)$/.exec(h)?.[1];
+    if (id && phone.showDeck(id)) return;
+    phone.showSets();
+    return;
+  }
+  const sm = SONG_AT.exec(h);
+  if (sm) {
+    const p = findPattern(decodeURIComponent(sm[1]));
+    if (!p?.model || !isSong(p)) return replaceTo('#/songs');
+    if (!onPhone()) return replaceTo(`#/p/${encodeURIComponent(p.id)}`);
+    showLibrary('songs');
+    phone.showSong(p);
+    return;
   }
   const c = /^#\/c\/([^/]+)(?:\/(\d+))?$/.exec(h); // #/c/<chapter id>[/<section number>]
   if (c) {
@@ -448,7 +497,9 @@ function showLibrary(sec, chapter = null, secNo = null) {
   setFocus(false);
   app.dataset.screen = 'library';
   const id = chapter?.id || null;
-  const changed = sec !== section || id !== chapterId || $('libTools').dataset.for !== sec;
+  const sets = sec === 'patterns' && onPhone() && !allPatternsShown(); // a phone's four sets: nothing to search yet
+  const tools = sets ? 'sets' : sec;
+  const changed = sec !== section || id !== chapterId || $('libTools').dataset.for !== tools;
   section = sec;
   chapterId = id;
   current = null;
@@ -458,11 +509,15 @@ function showLibrary(sec, chapter = null, secNo = null) {
   renderNavs();
   const meta = chapter ? { title: `Ch. ${chapter.number} ${chapter.title}` } : SECTIONS.find((x) => x.id === sec);
   $('libTitle').textContent = meta.title;
-  $('libBack').hidden = !chapter;
+  const listed = sec === 'patterns' && onPhone() && !sets;
+  $('libBack').hidden = !chapter && !listed;
+  $('libBack').href = listed ? '#/patterns' : '#/course';
+  $('libBack').title = listed ? 'Back to the sets' : 'Back to the course';
+  $('libBack').setAttribute('aria-label', $('libBack').title);
   document.title = sec === 'home' ? 'Pocket — Drum Practice' : `${chapter ? chapter.title : meta.title} — Pocket`;
   if (changed) {
-    $('libTools').innerHTML = chapter ? '' : toolsHTML(sec, libState(sec), repo);
-    $('libTools').dataset.for = sec;
+    $('libTools').innerHTML = chapter || sets ? '' : toolsHTML(sec, libState(sec), repo);
+    $('libTools').dataset.for = tools;
     $('libTools').hidden = !$('libTools').innerHTML;
     $('libScroll').scrollTop = 0;
   }
@@ -476,7 +531,11 @@ function showLibrary(sec, chapter = null, secNo = null) {
 }
 
 const qs = {}; // search text per page (not persisted)
-function libState(sec) { return { ...((store.get('lib') || {})[sec] || {}), q: qs[sec] || '' }; }
+const allPatternsShown = () => ALL_AT.test(normHash(location.hash));
+function libState(sec) {
+  if (sec === 'patterns' && onPhone() && !allPatternsShown()) return {}; // the sets: no filter shown, so none applied
+  return { ...((store.get('lib') || {})[sec] || {}), q: qs[sec] || '', all: allPatternsShown() };
+}
 function setLibState(sec, patch) {
   if ('q' in patch) { qs[sec] = patch.q; delete patch.q; }
   if (Object.keys(patch).length) {
@@ -581,7 +640,9 @@ function openPattern(p) {
   renderParts(p);
   showTempoRef();
   drawScore();
-  if (fresh) resumeAt(p);
+  heard.clear();
+  if (withSong === p.id) startWithSong(p);
+  else if (fresh) resumeAt(p);
   updateLoopUI();
   updatePlayUI();
   // The first practice screen labels the bar once; the loop hint waits for the next lesson.
@@ -614,7 +675,8 @@ function updatePager() {
 function renderHeader(p) {
   // "Yellow · Verse Groove": on a phone the song's name goes in the small line and the lesson's name gets the title.
   const song = p.songRef?.title, inSong = song && p.title.startsWith(`${song} · `);
-  $('pTitle').innerHTML = inSong ? `<span class="pn-song">${escapeHTML(song)} · </span>${escapeHTML(p.title.slice(song.length + 3))}` : escapeHTML(p.title);
+  const whole = onPhone() && isSong(p); // a phone: the song's name, and how it's being played
+  $('pTitle').innerHTML = whole ? escapeHTML(song) : inSong ? `<span class="pn-song">${escapeHTML(song)} · </span>${escapeHTML(p.title.slice(song.length + 3))}` : escapeHTML(p.title);
   $('pCover').innerHTML = p.songRef ? coverHTML(p.songRef, 'sm') : ''; // songs only; patterns keep their header
   $('pCover').hidden = !p.songRef;
   // The song's own colour stands in for the gold (css/app.css); without one, everything stays gold.
@@ -623,7 +685,8 @@ function renderHeader(p) {
   if (color) { app.style.setProperty('--song-d', color[0]); app.style.setProperty('--song-l', color[1]); }
   app.toggleAttribute('data-cover', !!p.songRef?.cover);
   const where = p.mine ? 'My score' : p.chapterRef ? `${numText(p)} · ${p.song ? p.chapterRef.title : p.sectionRef.title}` : '';
-  $('pMeta').innerHTML = `${inSong ? `<span class="pm-song">${escapeHTML(song)}</span>` : ''}<span class="pm-txt">${escapeHTML(where)}</span>${diffHTML(p.difficulty)}`;
+  const mode = whole ? `<span class="pm-mode">${sync.active ? 'With the recording' : 'The app’s drums'}</span>` : '';
+  $('pMeta').innerHTML = `${mode}${inSong && !whole ? `<span class="pm-song">${escapeHTML(song)}</span>` : ''}<span class="pm-txt">${escapeHTML(where)}</span>${diffHTML(p.difficulty)}`;
   const back = $('backBtn');
   const up = upOf(location.hash);
   back.href = up;
@@ -735,7 +798,8 @@ function renderContext(p) {
   updateCtx();
   updateSetThis();
 }
-const updateCtx = () => { $('ctx').hidden = !current?.model; }; // the App drums switch is always there
+// The App drums switch is always there; on a phone it's in the three dots, so only a song's parts are left.
+const updateCtx = () => { $('ctx').hidden = !current?.model || (onPhone() && !parts.length); };
 
 // The score is drawn again only when its width or what it shows changes (not when only
 // its height does, as when Safari's toolbar comes and goes). A redraw keeps the loop and
@@ -1001,7 +1065,25 @@ function bindUI() {
   transport.addEventListener('seek', updatePlayUI);
   transport.addEventListener('state', () => { if (transport.playing && current) markPracticed(current.id); });
   sync.addEventListener('state', updatePlayUI);
-  sync.addEventListener('state', () => { updateSetThis(); showTempoRef(); });
+  let wasWith = false;
+  sync.addEventListener('state', () => {
+    updateSetThis();
+    showTempoRef();
+    if (sync.active !== wasWith && current) { wasWith = sync.active; $('songPlayBtn').setAttribute('aria-pressed', String(wasWith)); renderHeader(current); }
+  });
+  // The recording can't play here: on a phone Bonbon says so, and offers the app's drums.
+  sync.addEventListener('problem', (e) => {
+    if (!onPhone() || play.on || !current) return;
+    $('songNote').hidden = true; // she says it instead
+    phone.ask({
+      mood: 'tough',
+      html: e.detail.offline ? '<b>I can’t reach the recording.</b> It needs the internet. The app’s drums always work.' : '<b>This recording can’t be played here.</b> The app’s drums can play it for you instead.',
+      buttons: [{ v: 'drums', label: 'Use the app’s drums', ic: 'pad', kind: 'b' }, { v: 'no', label: 'Not now', kind: 'txt' }],
+      onPick: (v) => { if (v === 'drums' && sync.active) $('songPlayBtn').click(); },
+    });
+  });
+  $('moreBtn').onclick = moreSheet;
+  $('recSignStop').onclick = () => recorder.stop(true);
   sync.addEventListener('rate', () => showTempo(transport.bpm));
   transport.addEventListener('ended', () => renderer.highlight(null));
   // A new loop range taking over while playing is drawn when it does.
@@ -1064,13 +1146,13 @@ const narrow = () => matchMedia(NARROW).matches;
 // underneath moves, stops or scrolls. One at a time; each points at its header button.
 const PANEL_BTN = { settings: 'setBtn', info: 'infoBtn', kitPanel: 'kitBtn' };
 // In Drum Hero the header is hidden and Settings hangs from the game's own gear.
-const panelBtn = (id) => $(id === 'settings' && play?.on ? 'playSet' : PANEL_BTN[id]);
+const panelBtn = (id) => $(id === 'settings' && play?.on ? 'playSet' : onPhone() ? 'moreBtn' : PANEL_BTN[id]); // a phone's are in the three dots
 function openPanel(id) {
   closeMixer();
   for (const other of Object.keys(PANEL_BTN)) if (other !== id) closePanel(other, false);
   $(id).hidden = false;
   $('setScrim').hidden = false;
-  panelBtn(id).setAttribute('aria-expanded', 'true');
+  if (panelBtn(id).id !== 'moreBtn') panelBtn(id).setAttribute('aria-expanded', 'true');
   placePanel(id);
   requestAnimationFrame(() => $(id).querySelector('.set-head .icon-btn').focus({ preventScroll: true }));
   scrollCue(id);
@@ -1084,7 +1166,8 @@ function closePanel(id, refocus = true) {
   $('setScrim').hidden = $('settings').hidden && $('info').hidden && $('kitPanel').hidden;
   if (id === 'kitPanel') ekit.cancelSetup();
   const btn = panelBtn(id);
-  btn.setAttribute('aria-expanded', 'false');
+  $(PANEL_BTN[id]).setAttribute('aria-expanded', 'false');
+  if (btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', 'false');
   if (refocus && hadFocus) btn.focus({ preventScroll: true });
 }
 
@@ -1183,7 +1266,7 @@ function setFocus(on) {
 
 let wakeLock = null;
 async function updateWakeLock() {
-  const want = !document.hidden && app.dataset.screen === 'practice' && (app.classList.contains('focus') || (!!current && isPlaying()));
+  const want = !document.hidden && (!!phone?.playing || (app.dataset.screen === 'practice' && (app.classList.contains('focus') || (!!current && isPlaying()))));
   try {
     if (want && !wakeLock && 'wakeLock' in navigator) {
       wakeLock = await navigator.wakeLock.request('screen');
@@ -1570,6 +1653,7 @@ function showTempo(bpm) {
 /** Pause the practice transport, the song video and any card preview; `release` also suspends the audio. */
 function pauseEverything(release) {
   preview.stop();
+  phone?.stop();
   if (sync.active) sync.pause();
   else transport.pause();
   if (release) engine.sleep();
@@ -1700,6 +1784,7 @@ function frame() {
     const m = current.model.measures.find((x) => pos.tick >= x.startTick && pos.tick < x.startTick + x.ticks);
     if (m && m.index !== lastMeasure) {
       lastMeasure = m.index;
+      heard.add(m.index);
       followBar(m.index);
       markParts();
     }
@@ -1754,6 +1839,7 @@ function scoreRows() {
 
 /** What the practice clock needs to know about this moment. */
 function practiceNow() {
+  if (phone?.piece) return { id: phone.piece.id, mode: 'score', playing: phone.playing, practising: true, bar: undefined };
   const mode = play?.guide?.coach ? 'coach' : play?.on ? 'play' : 'score';
   const p = mode === 'coach' ? play.guide.p : current;
   const practising = !!p && !p.hidden && (app.dataset.screen === 'practice' || !!play?.on);
@@ -1789,7 +1875,9 @@ let hiddenAt = 0;
 async function welcomeBack() {
   const last = practiceLog.last();
   if (!last || app.dataset.screen !== 'library' || section !== 'home' || play?.on) return;
-  if (coachSays().open || onboarding?.c.pending) return;
+  if (coachSays().open || onboarding?.c.pending || phone?.open) return;
+  const half = onPhone() && unfinished();
+  if (half && half.set.patterns.some(([id]) => id === last.id)) return; // Home's Carry on already says so
   const p = findPattern(last.id);
   if (!p?.model) return;
   const coach = last.mode === 'coach' && coachable(p);
@@ -1810,6 +1898,111 @@ async function welcomeBack() {
     if (coach) startLearning(p, '#/songs');
     else navigate(`#/p/${encodeURIComponent(p.id)}`);
   }
+}
+
+// ---------------- Phones ----------------
+
+/** The practice screen's three dots: what isn't needed while playing. */
+function moreSheet() {
+  const p = current;
+  if (!p?.model) return;
+  const list = navItems(), at = list.indexOf(p), nc = at === list.length - 1 ? nextChapter() : null;
+  const prev = list[at - 1], next = list[at + 1];
+  const rec = !!recorder.rec;
+  const tile = (v, ic, name, state, on, off = false) => `<button class="ph-tile${on ? ' on' : ''}${v === 'rec' ? ' rec' : ''}" data-v="${v}"${v === 'metro' || v === 'drums' ? ` aria-pressed="${!!on}"` : ''}${off ? ' disabled' : ''}>${ic ? `<svg><use href="#i-${ic}"/></svg>` : '<i></i>'}<b>${name}</b><small>${state}</small></button>`;
+  const row = (v, ic, name, note = '') => `<button class="ph-line" data-v="${v}"><svg><use href="#i-${ic}"/></svg><b>${name}</b><small>${escapeHTML(note)}</small></button>`;
+  const onOff = (x) => (x ? 'On' : 'Off');
+  const html = `<div class="ph-tiles">
+      ${tile('metro', 'metro', 'Metronome', onOff(store.get('metronome')), store.get('metronome'))}
+      ${tile('drums', 'pad', 'App drums', onOff(drums.shown), drums.shown)}
+      ${rec ? tile('rec', 'stop', 'Stop', 'Recording', true) : tile('rec', '', 'Record', recorder.supported ? 'Yourself' : 'Not here', false, !recorder.supported)}
+      ${tile('restart', 'restart', 'Restart', `From bar ${transport.region().loop || sync.active ? transport.loop.start + 1 : 1}`)}
+    </div>
+    ${sync.available(p) ? row('song', 'note', sync.active ? 'Play without the recording' : 'Play with the recording') : ''}
+    ${$('coachBtn').hidden ? '' : row('coach', 'path', 'Learn it with Bonbon')}
+    ${$('infoBtn').hidden ? '' : row('info', 'info', isSong(p) ? 'About this song' : 'About this pattern')}
+    ${prev ? row('prev', 'prev', 'Previous', prev.title) : ''}
+    ${next ? row('next', 'next', 'Next', next.title) : nc ? row('next', 'next', 'Next chapter', nc.title) : ''}
+    ${$('shareBtn').hidden ? '' : row('share', 'share', 'Share this song')}
+    ${ekit.supported ? row('kit', 'pad', 'Electronic kit', ekit.midi.connected ? 'Connected' : '') : ''}
+    ${row('set', 'gear', 'Settings')}
+    ${row('help', 'view', 'What the buttons do')}`;
+  const DO = {
+    metro: () => $('metroBtn').click(), drums: () => drums.toggle(), restart: () => $('restartBtn').click(),
+    rec: () => $('recBtn').click(), song: () => $('songPlayBtn').click(), coach: () => $('coachBtn').click(),
+    info: openInfo, prev: () => step(-1), next: () => step(1), share: () => shareSong(p), kit: () => $('kitBtn').click(),
+    set: openSettings, help: () => barHelp.open(),
+  };
+  phone.sheet(`<span class="ph-grip" aria-hidden="true"></span>${html}`, 'More', (v, b) => {
+    if (v === 'metro' || v === 'drums') { // a switch: it stays open, showing the change
+      DO[v]();
+      const on = v === 'metro' ? !!store.get('metronome') : drums.shown;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('small').textContent = onOff(on);
+      return true;
+    }
+    if (v !== 'rec') phone.closeSheet(); // the microphone has to start inside the tap; the rest open on a clear screen
+    DO[v]();
+    return false;
+  });
+}
+
+/** The microphone is on: a red sign in the header and a red edge around the score, until it stops. */
+function showRecording(on, { time, level, loud }) {
+  if (app.classList.contains('is-recording') !== on) {
+    app.classList.toggle('is-recording', on);
+    $('recSign').hidden = !on;
+    $('recSay').textContent = on ? 'Recording. The microphone is on.' : 'Recording stopped.';
+    $('moreBtn').setAttribute('aria-label', on ? 'More (recording)' : 'More');
+  }
+  if ($('recSignTime').textContent !== time) $('recSignTime').textContent = time;
+  $('recSignLevel').style.transform = `scaleX(${level})`;
+  $('recSign').classList.toggle('loud', loud);
+}
+
+/** What was picked on a song's screen: its recording, the coach, Drum Hero or just the score. */
+function openSongAs(p, how) {
+  const id = encodeURIComponent(p.id);
+  if (how === 'coach') return startLearning(p, `#/song/${id}`);
+  if (how === 'hero') { play.autostart = true; return navigate(`#/play/${id}`); }
+  withSong = how === 'song' ? p.id : null;
+  navigate(`#/p/${id}`);
+}
+
+/** The song from the top, with its recording ready: Play starts both. */
+function startWithSong(p) {
+  withSong = null;
+  if (!sync.available(p) || sync.active) return;
+  transport.pausedPos = null;
+  $('songPlayBtn').click();
+}
+
+const heard = new Set(); // the bars played since the song was opened, so its end can say "start to finish" truthfully
+/** A whole song played with its recording, on a phone: what next? (Not while recording: the take shows up instead.) */
+async function songEnded() {
+  const p = current;
+  if (!onPhone() || play.on || !sync.active || !p || !isSong(p) || recorder.rec || selection()) return;
+  const whole = heard.size >= barCount();
+  heard.clear();
+  const v = await phone.songDone(p, whole);
+  if (v === 'cancel') return;
+  phone.close();
+  if (v === 'songs') navigate('#/songs');
+  else if (v === 'home') navigate('#/');
+  else {
+    if (v === 'part') { sync.pause(); return pickPart(); }
+    sync.restart();
+    if (!sync.isPlaying()) sync.play();
+  }
+}
+
+/** "Practise a tricky part": the song's parts in a sheet; the one picked loops. */
+function pickPart() {
+  if (!parts.length) { showLoopHint(); return; }
+  const names = chipNames(parts);
+  phone.sheet(`<span class="ph-grip" aria-hidden="true"></span><h2 class="ph-h">Which part?</h2><div class="ph-parts">${names.map((n, k) => `<button class="chip" data-v="${k}">${escapeHTML(n)}</button>`).join('')}</div>`,
+    'Which part?', (k) => { loopPart(Number(k)); });
 }
 
 function followBar(mi, opts = {}) {

@@ -5,6 +5,7 @@
 import { LEVELS, levelOf } from '../core/repo.js';
 import { parkedSpots, dayWord } from './learn-mode.js';
 import { practiceLog, fmtDuration } from '../core/practice-log.js';
+import { unfinished } from '../core/sets.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
@@ -244,7 +245,11 @@ export function renderPage(el, section, st, repo, ctx) {
     if (ch) list = list.filter((p) => p.chapterRef === ch);
     const courseOrder = (st.sort || 'course') === 'course';
     list.sort(SORTERS[st.sort] || SORTERS.course);
-    if (!list.length) html = empty('No patterns match. Try another search, chapter or level.');
+    if (ctx.phone && !st.all) {
+      // A phone starts with the four sets; the long list is a tap away (#/patterns/all).
+      html = `<p class="lead">Pick a challenge: six short patterns, about 10 minutes.</p><div class="ph-list">${ctx.phone.sets()}</div>
+        <a class="btn-soft ph-all" href="#/patterns/all">See all ${list.length} patterns<svg><use href="#i-next"/></svg></a>`;
+    } else if (!list.length) html = empty('No patterns match. Try another search, chapter or level.');
     else if (ch && courseOrder) {
       // One chapter in course order: its sections, in order.
       html = `<p class="lead">${esc(ch.intro)}</p>` + ch.sections.map((sec) => {
@@ -563,6 +568,23 @@ function resumeHTML(p, logged, ctx) {
   </div>`;
 }
 
+/** The top of Home on a phone: one Carry on (a set left half-way, or what was played last), then the three things to do. */
+function phoneHomeHTML(repo, ctx, last, logged, nextUp) {
+  const half = unfinished();
+  const inSet = half && (!logged || half.when >= logged.at || half.set.patterns.some(([id]) => id === logged.id));
+  let html = '';
+  if (inSet) {
+    const p = repo.patterns.find((x) => x.id === half.set.patterns[half.at]?.[0]);
+    html = `<section class="group"><a class="ph-carry" href="#/sets/${half.set.id}"><span><small class="ph-tag">Carry on</small><b>${esc(half.set.title)}</b><span>Pattern ${half.at + 1} of ${half.set.patterns.length} · ${esc(p?.title)}</span></span><i><svg><use href="#i-play"/></svg></i></a></section>`;
+  } else if (last) html = `<section class="group"><header class="g-head"><h2>Continue</h2></header><div class="continue">${resumeHTML(last, logged, ctx)}</div></section>`;
+  const lesson = nextUp && !nextUp.song ? nextUp : null;
+  return `${html}<section class="group ph-new"><header class="ph-row">${ctx.phone.pig}<h2>${html ? 'Or something new?' : 'What shall we play?'}</h2></header><div class="ph-list">
+    ${ctx.phone.choice({ href: '#/sets', ic: 'score', title: 'Play a pattern', line: 'About 10 minutes.', on: !html })}
+    ${ctx.phone.choice({ href: '#/songs', ic: 'note', title: 'Play a song', line: `${repo.songs.length} real songs.` })}
+    ${ctx.phone.choice({ href: lesson ? `#/p/${encodeURIComponent(lesson.id)}` : '#/course', ic: 'path', title: 'Take a lesson', line: lesson ? `Next: ${lesson.title}.` : 'Step by step, from your first beat.' })}
+  </div></section>`;
+}
+
 function homeHTML(repo, ctx, take) {
   const all = [...repo.patterns, ...repo.mine.patterns];
   const find = (id) => all.find((p) => p.id === id);
@@ -572,8 +594,9 @@ function homeHTML(repo, ctx, take) {
 
   const logged = practiceLog.last();
   const last = (logged && find(logged.id)) || recent[0];
-  if (last) {
-    const nextUp = !last.mine && repo.patterns.find((p) => p.number === last.number + 1 && !ctx.practiced[p.id]);
+  const nextUp = last && !last.mine && repo.patterns.find((p) => p.number === last.number + 1 && !ctx.practiced[p.id]);
+  if (ctx.phone) html += phoneHomeHTML(repo, ctx, last, logged, nextUp);
+  else if (last) {
     html += `<section class="group"><header class="g-head"><h2>Continue</h2></header><div class="continue">${resumeHTML(last, logged, ctx)}${
       nextUp ? (nextUp.songRef?.full === nextUp ? songCard(nextUp.songRef, { ...ctx, note: 'Next up' }) : patternCard(nextUp, { ...ctx, note: 'Next up' })) : ''}</div></section>`;
   } else {

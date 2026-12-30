@@ -52,6 +52,7 @@ export class RecorderPanel {
    *   unlock() wakes the app's audio, from a tap; micChanging() says the mic is about to
    *   open or close; audioContext() for the level meter
    *   openTake(take) opens a take's playback screen (ui/take-player.js)
+   *   live(on, { time, level, loud }) while recording: the sign in the header (level 0 to 1)
    */
   constructor({ btn, panel, note, hooks }) {
     this.btn = btn;
@@ -218,17 +219,20 @@ export class RecorderPanel {
       const t = this.h.getTick();
       rec.marks.push([Math.round(s * 1000) / 1000, t == null ? null : Math.round(t)]);
       if (Math.floor(s) !== shown) { shown = Math.floor(s); clock.textContent = fmtTime(s); }
-      if (!rec.meter) return;
+      if (!rec.meter) { this.h.live(true, { time: fmtTime(s), level: 0, loud: false }); return; }
       const { peak, clipped } = rec.meter.read();
       vol = Math.max(peak, vol * 0.85); // falls slowly enough to see
-      bar.style.transform = `scaleX(${Math.max(0, Math.min(1, 1 + Math.log10(vol || 1e-6) / 2.5))})`; // -50 dB to 0
+      const height = Math.max(0, Math.min(1, 1 + Math.log10(vol || 1e-6) / 2.5)); // -50 dB to 0
+      bar.style.transform = `scaleX(${height})`;
       if (clipped) {
         rec.loud++;
         rec.loudUntil = now + 1500;
         // Said now and then, not on every hit: the level turning red shows each one.
         if (rec.loud > 1 && now - warned > 30000) { warned = now; this._say('Too loud for the mic: move it further from the kit.', 4000); }
       }
-      this.btn.classList.toggle('loud', now < (rec.loudUntil || 0));
+      const loud = now < (rec.loudUntil || 0);
+      this.btn.classList.toggle('loud', loud);
+      this.h.live(true, { time: fmtTime(s), level: height, loud });
     }, 50);
   }
 
@@ -333,6 +337,7 @@ export class RecorderPanel {
     this.btn.title = on ? 'Stop recording' : 'Record yourself through the microphone (starts playback)';
     const label = this.btn.querySelector('.rec-label');
     if (label) label.textContent = on ? '0:00' : 'Rec';
+    this.h.live(on, { time: '0:00', level: 0, loud: false });
     if (on) return;
     this.btn.classList.remove('loud');
     this.btn.querySelector('.rec-level').hidden = true;
