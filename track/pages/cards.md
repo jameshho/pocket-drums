@@ -5,6 +5,7 @@ from: js/ui/onboarding.js
 picture: first-cards.jpg
 shows: The first card: Course
 shot: First start > Show me
+checked: 2026-12-30
 ---
 One picture card per feature: Course, Songs, Drum Hero, Play with song and scoring with a kit.
 

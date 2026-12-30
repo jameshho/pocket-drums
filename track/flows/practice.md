@@ -17,6 +17,10 @@ flowchart TD
   Score -->|Focus mode| Focus[Focus mode]
   Score -->|Lesson info| Info[Lesson info]
   Score -->|the sliders| Settings[Settings sheet]
+  Score -->|the three dots, on a phone| more[Three dots]
+  Score -->|Rec| recsign[Recording sign]
+  more -->|Record| recsign
+  Score -.->|a song ends, on a phone| songend[End of a song]
   Score -->|Coach| Coach[Learn with the coach]
   Score -->|the kit button| Kit[Electronic kit]
 ```
@@ -41,6 +45,8 @@ flowchart TD
 6. Focus mode hides the sidebar and header and keeps the line playing at the top.
 7. Lesson info shows the teaching note for this lesson.
 8. The sliders open the Settings sheet; Coach opens the coach; the kit button opens the electronic kit panel.
+9. While you record, a red sign with the time, the sound level and Stop takes the place of the title, and the score gets a red edge.
+10. On a phone the bar holds play, speed, loop and the views; the three dots open the rest. When a full song ends, Bonbon offers to play it again, practise a part or pick another.
 
 ## When it goes wrong
 - Without the internet, Play with song can't load the recording and says so; everything else works offline.

@@ -1,11 +1,12 @@
 ---
 title: A phone welcome and patterns you swipe
 goal: On a phone, Bonbon welcomes you, you choose what to play, and you swipe through short, fun patterns for ten minutes
-stage: Plan 1
-turn: you
+stage: Build 1
+turn: claude
 risk: Medium, it changes the first start, Home and the practice buttons on phones
 started: 2026-12-30
-boxes: hello, cards, choose, home, patterns, songs, song
+boxes: phonehello, phonetour, phonechoose, sets, deck, feltsheet, songscreen, songend, more, recsign, hello, level, home, tabs, patterns, songs, song, score
+covers: none
 ---
 ## What you asked for
 A better welcome for people on a phone, with Bonbon saying welcome on a big screen, and then they choose: play a pattern, play a song or take a lesson. A welcome tour made for phones. An easy way to scroll left and right through patterns to practise, for someone who may only have ten minutes; they must be challenging at every level, and fun. Reuse what we have or add to it. A better phone experience overall.
@@ -77,15 +78,46 @@ Playing all six at both speeds takes 7 to 9 minutes, so about ten with the swipi
 - **Patterns page:** the four sets come first, to swipe; the long list of 88 (about 20 screens of scrolling today) moves behind See all.
 - **Hints that don't fit a phone:** the tip about the Space key and the Connect kit over USB card no longer show on phones.
 
+Answered 2026-12-30: "the screens now look good, make sure the user is aware when recording is on. but other than that, build, commit, push."
+
+## Build 1
+Built as in the pictures, with no Record button on the song screen. Recording now shows on every device: a red sign with the time, the sound level and Stop takes the place of the title, the score gets a red edge, and in Focus mode the sign floats at the top.
+
+Tried at 390×844, 375×667, 320×568 and 812×375, in dark, and at 375×667 in light too: the welcome, the tour, a whole set with four rounds, the song screen, the three dots and recording with a pretend microphone. All 24 patterns fit whole on a normal phone; on the smallest ones the longer ones scroll with the bar playing. Play with the song was tried with the real recording of Yellow: it plays, slows to 75%, and reaches the end screen. Not tried on a real phone.
+
 ## Done means
 On a phone, someone new gets from the welcome to a playing pattern in four taps with Skip the tour, and can swipe left and right through all six patterns of a set.
 
 ## Subtasks
-- [ ] The welcome, the tour and the choice, for phones
-- [ ] The four sets, and the swipe screen with its two speeds
-- [ ] How did that feel, the end of a set, and remembering where you were
-- [ ] A song's own screen, and the end of a song
-- [ ] Home and the Patterns page on phones
-- [ ] The practice buttons and the three-dots sheet on phones, and the hints that don't fit
-- [ ] Tried on small and large phones, upright and sideways, light and dark
-- [ ] Flows, pages, pictures and spec
+- [x] The welcome, the tour and the choice, for phones
+- [x] The four sets, and the swipe screen with its two speeds
+- [x] How did that feel, the end of a set, and remembering where you were
+- [x] A song's own screen, and the end of a song
+- [x] Home and the Patterns page on phones
+- [x] The practice buttons and the three-dots sheet on phones, and the hints that don't fit
+- [x] Tried on small and large phones, upright and sideways, light and dark
+- [x] Flows, pages, pictures and spec
+
+## Files changed
+- `js/ui/phone.js`, `css/phone.css`: the phone's own screens, sheets and practice bar, and the recording sign's look
+- `js/core/sets.js`: the four sets, their speeds, and how far you are
+- `js/app.js`, `index.html`: the new addresses, the three dots, the recording sign, the end of a song
+- `js/ui/onboarding.js`, `js/ui/views.js`, `js/ui/tips.js`: the phone's first start, Home, Patterns and hints
+- `js/ui/recorder.js`, `js/ui/song-sync.js`: tell the app when a recording runs, and when a song can't be played
+- `tools/tour-shots.mjs`, `images/onboarding/phone-*.jpg`: the tour's pictures
+- `sw.js`, `README.md`, `docs/onboarding.md`: the offline list and the docs
+
+## What happened
+The phone screens are a layer of their own over the app, so the computer and tablet pages compared the same as before, apart from the recording sign. The only new thing saved is how far you are in each set.
+
+## Before and after
+Before: a phone showed the computer's welcome in a small bubble, Home without a choice, and a song under three rows of buttons.
+After: Bonbon's own screen, three clear choices on Home, and a simple practice screen that turns red while it records.
+
+## How to try it
+Start: `python3.13 ~/Documents/Projects/apps/drum/.claude/worktrees/phone-first/tools/serve.py 8193`, then open http://localhost:8193/ in a phone-sized window
+1. Bonbon says hello on a full screen: press Let's go and swipe through the tour
+2. Play a pattern, pick a level, swipe to a pattern and press Play: a count-in, then four rounds
+3. Open a song, press Just the score, the three dots and Record: the sign and the edge turn red until you press Stop
+Before: ![Before](../pictures/phone-first-before.jpg)
+After: ![After](../pictures/phone-first-after.jpg)

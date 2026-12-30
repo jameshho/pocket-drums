@@ -5,6 +5,7 @@ from: js/ui/onboarding.js
 picture: first-choose.jpg
 shows: Three ways to start
 shot: First start > Show me > Next ×4 > Got it
+checked: 2026-12-30
 ---
 Bonbon asks what you want to do, after the overview.
 

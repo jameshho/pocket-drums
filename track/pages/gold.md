@@ -8,6 +8,7 @@ shot: Practice > Levitating > Play
 film: Practice > Levitating > Play
 seconds: 12
 wait: 16
+checked: 2026-12-30
 ---
 After a count-in, a gold line follows the notes and the score scrolls itself.
 

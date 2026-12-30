@@ -5,6 +5,7 @@ from: js/ui/views.js, js/app.js
 picture: practice-part.jpg
 shows: Chorus C 1 picked
 shot: Practice > Levitating > Chorus · C 1
+checked: 2026-12-30
 ---
 A part picked in the strip: its bars are marked and loop when you play.
 

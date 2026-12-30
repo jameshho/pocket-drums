@@ -30,6 +30,9 @@ The sidebar (collapsible on desktop, a drawer on phones) has five sections:
 On an upright phone the first five are a bar at the bottom of the library (`renderTabs` in `js/ui/views.js`),
 My Scores is a tile on Home, and the bar is gone while you practise. On its side a phone keeps the menu button.
 
+A phone also has screens of its own (`js/ui/phone.js`, `css/phone.css`): the welcome, four sets of six patterns to
+swipe through (`#/sets`, chosen in `js/core/sets.js`), a screen per song (`#/song/<id>`) and the end of a song.
+
 Each page has search (press `/`), filters (category, genre, level) and a sort or
 group-by menu. Categories, genres and album covers live in `data/catalog.json`.
 The ▶ on each card plays the first two bars. Pattern cards draw their rhythm: one bar with
@@ -56,6 +59,8 @@ not change. It holds the pattern's teaching note, Favorite, song links (full sco
 sticking, color-coded notes, sheet music on paper (the score in black on cream), notation size, count-in and the mixer. Display and
 audio preferences (view, notation options, size, metronome, count-in, mixer,
 loop) are saved on the device and apply to every pattern and chapter.
+
+On a phone the bar at the bottom keeps play, speed, loop and the views; the three dots open a sheet with the rest.
 
 A lesson of one or two lines grows to fill the screen, up to one and a half times, and sits in the middle
 (`_draw` in `js/notation/renderer.js`); longer scores, the coach's score and a notation size of your own are left alone.
@@ -236,7 +241,9 @@ js/visual/lanes-view.js falling-note lanes (canvas)
 js/ui/views.js          library pages, cards, rows and the difficulty indicator
 js/ui/*.js, js/app.js   interface: routing, practice screen, toolbar, focus mode, mixer, settings
 js/ui/song-sync.js      Play with song: YouTube recording drives the transport
-js/ui/recorder.js       Record take: the mic while you play, and the list of takes
+js/ui/recorder.js       Record take: the mic while you play, and the list of takes (the red sign is showRecording in app.js)
+js/ui/phone.js          the phone's own screens: welcome, tour, swiping patterns, song screen, sheets
+js/core/sets.js         the four sets of six patterns, their speeds, and how far you are in each
 js/ui/take-player.js    a take's playback screen: balance with the music, line up, save
 js/audio/take-mix.js    what backs a take, rebuilt from its marks: playing it and the WAV mix
 js/audio/rec-lag.js     measures how late this browser's recordings are, to line takes up
