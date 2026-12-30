@@ -14,7 +14,7 @@ A better welcome for people on a phone, with Bonbon saying welcome on a big scre
 - **What it does:** on a phone, Pocket opens with Bonbon on a full screen, a short tour you swipe, and one choice: Play a pattern, Play a song or Take a lesson. Play a pattern asks how much of a challenge you want, then gives you six short patterns to swipe through, about ten minutes in all. The parts are below, with pictures.
 - **Done means:** on a phone, someone new gets from the welcome to a playing pattern in four taps with Skip the tour, and can swipe left and right through all six patterns of a set.
 - **Left out:** the computer and tablet screens stay as they are. No new patterns yet: all 24 come from the 88 in the app. No drumming on the screen with your fingers, no speed that goes up by itself and no set made for today, because you said no to those.
-- **Assumptions:** what I took for granted:
+- **Assumptions:**
   - You choose a level, not a style: some mixes, such as easy funk, have only one or two patterns.
   - A set is always the same six patterns, easiest first, and you can swipe past any of them.
   - The three choices also stay on Home on phones, under Carry on, so they aren't only for the first visit.
