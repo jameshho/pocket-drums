@@ -7,14 +7,9 @@ The first time Pocket opens, Bonbon says hello, shows what's inside and asks wha
 
 ```mermaid
 flowchart TD
-  %% phonehello, phonetour and phonechoose: only on a phone
-  phonehello[Phone welcome] -->|Let's go| phonetour[Phone tour]
-  phonehello -->|Skip the tour| phonechoose[What shall we play?]
-  phonetour -->|Got it| phonechoose
-  phonechoose -->|Play a pattern| sets[How much of a challenge?]
-  phonechoose -->|Play a song| Songs
-  phonechoose -->|Take a lesson| Level
-  phonechoose -->|Just look around| Home
+  Phone[On a phone] -->|Play a song| Songs
+  Phone -->|Take a lesson| Level
+  Phone -->|Just look around| Home
   Hello[Welcome card] -->|Show me| Cards[Overview cards]
   Hello -->|Skip setup| Home[Home]
   Cards -->|Got it| Choose[What do you want to do?]

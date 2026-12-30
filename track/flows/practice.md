@@ -17,10 +17,8 @@ flowchart TD
   Score -->|Focus mode| Focus[Focus mode]
   Score -->|Lesson info| Info[Lesson info]
   Score -->|the sliders| Settings[Settings sheet]
-  Score -->|the three dots, on a phone| more[Three dots]
+  Score -->|the three dots, on a phone| Phone[On a phone]
   Score -->|Rec| recsign[Recording sign]
-  more -->|Record| recsign
-  Score -.->|a song ends, on a phone| songend[End of a song]
   Score -->|Coach| Coach[Learn with the coach]
   Score -->|the kit button| Kit[Electronic kit]
 ```

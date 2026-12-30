@@ -18,13 +18,10 @@ flowchart LR
   Home -->|Carry on| Practice[Practice screen]
   Patterns -->|a card| Practice
   Songs -->|a card| Practice
-  Songs -->|a song, on a phone| songscreen[Song screen on a phone]
-  songscreen -->|Play with the song| Practice
-  Home -->|Play a pattern, on a phone| sets[How much of a challenge?]
-  sets -->|a level| deck[Swipe patterns]
-  Patterns -->|a set, on a phone| deck
-  deck -.->|after four rounds| feltsheet[How did that feel?]
-  feltsheet -->|Nailed it| deck
+  Songs -->|a song, on a phone| Phone[On a phone]
+  Home -->|Play a pattern, on a phone| Phone
+  Patterns -->|a set, on a phone| Phone
+  Phone -->|Just the score| Practice
   Chapter -->|a pattern| Practice
   Mine -->|an imported score| Practice
 ```
